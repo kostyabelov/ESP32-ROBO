@@ -21,7 +21,6 @@ static constexpr auto __TAG = "WST";
 static constexpr TickType_t __app_main_delay_millis = 10;
 static constexpr gpio_num_t __I2C_SDA_gpio_num = GPIO_NUM_2;
 static constexpr gpio_num_t __I2C_SCL_gpio_num = GPIO_NUM_3;
-static constexpr auto __SHT30_update_interval_seconds = 1;
 
 // BASE
 static ROBO_NVS_SPIFFS _BASE_NVS;
@@ -54,7 +53,7 @@ extern "C" void app_main()
 	// SYSTEM
 	_SYSTEM_WIFI.initialize();
 	_SYSTEM_SHT30.initialize();
-	_SYSTEM_SHT30.set_interval_seconds(__SHT30_update_interval_seconds);
+	_SYSTEM_SHT30.set_interval_seconds(_BASE_settings.update_interval());
 	_SYSTEM_SNTP_protocol.initialize();
 	_SYSTEM_SNTP.initialize();
 	_SYSTEM_CLI.initialize();
