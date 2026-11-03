@@ -1,0 +1,133 @@
+#include "socket.h"
+#include "lwip/sockets.h"
+
+ssize_t ROBO_socket::read(char* buffer, const size_t size)
+{
+	if (connected())
+	{
+		ssize_t bytes_read = ::recv(_socket_fd, buffer, size, MSG_DONTWAIT);
+		if (-1 == bytes_read)
+		{
+			if (EAGAIN == errno)
+			{
+				return 0;
+			}
+			else
+			{
+				close();
+				return -1;
+			}
+		}
+		return bytes_read;
+	}
+	return -1;
+}
+
+ssize_t ROBO_socket::write(const char* buffer, const size_t size)
+{
+	if (connected())
+	{
+		ssize_t bytes_written = ::send(_socket_fd, buffer, size, MSG_DONTWAIT);
+		if (-1 == bytes_written)
+		{
+			if (EAGAIN == errno)
+			{
+				return 0;
+			}
+			else
+			{
+				close();
+				return -1;
+			}
+		}
+		return bytes_written;
+	}
+	return -1;
+}
+
+bool ROBO_socket::buffer_write_empty()
+{
+	return _buffer_write.length() == 0;
+}
+
+void ROBO_socket::close()
+{
+	if (_socket_fd != -1)
+	{
+		::close(_socket_fd);
+		_socket_fd = -1;
+	}
+	_buffer_read.erase();
+	_buffer_write.erase();
+}
+
+bool ROBO_socket::connected() const
+{
+	return _socket_fd != -1;
+}
+
+void ROBO_socket::process()
+{
+	if (connected())
+	{
+		ssize_t bytes_read = read(_buffer, __buffer_size);
+		if (bytes_read > 0)
+		{
+			for (int i = 0; i < bytes_read; ++i)
+			{
+				if (_buffer[i])
+				{
+					_buffer_read += _buffer[i];
+				}
+			}
+		}
+	}
+	if (connected())
+	{
+		ssize_t bytes_written = write(_buffer_write.c_str(), _buffer_write.length());
+		if (bytes_written > 0)
+		{
+			if (bytes_written < _buffer_write.length())
+			{
+				_buffer_write = _buffer_write.substr(bytes_written, std::string::npos);
+			}
+			else
+			{
+				_buffer_write.erase();
+			}
+		}
+	}
+}
+
+std::string ROBO_socket::read()
+{
+	std::string buffer = _buffer_read;
+	_buffer_read.erase();
+	return buffer;
+}
+
+void ROBO_socket::set_socket_fd(int socket_fd)
+{
+	close();
+	_socket_fd = socket_fd;
+	while (connected())
+	{
+		int one = 1;
+		if (setsockopt(_socket_fd, IPPROTO_TCP, TCP_NODELAY, &one, sizeof(one)) == -1)
+		{
+			close();
+			break;
+		}
+		break;
+	}
+}
+
+void ROBO_socket::write(const std::string& buffer)
+{
+	_buffer_write += buffer;
+}
+
+ROBO_socket::~ROBO_socket()
+{
+	close();
+}

@@ -1,0 +1,27 @@
+idf.py set-target esp32
+
+idf.py menuconfig
+
+Serial flasher config
+	Flash SPI speed: 80MHz
+	Flash size: 4MB
+
+Partition table
+	Partition table: Custom partition table CSV
+
+Compiler options
+	Enable C++ exceptions: ON
+
+Component config
+	ESP-Driver:GPIO Configurations
+		Place GPIO control functions into IRAM: ON
+	PHY
+		Store phy calibration data in NVS: OFF
+		Max WiFi TX power (dBm): 10
+	ESP System Settings
+		CPU frequency: 240 MHz
+		Main task stack size: 8192
+		Main task core affinity: CPU1
+	FreeRTOS
+		Kernel
+			configTICK_RATE_HZ: 1000

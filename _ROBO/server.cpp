@@ -1,0 +1,74 @@
+#include "server.h"
+#include <esp_log.h>
+
+int ROBO_server::accept_socket()
+{
+	if (_server_socket_fd != -1)
+	{
+		struct sockaddr_in client_sockaddr_in;
+		int client_sockaddr_in_length = sizeof(client_sockaddr_in);
+		int client_socket = accept(_server_socket_fd, (struct sockaddr*)&client_sockaddr_in, (socklen_t*)&client_sockaddr_in_length);
+		return client_socket;
+	}
+	return -1;
+}
+
+void ROBO_server::start(const uint16_t port)
+{
+	if (-1 == _server_socket_fd)
+	{
+		if (port)
+		{
+			_port = port;
+		}
+		_server_socket_fd = socket(AF_INET , SOCK_STREAM, 0);
+		if (-1 == _server_socket_fd)
+		{
+			ESP_LOGE(__TAG, "can not create socket: %d", errno);
+			return;
+		}
+		int one = 1;
+		if (setsockopt(_server_socket_fd, SOL_SOCKET, SO_REUSEADDR, &one, sizeof(one)) < 0)
+		{
+			ESP_LOGE(__TAG, "can not set socket option SO_REUSEADDR: %d", errno);
+			stop();
+			return;
+		}
+		struct sockaddr_in server_sockaddr_in;
+		server_sockaddr_in.sin_family = AF_INET;
+		server_sockaddr_in.sin_addr.s_addr = _server_IP.addr;
+		server_sockaddr_in.sin_port = htons(_port);
+		if (bind(_server_socket_fd, (struct sockaddr*)&server_sockaddr_in, sizeof(server_sockaddr_in)) < 0)
+		{
+			ESP_LOGE(__TAG, "can not bind socket: %d", errno);
+			stop();
+			return;
+		}
+		if (listen(_server_socket_fd, __backlog) < 0)
+		{
+			ESP_LOGE(__TAG, "can not listen socket: %d", errno);
+			stop();
+			return;
+		}
+		if (fcntl(_server_socket_fd, F_SETFL, O_NONBLOCK) == -1)
+		{
+			ESP_LOGE(__TAG, "can not set nonblocking: %d", errno);
+			stop();
+			return;
+		}
+	}
+}
+
+void ROBO_server::stop()
+{
+	if (_server_socket_fd != -1)
+	{
+		close(_server_socket_fd);
+		_server_socket_fd = -1;
+	}
+}
+
+ROBO_server::~ROBO_server()
+{
+	stop();
+}

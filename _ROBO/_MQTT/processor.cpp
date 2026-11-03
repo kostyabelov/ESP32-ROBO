@@ -1,0 +1,206 @@
+#include "processor.h"
+#include <format>
+#include <esp_log.h>
+#include <esp_check.h>
+#include "_ROBO/debug.h"
+#include "_ROBO/WIFI.h"
+
+esp_mqtt_client_config_t ROBO_MQTT_processor::_mqtt_client_config = {};
+esp_mqtt_client_handle_t ROBO_MQTT_processor::_mqtt_client_handle = {};
+QueueHandle_t ROBO_MQTT_processor::_state_queue_handle = {};
+QueueHandle_t ROBO_MQTT_processor::_message_queue_handle = {};
+ROBO_MQTT_processor::__message_assembly ROBO_MQTT_processor::_message_assembly = {};
+
+void ROBO_MQTT_processor::log_error_if_nonzero(const char* message, int error_code)
+{
+	if (error_code != 0)
+	{
+		ESP_LOGE(__TAG, "Last error %s: 0x%x", message, error_code);
+	}
+}
+
+void ROBO_MQTT_processor::mqtt_event_handler(void* handler_args, esp_event_base_t base, int32_t event_id, void* event_data)
+{
+	esp_mqtt_event_handle_t event = (esp_mqtt_event_handle_t)event_data;
+	switch (event_id)
+	{
+		case MQTT_EVENT_CONNECTED:
+			{
+				ESP_LOGI(__TAG, "MQTT_EVENT_CONNECTED");
+				bool state = true;
+				xQueueSend(_state_queue_handle, (void*)&state, 0);
+				break;
+			}
+		case MQTT_EVENT_DISCONNECTED:
+			{
+				ESP_LOGI(__TAG, "MQTT_EVENT_DISCONNECTED");
+				bool state = false;
+				xQueueSend(_state_queue_handle, (void*)&state, 0);
+				break;
+			}
+		case MQTT_EVENT_DATA:
+			{
+				if (event->topic_len < __message_queue_item::sizes::topic && event->data_len < __message_queue_item::sizes::data)
+				{
+					if (event->current_data_offset == 0)
+					{
+						if (event->topic == nullptr || event->topic_len <= 0 || event->topic_len >= sizeof(_message_assembly.message_queue_item.topic) || event->total_data_len < 0 || event->total_data_len >= sizeof(_message_assembly.message_queue_item.data))
+						{
+							return;
+						}
+						_message_assembly.topic_len = event->topic_len;
+						_message_assembly.total_data_len = event->total_data_len;
+						strncpy(_message_assembly.message_queue_item.topic, event->topic, event->topic_len);
+						_message_assembly.message_queue_item.topic[event->topic_len] = '\0';
+						_message_assembly.active = true;
+					}
+					if (!_message_assembly.active)
+					{
+						return;
+					}
+					if (event->total_data_len != _message_assembly.total_data_len || event->current_data_offset != _message_assembly.received_data_len || event->data_len < 0 || event->data_len > _message_assembly.total_data_len - _message_assembly.received_data_len || (event->data_len > 0 && event->data == nullptr))
+					{
+						_message_assembly.reset();
+						return;
+					}
+					if (event->data_len > 0)
+					{
+						memcpy(_message_assembly.message_queue_item.data + _message_assembly.received_data_len, event->data, event->data_len);
+					}
+					_message_assembly.received_data_len += event->data_len;
+					if (_message_assembly.received_data_len == _message_assembly.total_data_len)
+					{
+						_message_assembly.message_queue_item.data[_message_assembly.total_data_len] = '\0';
+						xQueueSend(_message_queue_handle, (void*)&_message_assembly.message_queue_item, 0);
+						_message_assembly.reset();
+					}
+				}
+				break;
+			}
+		case MQTT_EVENT_BEFORE_CONNECT:
+		case MQTT_EVENT_DELETED:
+		case MQTT_EVENT_SUBSCRIBED:
+		case MQTT_EVENT_UNSUBSCRIBED:
+		case MQTT_EVENT_PUBLISHED:
+			{
+				break;
+			}
+		case MQTT_EVENT_ERROR:
+			{
+				ESP_LOGI(__TAG, "MQTT_EVENT_ERROR");
+				if (event->error_handle->error_type == MQTT_ERROR_TYPE_TCP_TRANSPORT)
+				{
+					log_error_if_nonzero("reported from esp-tls", event->error_handle->esp_tls_last_esp_err);
+					log_error_if_nonzero("reported from tls stack", event->error_handle->esp_tls_stack_err);
+					log_error_if_nonzero("captured as transport's socket errno",  event->error_handle->esp_transport_sock_errno);
+					ESP_LOGI(__TAG, "Last errno string (%s)", strerror(event->error_handle->esp_transport_sock_errno));
+				}
+				break;
+			}
+		default:
+			{
+				ESP_LOGI(__TAG, "Other event ID: %d", event->event_id);
+				break;
+			}
+	}
+}
+
+void ROBO_MQTT_processor::subscribe_topic(const std::string& topic)
+{
+	esp_mqtt_client_subscribe(_mqtt_client_handle, topic.c_str(), 0);
+}
+
+void ROBO_MQTT_processor::publish_topic(const bool on_connected, const bool flag, const std::string& topic, const std::string& value, const bool retain)
+{
+	if (on_connected || flag)
+	{
+		esp_mqtt_client_publish(_mqtt_client_handle, topic.c_str(), value.c_str(), 0, 1, retain ? 1 : 0);
+	}
+}
+
+void ROBO_MQTT_processor::publish_topic(const bool on_connected, const bool flag, const std::string& topic, const __type_float_optional value, const bool retain)
+{
+	publish_topic(on_connected, flag, topic, value ? std::format("{:.1f}", *value) : __nan, retain);
+}
+
+void ROBO_MQTT_processor::publish_topic(const bool on_connected, const bool flag, const std::string& topic, const int value, const bool retain)
+{
+	publish_topic(on_connected, flag, topic, std::format("{:d}", value), retain);
+}
+
+void ROBO_MQTT_processor::publish_topic(const bool on_connected, const bool flag, const std::string& topic, const bool value, const bool retain)
+{
+	publish_topic(on_connected, flag, topic, int(value), retain);
+}
+
+void ROBO_MQTT_processor::publish_topic(const bool on_connected, const bool flag, const std::string& topic, const float value, const bool retain)
+{
+	publish_topic(on_connected, flag, topic, std::format("{:.1f}", value), retain);
+}
+
+void ROBO_MQTT_processor::publish_topic(const bool on_connected, const bool flag, const std::string& topic, const ROBO_timer::__type value, const bool retain)
+{
+	publish_topic(on_connected, flag, topic, std::format("{}", value), retain);
+}
+
+void ROBO_MQTT_processor::on_CONNECTED()
+{
+	subscribe();
+	publish(true);
+}
+
+esp_err_t ROBO_MQTT_processor::initialize()
+{
+	_message_queue_handle = xQueueCreate(__message_queue_size, sizeof(__message_queue_item));
+	ESP_RETURN_ON_FALSE(_message_queue_handle != nullptr, ESP_FAIL, __TAG, "Failed to create message Queue");
+	_state_queue_handle = xQueueCreate(__state_queue_size, sizeof(bool));
+	ESP_RETURN_ON_FALSE(_state_queue_handle != nullptr, ESP_FAIL, __TAG, "Failed to create state Queue");
+	_mqtt_client_config.broker.address.transport = MQTT_TRANSPORT_OVER_TCP;
+	_mqtt_client_config.broker.address.hostname = _settings.MQTT_host();
+	_mqtt_client_config.broker.address.port = _settings.MQTT_port();
+	_mqtt_client_config.credentials.client_id = _settings.MQTT_ID();
+	_mqtt_client_config.credentials.username = _settings.MQTT_login();
+	_mqtt_client_config.credentials.authentication.password = _settings.MQTT_password();
+	_mqtt_client_handle = esp_mqtt_client_init(&_mqtt_client_config);
+	ESP_RETURN_ON_FALSE(_mqtt_client_handle != nullptr, ESP_FAIL, __TAG, "MQTT client initialization failed");
+	ESP_RETURN_ON_ERROR(esp_mqtt_client_register_event(_mqtt_client_handle, (esp_mqtt_event_id_t)ESP_EVENT_ANY_ID, mqtt_event_handler, nullptr), __TAG, "MQTT event registration failed");
+	return ESP_OK;
+}
+
+void ROBO_MQTT_processor::process_raw()
+{
+	if (ROBO_WIFI_device::connected() && !_started)
+	{
+		esp_err_t err = esp_mqtt_client_start(_mqtt_client_handle);
+		if (err == ESP_OK)
+		{
+			_started = true;
+		}
+		else
+		{
+			ESP_LOGE(__TAG, "MQTT start failed: %s", esp_err_to_name(err));
+		}
+	}
+	bool state = {};
+	if (xQueueReceive(_state_queue_handle, &state, (TickType_t)0))
+	{
+		_connected = state;
+		if (_connected)
+		{
+			on_CONNECTED();
+		}
+		else
+		{
+			on_DISCONNECTED();
+		}
+	}
+	if (connected())
+	{
+		__message_queue_item message_queue_item = {};
+		while (xQueueReceive(_message_queue_handle, &message_queue_item, (TickType_t)0))
+		{
+			on_DATA(std::string(message_queue_item.topic), std::string(message_queue_item.data));
+		}
+		publish();
+	}
+}

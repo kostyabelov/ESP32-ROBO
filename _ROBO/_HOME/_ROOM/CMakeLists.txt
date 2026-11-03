@@ -1,0 +1,13 @@
+idf_component_register(
+	SRCS
+		"CLI.cpp"
+		"button.cpp"
+		"buttons.cpp"
+		"room.cpp"
+		"settings.cpp"
+		"_DISPLAY/WST.cpp"
+		"_MQTT/processor.cpp"
+	INCLUDE_DIRS
+	REQUIRES
+		"_HOME"
+)

@@ -1,0 +1,240 @@
+#include "_ROBO/debug.h"
+#include "control.h"
+
+int CONTROL::amplitude(const int channel)
+{
+	if (channel >=0 && channel < CONTROL_voltage_measure::__channels)
+	{
+		return _amplitude[channel].average();
+	}
+	return 0;
+}
+
+int CONTROL::voltage(const int channel)
+{
+	if (channel >=0 && channel < CONTROL_voltage_measure::__channels)
+	{
+		int calibration_amplitude = _settings.V_calibration(channel);
+		return (float)_amplitude[channel].average() / (float)(calibration_amplitude != 0 ? calibration_amplitude : CONTROL_voltage_measure::__calibration_default_amplitude) * (float)CONTROL_voltage_measure::__calibration_voltage;
+	}
+	return 0;
+}
+
+void CONTROL::set_power_states()
+{
+	static constexpr const auto __maximal_phase_deviation = 10;
+	static constexpr const auto __phase_shift_0 = 0;
+	static constexpr const auto __phase_shift_120 = 60;
+	static constexpr const auto __phase_shift_240 = 120;
+	static constexpr const auto __phase_shift_360 = 180;
+	auto samples_to_phase_shift = [](const int samples)
+	{
+		if (samples <= __phase_shift_0 + __maximal_phase_deviation || (__phase_shift_360 - __maximal_phase_deviation <= samples && samples <= __phase_shift_360 + __maximal_phase_deviation))
+		{
+			return __phase_shifts::_0;
+		}
+		if ((__phase_shift_120 - __maximal_phase_deviation <= samples && samples <= __phase_shift_120 + __maximal_phase_deviation) || (__phase_shift_240 - __maximal_phase_deviation <= samples && samples <= __phase_shift_240 + __maximal_phase_deviation))
+		{
+			return __phase_shifts::_120;
+		}
+		return __phase_shifts::unknown;
+	};
+	bool L_A_up = amplitude(CONTROL::__ADC_channels::L1) != 0;
+	bool L_B_up = amplitude(CONTROL::__ADC_channels::L2) != 0;
+	bool L_C_up = amplitude(CONTROL::__ADC_channels::L3) != 0;
+	int L_up = L_A_up ? 1 : 0;
+	L_up += L_B_up ? 1 : 0;
+	L_up += L_C_up ? 1 : 0;
+	__L_states L_state = __L_states::down;
+	switch (L_up)
+	{
+		case 1:
+			{
+				if (L_A_up)
+				{
+					L_state = __L_states::up_1;
+				}
+				if (L_B_up)
+				{
+					L_state = __L_states::up_2;
+				}
+				if (L_C_up)
+				{
+					L_state = __L_states::up_3;
+				}
+				break;
+			}
+		case 2:
+			{
+				if (L_A_up && L_B_up)
+				{
+					L_state = __L_states::up_1_2;
+				}
+				if (L_A_up && L_C_up)
+				{
+					L_state = __L_states::up_1_3;
+				}
+				if (L_B_up && L_C_up)
+				{
+					L_state = __L_states::up_2_3;
+				}
+				break;
+			}
+		case 3:
+			{
+				L_state = __L_states::up_1_2_3;
+				break;
+			}
+	}
+	if (_L_state != L_state)
+	{
+		_L_state_previous = _L_state;
+		_L_state = L_state;
+		_L_state_changed.set();
+	}
+	CONTROL_voltage_measure::__measure_result S_A = _measure_results[CONTROL::__ADC_channels::S1];
+	CONTROL_voltage_measure::__measure_result S_B = _measure_results[CONTROL::__ADC_channels::S2];
+	CONTROL_voltage_measure::__measure_result S_C = _measure_results[CONTROL::__ADC_channels::S3];
+	int S_AB = -1 == S_A._phase || -1 == S_B._phase ? -1 : abs(S_A._phase - S_B._phase);
+	int S_AC = -1 == S_A._phase || -1 == S_C._phase ? -1 : abs(S_A._phase - S_C._phase);
+	int S_BC = -1 == S_B._phase || -1 == S_C._phase ? -1 : abs(S_B._phase - S_C._phase);
+	bool S_A_up = amplitude(CONTROL::__ADC_channels::S1) != 0;
+	bool S_B_up = amplitude(CONTROL::__ADC_channels::S2) != 0;
+	bool S_C_up = amplitude(CONTROL::__ADC_channels::S3) != 0;
+	int S_up = S_A_up ? 1 : 0;
+	S_up += S_B_up ? 1 : 0;
+	S_up += S_C_up ? 1 : 0;
+	__L_states S_state = __L_states::down;
+	__phase_shifts S_phase_shift = __phase_shifts::unknown;
+	switch (S_up)
+	{
+		case 1:
+			{
+				if (S_A_up)
+				{
+					S_state = __L_states::up_1;
+				}
+				if (S_B_up)
+				{
+					S_state = __L_states::up_2;
+				}
+				if (S_C_up)
+				{
+					S_state = __L_states::up_3;
+				}
+				break;
+			}
+		case 2:
+			{
+				if (S_A_up && S_B_up)
+				{
+					S_state = __L_states::up_1_2;
+					S_phase_shift = samples_to_phase_shift(S_AB);
+				}
+				if (S_A_up && S_C_up)
+				{
+					S_state = __L_states::up_1_3;
+					S_phase_shift = samples_to_phase_shift(S_AC);
+				}
+				if (S_B_up && S_C_up)
+				{
+					S_state = __L_states::up_2_3;
+					S_phase_shift = samples_to_phase_shift(S_BC);
+				}
+				break;
+			}
+		case 3:
+			{
+				S_state = __L_states::up_1_2_3;
+				__phase_shifts phase_shift_AB = samples_to_phase_shift(S_AB);
+				__phase_shifts phase_shift_AC = samples_to_phase_shift(S_AC);
+				__phase_shifts phase_shift_BC = samples_to_phase_shift(S_BC);
+				if (__phase_shifts::_0 == phase_shift_AB && __phase_shifts::_0 == phase_shift_AC)
+				{
+					S_phase_shift = __phase_shifts::_0;
+				}
+				else if (__phase_shifts::_120 == phase_shift_AB && __phase_shifts::_120 == phase_shift_AC && __phase_shifts::_120 == phase_shift_BC)
+				{
+					S_phase_shift = __phase_shifts::_120;
+				}
+				break;
+			}
+	}
+	bool S_changed = false;
+	if (S_phase_shift == _S_phase_shift_current)
+	{
+		if (_S_phase_shift_counter)
+		{
+			if (0 == --_S_phase_shift_counter)
+			{
+				_S_phase_shift = S_phase_shift;
+				S_changed = true;
+			}
+		}
+	}
+	else
+	{
+		_S_phase_shift_counter = __phase_shift_counter;
+		_S_phase_shift_current = S_phase_shift;
+	}
+	if (_S_state != S_state)
+	{
+		_S_state = S_state;
+		S_changed = true;
+	}
+	if (S_changed)
+	{
+		switch (_S_state)
+		{
+			case __L_states::power_on:
+			case __L_states::down:
+				{
+					_S_connection = {__S_connection::unknown};
+					break;
+				}
+			case __L_states::up_1:
+			case __L_states::up_2:
+			case __L_states::up_3:
+			case __L_states::up_1_2:
+			case __L_states::up_1_3:
+			case __L_states::up_2_3:
+				{
+					_S_connection = {__S_connection::line};
+					break;
+				}
+			case __L_states::up_1_2_3:
+				{
+					switch (_S_phase_shift)
+					{
+						case __phase_shifts::unknown:
+							{
+								_S_connection = {__S_connection::unknown};
+								break;
+							}
+						case __phase_shifts::_0:
+							{
+								_S_connection = {__S_connection::generator};
+								break;
+							}
+						case __phase_shifts::_120:
+							{
+								_S_connection = {__S_connection::line};
+								break;
+							}
+					}
+					break;
+				}
+		}
+
+	}
+}
+
+void CONTROL::set_measure_results()
+{
+	for (int channel = 0; channel < CONTROL_voltage_measure::__channels; ++channel)
+	{
+		_measure_results[channel] = power_control().measure_result(channel);
+		_amplitude[channel].set(_measure_results[channel]._amplitude);
+	}
+	set_power_states();
+}

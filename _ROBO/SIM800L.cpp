@@ -1,0 +1,414 @@
+#include "SIM800L.h"
+#include <cctype>
+#include <esp_log.h>
+
+void ROBO_SIM800L::execute_command(__command& command)
+{
+	execute_command(&command);
+}
+
+void ROBO_SIM800L::execute_command(__command* command)
+{
+	if (nullptr == _command_executing)
+	{
+		_command_executing = command;
+		std::string command_EOL = _command_executing->_command + _command_executing->_EOL;
+		ROBO_UART::write(_uart_port, command_EOL.c_str(), command_EOL.length());
+		_command_executing->_start_millis = ROBO_timer::millis();
+		_command_executing->_state = __command::__states::EXECUTING;
+	}
+}
+
+void ROBO_SIM800L::reset()
+{
+	if (_RST_gpio_num != GPIO_NUM_NC)
+	{
+		ROBO_GPIO::set_output(_RST_gpio_num);
+		ROBO_GPIO::set_level(_RST_gpio_num, __RST_set);
+		vTaskDelay(pdMS_TO_TICKS(__RST_delay));
+		ROBO_GPIO::set_level(_RST_gpio_num, __RST_unset);
+	}
+	_delay_millis = ROBO_timer::millis();
+	_state = __states::RESET_DELAY;
+	_initialization_state = __initialization_states::NONE;
+	_SMS_Ready = false;
+	_GSN.clear();;
+	_COPS.clear();
+	_operator.clear();
+	_CSQ.clear();
+	_RSSI = __RSSI_unknown;
+	_RSSI_dBm = __RSSI_dBm_no_signal;
+	_command_AT_GSN.reset();
+	_command_AT_COPS_.reset();
+	_command_AT_CSQ.reset();
+	while (!_commands_queue.empty())
+	{
+		_commands_queue.pop();
+	}
+	_receive_buffer.clear();
+	while (!_receive_queue.empty())
+	{
+		_receive_queue.pop();
+	}
+}
+
+void ROBO_SIM800L::push_SMS(__command& command, const std::string& phone, const std::string& message)
+{
+	command.set(__command_AT_CMGS_ + '"' + phone + '"');
+	command.set_text(message);
+	push_command(command);
+}
+
+esp_err_t ROBO_SIM800L::initialize()
+{
+	ROBO_UART::initialize(_uart_port, _TX_gpio_num, _RX_gpio_num, __UART_baud_rate, __UART_buffer_size);
+	_command_AT_GSN.set(__command_AT_GSN);
+	_command_AT_COPS_.set(__command_AT_COPS_);
+	_command_AT_CSQ.set(__command_AT_CSQ);
+	set_interval_millis(__system_update_interval_millis);
+	reset();
+	return ESP_OK;
+}
+
+void ROBO_SIM800L::process_event()
+{
+	switch (_command_AT_GSN.get_state())
+	{
+		case __command::__states::OK:
+			{
+				__type_string_optional GSN = _command_AT_GSN.get_response();
+				if (std::nullopt == GSN)
+				{
+					ESP_LOGE(__TAG, "GSN: bad response");
+				}
+				else
+				{
+					_GSN = *GSN;
+				}
+				_command_AT_GSN.reset();
+				break;
+			}
+		case __command::__states::PROMPT:
+		case __command::__states::ERROR:
+		case __command::__states::TIMEOUT:
+			{
+				ESP_LOGE(__TAG, "GSN: command failed");
+				_command_AT_GSN.reset();
+				break;
+			}
+		default:
+			{
+				break;
+			}
+	}
+	switch (_command_AT_COPS_.get_state())
+	{
+		case __command::__states::OK:
+			{
+				__type_string_optional COPS = _command_AT_COPS_.get_response();
+				if (std::nullopt == COPS)
+				{
+					ESP_LOGE(__TAG, "COPS: bad response");
+				}
+				else
+				{
+					_COPS = *COPS;
+					_operator.clear();
+					std::string::size_type pos = _COPS.find(__double_quotes);
+					if (pos != std::string::npos)
+					{
+						++pos;
+						std::string::size_type pos_end = _COPS.find(__double_quotes, pos);
+						if (pos_end != std::string::npos)
+						{
+							_operator = _COPS.substr(pos, pos_end - pos);
+						}
+					}
+				}
+				_command_AT_COPS_.reset();
+				break;
+			}
+		case __command::__states::PROMPT:
+		case __command::__states::ERROR:
+		case __command::__states::TIMEOUT:
+			{
+				ESP_LOGE(__TAG, "COPS: command failed");
+				_command_AT_COPS_.reset();
+				break;
+			}
+		default:
+			{
+				break;
+			}
+	}
+	switch (_command_AT_CSQ.get_state())
+	{
+		case __command::__states::OK:
+			{
+				__type_string_optional CSQ = _command_AT_CSQ.get_response();
+				if (std::nullopt == CSQ)
+				{
+					ESP_LOGE(__TAG, "CSQ: bad response");
+				}
+				else
+				{
+					_CSQ = *CSQ;
+					_RSSI = __RSSI_unknown;
+					_RSSI_dBm = __RSSI_dBm_no_signal;
+					std::string::size_type space_pos = _CSQ.find(__space);
+					if (space_pos != std::string::npos)
+					{
+						++space_pos;
+						std::string::size_type CSQ_len = _CSQ.find(__comma, space_pos);
+						if (CSQ_len != std::string::npos)
+						{
+							CSQ_len -= space_pos;
+						}
+						std::string RSSI = _CSQ.substr(space_pos, CSQ_len);
+						try
+						{
+							_RSSI = std::stoi(RSSI);
+							_RSSI_dBm = __RSSI_52 == _RSSI ? __RSSI_dBm_52 : (_RSSI <= __RSSI_54 && _RSSI >= __RSSI_110 ? __RSSI_dBm_110 + (_RSSI - 2) * 2 : (__RSSI_111 == _RSSI ? __RSSI_dBm_111 : __RSSI_dBm_no_signal));
+						}
+						catch (...)
+						{}
+					}
+				}
+				_command_AT_CSQ.reset();
+				break;
+			}
+		case __command::__states::PROMPT:
+		case __command::__states::ERROR:
+		case __command::__states::TIMEOUT:
+			{
+				ESP_LOGE(__TAG, "CSQ: command failed");
+				_command_AT_CSQ.reset();
+				break;
+			}
+		default:
+			{
+				break;
+			}
+	}
+	if (__command::__states::NONE == _command_AT_GSN.get_state())
+	{
+		push_command(_command_AT_GSN);
+	}
+	if (__command::__states::NONE == _command_AT_COPS_.get_state())
+	{
+		push_command(_command_AT_COPS_);
+	}
+	if (__command::__states::NONE == _command_AT_CSQ.get_state())
+	{
+		push_command(_command_AT_CSQ);
+	}
+}
+
+void ROBO_SIM800L::process_raw()
+{
+	uint8_t UART_buffer[__UART_buffer_size] = {};
+	int length = ROBO_UART::read(_uart_port, UART_buffer, __UART_buffer_size);
+	for (int i = 0; i < length; ++i)
+	{
+		char c = UART_buffer[i];
+		if (__LF == c || isprint(c))
+		{
+			_receive_buffer += c;
+		}
+	}
+	for (size_t EOL = std::string::npos; (EOL = _receive_buffer.find(__LF)) != std::string::npos;)
+	{
+		std::string received_line = _receive_buffer.substr(0, EOL);
+		if (received_line.length())
+		{
+			_receive_queue.push(received_line);
+		}
+		_receive_buffer = _receive_buffer.substr(EOL + 1);
+	}
+	if (_receive_buffer.substr(0, __command::__response_PROMPT_length) == __command::__response_PROMPT)
+	{
+		_receive_queue.push(__command::__response_PROMPT);
+		_receive_buffer = _receive_buffer.substr(__command::__response_PROMPT_length);
+	}
+	if (!_command_executing)
+	{
+		while (!_receive_queue.empty())
+		{
+			std::string received_line = _receive_queue.front();
+			_receive_queue.pop();
+			ESP_LOGW(__TAG, "USM: %s", received_line.c_str());
+			_SMS_Ready |= __USM_SMS_Ready == received_line;
+		}
+	}
+	if (_command_executing)
+	{
+		while (!_receive_queue.empty())
+		{
+			std::string received_line = _receive_queue.front();
+			_receive_queue.pop();
+			if (received_line == __command::__response_OK)
+			{
+				_command_executing->_state = __command::__states::OK;
+				_command_executing = nullptr;
+			}
+			else if (received_line == __command::__response_PROMPT)
+			{
+				_command_executing->_state = __command::__states::PROMPT;
+				_command_executing->_start_millis = ROBO_timer::millis();
+				std::string text_SUB = _command_executing->_text + __SUB;
+				ROBO_UART::write(_uart_port, text_SUB.c_str(), text_SUB.length());
+			}
+			else if (received_line == __command::__response_ERROR)
+			{
+				_command_executing->_state = __command::__states::ERROR;
+				_command_executing = nullptr;
+			}
+			else
+			{
+				_command_executing->_response_queue.push(received_line);
+			}
+		}
+	}
+	if (_command_executing)
+	{
+		if ((__command::__states::EXECUTING == _command_executing->_state && ROBO_timer::exceeded(ROBO_timer::millis(), _command_executing->_start_millis, __command::__timeout_millis)) || (__command::__states::PROMPT == _command_executing->_state && ROBO_timer::exceeded(ROBO_timer::millis(), _command_executing->_start_millis, __command::__prompt_timeout_millis)))
+		{
+			_command_executing->_state = __command::__states::TIMEOUT;
+			_command_executing = nullptr;
+		}
+	}
+	switch (_state)
+	{
+		case __states::RESET_DELAY:
+			{
+				if (ROBO_timer::exceeded(ROBO_timer::millis(), _delay_millis, __reset_delay_millis))
+				{
+					_state = __states::INITIALIZATION;
+					_initialization_state = __initialization_states::NONE;
+				}
+				break;
+			}
+		case __states::INITIALIZATION:
+			{
+				switch (_initialization_state)
+				{
+					case __initialization_states::NONE:
+						{
+							_command.set(__command_AT);
+							execute_command(_command);
+							_initialization_state = __initialization_states::AT;
+							break;
+						}
+					case __initialization_states::AT:
+						{
+							switch (_command.get_state())
+							{
+								case __command::__states::OK:
+									{
+										_command.set(__command_ATE0);
+										execute_command(_command);
+										_initialization_state = __initialization_states::ATE0;
+										break;
+									}
+								case __command::__states::PROMPT:
+								case __command::__states::ERROR:
+								case __command::__states::TIMEOUT:
+									{
+										_initialization_state = __initialization_states::FAILED;
+										break;
+									}
+								default:
+									{
+										break;
+									}
+							}
+							break;
+						}
+					case __initialization_states::ATE0:
+						{
+							switch (_command.get_state())
+							{
+								case __command::__states::OK:
+									{
+										ESP_LOGI(__TAG, "waiting \"SMS Ready\"");
+										_initialization_state = __initialization_states::WAITING_SMS_READY;
+										_delay_millis = ROBO_timer::millis();
+										break;
+									}
+								case __command::__states::PROMPT:
+								case __command::__states::ERROR:
+								case __command::__states::TIMEOUT:
+									{
+										_initialization_state = __initialization_states::FAILED;
+										break;
+									}
+								default:
+									{
+										break;
+									}
+							}
+							break;
+						}
+					case __initialization_states::WAITING_SMS_READY:
+						{
+							if (_SMS_Ready)
+							{
+								_command.set(__command_AT_CMGF_1);
+								execute_command(_command);
+								_initialization_state = __initialization_states::AT_CMGF_1;
+							}
+							break;
+						}
+					case __initialization_states::AT_CMGF_1:
+						{
+							switch (_command.get_state())
+							{
+								case __command::__states::OK:
+									{
+										_initialization_state = __initialization_states::SUCCESS;
+										break;
+									}
+								case __command::__states::PROMPT:
+								case __command::__states::ERROR:
+								case __command::__states::TIMEOUT:
+									{
+										_initialization_state = __initialization_states::FAILED;
+										break;
+									}
+								default:
+									{
+										break;
+									}
+							}
+							break;
+						}
+					case __initialization_states::SUCCESS:
+						{
+							ESP_LOGI(__TAG, "successfully initialized");
+							_state = __states::IDLE;
+							break;
+						}
+					case __initialization_states::FAILED:
+						{
+							ESP_LOGE(__TAG, "initialization failed");
+							_state = __states::INITIALIZATION_FAILED;
+							break;
+						}
+				}
+				break;
+			}
+		case __states::INITIALIZATION_FAILED:
+			{
+				break;
+			}
+		case __states::IDLE:
+			{
+				if (!_command_executing && !_commands_queue.empty())
+				{
+					execute_command(_commands_queue.front());
+					_commands_queue.pop();
+				}
+				break;
+			}
+	}
+}

@@ -1,0 +1,74 @@
+#include "SNTP_protocol.h"
+
+void ROBO_SNTP_protocol::clear()
+{
+	_state = __states::none;
+	_last_millis = 0;
+}
+
+esp_err_t ROBO_SNTP_protocol::initialize()
+{
+	return ESP_OK;
+}
+
+void ROBO_SNTP_protocol::process_raw()
+{
+	if (__states::resolving == _state)
+	{
+		if (_ROBO_DNS.state(_ip_addr))
+		{
+			_state = __states::waiting;
+			while (_UDP.receive(_packet, __packet::size) > 0) {}
+			memset(_packet, 0, __packet::size);
+			_packet[__packet::LI_VN_mode] = 0b00100000 /* VN: 4 */ | 0b00000011 /* Mode: 3 */;
+			_UDP.send((esp_ip4_addr_t){ .addr = _ip_addr.u_addr.ip4.addr}, __NTP_port, _packet, __packet::size);
+			_last_millis = ROBO_timer::millis();
+		}
+		return;
+	}
+	if (__states::waiting != _state)
+	{
+		return;
+	}
+	memset(_packet, 0, __packet::size);
+	int bytes_received = _UDP.receive(_packet, __packet::size);
+	if (bytes_received)
+	{
+		if (-1 == bytes_received || bytes_received != __packet::size)
+		{
+			_state = __states::error;
+			return;
+		}
+		_state = __states::success;
+		time_t timestamp = ((time_t)_packet[__packet::transmit_timestamp_0] << 24 | (time_t)_packet[__packet::transmit_timestamp_1] << 16 | (time_t)_packet[__packet::transmit_timestamp_2] << 8 | (time_t)_packet[__packet::transmit_timestamp_3]) - __seconds_NTP_epoch;
+		struct timeval tv =
+		{
+			.tv_sec = timestamp,
+			.tv_usec = 0
+		};
+		settimeofday(&tv, NULL);
+		return;
+	}
+	if (ROBO_timer::millis() - _last_millis >= __response_timeout)
+	{
+		_state = __states::timeout;
+	}
+	return;
+}
+
+void ROBO_SNTP_protocol::request(const std::string host_name)
+{
+	clear();
+	_ROBO_DNS.resolve(host_name);
+	_state = __states::resolving;
+}
+
+void ROBO_SNTP_protocol::start(const int port)
+{
+	_UDP.start(port);
+}
+
+void ROBO_SNTP_protocol::stop()
+{
+	_UDP.stop();
+}

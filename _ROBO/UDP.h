@@ -1,0 +1,23 @@
+#pragma once
+
+#include <esp_netif.h>
+#include <lwip/sockets.h>
+
+class ROBO_UDP
+{
+	private:
+		static constexpr auto __TAG = "ROBO_UDP";
+		int _server_socket = {-1};
+		esp_ip4_addr_t _remote_IP = {};
+		uint16_t _remote_port = {};
+	public:
+		ROBO_UDP();
+		ssize_t receive(uint8_t* buffer, const size_t size);
+		esp_ip4_addr_t remote_IP();
+		uint16_t remote_port();
+		ssize_t send(const esp_ip4_addr_t esp_ip4_addr, const uint16_t port, const uint8_t* buffer, const size_t length);
+		uint8_t start(const esp_ip4_addr_t esp_ip4_addr, const uint16_t port);
+		uint8_t start(const uint16_t port);
+		void stop();
+		~ROBO_UDP();
+};

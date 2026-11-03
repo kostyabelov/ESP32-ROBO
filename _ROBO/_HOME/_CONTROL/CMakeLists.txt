@@ -1,0 +1,12 @@
+idf_component_register(
+	SRCS
+		"CLI.cpp"
+		"control.cpp"
+		"settings.cpp"
+		"power_control.cpp"
+		"_MQTT/processor.cpp"
+	INCLUDE_DIRS
+		${CMAKE_CURRENT_LIST_DIR}/../../..
+	REQUIRES
+		"_HOME"
+)

@@ -1,0 +1,38 @@
+# ESP-IDF build
+build/
+
+# Generated files
+managed_components/
+sdkconfig.old
+sdkconfig.backup
+
+# CMake
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+
+# Compiler output
+*.o
+*.a
+*.elf
+*.bin
+*.map
+*.hex
+*.uf2
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

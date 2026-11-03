@@ -1,0 +1,77 @@
+#include "FWOTA.h"
+
+namespace ROBO_FWOTA
+{
+	int HTTP_open(const std::string& host, const uint16_t port, const std::string& binary)
+	{
+		esp_http_client_config_t config{};
+		config.host = host.c_str();
+		config.port = port;
+		config.path = binary.c_str();
+		config.method =  HTTP_METHOD_GET;
+		config.disable_auto_redirect = true;
+		_esp_http_client_handle = esp_http_client_init(&config);
+		if (esp_http_client_open(_esp_http_client_handle, 0) != ESP_OK)
+		{
+			HTTP_close();
+			return -1;
+		}
+		return esp_http_client_fetch_headers(_esp_http_client_handle);
+	}
+	int HTTP_read()
+	{
+		_bytes_read = esp_http_client_read(_esp_http_client_handle, _buffer, __buffer_size);
+		return _bytes_read;
+	}
+	void HTTP_close()
+	{
+		if (_esp_http_client_handle)
+		{
+			esp_http_client_cleanup(_esp_http_client_handle);
+			_esp_http_client_handle = {};
+		}
+	}
+	void OTA_abort()
+	{
+		if (_esp_ota_handle)
+		{
+			esp_ota_abort(_esp_ota_handle);
+		}
+	}
+	esp_err_t OTA_finish()
+	{
+		return esp_ota_end(_esp_ota_handle);
+	}
+	esp_err_t OTA_set_boot_partition()
+	{
+		return esp_ota_set_boot_partition(_update_partition);
+	}
+	esp_err_t OTA_start()
+	{
+		_update_partition = esp_ota_get_next_update_partition(NULL);
+		esp_err_t err = esp_ota_begin(_update_partition, OTA_WITH_SEQUENTIAL_WRITES, &_esp_ota_handle);
+		if (err != ESP_OK)
+		{
+			OTA_abort();
+		}
+		return err;
+	}
+	esp_err_t OTA_write()
+	{
+		if (_bytes_read > 0)
+		{
+			esp_err_t err = esp_ota_write(_esp_ota_handle, (const void *)_buffer, _bytes_read);
+			if (err != ESP_OK)
+			{
+				OTA_abort();
+			}
+			return err;
+		}
+		return ESP_FAIL;
+	}
+	esp_ota_handle_t _esp_ota_handle{};
+	const esp_partition_t* _update_partition{};
+	esp_http_client_handle_t _esp_http_client_handle{};
+	char _buffer[__buffer_size]{};
+	int _bytes_read{};
+}

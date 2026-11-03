@@ -1,0 +1,38 @@
+idf.py set-target esp32s2
+
+idf.py menuconfig
+
+Serial flasher config
+	Flash SPI speed: 80MHz
+	Flash size: 4MB
+
+Partition table
+	Partition table: Custom partition table CSV
+
+Compiler options
+	Enable C++ exceptions: ON
+
+Component config
+	ADC and ADC Calibration
+		ADC continuous mode driver ISR IRAM-Safe: ON
+	ESP-Driver:GPIO Configurations
+		Place GPIO control functions into IRAM: ON
+	ESP-Driver:I2C Configurations
+		I2C ISR IRAM-Safe: ON
+	PHY
+		Store phy calibration data in NVS: OFF
+		Max WiFi TX power (dBm): 10
+	ESP PSRAM
+		Support for external, SPI-connected RAM: ON
+		SPI RAM config
+			Set RAM clock speed: 80MHz clock speed
+			Try to allocate memories of WiFi and LWIP in SPIRAM firstly. If failed, allocate internal memory: ON
+			Allow .bss segment placed in external memory: oN
+			Allow .noinit segment placed in external memory: ON
+	ESP System Settings
+		CPU frequency: 240 MHz
+		Main task stack size: 24576
+		Channel for console output: USB CDC
+	FreeRTOS
+		Kernel
+			configTICK_RATE_HZ: 1000

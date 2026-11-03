@@ -1,0 +1,10 @@
+idf_component_register(
+	SRCS
+		"CLI.cpp"
+		"settings.cpp"
+		"_MQTT/processor.cpp"
+	INCLUDE_DIRS
+		"${CMAKE_CURRENT_LIST_DIR}/../.."
+	REQUIRES
+		"_ROBO"
+)

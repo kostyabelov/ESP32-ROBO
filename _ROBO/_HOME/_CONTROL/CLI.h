@@ -1,0 +1,82 @@
+#pragma once
+
+#include "_ROBO/SIM800L.h"
+#include "_ROBO/_HOME/CLI.h"
+#include "_ROBO/_HOME/_CONTROL/control.h"
+#include "_ROBO/_HOME/_CONTROL/power_control.h"
+#include "_ROBO/_HOME/_CONTROL/settings.h"
+#include "_ROBO/_HOME/_CONTROL/_MQTT/processor.h"
+
+class CONTROL_CLI: public HOME_CLI
+{
+	public:
+		struct __actions
+		{
+			static ROBO_flag beeper_test;
+		};
+	private:
+		static constexpr auto __TAG = "CONTROL_CLI";
+		struct __CONTROL
+		{
+			struct messages
+			{
+				static constexpr auto V_calibration_saved = "V calibration saved";
+				static constexpr auto V_calibration_failed = "V calibration failed";
+			};
+			struct sections
+			{
+				static constexpr auto GSM = "GSM";
+			};
+			struct commands
+			{
+				static constexpr auto GSM_reset = "GSMRESET";
+				static constexpr auto V_calibrate = "VCALIBRATE";
+				static constexpr auto beeper_test = "BEEPERTEST";
+			};
+			struct variables
+			{
+				static constexpr auto V_calibration = "VCALIBRATION";
+				static constexpr auto beeper_frequency = "BEEPERFREQUENCY";
+				static constexpr auto beeper_disabled = "BEEPERDISABLED";
+			};
+			struct titles
+			{
+				struct NVRAM
+				{
+					static constexpr auto V_calibration = "V calibration";
+					static constexpr auto beeper_frequency = "Beeper frequency";
+					static constexpr auto beeper_disabled = "Beeper disabled";
+				};
+				struct GSM
+				{
+					static constexpr auto status = "Status";
+					static constexpr auto RSSI = "RSSI (dBm)";
+					static constexpr auto operator_ = "Operator";
+					static constexpr auto IMEI = "IMEI";
+				};
+			};
+			struct values
+			{
+				static constexpr auto low = "low";
+				static constexpr auto full = "full";
+			};
+		};
+		CONTROL_settings& _settings;
+		CONTROL& _control;
+		void sh_NVRAM() override;
+		void sh_GSM();
+		void sh_sections_override() override;
+		bool sh_section(const std::string& section) override;
+		bool set_parameter(const std::string& name, const std::string& value) override;
+		bool handler_commands(const std::string& command, const std::string& token_1, const std::string& token_2) override;
+		void set_V_calibration(const int channel, const std::string& value);
+		void set_beeper_frequency(const std::string& value);
+		void set_beeper_disabled(const std::string& value);
+		void welcome_2() override;
+	public:
+		CONTROL_CLI(CONTROL_settings& settings, CONTROL& control):
+			HOME_CLI(settings, control),
+			_settings(settings),
+			_control(control)
+		{}
+};

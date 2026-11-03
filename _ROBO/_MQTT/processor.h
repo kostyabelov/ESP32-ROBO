@@ -1,0 +1,73 @@
+#pragma once
+
+#include "_ROBO/thread.h"
+#include "_ROBO/std.h"
+#include <mqtt_client.h>
+
+class ROBO_MQTT_processor: public ROBO_thread
+{
+	private:
+		static constexpr auto __TAG = "ROBO_MQTT_processor";
+		static constexpr std::string __nan = "nan";
+		static constexpr auto __message_queue_size = 8;
+		static constexpr auto __state_queue_size = 8;
+		struct __message_queue_item
+		{
+			struct sizes
+			{
+				static constexpr auto topic = 64;
+				static constexpr auto data = 256;
+			};
+			char topic[sizes::topic] = {};
+			char data[sizes::data] = {};
+		};
+		struct __message_assembly
+		{
+			__message_queue_item message_queue_item = {};
+			size_t topic_len = {0};
+			size_t total_data_len = {0};
+			size_t received_data_len = {0};
+			bool active = {false};
+			void reset()
+			{
+				message_queue_item.topic[0] = '\0';
+				message_queue_item.data[0] = '\0';
+				topic_len = 0;
+				total_data_len = 0;
+				received_data_len = 0;
+				active = false;
+			}
+		};
+		static esp_mqtt_client_config_t _mqtt_client_config;
+		static esp_mqtt_client_handle_t _mqtt_client_handle;
+		static QueueHandle_t _state_queue_handle;
+		static QueueHandle_t _message_queue_handle;
+		static __message_assembly _message_assembly;
+		bool _connected = {false};
+		bool _started = {false};
+		static void log_error_if_nonzero(const char* message, int error_code);
+		static void mqtt_event_handler(void* handler_args, esp_event_base_t base, int32_t event_id, void* event_data);
+	protected:
+		void subscribe_topic(const std::string& topic);
+		void publish_topic(const bool on_connected, const bool flag, const std::string& topic, const std::string& value, const bool retain = false);
+		void publish_topic(const bool on_connected, const bool flag, const std::string& topic, const __type_float_optional, const bool retain = false);
+		void publish_topic(const bool on_connected, const bool flag, const std::string& topic, const int value, const bool retain = false);
+		void publish_topic(const bool on_connected, const bool flag, const std::string& topic, const bool value, const bool retain = false);
+		void publish_topic(const bool on_connected, const bool flag, const std::string& topic, const float value, const bool retain = false);
+		void publish_topic(const bool on_connected, const bool flag, const std::string& topic, const ROBO_timer::__type value, const bool retain = false);
+		virtual void subscribe() {}
+		virtual void publish(const bool on_connected = false) {}
+		virtual void on_CONNECTED();
+		virtual void on_DISCONNECTED() {}
+		virtual void on_DATA(const std::string& topic, const std::string& payload) {}
+	public:
+		bool connected() const
+		{
+			return _connected;
+		}
+		esp_err_t initialize() override;
+		void process_raw() override;
+		ROBO_MQTT_processor(ROBO_settings& settings):
+			ROBO_thread(settings)
+		{}
+};

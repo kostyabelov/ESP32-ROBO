@@ -1,0 +1,46 @@
+#pragma once
+
+#include <cmath>
+#include "settings.h"
+#include "thread.h"
+#include "I2C.h"
+
+class ROBO_SHT30: public ROBO_thread
+{
+	private:
+		static constexpr auto __TAG = "ROBO_SHT30";
+		static constexpr auto __trigger_1 = 0x24;
+		static constexpr auto __trigger_2 = 0x00;
+		static constexpr auto __read_delay_millis = 20;
+		enum class __states
+		{
+			idle,
+			delay,
+			read
+		};
+		ROBO_I2C::__type_device _device = {};
+		ROBO_I2C::__type_address _address = {ROBO_I2C::__address::SHT30};
+		float _humidity = {NAN};
+		float _temperature = {NAN};
+		ROBO_timer::__type _delay_millis = {};
+		__states _state = {__states::idle};
+	public:
+		inline bool detect() const
+		{
+			return ROBO_I2C::detect(_address);
+		}
+		inline float humidity() const
+		{
+			return _humidity;
+		}
+		inline float temperature() const
+		{
+			return _temperature;
+		}
+		esp_err_t initialize() override;
+		void process_event() override;
+		void process_raw() override;
+		ROBO_SHT30(ROBO_settings& settings):
+			ROBO_thread(settings)
+		{}
+};

@@ -1,0 +1,10 @@
+idf_component_register(
+	SRCS
+		"CLI.cpp"
+		"settings.cpp"
+		"_MQTT/processor.cpp"
+	INCLUDE_DIRS
+	REQUIRES
+		"mqtt"
+		"_ROBO"
+)

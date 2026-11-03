@@ -1,0 +1,88 @@
+#include "settings.h"
+
+ROBO_flag CONTROL_settings::__fields::beeper_frequency;
+ROBO_flag CONTROL_settings::__fields::beeper_disabled;
+
+uint16_t CONTROL_settings::V_calibration(const int channel) const
+{
+	return _data._V_calibration[channel];
+}
+
+void CONTROL_settings::set_V_calibration(const int channel, const uint16_t V_calibration)
+{
+	uint16_t last = _data._V_calibration[channel];
+	_data._V_calibration[channel] = V_calibration;
+	correct_V_calibration(channel);
+	bool changed = last != _data._V_calibration[channel];
+	set_changed(changed);
+}
+
+uint32_t CONTROL_settings::beeper_frequency() const
+{
+	return _data._beeper_frequency;
+}
+
+void CONTROL_settings::set_beeper_frequency(const uint32_t beeper_frequency)
+{
+	uint32_t last = _data._beeper_frequency;
+	_data._beeper_frequency = beeper_frequency;
+	correct_beeper_frequency();
+	bool changed = last != _data._beeper_frequency;
+	set_changed(changed, __fields::beeper_frequency);
+}
+
+bool CONTROL_settings::beeper_disabled() const
+{
+	return _data._beeper_disabled;
+}
+
+void CONTROL_settings::set_beeper_disabled(const bool beeper_disabled)
+{
+	bool last = _data._beeper_disabled;
+	_data._beeper_disabled = beeper_disabled;
+	bool changed = last != _data._beeper_disabled;
+	set_changed(changed, __fields::beeper_disabled);
+}
+
+void CONTROL_settings::correct_V_calibration(const int channel)
+{
+	if (channel >= 0 && channel < __V::channels)
+	{
+		if (_data._V_calibration[channel] > __V::max_value)
+		{
+			_data._V_calibration[channel] = __V::max_value;
+		}
+	}
+}
+
+void CONTROL_settings::correct_V_calibration()
+{
+	for (int channel = 0; channel < __V::channels; ++channel)
+	{
+		correct_V_calibration(channel);
+	}
+}
+
+void CONTROL_settings::correct_beeper_frequency()
+{
+	if (0 == _data._beeper_frequency)
+	{
+		_data._beeper_frequency = __beeper_frequency::factory;
+		return;
+	}
+	if (_data._beeper_frequency > __beeper_frequency::maximal)
+	{
+		_data._beeper_frequency = __beeper_frequency::maximal;
+	}
+	if (_data._beeper_frequency < __beeper_frequency::minimal)
+	{
+		_data._beeper_frequency = __beeper_frequency::minimal;
+	}
+}
+
+void CONTROL_settings::correct_data()
+{
+	HOME_settings::correct_data();
+	correct_V_calibration();
+	correct_beeper_frequency();
+}
