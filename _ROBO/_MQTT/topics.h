@@ -9,10 +9,12 @@ class ROBO_MQTT_topics
 		static constexpr auto __TMP = "TMP";
 		static constexpr auto __HMD = "HMD";
 		static constexpr auto __PRS = "PRS";
+		static constexpr auto __ONL = "ONL";
 	private:
 		std::string _SITE;
 		std::string _SITE_REQ;
 		std::string _SITE_UNIT;
+		std::string _SITE_UNIT_ONL;
 	protected:
 		static constexpr auto __DIV = '/';
 		std::string concatenate(std::initializer_list<std::string> list) const;
@@ -27,11 +29,16 @@ class ROBO_MQTT_topics
 		virtual void set()
 		{
 			_SITE_REQ = concatenate({SITE(), __REQ});
+			_SITE_UNIT_ONL = concatenate({SITE_UNIT(), __ONL});
 		}
 	public:
 		const std::string& SITE_REQ() const
 		{
 			return _SITE_REQ;
+		}
+		const std::string& SITE_UNIT_ONL() const
+		{
+			return _SITE_UNIT_ONL;
 		}
 		void set_SITE_UNIT(const std::string& SITE, const std::string& UNIT);
 };

@@ -19,8 +19,8 @@ class ROOM_MQTT_processor: public HOME_MQTT_processor
 		static constexpr auto __0 = '0';
 		static constexpr auto __1 = '1';
 		ROOM_settings& _settings;
+		ROOM_MQTT_topics& _ROOM_topics;
 		ROOM& _room;
-		ROOM_MQTT_topics _ROOM_topics;
 		WST_MQTT_topics _WST_topics;
 	protected:
 		void publish(const bool on_connected = false) override;
@@ -29,14 +29,14 @@ class ROOM_MQTT_processor: public HOME_MQTT_processor
 	public:
 		esp_err_t initialize() override
 		{
-			ESP_ERROR_CHECK(HOME_MQTT_processor::initialize());
-			_ROOM_topics.set_SITE_UNIT(_settings.MQTT_site(), _settings.MQTT_unit());
-			_WST_topics.set_SITE_UNIT(_settings.MQTT_site(), _settings.MQTT_WST_unit());
-			return ESP_OK;
+			return HOME_MQTT_processor::initialize();
 		}
-		ROOM_MQTT_processor(ROOM_settings& settings, ROOM& room):
-			HOME_MQTT_processor(settings, room),
+		ROOM_MQTT_processor(ROOM_settings& settings, ROOM_MQTT_topics& MQTT_topics, ROOM& room):
+			HOME_MQTT_processor(settings, MQTT_topics, room),
 			_settings(settings),
+			_ROOM_topics(MQTT_topics),
 			_room(room)
-		{}
+		{
+			_WST_topics.set_SITE_UNIT(_settings.MQTT_site(), _settings.MQTT_WST_unit());
+		}
 };

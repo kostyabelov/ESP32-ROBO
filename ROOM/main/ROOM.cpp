@@ -85,7 +85,8 @@ static ROBO_gptimer _SYSTEM_gptimer(__TIMER_frequency_hz, __TIMER_alarm_count, _
 static ROOM_buttons _SYSTEM_buttons(_BASE_settings);
 static ROOM _SYSTEM_room(_BASE_settings, _SYSTEM_AHT21, _SYSTEM_BMP280);
 static ROOM_CLI _SYSTEM_CLI(_BASE_settings, _SYSTEM_room);
-static ROOM_MQTT_processor _SYSTEM_MQTT_processor(_BASE_settings, _SYSTEM_room);
+static ROOM_MQTT_topics _SYSTEM_MQTT_topics;
+static ROOM_MQTT_processor _SYSTEM_MQTT_processor(_BASE_settings, _SYSTEM_MQTT_topics, _SYSTEM_room);
 
 namespace __SYSTEM
 {
@@ -674,6 +675,7 @@ extern "C" void app_main()
 	_SYSTEM_room.update_heating_state();
 	__SYSTEM::set_pins();
 	ESP_ERROR_CHECK(_SYSTEM_CLI.initialize());
+	_SYSTEM_MQTT_topics.set_SITE_UNIT(_BASE_settings.MQTT_site(), _BASE_settings.MQTT_unit());
 	ESP_ERROR_CHECK(_SYSTEM_MQTT_processor.initialize());
 
 	// DISPLAY

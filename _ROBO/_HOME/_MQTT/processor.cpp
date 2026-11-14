@@ -17,6 +17,7 @@ void HOME_MQTT_processor::subscribe()
 
 void HOME_MQTT_processor::publish(const bool on_connected)
 {
+	ROBO_MQTT_processor::publish(on_connected);
 	publish_topic(on_connected, __publish::display_mode.is_set_reset(), _HOME_topics.SITE_UNIT_DSM(), _settings.display_mode(), false);
 	publish_topic(on_connected, __publish::temperature.is_set_reset(), _HOME_topics.SITE_UNIT_CLM_TMP(), _home.AHT21().temperature(), false);
 	publish_topic(on_connected, __publish::humidity.is_set_reset(), _HOME_topics.SITE_UNIT_CLM_HMD(), _home.AHT21().humidity(), false);

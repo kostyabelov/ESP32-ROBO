@@ -1,16 +1,21 @@
 #pragma once
 
+#include <mqtt_client.h>
 #include "_ROBO/thread.h"
 #include "_ROBO/std.h"
-#include <mqtt_client.h>
+#include "_ROBO/_MQTT/topics.h"
 
 class ROBO_MQTT_processor: public ROBO_thread
 {
 	private:
 		static constexpr auto __TAG = "ROBO_MQTT_processor";
+		static constexpr auto __session_keep_alive = 15;
+		static constexpr auto __last_will_online = "1";
+		static constexpr auto __last_will_offline = "0";
 		static constexpr std::string __nan = "nan";
 		static constexpr auto __message_queue_size = 8;
 		static constexpr auto __state_queue_size = 8;
+		static ROBO_MQTT_topics* _ROBO_topics;
 		struct __message_queue_item
 		{
 			struct sizes
@@ -56,7 +61,7 @@ class ROBO_MQTT_processor: public ROBO_thread
 		void publish_topic(const bool on_connected, const bool flag, const std::string& topic, const float value, const bool retain = false);
 		void publish_topic(const bool on_connected, const bool flag, const std::string& topic, const ROBO_timer::__type value, const bool retain = false);
 		virtual void subscribe() {}
-		virtual void publish(const bool on_connected = false) {}
+		virtual void publish(const bool on_connected = false);
 		virtual void on_CONNECTED();
 		virtual void on_DISCONNECTED() {}
 		virtual void on_DATA(const std::string& topic, const std::string& payload) {}
@@ -67,7 +72,9 @@ class ROBO_MQTT_processor: public ROBO_thread
 		}
 		esp_err_t initialize() override;
 		void process_raw() override;
-		ROBO_MQTT_processor(ROBO_settings& settings):
+		ROBO_MQTT_processor(ROBO_settings& settings, ROBO_MQTT_topics& MQTT_topics):
 			ROBO_thread(settings)
-		{}
+		{
+			_ROBO_topics = &MQTT_topics;
+		}
 };
