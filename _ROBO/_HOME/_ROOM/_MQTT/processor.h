@@ -29,14 +29,18 @@ class ROOM_MQTT_processor: public HOME_MQTT_processor
 	public:
 		esp_err_t initialize() override
 		{
-			return HOME_MQTT_processor::initialize();
+			esp_err_t err = HOME_MQTT_processor::initialize();
+			if (err != ESP_OK)
+			{
+				return err;
+			}
+			_WST_topics.set_SITE_UNIT(_settings.MQTT_site(), _settings.MQTT_WST_unit());
+			return ESP_OK;
 		}
 		ROOM_MQTT_processor(ROOM_settings& settings, ROOM_MQTT_topics& MQTT_topics, ROOM& room):
 			HOME_MQTT_processor(settings, MQTT_topics, room),
 			_settings(settings),
 			_ROOM_topics(MQTT_topics),
 			_room(room)
-		{
-			_WST_topics.set_SITE_UNIT(_settings.MQTT_site(), _settings.MQTT_WST_unit());
-		}
+		{}
 };

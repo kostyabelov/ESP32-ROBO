@@ -26,6 +26,7 @@ void HOME_MQTT_processor::publish(const bool on_connected)
 
 void HOME_MQTT_processor::on_DATA(const std::string& topic, const std::string& payload)
 {
+	ROBO_MQTT_processor::on_DATA(topic, payload);
 	if (_HOME_topics.SITE_UNIT_DSM_CTL() == topic)
 	{
 		_settings.toggle_display_mode();

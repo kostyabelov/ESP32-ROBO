@@ -39,7 +39,13 @@ class HOME_MQTT_processor: public ROBO_MQTT_processor
 	public:
 		esp_err_t initialize() override
 		{
-			return ROBO_MQTT_processor::initialize();
+			esp_err_t err = ROBO_MQTT_processor::initialize();
+			if (err != ESP_OK)
+			{
+				return err;
+			}
+			_WST_topics.set_SITE_UNIT(_settings.MQTT_site(), _settings.MQTT_WST_unit());
+			return ESP_OK;
 		}
 		inline bool WST_expired() const
 		{
@@ -58,7 +64,5 @@ class HOME_MQTT_processor: public ROBO_MQTT_processor
 			_settings(settings),
 			_HOME_topics(MQTT_topics),
 			_home(home)
-		{
-			_WST_topics.set_SITE_UNIT(_settings.MQTT_site(), _settings.MQTT_WST_unit());
-		}
+		{}
 };
