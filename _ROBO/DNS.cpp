@@ -28,7 +28,7 @@ void ROBO_DNS::resolve_on_tcpip(void* arg)
 {
 	auto* dns = static_cast<ROBO_DNS*>(arg);
 	ip_addr_t ip_addr = {};
-	const err_t err = dns_gethostbyname(dns->_hostname.c_str(), &ip_addr, callback, dns);
+	const err_t err = dns_gethostbyname_addrtype(dns->_hostname.c_str(), &ip_addr, callback, dns, LWIP_DNS_ADDRTYPE_IPV4);
 	if (err == ERR_OK)
 	{
 		callback(nullptr, &ip_addr, dns);
