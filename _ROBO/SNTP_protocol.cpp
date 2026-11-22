@@ -40,11 +40,12 @@ void ROBO_SNTP_protocol::process_raw()
 	ssize_t bytes_received = _UDP.receive(_packet, __packet::size);
 	if (bytes_received)
 	{
-		if (-1 == bytes_received)
+		if (-1 == bytes_received || bytes_received != __packet::size)
 		{
+			_state = __states::error;
 			return;
 		}
-		if (bytes_received != __packet::size || _UDP.remote_IP().addr != _ip_addr.u_addr.ip4.addr || _UDP.remote_port() != __NTP_port)
+		if (_UDP.remote_IP().addr != _ip_addr.u_addr.ip4.addr || _UDP.remote_port() != __NTP_port)
 		{
 			return;
 		}
