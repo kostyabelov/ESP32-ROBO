@@ -2,6 +2,8 @@
 
 #include <string>
 #include "lwip/ip_addr.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/queue.h"
 
 class ROBO_DNS
 {
@@ -15,13 +17,13 @@ class ROBO_DNS
 	private:
 		struct __resolve_data
 		{
-			ip_addr_t _ip_addr;
-			__resolve_state _state;
+			ip_addr_t _ip_addr = {};
+			__resolve_state _state = {__resolve_state::failed};
 		} _resolve_data;
+		QueueHandle_t _resolve_queue_handle = {};
 		static void callback(const char* name, const ip_addr_t* ip_addr, void* arg);
-		void clear();
 	public:
-		ROBO_DNS();
 		__resolve_state state(ip_addr_t &ip_addr);
 		void resolve(const std::string &name);
+		ROBO_DNS();
 };
