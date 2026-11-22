@@ -13,7 +13,7 @@ ssize_t ROBO_UDP::receive(uint8_t* buffer, const size_t length)
 {
 	struct sockaddr_in receive_sockaddr_in;
 	int receive_sockaddr_in_length = sizeof(receive_sockaddr_in);
-	size_t bytes_received = recvfrom(_server_socket, buffer, length, MSG_DONTWAIT, (struct sockaddr*)&receive_sockaddr_in, (socklen_t*)&receive_sockaddr_in_length);
+	ssize_t bytes_received = recvfrom(_server_socket, buffer, length, MSG_DONTWAIT, (struct sockaddr*)&receive_sockaddr_in, (socklen_t*)&receive_sockaddr_in_length);
 	if (-1 == bytes_received)
 	{
 		if (EWOULDBLOCK == errno)
@@ -24,7 +24,7 @@ ssize_t ROBO_UDP::receive(uint8_t* buffer, const size_t length)
 	}
 	_remote_IP.addr = receive_sockaddr_in.sin_addr.s_addr;
 	_remote_port = ntohs(receive_sockaddr_in.sin_port);
-	return length;
+	return bytes_received;
 }
 
 esp_ip4_addr_t ROBO_UDP::remote_IP()
