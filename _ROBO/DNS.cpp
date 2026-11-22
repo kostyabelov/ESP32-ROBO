@@ -8,11 +8,11 @@ ROBO_DNS::ROBO_DNS()
 
 void ROBO_DNS::callback(const char* name, const ip_addr_t* ip_addr, void* arg)
 {
-	if (_resolve_queue_handle == nullptr)
+	auto* DNS = static_cast<ROBO_DNS*>(arg);
+	if (DNS->_resolve_queue_handle == nullptr)
 	{
 		return;
 	}
-	auto* DNS = static_cast<ROBO_DNS*>(arg);
 	__resolve_data resolve_data = {};
 	resolve_data._state = __resolve_state::failed;
 	if (ip_addr != nullptr)
