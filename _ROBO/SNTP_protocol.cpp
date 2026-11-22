@@ -42,11 +42,20 @@ void ROBO_SNTP_protocol::process_raw()
 	{
 		if (-1 == bytes_received)
 		{
-			_state = __states::error;
 			return;
 		}
 		if (bytes_received != __packet::size || _UDP.remote_IP().addr != _ip_addr.u_addr.ip4.addr || _UDP.remote_port() != __NTP_port)
 		{
+			return;
+		}
+		const uint8_t flags = _packet[__packet::LI_VN_mode];
+		const uint8_t li = flags >> 6;
+		const uint8_t vn = (flags >> 3) & 0x07;
+		const uint8_t mode = flags & 0x07;
+		const uint8_t stratum = _packet[__packet::startum];
+		if (li == 3 || (vn != 3 && vn != 4) || mode != 4 || stratum == 0 || stratum > 15 || (_packet[40] == 0 && _packet[41] == 0 && _packet[42] == 0 && _packet[43] == 0 && _packet[44] == 0 && _packet[45] == 0 && _packet[46] == 0 && _packet[47] == 0))
+		{
+			_state = __states::error;
 			return;
 		}
 		time_t timestamp = ((time_t)_packet[__packet::transmit_timestamp_0] << 24 | (time_t)_packet[__packet::transmit_timestamp_1] << 16 | (time_t)_packet[__packet::transmit_timestamp_2] << 8 | (time_t)_packet[__packet::transmit_timestamp_3]) - __seconds_NTP_epoch;
