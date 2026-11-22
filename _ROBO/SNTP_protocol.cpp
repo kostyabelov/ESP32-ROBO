@@ -24,15 +24,16 @@ void ROBO_SNTP_protocol::process_raw()
 		}
 		if (DNS_state == ROBO_DNS::__resolve_state::resolved)
 		{
-			_state = __states::waiting;
-			while (_UDP.receive(_packet, __packet::size) > 0) {}
 			memset(_packet, 0, __packet::size);
 			esp_fill_random(_request_stamp, sizeof(_request_stamp));
 			_request_stamp[0] |= 0x01;
 			memcpy(&_packet[__packet::transmit_timestamp_0], _request_stamp, sizeof(_request_stamp));
-			_packet[__packet::LI_VN_mode] = 0b00100000 /* VN: 4 */ | 0b00000011 /* Mode: 3 */;
-			_UDP.send((esp_ip4_addr_t){ .addr = _ip_addr.u_addr.ip4.addr}, __NTP_port, _packet, __packet::size);
-			_last_millis = ROBO_timer::millis();
+			_packet[__packet::LI_VN_mode] = 0b00100000 | 0b00000011;
+			if (_UDP.send((esp_ip4_addr_t){.addr = _ip_addr.u_addr.ip4.addr}, __NTP_port, _packet, __packet::size) == __packet::size)
+			{
+				_last_millis = ROBO_timer::millis();
+				_state = __states::waiting;
+			}
 		}
 		return;
 	}
