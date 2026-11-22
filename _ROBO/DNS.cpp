@@ -32,7 +32,7 @@ void ROBO_DNS::resolve(const std::string &name)
 	{
 		return;
 	}
-	_resolve_data._state = __resolve_state::failed;
+	callback(name.c_str(), nullptr, this);
 }
 
 ROBO_DNS::__resolve_state ROBO_DNS::state(ip_addr_t &ip_addr)
