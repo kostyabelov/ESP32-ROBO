@@ -34,6 +34,10 @@ void ROBO_SNTP_protocol::process_raw()
 				_last_millis = ROBO_timer::millis();
 				_state = __states::waiting;
 			}
+			else
+			{
+				_state = __states::error;
+			}
 		}
 		return;
 	}
@@ -41,8 +45,13 @@ void ROBO_SNTP_protocol::process_raw()
 	{
 		return;
 	}
+	if (ROBO_timer::millis() - _last_millis >= __response_timeout)
+	{
+		_state = __states::timeout;
+		return;
+	}
 	memset(_packet, 0, __packet::size);
-	ssize_t bytes_received = _UDP.receive(_packet, __packet::size);
+	const ssize_t bytes_received = _UDP.receive(_packet, sizeof(_packet));
 	if (bytes_received)
 	{
 		if (-1 == bytes_received)
@@ -87,10 +96,6 @@ void ROBO_SNTP_protocol::process_raw()
 		}
 		_state = __states::success;
 		return;
-	}
-	if (ROBO_timer::millis() - _last_millis >= __response_timeout)
-	{
-		_state = __states::timeout;
 	}
 	return;
 }
