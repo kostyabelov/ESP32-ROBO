@@ -15,7 +15,7 @@ void ROBO_SNTP_protocol::process_raw()
 {
 	if (__states::resolving == _state)
 	{
-		if (_ROBO_DNS.state(_ip_addr))
+		if (_ROBO_DNS.state(_ip_addr) == ROBO_DNS::__resolve_state::resolved)
 		{
 			_state = __states::waiting;
 			while (_UDP.receive(_packet, __packet::size) > 0) {}
@@ -39,7 +39,6 @@ void ROBO_SNTP_protocol::process_raw()
 			_state = __states::error;
 			return;
 		}
-		_state = __states::success;
 		time_t timestamp = ((time_t)_packet[__packet::transmit_timestamp_0] << 24 | (time_t)_packet[__packet::transmit_timestamp_1] << 16 | (time_t)_packet[__packet::transmit_timestamp_2] << 8 | (time_t)_packet[__packet::transmit_timestamp_3]) - __seconds_NTP_epoch;
 		struct timeval tv =
 		{
@@ -47,6 +46,7 @@ void ROBO_SNTP_protocol::process_raw()
 			.tv_usec = 0
 		};
 		settimeofday(&tv, NULL);
+		_state = __states::success;
 		return;
 	}
 	if (ROBO_timer::millis() - _last_millis >= __response_timeout)
