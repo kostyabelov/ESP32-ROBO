@@ -1,16 +1,16 @@
 #include "DNS.h"
 #include "lwip/dns.h"
 
-void ROBO_DNS::callback(const char* name, const ip_addr_t* ip_addr, void* callback_arg)
+void ROBO_DNS::callback(const char* name, const ip_addr_t* ip_addr, void* arg)
 {
-	__resolve_data* p_resolve_data = (__resolve_data*)callback_arg;
-	if (NULL != ip_addr)
+	auto* DNS = static_cast<ROBO_DNS*>(arg);
+	if (ip_addr != nullptr)
 	{
-		p_resolve_data->_ip_addr = *ip_addr;
-		p_resolve_data->_state = __resolve_state::resolved;
+		DNS->_resolve_data._ip_addr = *ip_addr;
+		DNS->_resolve_data._state = __resolve_state::resolved;
 		return;
 	}
-	p_resolve_data->_state = __resolve_state::failed;
+	DNS->_resolve_data._state = __resolve_state::failed;
 }
 
 void ROBO_DNS::clear()
@@ -37,7 +37,7 @@ void ROBO_DNS::resolve(const std::string &name)
 {
 	ip_addr_t ip_addr;
 	clear();
-	esp_err_t err = dns_gethostbyname(name.c_str(), &ip_addr, callback, &_resolve_data);
+	esp_err_t err = dns_gethostbyname(name.c_str(), &ip_addr, callback, this);
 	if (err == ERR_OK)
 	{
 		callback(name.c_str(), &ip_addr, &_resolve_data);

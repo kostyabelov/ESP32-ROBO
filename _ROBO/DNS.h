@@ -18,7 +18,7 @@ class ROBO_DNS
 			ip_addr_t _ip_addr;
 			__resolve_state _state;
 		} _resolve_data;
-		static void callback(const char* name, const ip_addr_t* ip_addr, void* callback_arg);
+		static void callback(const char* name, const ip_addr_t* ip_addr, void* arg);
 		void clear();
 	public:
 		ROBO_DNS();
