@@ -8,6 +8,10 @@ ROBO_DNS::ROBO_DNS()
 
 void ROBO_DNS::callback(const char* name, const ip_addr_t* ip_addr, void* arg)
 {
+	if (_resolve_queue_handle == nullptr)
+	{
+		return;
+	}
 	auto* DNS = static_cast<ROBO_DNS*>(arg);
 	__resolve_data resolve_data = {};
 	resolve_data._state = __resolve_state::failed;
@@ -21,6 +25,10 @@ void ROBO_DNS::callback(const char* name, const ip_addr_t* ip_addr, void* arg)
 
 void ROBO_DNS::resolve(const std::string &name)
 {
+	if (_resolve_queue_handle == nullptr)
+	{
+		return;
+	}
 	ip_addr_t ip_addr;
 	esp_err_t err = dns_gethostbyname(name.c_str(), &ip_addr, callback, this);
 	if (err == ERR_OK)
