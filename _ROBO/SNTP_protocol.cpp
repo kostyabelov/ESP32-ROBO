@@ -15,7 +15,13 @@ void ROBO_SNTP_protocol::process_raw()
 {
 	if (__states::resolving == _state)
 	{
-		if (_ROBO_DNS.state(_ip_addr) == ROBO_DNS::__resolve_state::resolved)
+		const auto DNS_state = _ROBO_DNS.state(_ip_addr);
+		if (DNS_state == ROBO_DNS::__resolve_state::failed)
+		{
+			_state = __states::error;
+			return;
+		}
+		if (DNS_state == ROBO_DNS::__resolve_state::resolved)
 		{
 			_state = __states::waiting;
 			while (_UDP.receive(_packet, __packet::size) > 0) {}
