@@ -62,6 +62,7 @@ class ROBO_SNTP_protocol: public ROBO_thread
 		ROBO_UDP _UDP;
 		__states _state = {__states::none};
 		uint8_t _packet[__packet::size] = {};
+		uint8_t _request_stamp[8] = {};
 		ROBO_timer::__type _last_millis = {};
 	public:
 		void clear();

@@ -1,4 +1,5 @@
 #include "SNTP_protocol.h"
+#include "esp_random.h"
 
 void ROBO_SNTP_protocol::clear()
 {
@@ -26,6 +27,9 @@ void ROBO_SNTP_protocol::process_raw()
 			_state = __states::waiting;
 			while (_UDP.receive(_packet, __packet::size) > 0) {}
 			memset(_packet, 0, __packet::size);
+			esp_fill_random(_request_stamp, sizeof(_request_stamp));
+			_request_stamp[0] |= 0x01;
+			memcpy(&_packet[__packet::transmit_timestamp_0], _request_stamp, sizeof(_request_stamp));
 			_packet[__packet::LI_VN_mode] = 0b00100000 /* VN: 4 */ | 0b00000011 /* Mode: 3 */;
 			_UDP.send((esp_ip4_addr_t){ .addr = _ip_addr.u_addr.ip4.addr}, __NTP_port, _packet, __packet::size);
 			_last_millis = ROBO_timer::millis();
@@ -50,6 +54,11 @@ void ROBO_SNTP_protocol::process_raw()
 			return;
 		}
 		if (bytes_received != __packet::size)
+		{
+			_state = __states::error;
+			return;
+		}
+		if (memcmp(&_packet[__packet::origin_timestamp_0], _request_stamp, sizeof(_request_stamp)) != 0)
 		{
 			_state = __states::error;
 			return;
