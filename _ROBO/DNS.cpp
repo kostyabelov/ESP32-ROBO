@@ -25,7 +25,7 @@ void ROBO_DNS::resolve(const std::string &name)
 	esp_err_t err = dns_gethostbyname(name.c_str(), &ip_addr, callback, this);
 	if (err == ERR_OK)
 	{
-		callback(name.c_str(), &ip_addr, &_resolve_data);
+		callback(name.c_str(), &ip_addr, this);
 		return;
 	}
 	if (err == ERR_INPROGRESS)
