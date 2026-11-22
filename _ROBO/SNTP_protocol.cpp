@@ -51,7 +51,11 @@ void ROBO_SNTP_protocol::process_raw()
 			.tv_sec = timestamp,
 			.tv_usec = 0
 		};
-		settimeofday(&tv, NULL);
+		if (settimeofday(&tv, NULL) != 0)
+		{
+			_state = __states::error;
+			return;
+		}
 		_state = __states::success;
 		return;
 	}
