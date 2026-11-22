@@ -87,7 +87,8 @@ static ROBO_SNTP_protocol _SYSTEM_SNTP_protocol(_BASE_settings);
 static ROBO_SNTP _SYSTEM_SNTP(_BASE_settings, _SYSTEM_SNTP_protocol);
 static CONTROL_power_control _SYSTEM_power_control(_BASE_settings);
 static CONTROL _SYSTEM_control(_SYSTEM_AHT21, _SYSTEM_BMP280, _SYSTEM_SIM800L, _BASE_settings, _SYSTEM_power_control);
-static CONTROL_MQTT_processor _SYSTEM_MQTT_processor(_BASE_settings, _SYSTEM_control);
+static CONTROL_MQTT_topics _SYSTEM_MQTT_topics;
+static CONTROL_MQTT_processor _SYSTEM_MQTT_processor(_BASE_settings, _SYSTEM_MQTT_topics, _SYSTEM_control);
 static CONTROL_CLI _SYSTEM_CLI(_BASE_settings, _SYSTEM_control);
 static ROBO_base_thread _SYSTEM_timer_1_second;
 
@@ -367,7 +368,7 @@ static ROBO_DISPLAY_parameter _DISPLAY_S3(_BASE_settings, _IPS_240x240,
 );
 
 static constexpr auto __auxilary_task_name = "auxilary";
-static constexpr auto __auxilary_stack_size = 512;
+static constexpr auto __auxilary_stack_size = 2048;
 TaskHandle_t _auxilary_task_handle = {};
 StackType_t* _auxilary_stack = {};
 StaticTask_t _auxilary_static_task = {};
@@ -411,6 +412,7 @@ extern "C" void app_main()
 	ESP_ERROR_CHECK(_SYSTEM_WIFI.initialize());
 	ESP_ERROR_CHECK(_SYSTEM_SNTP.initialize());
 	ESP_ERROR_CHECK(_SYSTEM_power_control.initialize());
+	_SYSTEM_MQTT_topics.set_SITE_UNIT(_BASE_settings.MQTT_site(), _BASE_settings.MQTT_unit());
 	ESP_ERROR_CHECK(_SYSTEM_MQTT_processor.initialize());
 	ESP_ERROR_CHECK(_SYSTEM_CLI.initialize());
 	_SYSTEM_timer_1_second.set_interval_seconds(__timer_1_second_interval_seconds);
