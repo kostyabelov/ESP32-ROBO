@@ -20,8 +20,10 @@ class ROBO_DNS
 			ip_addr_t _ip_addr = {};
 			__resolve_state _state = {__resolve_state::failed};
 		} _resolve_data;
+		std::string _hostname;
 		QueueHandle_t _resolve_queue_handle = {};
 		static void callback(const char* name, const ip_addr_t* ip_addr, void* arg);
+		static void resolve_on_tcpip(void* arg);
 	public:
 		__resolve_state state(ip_addr_t &ip_addr);
 		void resolve(const std::string &name);

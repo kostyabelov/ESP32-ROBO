@@ -1,5 +1,6 @@
 #include "DNS.h"
 #include "lwip/dns.h"
+#include "lwip/tcpip.h"
 
 ROBO_DNS::ROBO_DNS()
 {
@@ -23,24 +24,32 @@ void ROBO_DNS::callback(const char* name, const ip_addr_t* ip_addr, void* arg)
 	xQueueOverwrite(DNS->_resolve_queue_handle, &resolve_data);
 }
 
+void ROBO_DNS::resolve_on_tcpip(void* arg)
+{
+	auto* dns = static_cast<ROBO_DNS*>(arg);
+	ip_addr_t ip_addr = {};
+	const err_t err = dns_gethostbyname(dns->_hostname.c_str(), &ip_addr, callback, dns);
+	if (err == ERR_OK)
+	{
+		callback(nullptr, &ip_addr, dns);
+	}
+	else if (err != ERR_INPROGRESS)
+	{
+		callback(nullptr, nullptr, dns);
+	}
+}
+
 void ROBO_DNS::resolve(const std::string &name)
 {
 	if (_resolve_queue_handle == nullptr)
 	{
 		return;
 	}
-	ip_addr_t ip_addr;
-	esp_err_t err = dns_gethostbyname(name.c_str(), &ip_addr, callback, this);
-	if (err == ERR_OK)
+	_hostname = name;
+	if (tcpip_try_callback(resolve_on_tcpip, this) != ERR_OK)
 	{
-		callback(name.c_str(), &ip_addr, this);
-		return;
+		callback(nullptr, nullptr, this);
 	}
-	if (err == ERR_INPROGRESS)
-	{
-		return;
-	}
-	callback(name.c_str(), nullptr, this);
 }
 
 ROBO_DNS::__resolve_state ROBO_DNS::state(ip_addr_t &ip_addr)
