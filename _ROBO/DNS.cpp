@@ -45,6 +45,10 @@ void ROBO_DNS::resolve(const std::string &name)
 
 ROBO_DNS::__resolve_state ROBO_DNS::state(ip_addr_t &ip_addr)
 {
+	if (_resolve_queue_handle == nullptr)
+	{
+		return __resolve_state::failed;
+	}
 	if (xQueueReceive(_resolve_queue_handle, &_resolve_data, 0) != pdTRUE)
 	{
 		return __resolve_state::pending;
