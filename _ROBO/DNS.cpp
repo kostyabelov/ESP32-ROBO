@@ -7,10 +7,10 @@ void ROBO_DNS::callback(const char* name, const ip_addr_t* ip_addr, void* callba
 	if (NULL != ip_addr)
 	{
 		p_resolve_data->_ip_addr = *ip_addr;
-		p_resolve_data->_state = __resolve_state::failed;
+		p_resolve_data->_state = __resolve_state::resolved;
 		return;
 	}
-	p_resolve_data->_state = __resolve_state::resolved;
+	p_resolve_data->_state = __resolve_state::failed;
 }
 
 void ROBO_DNS::clear()
