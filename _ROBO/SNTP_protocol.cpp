@@ -70,7 +70,6 @@ void ROBO_SNTP_protocol::process_raw()
 		}
 		if (memcmp(&_packet[__packet::origin_timestamp_0], _request_stamp, sizeof(_request_stamp)) != 0)
 		{
-			_state = __states::error;
 			return;
 		}
 		const uint8_t flags = _packet[__packet::LI_VN_mode];
@@ -119,7 +118,7 @@ void ROBO_SNTP_protocol::request(const std::string host_name)
 void ROBO_SNTP_protocol::start(const int port)
 {
 	_local_port = port;
-	_UDP_started = _UDP.start(port) != 0;
+	_UDP_started = _UDP.start(port);
 }
 
 void ROBO_SNTP_protocol::stop()
