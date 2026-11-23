@@ -83,6 +83,11 @@ void ROBO_SNTP_protocol::process_raw()
 			return;
 		}
 		time_t timestamp = ((time_t)_packet[__packet::transmit_timestamp_0] << 24 | (time_t)_packet[__packet::transmit_timestamp_1] << 16 | (time_t)_packet[__packet::transmit_timestamp_2] << 8 | (time_t)_packet[__packet::transmit_timestamp_3]) - __seconds_NTP_epoch;
+		if (timestamp < __minimal_valid_timestamp)
+		{
+			_state = __states::error;
+			return;
+		}
 		struct timeval tv =
 		{
 			.tv_sec = timestamp,
