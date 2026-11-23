@@ -103,16 +103,27 @@ void ROBO_SNTP_protocol::process_raw()
 void ROBO_SNTP_protocol::request(const std::string host_name)
 {
 	clear();
+	if (!_UDP_started)
+	{
+		start(_local_port);
+		if (!_UDP_started)
+		{
+			_state = __states::error;
+			return;
+		}
+	}
 	_ROBO_DNS.resolve(host_name);
 	_state = __states::resolving;
 }
 
 void ROBO_SNTP_protocol::start(const int port)
 {
-	_UDP.start(port);
+	_local_port = port;
+	_UDP_started = _UDP.start(port) != 0;
 }
 
 void ROBO_SNTP_protocol::stop()
 {
 	_UDP.stop();
+	_UDP_started = false;
 }

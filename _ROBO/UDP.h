@@ -16,8 +16,8 @@ class ROBO_UDP
 		esp_ip4_addr_t remote_IP();
 		uint16_t remote_port();
 		ssize_t send(const esp_ip4_addr_t esp_ip4_addr, const uint16_t port, const uint8_t* buffer, const size_t length);
-		uint8_t start(const esp_ip4_addr_t esp_ip4_addr, const uint16_t port);
-		uint8_t start(const uint16_t port);
+		bool start(const esp_ip4_addr_t esp_ip4_addr, const uint16_t port);
+		bool start(const uint16_t port);
 		void stop();
 		~ROBO_UDP();
 };

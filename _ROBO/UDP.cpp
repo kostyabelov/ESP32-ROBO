@@ -46,20 +46,20 @@ ssize_t ROBO_UDP::send(const esp_ip4_addr_t esp_ip4_addr, const uint16_t port, c
 	return sendto(_server_socket, buffer, length, MSG_DONTWAIT, (struct sockaddr*)&remote_sockaddr_in, sizeof(remote_sockaddr_in));
 }
 
-uint8_t ROBO_UDP::start(const esp_ip4_addr_t address, const uint16_t port)
+bool ROBO_UDP::start(const esp_ip4_addr_t address, const uint16_t port)
 {
 	stop();
 	if ((_server_socket = socket(AF_INET, SOCK_DGRAM, 0)) == -1)
 	{
 		ESP_LOGE(__TAG, "can not create server socket: %d", errno);
-		return 0;
+		return false;
 	}
 	int one = 1;
 	if (setsockopt(_server_socket, SOL_SOCKET, SO_REUSEADDR, &one, sizeof(one)) < 0)
 	{
 		ESP_LOGE(__TAG, "can not set socket option: %d", errno);
 		stop();
-		return 0;
+		return false;
 	}
 	struct sockaddr_in addr;
 	memset((uint8_t*)&addr, 0, sizeof(addr));
@@ -70,12 +70,12 @@ uint8_t ROBO_UDP::start(const esp_ip4_addr_t address, const uint16_t port)
 	{
 		ESP_LOGE(__TAG, "can not bind socket: %d", errno);
 		stop();
-		return 0;
+		return false;
 	}
-	return 1;
+	return true;
 }
 
-uint8_t ROBO_UDP::start(const uint16_t port)
+bool ROBO_UDP::start(const uint16_t port)
 {
 	return start((esp_ip4_addr_t){.addr = INADDR_ANY}, port);
 }
