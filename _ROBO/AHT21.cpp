@@ -6,6 +6,7 @@ void ROBO_AHT21::reset()
 	set_humidity(std::nullopt);
 	set_ready();
 	_initialized = false;
+	_task = __tasks::idle;
 }
 
 esp_err_t ROBO_AHT21::initialize()
@@ -19,7 +20,10 @@ esp_err_t ROBO_AHT21::initialize()
 		return ESP_FAIL;
 	}
 	uint8_t status;
-	ROBO_I2C::register_read_byte(_device, __REGISTERS::STATUS, status);
+	if (ROBO_I2C::register_read_byte(_device, __REGISTERS::STATUS, status) != ESP_OK)
+	{
+		return ESP_FAIL;
+	}
 	if (__STATUS_READY == (status & __STATUS_READY))
 	{
 		_initialized = true;
@@ -49,6 +53,13 @@ void ROBO_AHT21::process_event()
 	}
 	if (__tasks::idle == _task)
 	{
+		uint8_t status = 0;
+		if (ROBO_I2C::read_data(_device, &status, sizeof(status)) != ESP_OK || (status & __busy_mask) != 0)
+		{
+			reset();
+			reset_event();
+			return;
+		}
 		static constexpr auto __buffer_size = 2;
 		uint8_t buffer[__buffer_size] = {__TRIGGER::BYTE_1, __TRIGGER::BYTE_2};
 		ROBO_I2C::register_write_data(_device, __REGISTERS::TRIGGER, buffer, __buffer_size);
@@ -64,7 +75,6 @@ void ROBO_AHT21::process_raw()
 	{
 		return;
 	}
-	ROBO_timer::__type current_millis = ROBO_timer::millis();
 	switch (_task)
 	{
 		case __tasks::idle:
@@ -73,7 +83,7 @@ void ROBO_AHT21::process_raw()
 			}
 		case __tasks::waiting_80:
 			{
-				if (current_millis - _last_millis >= __delay_80_millis)
+				if (ROBO_timer::millis() - _last_millis >= __delay_80_millis)
 				{
 					_task = __tasks::read;
 				}
@@ -87,10 +97,9 @@ void ROBO_AHT21::process_raw()
 					if (ROBO_I2C::read_data(_device, data, sizeof(data)) != ESP_OK)
 					{
 						reset();
-						_task = __tasks::idle;
 						break;
 					}
-					if (0 == (data[0] & 0x80))
+					if (0 == (data[0] & __busy_mask))
 					{
 						uint64_t raw_humidity = (data[1] << 12) | (data[2] << 4) | (data[3] >> 4);
 						uint64_t raw_temperature = ((data[3] & 0xf) << 16) | (data[4] << 8) | data[5];
@@ -101,18 +110,12 @@ void ROBO_AHT21::process_raw()
 					}
 					else
 					{
-						/*
-						_task = __tasks::waiting_80;
-						_last_millis = current_millis;
-						*/
 						reset();
-						_task = __tasks::idle;
 					}
 				}
 				else
 				{
 					reset();
-					_task = __tasks::idle;
 				}
 				break;
 			}

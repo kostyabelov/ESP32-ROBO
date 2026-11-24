@@ -22,6 +22,7 @@ class ROBO_AHT21: public ROBO_thread
 		};
 		static constexpr auto __STATUS_READY = 0x18;
 		static constexpr auto __delay_80_millis = 80;
+		static constexpr uint8_t __busy_mask = 0x80;
 		enum class __tasks
 		{
 			idle,
