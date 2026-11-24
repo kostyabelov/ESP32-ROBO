@@ -94,6 +94,9 @@ void ROBO_AHT21::process_raw()
 				}
 				else
 				{
+					set_temperature(std::nullopt);
+					set_humidity(std::nullopt);
+					_initialized = false;
 					_task = __tasks::idle;
 				}
 				break;
