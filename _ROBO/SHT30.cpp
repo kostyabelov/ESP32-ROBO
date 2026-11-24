@@ -33,20 +33,12 @@ void ROBO_SHT30::process_event()
 	}
 	if (__states::idle == _state)
 	{
-		if (detect())
+		static constexpr auto __buffer_size = 2;
+		uint8_t buffer[__buffer_size] = {__trigger_1, __trigger_2};
+		if (ROBO_I2C::write_data(_device, buffer, __buffer_size) == ESP_OK)
 		{
-			static constexpr auto __buffer_size = 2;
-			uint8_t buffer[__buffer_size] = {__trigger_1, __trigger_2};
-			if (ROBO_I2C::write_data(_device, buffer, __buffer_size) == ESP_OK)
-			{
-				_delay_millis = ROBO_timer::millis();
-				_state = __states::delay;
-			}
-			else
-			{
-				reset();
-				reset_event();
-			}
+			_delay_millis = ROBO_timer::millis();
+			_state = __states::delay;
 		}
 		else
 		{
@@ -74,26 +66,19 @@ void ROBO_SHT30::process_raw()
 			}
 		case __states::read:
 			{
-				if (detect())
+				static constexpr auto __buffer_size = 6;
+				uint8_t buffer[__buffer_size];
+				memset(buffer, 0, __buffer_size);
+				if (ROBO_I2C::read_data(_device, buffer, __buffer_size) == ESP_OK)
 				{
-					static constexpr auto __buffer_size = 6;
-					uint8_t buffer[__buffer_size];
-					memset(buffer, 0, __buffer_size);
-					if (ROBO_I2C::read_data(_device, buffer, __buffer_size) == ESP_OK)
+					uint16_t raw_temperature = (buffer[0] << 8) | buffer[1];
+					uint16_t raw_humidity = (buffer[3] << 8) | buffer[4];
+					if (ROBO_std::CRC8(0xFF, 0x31, buffer, 2) == buffer[2] && ROBO_std::CRC8(0xFF, 0x31, buffer + 3, 2) == buffer[5])
 					{
-						uint16_t raw_temperature = (buffer[0] << 8) | buffer[1];
-						uint16_t raw_humidity = (buffer[3] << 8) | buffer[4];
-						if (ROBO_std::CRC8(0xFF, 0x31, buffer, 2) == buffer[2] && ROBO_std::CRC8(0xFF, 0x31, buffer + 3, 2) == buffer[5])
-						{
-							_temperature = (float)raw_temperature / 65535.0 * 175.0 - 45.0;
-							_humidity = (float)raw_humidity / 65535.0 * 100.0;
-							_state = __states::idle;
-							set_ready();
-						}
-						else
-						{
-							reset();
-						}
+						_temperature = (float)raw_temperature / 65535.0 * 175.0 - 45.0;
+						_humidity = (float)raw_humidity / 65535.0 * 100.0;
+						_state = __states::idle;
+						set_ready();
 					}
 					else
 					{
