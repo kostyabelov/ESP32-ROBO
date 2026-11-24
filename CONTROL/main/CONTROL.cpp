@@ -390,7 +390,7 @@ extern "C" void app_main()
 	ROBO_NVS::initialize();
 	ROBO_SPIFFS::mount();
 	ESP_ERROR_CHECK(ROBO_I2C::initialize(__I2C_SDA_gpio_num, __I2C_SCL_gpio_num));
-	_BASE_NVS.initialize();
+	ESP_ERROR_CHECK(_BASE_NVS.initialize());
 	_BASE_settings.set_RESET(ROBO_GPIO::get_level(__reset_gpio_num) == ROBO_GPIO::__level::LOW);
 	_BASE_settings.initialize();
 	ROBO_flags::settings_changed.set();
@@ -419,7 +419,7 @@ extern "C" void app_main()
 	_SYSTEM_timer_1_second.set_as_timer();
 
 	// AUXILARY
-	CONTROL_voltage_measure::initialize();
+	ESP_ERROR_CHECK(CONTROL_voltage_measure::initialize());
 	_auxilary_stack = (StackType_t*)heap_caps_malloc_prefer(__auxilary_stack_size * sizeof(StackType_t), 2, MALLOC_CAP_DEFAULT | MALLOC_CAP_SPIRAM, MALLOC_CAP_DEFAULT | MALLOC_CAP_INTERNAL);
 #if CONFIG_IDF_TARGET_ESP32S2
 	_auxilary_task_handle = xTaskCreateStatic(auxilary, __auxilary_task_name, __auxilary_stack_size, NULL, uxTaskPriorityGet(NULL), _auxilary_stack, &_auxilary_static_task);
