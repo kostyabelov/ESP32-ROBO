@@ -653,10 +653,10 @@ extern "C" void app_main()
 	ROBO_GPIO::set_output(__SYSTEM::__GPIO_NUM::L4);
 	ROBO_NVS::initialize();
 	ROBO_SPIFFS::mount();
-	ROBO_I2C::initialize(__I2C_SDA_gpio_num, __I2C_SCL_gpio_num);
-	ESP_ERROR_CHECK(_BASE_NVS.initialize());
+	ESP_ERROR_CHECK(ROBO_I2C::initialize(__I2C_SDA_gpio_num, __I2C_SCL_gpio_num));
+	_BASE_NVS.initialize();
 	_BASE_settings.set_RESET(ROBO_GPIO::get_level(__RESET_gpio_num) == ROBO_GPIO::__level::LOW);
-	ESP_ERROR_CHECK(_BASE_settings.initialize());
+	_BASE_settings.initialize();
 	ROBO_flags::settings_changed.set();
 	ROBO_date_time::TZ_set(_BASE_settings.TZ());
 	ROBO_date_time::set();
@@ -666,20 +666,20 @@ extern "C" void app_main()
 	{
 		ESP_LOGW(__TAG, "DS3231 init failed: %s", esp_err_to_name(err));
 	}
-	ESP_ERROR_CHECK(_SYSTEM_WIFI.initialize());
-	ESP_ERROR_CHECK(_SYSTEM_SNTP.initialize());
+	_SYSTEM_WIFI.initialize();
+	_SYSTEM_SNTP.initialize();
 	_SYSTEM_AHT21.initialize();
 	_SYSTEM_AHT21.set_interval_seconds(__sensors_update_interval_seconds);
 	_SYSTEM_BMP280.initialize();
 	_SYSTEM_BMP280.set_interval_seconds(__sensors_update_interval_seconds);
-	ESP_ERROR_CHECK(_SYSTEM_IR_NEC.initialize());
-	ESP_ERROR_CHECK(_SYSTEM_buttons.initialize());
+	_SYSTEM_IR_NEC.initialize();
+	_SYSTEM_buttons.initialize();
 	_SYSTEM_gptimer.start();
 	_SYSTEM_room.update_heating_state();
 	__SYSTEM::set_pins();
-	ESP_ERROR_CHECK(_SYSTEM_CLI.initialize());
+	_SYSTEM_CLI.initialize();
 	_SYSTEM_MQTT_topics.set_SITE_UNIT(_BASE_settings.MQTT_site(), _BASE_settings.MQTT_unit());
-	ESP_ERROR_CHECK(_SYSTEM_MQTT_processor.initialize());
+	_SYSTEM_MQTT_processor.initialize();
 
 	// DISPLAY
 	if (const esp_err_t err = _IPS_240x240.initialize(); err != ESP_OK)

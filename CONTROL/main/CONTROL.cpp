@@ -389,10 +389,10 @@ extern "C" void app_main()
 	ROBO_GPIO::set_input_pullup(__reset_gpio_num);
 	ROBO_NVS::initialize();
 	ROBO_SPIFFS::mount();
-	ROBO_I2C::initialize(__I2C_SDA_gpio_num, __I2C_SCL_gpio_num);
-	ESP_ERROR_CHECK(_BASE_NVS.initialize());
+	ESP_ERROR_CHECK(ROBO_I2C::initialize(__I2C_SDA_gpio_num, __I2C_SCL_gpio_num));
+	_BASE_NVS.initialize();
 	_BASE_settings.set_RESET(ROBO_GPIO::get_level(__reset_gpio_num) == ROBO_GPIO::__level::LOW);
-	ESP_ERROR_CHECK(_BASE_settings.initialize());
+	_BASE_settings.initialize();
 	ROBO_flags::settings_changed.set();
 	ROBO_date_time::TZ_set(_BASE_settings.TZ());
 	ROBO_date_time::set();
@@ -400,26 +400,26 @@ extern "C" void app_main()
 	// SYSTEM
 	int _voltage_measures = 0;
 	__type_ROBO_timer_optional _last_change_connection_seconds = std::nullopt;
-	ESP_ERROR_CHECK(_SYSTEM_DS3231.initialize());
-	ESP_ERROR_CHECK(_SYSTEM_AHT21.initialize());
+	_SYSTEM_DS3231.initialize();
+	_SYSTEM_AHT21.initialize();
 	_SYSTEM_AHT21.set_interval_millis(__sensors_update_interval_millis);
-	ESP_ERROR_CHECK(_SYSTEM_BMP280.initialize());
+	_SYSTEM_BMP280.initialize();
 	_SYSTEM_BMP280.set_interval_millis(__sensors_update_interval_millis);
-	ESP_ERROR_CHECK(_SYSTEM_SIM800L.initialize());
-	ESP_ERROR_CHECK(_SYSTEM_beeper.initialize());
+	_SYSTEM_SIM800L.initialize();
+	_SYSTEM_beeper.initialize();
 	_SYSTEM_beeper.set_frequency(_BASE_settings.beeper_frequency());
 	_SYSTEM_beeper.set_disabled(_BASE_settings.beeper_disabled());
-	ESP_ERROR_CHECK(_SYSTEM_WIFI.initialize());
-	ESP_ERROR_CHECK(_SYSTEM_SNTP.initialize());
-	ESP_ERROR_CHECK(_SYSTEM_power_control.initialize());
+	_SYSTEM_WIFI.initialize();
+	_SYSTEM_SNTP.initialize();
+	_SYSTEM_power_control.initialize();
 	_SYSTEM_MQTT_topics.set_SITE_UNIT(_BASE_settings.MQTT_site(), _BASE_settings.MQTT_unit());
-	ESP_ERROR_CHECK(_SYSTEM_MQTT_processor.initialize());
-	ESP_ERROR_CHECK(_SYSTEM_CLI.initialize());
+	_SYSTEM_MQTT_processor.initialize();
+	_SYSTEM_CLI.initialize();
 	_SYSTEM_timer_1_second.set_interval_seconds(__timer_1_second_interval_seconds);
 	_SYSTEM_timer_1_second.set_as_timer();
 
 	// AUXILARY
-	ESP_ERROR_CHECK(CONTROL_voltage_measure::initialize());
+	CONTROL_voltage_measure::initialize();
 	_auxilary_stack = (StackType_t*)heap_caps_malloc_prefer(__auxilary_stack_size * sizeof(StackType_t), 2, MALLOC_CAP_DEFAULT | MALLOC_CAP_SPIRAM, MALLOC_CAP_DEFAULT | MALLOC_CAP_INTERNAL);
 #if CONFIG_IDF_TARGET_ESP32S2
 	_auxilary_task_handle = xTaskCreateStatic(auxilary, __auxilary_task_name, __auxilary_stack_size, NULL, uxTaskPriorityGet(NULL), _auxilary_stack, &_auxilary_static_task);
@@ -428,13 +428,16 @@ extern "C" void app_main()
 #endif
 
 	// DISPLAY
-	ESP_ERROR_CHECK(_IPS_240x240.initialize());
+	if (const esp_err_t err = _IPS_240x240.initialize(); err != ESP_OK)
+	{
+		ESP_LOGW(__TAG, "IPS_240x240 init failed: %s", esp_err_to_name(err));
+	}
 	_IPS_240x240.set_striked_out_color(ROBO_IPS_240x240::__color_RED);
-	ESP_ERROR_CHECK(_DISPLAY_WIFI.initialize());
-	ESP_ERROR_CHECK(_DISPLAY_GSM.initialize());
-	ESP_ERROR_CHECK(_DISPLAY_MQTT.initialize());
-	ESP_ERROR_CHECK(_DISPLAY_SNTP.initialize());
-	ESP_ERROR_CHECK(_DISPLAY_date_time.initialize());
+	_DISPLAY_WIFI.initialize();
+	_DISPLAY_GSM.initialize();
+	_DISPLAY_MQTT.initialize();
+	_DISPLAY_SNTP.initialize();
+	_DISPLAY_date_time.initialize();
 	_IPS_240x240.set_mode(_BASE_settings.display_mode());
 	_IPS_240x240.set_detect_range(_BASE_settings.display_detect_range());
 	_IPS_240x240.set_delay(_BASE_settings.display_delay());
