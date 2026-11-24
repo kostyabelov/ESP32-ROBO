@@ -43,7 +43,7 @@ bool WST_CLI::set_parameter(const std::string& name, const std::string& value)
 	}
 	if (__WST::variables::update_interval == name)
 	{
-		set_update_interval(value);
+		return set_update_interval(value);
 	}
 	else
 	{
@@ -52,12 +52,17 @@ bool WST_CLI::set_parameter(const std::string& name, const std::string& value)
 	return true;
 }
 
-// TODO
-void WST_CLI::set_update_interval(const std::string& value)
+bool WST_CLI::set_update_interval(const std::string& value)
 {
-	_settings.set_update_interval(std::stod(value));
+	const auto seconds = parse_int(value, WST_settings::__update_interval::minimal, WST_settings::__update_interval::maximal);
+	if (!seconds)
+	{
+		return false;
+	}
+	_settings.set_update_interval(static_cast<uint16_t>(*seconds));
 	print_parameter(__WST::titles::NVRAM::update_interval, _settings.update_interval());
 	_WST.SHT30().set_interval_seconds(_settings.update_interval());
+	return true;
 }
 
 

@@ -38,7 +38,7 @@ class WST_CLI: public ROBO_CLI
 		bool sh_section(const std::string& name) override;
 		void sh_sections_override() override;
 		bool set_parameter(const std::string& name, const std::string& value) override;
-		void set_update_interval(const std::string& value);
+		bool set_update_interval(const std::string& value);
 		void welcome_2() override;
 	public:
 		WST_CLI(WST_settings& settings, WST& WST):

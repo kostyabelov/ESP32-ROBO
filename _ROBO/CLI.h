@@ -145,6 +145,7 @@ class ROBO_CLI: public ROBO_thread
 		};
 		ROBO_CLI_device _CLI_device;
 		static ROBO_server _telnet_server;
+		static __type_int_optional parse_int(const std::string& text, const int min_value, const int max_value);
 	protected:
 		void print_section(const std::string& name);
 		void print_parameter(const std::string& name, const std::string& value, const bool tabulation = false);
@@ -166,7 +167,6 @@ class ROBO_CLI: public ROBO_thread
 		virtual void sh_NVRAM();
 		virtual bool sh_section(const std::string& section);
 		virtual void sh_sections_override() {}
-//		virtual bool MSC(const std::string& parameter_1, const std::string& parameter_2)
 		virtual bool handler_commands(const std::string& command, const std::string& token_1, const std::string& token_2);
 		virtual void welcome_2();
 	private:
@@ -178,7 +178,6 @@ class ROBO_CLI: public ROBO_thread
 		void sh_sections();
 		void handler_sh();
 		void handler_set();
-//		void handler_MSC();
 		void set_device_name(const std::string& value);
 		void set_device_password(const std::string& value);
 		void set_WIFI_SSID(const std::string& value);

@@ -11,8 +11,8 @@ class WST_MQTT_processor: public ROBO_MQTT_processor
 		static ROBO_flag _publish;
 	private:
 		WST_settings& _settings;
+		WST_MQTT_topics& _WST_topics;
 		WST& _WST;
-		WST_MQTT_topics _WST_topics;
 	protected:
 		void publish(const bool on_connected = false) override;
 		void subscribe() override;
@@ -24,9 +24,10 @@ class WST_MQTT_processor: public ROBO_MQTT_processor
 			_WST_topics.set_SITE_UNIT(_settings.MQTT_site(), _settings.MQTT_unit());
 			return ESP_OK;
 		}
-		WST_MQTT_processor(WST_settings& settings, WST& WST):
-			ROBO_MQTT_processor(settings),
+		WST_MQTT_processor(WST_settings& settings, WST_MQTT_topics& WST_topics, WST& WST):
+			ROBO_MQTT_processor(settings, WST_topics),
 			_settings(settings),
+			_WST_topics(WST_topics),
 			_WST(WST)
 		{}
 };

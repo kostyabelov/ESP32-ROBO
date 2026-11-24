@@ -19,6 +19,7 @@ static constexpr auto __char_0 = '0';
 static constexpr auto __char_1 = '1';
 
 typedef std::optional<uint8_t> __type_byte_optional;
+typedef std::optional<int> __type_int_optional;
 typedef std::optional<float> __type_float_optional;
 typedef std::optional<std::string> __type_string_optional;
 typedef std::optional<ROBO_timer::__type> __type_ROBO_timer_optional;
