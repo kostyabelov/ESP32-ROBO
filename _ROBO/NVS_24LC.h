@@ -24,8 +24,8 @@ class ROBO_NVS_24LC: public ROBO_NVS_storage
 		}
 		esp_err_t initialize() override;
 		void process_raw() override;
-		void read(const off_t offset, const size_t size, uint8_t* data) override;
-		void write(const off_t offset, const size_t size, const uint8_t* data) override;
+		esp_err_t read(const off_t offset, const size_t size, uint8_t* data) override;
+		esp_err_t write(const off_t offset, const size_t size, const uint8_t* data) override;
 		ROBO_NVS_24LC():
 			ROBO_NVS_storage()
 		{}

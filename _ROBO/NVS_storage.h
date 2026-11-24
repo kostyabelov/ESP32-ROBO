@@ -22,8 +22,12 @@ class ROBO_NVS_storage: public ROBO_base_thread
 		{
 			return _idle;
 		}
-		virtual void read(const off_t offset, const size_t size, uint8_t* data) = 0;
-		virtual void write(const off_t offset, const size_t size, const uint8_t* data) = 0;
+		virtual esp_err_t read(const off_t offset, const size_t size, uint8_t* data) = 0;
+		virtual esp_err_t write(const off_t offset, const size_t size, const uint8_t* data) = 0;
+		virtual esp_err_t write_result() const
+		{
+			return ESP_OK;
+		}
 		ROBO_NVS_storage():
 			ROBO_base_thread()
 		{}

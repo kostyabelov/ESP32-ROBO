@@ -1,4 +1,5 @@
 #include "NVS_SPIFFS.h"
+#include <unistd.h>
 #include <fcntl.h>
 #include <cstring>
 #include <esp_attr.h>
@@ -19,13 +20,11 @@ esp_err_t ROBO_NVS_SPIFFS::initialize()
 		{
 			if (__SIZE == file_stat.st_size)
 			{
-				ESP_LOGI(__TAG, "correct file exists");
 				_initialized = true;
 				return ESP_OK;
 			}
 			else
 			{
-				ESP_LOGW(__TAG, "incorrect file size");
 				if (unlink(__FILE))
 				{
 					return ESP_FAIL;
@@ -34,7 +33,6 @@ esp_err_t ROBO_NVS_SPIFFS::initialize()
 		}
 		else if (errno != ENOENT)
 		{
-			ESP_LOGE(__TAG, "stat failed: %s", strerror(errno));
 			return ESP_FAIL;
 		}
 		int fd = open(__FILE, O_CREAT | O_APPEND | O_RDWR, 0666);
@@ -42,22 +40,18 @@ esp_err_t ROBO_NVS_SPIFFS::initialize()
 		{
 			DMA_ATTR static uint8_t buffer[__SIZE];
 			memset(buffer, 0, __SIZE);
-			int ret = ::write(fd, buffer, __SIZE);
-			close(fd);
-			if (__SIZE == ret)
+			const bool write_fsync_close = ::write(fd, buffer, __SIZE) == static_cast<ssize_t>(__SIZE) && fsync(fd) == 0 && close(fd) == 0;
+			if (write_fsync_close)
 			{
-				ESP_LOGI(__TAG, "new file created");
 				_initialized = true;
 			}
 			else
 			{
-				ESP_LOGE(__TAG, "can not write file");
 				return ESP_FAIL;
 			}
 		}
 		else
 		{
-			ESP_LOGE(__TAG, "can not open file");
 			return ESP_FAIL;
 		}
 	}
@@ -72,70 +66,50 @@ void ROBO_NVS_SPIFFS::process_raw()
 {
 }
 
-void ROBO_NVS_SPIFFS::read(const off_t offset, const size_t size, uint8_t* data)
+esp_err_t ROBO_NVS_SPIFFS::read(off_t offset, size_t size, uint8_t* data)
 {
 	if (!detect())
 	{
-		return;
+		return ESP_ERR_INVALID_STATE;
 	}
-	while (true)
+	if (offset < 0 || offset > __SIZE || size > static_cast<size_t>(__SIZE - offset))
 	{
-		int fd = open(__FILE, O_RDONLY);
-		if (-1 == fd)
-		{
-			ESP_LOGE(__TAG, "can not open file for reading");
-			break;
-		}
-		int ret = lseek(fd, offset, SEEK_SET);
-		if (ret != offset)
-		{
-			close(fd);
-			ESP_LOGE(__TAG, "read offset file failed");
-			break;
-		}
-		ret = ::read(fd, data, size);
-		if (ret != size)
-		{
-			close(fd);
-			ESP_LOGE(__TAG, "read from file failed");
-			break;
-		}
-		close(fd);
-		return;
+		return ESP_ERR_INVALID_SIZE;
 	}
-	_initialized = false;
+	if (size == 0)
+	{
+		return ESP_OK;
+	}
+	const int fd = open(__FILE, O_RDONLY);
+	if (fd < 0)
+	{
+		return ESP_FAIL;
+	}
+	const bool seek_read = lseek(fd, offset, SEEK_SET) == offset && ::read(fd, data, size) == static_cast<ssize_t>(size);
+	const int ret = close(fd);
+	return seek_read && ret == 0 ? ESP_OK : ESP_FAIL;
 }
 
-void ROBO_NVS_SPIFFS::write(const off_t offset, const size_t size, const uint8_t* data)
+esp_err_t ROBO_NVS_SPIFFS::write(off_t offset, size_t size, const uint8_t* data)
 {
-	if (!detect() || 0 == size)
+	if (!detect())
 	{
-		return;
+		return ESP_ERR_INVALID_STATE;
 	}
-	while (true)
+	if (offset < 0 || offset > __SIZE || size > static_cast<size_t>(__SIZE - offset))
 	{
-		int fd = open(__FILE, O_WRONLY);
-		if (-1 == fd)
-		{
-			ESP_LOGE(__TAG, "can not open file for writting");
-			break;
-		}
-		int ret = lseek(fd, offset, SEEK_SET);
-		if (ret != offset)
-		{
-			close(fd);
-			ESP_LOGE(__TAG, "write offset file failed");
-			break;
-		}
-		ret = ::write(fd, data, size);
-		if (ret != size)
-		{
-			close(fd);
-			ESP_LOGE(__TAG, "write to file failed");
-			break;
-		}
-		close(fd);
-		return;
+		return ESP_ERR_INVALID_SIZE;
 	}
-	_initialized = false;
+	if (size == 0)
+	{
+		return ESP_OK;
+	}
+	const int fd = open(__FILE, O_WRONLY);
+	if (fd < 0)
+	{
+		return ESP_FAIL;
+	}
+	const bool seek_write_fsync = lseek(fd, offset, SEEK_SET) == offset && ::write(fd, data, size) == static_cast<ssize_t>(size) && fsync(fd) == 0;
+	const int ret = close(fd);
+	return seek_write_fsync && ret == 0 ? ESP_OK : ESP_FAIL;
 }
