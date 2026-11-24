@@ -69,7 +69,7 @@ void ROBO_SHT30::process_raw()
 					static constexpr auto __buffer_size = 6;
 					uint8_t buffer[__buffer_size];
 					memset(buffer, 0, __buffer_size);
-					if (ROBO_I2C::read_data(_device, buffer, __buffer_size))
+					if (ROBO_I2C::read_data(_device, buffer, __buffer_size) == ESP_OK)
 					{
 						uint16_t raw_temperature = (buffer[0] << 8) | buffer[1];
 						uint16_t raw_humidity = (buffer[3] << 8) | buffer[4];
@@ -77,9 +77,13 @@ void ROBO_SHT30::process_raw()
 						{
 							_temperature = (float)raw_temperature / 65535.0 * 175.0 - 45.0;
 							_humidity = (float)raw_humidity / 65535.0 * 100.0;
+							_state = __states::idle;
+							set_ready();
 						}
-						_state = __states::idle;
-						set_ready();
+						else
+						{
+							reset();
+						}
 					}
 					else
 					{
