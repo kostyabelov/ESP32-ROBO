@@ -1,7 +1,7 @@
 #include <cstring>
 #include "I2C.h"
 
-void ROBO_I2C::device(const __type_address address, __type_device& device, const uint32_t frequency)
+esp_err_t ROBO_I2C::device(const __type_address address, __type_device& device, const uint32_t frequency)
 {
 	i2c_device_config_t i2c_device_config =
 	{
@@ -11,7 +11,7 @@ void ROBO_I2C::device(const __type_address address, __type_device& device, const
 		.scl_wait_us = {0},
 		.flags = {0}
 	};
-	ESP_ERROR_CHECK(i2c_master_bus_add_device(_i2c_master_bus_handle, &i2c_device_config, &device));
+	return i2c_master_bus_add_device(_i2c_master_bus_handle, &i2c_device_config, &device);
 }
 
 void ROBO_I2C::initialize(const gpio_num_t SDA_gpio_num, const gpio_num_t SCL_gpio_num)

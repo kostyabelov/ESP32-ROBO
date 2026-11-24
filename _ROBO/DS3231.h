@@ -169,11 +169,11 @@ class ROBO_DS3231: public ROBO_thread
 		void set_aging_offset(const int8_t aging_offset);
 		esp_err_t read();
 		esp_err_t write_date_time();
-		void write_A1();
-		void write_A2();
-		void write_control();
-		void write_control_status();
-		void write_aging_offset();
+		esp_err_t write_A1();
+		esp_err_t write_A2();
+		esp_err_t write_control();
+		esp_err_t write_control_status();
+		esp_err_t write_aging_offset();
 		ROBO_DS3231(ROBO_settings& settings, const ROBO_I2C::__type_address address = ROBO_I2C::__address::DS3231):
 			ROBO_thread(settings),
 			_address(address)

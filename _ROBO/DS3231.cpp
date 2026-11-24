@@ -553,8 +553,12 @@ esp_err_t ROBO_DS3231::write_date_time()
 }
 
 // A1
-void ROBO_DS3231::write_A1()
+esp_err_t ROBO_DS3231::write_A1()
 {
+	if (_device == nullptr)
+	{
+		return ESP_ERR_INVALID_STATE;
+	}
 	_data[__register_A1_seconds] = (uint8_t)(_A1.seconds % 10) | (((uint8_t)(_A1.seconds / 10) << 4) & (__bit_6 | __bit_5 | __bit_4));
 	if (_A1.M1_flag)
 	{
@@ -601,15 +605,16 @@ void ROBO_DS3231::write_A1()
 	{
 		_data[__register_A1_day_date] |= __bit_7;
 	}
-	if (detect())
-	{
-		ROBO_I2C::register_write_data(_device, __register_A1, _data + __register_A1, __size_A1);
-	}
+	return ROBO_I2C::register_write_data(_device, __register_A1, _data + __register_A1, __size_A1);
 }
 
 // A2
-void ROBO_DS3231::write_A2()
+esp_err_t ROBO_DS3231::write_A2()
 {
+	if (_device == nullptr)
+	{
+		return ESP_ERR_INVALID_STATE;
+	}
 	_data[__register_A2_minutes] = (uint8_t)(_A2.minutes % 10) | (((uint8_t)(_A2.minutes / 10) << 4) & (__bit_6 | __bit_5 | __bit_4));
 	if (_A2.M2_flag)
 	{
@@ -651,10 +656,7 @@ void ROBO_DS3231::write_A2()
 	{
 		_data[__register_A2_day_date] |= __bit_7;
 	}
-	if (detect())
-	{
-		ROBO_I2C::register_write_data(_device, __register_A2, _data + __register_A2, __size_A2);
-	}
+	return ROBO_I2C::register_write_data(_device, __register_A2, _data + __register_A2, __size_A2);
 }
 
 // Detect
@@ -666,11 +668,16 @@ bool ROBO_DS3231::detect() const
 // Initialization
 esp_err_t ROBO_DS3231::initialize()
 {
+	esp_err_t err = {};
 	if (_device == nullptr)
 	{
-		ROBO_I2C::device(_address, _device);
+		err = ROBO_I2C::device(_address, _device);
+		if (err != ESP_OK)
+		{
+			return err;
+		}
 	}
-	const esp_err_t err = read();
+	err = read();
 	if (err != ESP_OK)
 	{
 		return err;
@@ -757,31 +764,34 @@ esp_err_t ROBO_DS3231::read()
 }
 
 // Control
-void ROBO_DS3231::write_control()
+esp_err_t ROBO_DS3231::write_control()
 {
-	_data[__register_control] = _control;
-	if (detect())
+	if (_device == nullptr)
 	{
-		ROBO_I2C::register_write_data(_device, __register_control, _data + __register_control, __size_control);
+		return ESP_ERR_INVALID_STATE;
 	}
+	_data[__register_control] = _control;
+	return ROBO_I2C::register_write_data(_device, __register_control, _data + __register_control, __size_control);
 }
 
 // Control/Status
-void ROBO_DS3231::write_control_status()
+esp_err_t ROBO_DS3231::write_control_status()
 {
-	_data[__register_control_status] = _control_status;
-	if (detect())
+	if (_device == nullptr)
 	{
-		ROBO_I2C::register_write_data(_device, __register_control_status, _data + __register_control_status, __size_control_status);
+		return ESP_ERR_INVALID_STATE;
 	}
+	_data[__register_control_status] = _control_status;
+	return ROBO_I2C::register_write_data(_device, __register_control_status, _data + __register_control_status, __size_control_status);
 }
 
 // Aging offset
-void ROBO_DS3231::write_aging_offset()
+esp_err_t ROBO_DS3231::write_aging_offset()
 {
-	_data[__register_aging_offset] = _aging_offset;
-	if (detect())
+	if (_device == nullptr)
 	{
-		ROBO_I2C::register_write_data(_device, __register_aging_offset, _data + __register_aging_offset, __size_aging_offset);
+		return ESP_ERR_INVALID_STATE;
 	}
+	_data[__register_aging_offset] = _aging_offset;
+	return ROBO_I2C::register_write_data(_device, __register_aging_offset, _data + __register_aging_offset, __size_aging_offset);
 }
