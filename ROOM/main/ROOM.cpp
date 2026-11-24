@@ -667,7 +667,7 @@ extern "C" void app_main()
 	ESP_ERROR_CHECK(_SYSTEM_SNTP.initialize());
 	_SYSTEM_AHT21.initialize();
 	_SYSTEM_AHT21.set_interval_seconds(__sensors_update_interval_seconds);
-	ESP_ERROR_CHECK(_SYSTEM_BMP280.initialize());
+	_SYSTEM_BMP280.initialize();
 	_SYSTEM_BMP280.set_interval_seconds(__sensors_update_interval_seconds);
 	ESP_ERROR_CHECK(_SYSTEM_IR_NEC.initialize());
 	ESP_ERROR_CHECK(_SYSTEM_buttons.initialize());

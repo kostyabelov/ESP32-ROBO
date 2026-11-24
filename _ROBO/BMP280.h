@@ -46,6 +46,7 @@ class ROBO_BMP280: public ROBO_thread
 	private:
 		static constexpr auto __TAG = "ROBO_BMP280";
 		static constexpr auto __mmHg_per_Pa = 0.0075;
+		static constexpr int32_t __skipped_measurement = 0x80000;
 		/* PA
 		static constexpr const float __pressure_altitude_DLPF_K = 0.99;
 		*/

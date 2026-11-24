@@ -107,6 +107,11 @@ void ROBO_BMP280::process_event()
 	}
 	int32_t raw_pressure = (uint32_t)data[0] << 12 | (uint32_t)data[1] << 4 | (uint32_t)data[2] >> 4;
 	int32_t raw_temperature = (uint32_t)data[3] << 12 | (uint32_t)data[4] << 4 | (uint32_t)data[5] >> 4;
+	if (raw_pressure == skipped_measurement || raw_temperature == skipped_measurement)
+	{
+		reset();
+		return;
+	}
 	int32_t t_fine;
 	{
 		int32_t v1 = ((((raw_temperature >> 3) - ((int32_t)_calibration._DIG_T1 << 1))) * ((int32_t)_calibration._DIG_T2)) >> 11;
