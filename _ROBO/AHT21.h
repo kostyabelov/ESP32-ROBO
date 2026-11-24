@@ -48,6 +48,7 @@ class ROBO_AHT21: public ROBO_thread
 			_humidity = humidity;
 			_mutex.unlock();
 		}
+		void reset();
 	public:
 		inline bool detect() const
 		{

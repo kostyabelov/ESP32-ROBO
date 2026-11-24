@@ -1,8 +1,19 @@
 #include "AHT21.h"
 
+void ROBO_AHT21::reset()
+{
+	set_temperature(std::nullopt);
+	set_humidity(std::nullopt);
+	set_ready();
+	_initialized = false;
+}
+
 esp_err_t ROBO_AHT21::initialize()
 {
-	ROBO_I2C::device(_address, _device);
+	if (_device == nullptr)
+	{
+		ROBO_I2C::device(_address, _device);
+	}
 	if (!detect())
 	{
 		return ESP_FAIL;
@@ -21,11 +32,8 @@ void ROBO_AHT21::process_event()
 {
 	if (!detect())
 	{
-		set_temperature(std::nullopt);
-		set_humidity(std::nullopt);
+		reset();
 		reset_event();
-		set_ready();
-		_initialized = false;
 		return;
 	}
 	else
@@ -78,11 +86,8 @@ void ROBO_AHT21::process_raw()
 					uint8_t data[7];
 					if (ROBO_I2C::read_data(_device, data, sizeof(data)) != ESP_OK)
 					{
-						set_temperature(std::nullopt);
-						set_humidity(std::nullopt);
-						_initialized = false;
+						reset();
 						_task = __tasks::idle;
-						set_ready();
 						break;
 					}
 					if (0 == (data[0] & 0x80))
@@ -96,17 +101,18 @@ void ROBO_AHT21::process_raw()
 					}
 					else
 					{
+						/*
 						_task = __tasks::waiting_80;
 						_last_millis = current_millis;
+						*/
+						reset();
+						_task = __tasks::idle;
 					}
 				}
 				else
 				{
-					set_temperature(std::nullopt);
-					set_humidity(std::nullopt);
-					_initialized = false;
+					reset();
 					_task = __tasks::idle;
-					set_ready();
 				}
 				break;
 			}
