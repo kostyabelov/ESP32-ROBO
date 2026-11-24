@@ -9,7 +9,7 @@ class WST_settings: public ROBO_settings
 		struct __update_interval
 		{
 			static constexpr auto minimal = 1;
-			static constexpr auto maximal = 60;
+			static constexpr auto maximal = 30;
 		};
 	private:
 		struct data
