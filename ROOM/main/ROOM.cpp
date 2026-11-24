@@ -665,7 +665,7 @@ extern "C" void app_main()
 	ESP_ERROR_CHECK(_SYSTEM_DS3231.initialize());
 	ESP_ERROR_CHECK(_SYSTEM_WIFI.initialize());
 	ESP_ERROR_CHECK(_SYSTEM_SNTP.initialize());
-	ESP_ERROR_CHECK(_SYSTEM_AHT21.initialize());
+	_SYSTEM_AHT21.initialize();
 	_SYSTEM_AHT21.set_interval_seconds(__sensors_update_interval_seconds);
 	ESP_ERROR_CHECK(_SYSTEM_BMP280.initialize());
 	_SYSTEM_BMP280.set_interval_seconds(__sensors_update_interval_seconds);
