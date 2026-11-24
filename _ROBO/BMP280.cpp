@@ -16,13 +16,28 @@ esp_err_t ROBO_BMP280::read_calibration()
 	}
 	if (!_calibration_read)
 	{
-		if (ROBO_I2C::register_write_byte(_device, __REGISTERS::CTRL_MEAS, _defaults._CTRL_MEAS) != ESP_OK)
+		static constexpr uint8_t mode_mask = 0x03;
+		uint8_t ctrl_meas = 0;
+		esp_err_t err = ROBO_I2C::register_read_byte(_device, __REGISTERS::CTRL_MEAS, ctrl_meas);
+		if (err != ESP_OK)
 		{
-			return ESP_FAIL;
+			return err;
 		}
-		if (ROBO_I2C::register_write_byte(_device, __REGISTERS::CONFIG, _defaults._CONFIG) != ESP_OK)
+		if ((ctrl_meas & mode_mask) != __CTRL_MEAS::MODE_SLEEP)
 		{
-			return ESP_FAIL;
+			const auto sleep_ctrl = static_cast<uint8_t>(ctrl_meas & ~mode_mask);
+			err = ROBO_I2C::register_write_byte(_device, __REGISTERS::CTRL_MEAS, sleep_ctrl);
+			return err == ESP_OK ? ESP_ERR_INVALID_STATE : err;
+		}
+		err = ROBO_I2C::register_write_byte(_device, __REGISTERS::CONFIG, _defaults._CONFIG);
+		if (err != ESP_OK)
+		{
+			return err;
+		}
+		err = ROBO_I2C::register_write_byte(_device, __REGISTERS::CTRL_MEAS, _defaults._CTRL_MEAS);
+		if (err != ESP_OK)
+		{
+			return err;
 		}
 		if (ROBO_I2C::register_read_LSB_MSB(_device, __REGISTERS::DIG_T1, _calibration._DIG_T1) != ESP_OK)
 		{
@@ -107,7 +122,7 @@ void ROBO_BMP280::process_event()
 	}
 	int32_t raw_pressure = (uint32_t)data[0] << 12 | (uint32_t)data[1] << 4 | (uint32_t)data[2] >> 4;
 	int32_t raw_temperature = (uint32_t)data[3] << 12 | (uint32_t)data[4] << 4 | (uint32_t)data[5] >> 4;
-	if (raw_pressure == skipped_measurement || raw_temperature == skipped_measurement)
+	if (raw_pressure == __skipped_measurement || raw_temperature == __skipped_measurement)
 	{
 		reset();
 		return;
