@@ -47,11 +47,14 @@ class ROBO_BMP280: public ROBO_thread
 		static constexpr auto __TAG = "ROBO_BMP280";
 		static constexpr auto __mmHg_per_Pa = 0.0075;
 		static constexpr int32_t __skipped_measurement = 0x80000;
+		static constexpr uint8_t __mode_mask = 0x03;
+		static constexpr uint8_t __chip_id = 0x58;
 		/* PA
 		static constexpr const float __pressure_altitude_DLPF_K = 0.99;
 		*/
 		struct __REGISTERS
 		{
+			static constexpr auto CHIP_ID		= 0xD0;
 			static constexpr auto CTRL_MEAS		= 0xF4;
 			static constexpr auto CONFIG		= 0xF5;
 			static constexpr auto PRESS_MSB		= 0xF7;
