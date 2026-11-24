@@ -21,42 +21,68 @@ esp_err_t ROBO_NVS_24LC::initialize()
 
 void ROBO_NVS_24LC::process_raw()
 {
-	if (detect())
+	if (idle())
 	{
-		uint16_t block_size = _write_size > _page_size ? _page_size : _write_size;
-		ROBO_I2C::address_write_data(_device, _address + _offset, _data + _offset, block_size);
-		_offset += block_size;
-		_write_size -= block_size;
-		_page_size = __page_size;
+		return;
 	}
-	if (0 == _write_size)
+	if (!detect())
+	{
+		if (ROBO_timer::millis() >= _write_deadline)
+		{
+			_write_result = ESP_ERR_TIMEOUT;
+			reset();
+		}
+		return;
+	}
+	if (_write_size == 0)
 	{
 		reset();
+		return;
 	}
+	const uint16_t block_size = _write_size > _page_size ? _page_size : _write_size;
+	_write_result = ROBO_I2C::address_write_data(_device, _address + _offset, _data + _offset, block_size);
+	if (_write_result != ESP_OK)
+	{
+		reset();
+		return;
+	}
+	_offset += block_size;
+	_write_size -= block_size;
+	_page_size = __page_size;
+	_write_deadline = ROBO_timer::millis() + __timeout;
 }
 
-void ROBO_NVS_24LC::read(const off_t offset, const size_t size, uint8_t* data)
+esp_err_t ROBO_NVS_24LC::read(off_t offset, size_t size, uint8_t* data)
 {
-	if (!detect())
+	if (_device == nullptr || !idle())
 	{
-		return;
+		return ESP_ERR_INVALID_STATE;
 	}
-	ROBO_I2C::address_read_data(_device, offset, data, size);
+	if (offset < 0 || offset > UINT16_MAX || size > 65536u - offset)
+	{
+		return ESP_ERR_INVALID_SIZE;
+	}
+	if (size == 0)
+	{
+		return ESP_OK;
+	}
+	return ROBO_I2C::address_read_data(_device, offset, data, size);
 }
 
-void ROBO_NVS_24LC::write(const off_t offset, const size_t size, const uint8_t* data)
+esp_err_t ROBO_NVS_24LC::write(off_t offset, size_t size, const uint8_t* data)
 {
-	if (!idle())
+	if (_device == nullptr || !idle())
 	{
-		return;
+		return ESP_ERR_INVALID_STATE;
 	}
-	if (0 == size)
+	if (offset < 0 || offset > UINT16_MAX || size > UINT16_MAX || size > 65536u - offset)
 	{
-		return;
+		return ESP_ERR_INVALID_SIZE;
 	}
-	if (!detect())
+	_write_result = ESP_OK;
+	if (size == 0)
 	{
-		return;
+		return ESP_OK;
 	}
 	_address = offset;
 	_size = size;
@@ -64,5 +90,7 @@ void ROBO_NVS_24LC::write(const off_t offset, const size_t size, const uint8_t* 
 	_write_size = size;
 	_offset = 0;
 	_page_size = __page_size - _address % __page_size;
+	_write_deadline = ROBO_timer::millis() + __timeout;
 	set_busy();
+	return ESP_OK;
 }

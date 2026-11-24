@@ -416,16 +416,16 @@ void ROBO_settings::set_tabulation(const bool tabulation)
 	set_changed(last != _data._tabulation);
 }
 
-ROBO_settings::__type_checksum ROBO_settings::calculate_checksum() const
+ROBO_settings::__type_checksum ROBO_settings::calculate_checksum(const uint8_t* bank) const
 {
 	__type_checksum checksum = 0;
-	for (int i = 0; i < _data_items.size(); ++i)
+	for (const auto& item : _data_items)
 	{
-		for (off_t j = 0; j < _data_items.at(i)._size; ++j)
+		for (off_t j = 0; j < item._size; ++j)
 		{
-			checksum += _data_items.at(i)._data[j];
+			checksum += *bank++;
 		}
-		checksum += _data_items.at(i)._size;
+		checksum += item._size;
 	}
 	return checksum;
 }
@@ -446,82 +446,92 @@ esp_err_t ROBO_settings::initialize()
 		_bank_size += _data_items.at(i)._size;
 	}
 	_bank_size += sizeof(__type_checksum);
-	read();
-	correct_data();
-	return ESP_OK;
+	const esp_err_t err = read();
+	if (err == ESP_OK)
+	{
+		correct_data();
+	}
+	return err;
 }
 
 void ROBO_settings::process_raw()
 {
-	if (_NVS_storage.idle())
+	if (!_NVS_storage.idle())
 	{
-		switch (_task)
+		_NVS_storage.process();
+		return;
+	}
+	if (idle() || ROBO_timer::millis() < _write_retry_at)
+	{
+		return;
+	}
+	const bool first = _task == __tasks::bank_1;
+	const off_t offset = first ? __NVRAM_offset : __NVRAM_offset + _bank_size;
+	esp_err_t err = ESP_OK;
+	if (!_write_started)
+	{
+		err = _NVS_storage.write(offset, _bank_size, _bank);
+		_write_started = err == ESP_OK;
+		if (_write_started && !_NVS_storage.idle())
 		{
-			case __tasks::idle:
-				{
-					break;
-				}
-			case __tasks::data_ready:
-				{
-					// Bank 1
-					_NVS_storage.write(__NVRAM_offset, _bank_size, _bank);
-					_task = __tasks::bank_1;
-					break;
-				}
-			case __tasks::bank_1:
-				{
-					// Bank 2
-					_NVS_storage.write(__NVRAM_offset + _bank_size, _bank_size, _bank);
-					_task = __tasks::bank_2;
-					break;
-				}
-			case __tasks::bank_2:
-				{
-					_task = __tasks::idle;
-					break;
-				}
+			return;
 		}
 	}
 	else
 	{
-		_NVS_storage.process();
+		err = _NVS_storage.write_result();
+		_write_started = false;
 	}
-}
-
-ROBO_settings::__type_checksum ROBO_settings::read_bank(const int bank)
-{
-	__type_checksum checksum;
-	off_t offset = bank * _bank_size;
-	for (int i = 0; i < _data_items.size(); ++i)
+	if (err != ESP_OK)
 	{
-		_NVS_storage.read(offset, _data_items.at(i)._size, _data_items.at(i)._data);
-		offset += _data_items.at(i)._size;
+		ESP_LOGW(__TAG, "Settings bank %u write failed: %s", first ? 0u : 1u, esp_err_to_name(err));
+		_write_retry_at = ROBO_timer::millis() + __retry_timeout;
+		return;
 	}
-	_NVS_storage.read(offset, sizeof(checksum), (uint8_t*)&checksum);
-	return checksum;
+	_write_retry_at = 0;
+	_task = first ? __tasks::bank_2 : __tasks::idle;
 }
 
-void ROBO_settings::read()
+esp_err_t ROBO_settings::read_bank(const int bank, uint8_t* data)
 {
-	static constexpr auto __bank_0 = 0;
-	static constexpr auto __bank_1 = 1;
+	if (const esp_err_t err = _NVS_storage.read(__NVRAM_offset + bank * _bank_size, _bank_size, data); err != ESP_OK)
+	{
+		return err;
+	}
+	__type_checksum stored_checksum;
+	std::memcpy(&stored_checksum, data + _bank_size - sizeof(stored_checksum), sizeof(stored_checksum));
+	return stored_checksum == calculate_checksum(data) ? ESP_OK : ESP_ERR_INVALID_CRC;
+}
+
+esp_err_t ROBO_settings::read()
+{
 	if (_RESET)
 	{
 		clear();
-		return;
+		return ESP_OK;
 	}
-	__type_checksum checksum;
-	checksum = read_bank(__bank_0);
-	if (calculate_checksum() == checksum)
+	std::vector<uint8_t> data(_bank_size);
+	const esp_err_t first = read_bank(0, data.data());
+	if (first != ESP_OK)
 	{
-		return;
+		const esp_err_t second = read_bank(1, data.data());
+		if (second != ESP_OK)
+		{
+			if (first == ESP_ERR_INVALID_CRC && second == ESP_ERR_INVALID_CRC)
+			{
+				clear();
+				return ESP_OK;
+			}
+			return first != ESP_ERR_INVALID_CRC ? first : second;
+		}
 	}
-	checksum = read_bank(__bank_1);
-	if (calculate_checksum() == checksum)
+	const uint8_t* src = data.data();
+	for (const auto& item : _data_items)
 	{
-		return;
+		std::memcpy(item._data, src, item._size);
+		src += item._size;
 	}
-	clear();
+	return ESP_OK;
 }
 
 void ROBO_settings::set_RESET(const bool RESET)
@@ -545,7 +555,7 @@ void ROBO_settings::write()
 		memcpy(bank, _data_items.at(i)._data, _data_items.at(i)._size);
 		bank += _data_items.at(i)._size;
 	}
-	__type_checksum checksum = calculate_checksum();
-	memcpy(bank, (uint8_t*)&checksum, sizeof(checksum));
-	_task = __tasks::data_ready;
+	const __type_checksum checksum = calculate_checksum(_bank);
+	std::memcpy(bank, &checksum, sizeof(checksum));
+	_task = __tasks::bank_1;
 }

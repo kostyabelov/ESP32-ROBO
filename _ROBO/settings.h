@@ -28,20 +28,22 @@ class ROBO_settings: public ROBO_base_thread
 	private:
 		static constexpr auto __TAG = "ROBO_settings";
 		static constexpr auto __NVRAM_offset = 0;
+		static constexpr auto __retry_timeout = 1000;
 		ROBO_NVS_storage& _NVS_storage;
 		std::vector<__data_item> _data_items;
 		size_t _bank_size = {0};
 		uint8_t* _bank = {nullptr};
+		bool _write_started = {false};
+		ROBO_timer::__type _write_retry_at = {};
 		enum class __tasks
 		{
 			idle,
-			data_ready,
 			bank_1,
 			bank_2
 		};
 		__tasks _task = {__tasks::idle};
 		bool _RESET = {false};
-		__type_checksum calculate_checksum() const;
+		__type_checksum calculate_checksum(const uint8_t* bank) const;
 		void clear();
 		struct __NTP
 		{
@@ -117,7 +119,7 @@ class ROBO_settings: public ROBO_base_thread
 		void correct_NTP_request_interval();
 		void correct_NTP_retry_interval();
 		void correct_TZ();
-		__type_checksum read_bank(const int bank);
+		esp_err_t read_bank(const int bank, uint8_t* data);
 	public:
 		const std::string device_name();
 		void set_device_name(const std::string& device_name);
@@ -166,7 +168,7 @@ class ROBO_settings: public ROBO_base_thread
 		esp_err_t initialize() override;
 		void process_raw() override;
 		void set_RESET(const bool RESET);
-		void read();
+		esp_err_t read();
 		void write();
 		ROBO_settings(ROBO_NVS_storage& NVS_storage):
 			ROBO_base_thread(),

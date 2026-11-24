@@ -40,8 +40,9 @@ esp_err_t ROBO_NVS_SPIFFS::initialize()
 		{
 			DMA_ATTR static uint8_t buffer[__SIZE];
 			memset(buffer, 0, __SIZE);
-			const bool write_fsync_close = ::write(fd, buffer, __SIZE) == static_cast<ssize_t>(__SIZE) && fsync(fd) == 0 && close(fd) == 0;
-			if (write_fsync_close)
+			const bool write_fsync = ::write(fd, buffer, __SIZE) == static_cast<ssize_t>(__SIZE) && fsync(fd) == 0;
+			const int ret = close(fd);
+			if (write_fsync && ret == 0)
 			{
 				_initialized = true;
 			}
