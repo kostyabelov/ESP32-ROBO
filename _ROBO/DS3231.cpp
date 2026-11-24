@@ -687,7 +687,17 @@ esp_err_t ROBO_DS3231::initialize()
 		struct tm timeinfo = {};
 		timeinfo.tm_sec = get_seconds();
 		timeinfo.tm_min = get_minutes();
-		timeinfo.tm_hour = get_hour();
+		int hour = get_hour();
+		if (get_AM_PM_flag())
+		{
+			if (hour < 1 || hour > 12)
+			{
+				return ESP_ERR_INVALID_RESPONSE;
+			}
+
+			hour = hour % 12 + (get_PM_flag() ? 12 : 0);
+		}
+		timeinfo.tm_hour = hour;
 		timeinfo.tm_mday = get_date();
 		timeinfo.tm_mon = get_month() - 1;
 		timeinfo.tm_year = get_year() + 100;

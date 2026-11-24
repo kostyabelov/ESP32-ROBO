@@ -400,7 +400,10 @@ extern "C" void app_main()
 	// SYSTEM
 	int _voltage_measures = 0;
 	__type_ROBO_timer_optional _last_change_connection_seconds = std::nullopt;
-	_SYSTEM_DS3231.initialize();
+	if (const esp_err_t err = _SYSTEM_DS3231.initialize(); err != ESP_OK)
+	{
+		ESP_LOGW(__TAG, "DS3231 init failed: %s", esp_err_to_name(err));
+	}
 	_SYSTEM_AHT21.initialize();
 	_SYSTEM_AHT21.set_interval_millis(__sensors_update_interval_millis);
 	_SYSTEM_BMP280.initialize();
@@ -570,7 +573,10 @@ extern "C" void app_main()
 		}
 		if (ROBO_SNTP::__flags::time_updated.is_set_reset())
 		{
-			_SYSTEM_DS3231.update();
+			if (const esp_err_t err = _SYSTEM_DS3231.update(); err != ESP_OK)
+			{
+				ESP_LOGW(__TAG, "DS3231 update failed: %s", esp_err_to_name(err));
+			}
 		}
 		if (_SYSTEM_AHT21.ready())
 		{
