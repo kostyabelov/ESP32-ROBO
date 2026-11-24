@@ -99,7 +99,7 @@ class ROBO_DS3231: public ROBO_thread
 		static constexpr auto __DS3231_month_tm = 1;
 		bool detect() const;
 		esp_err_t initialize();
-		void update();
+		esp_err_t update();
 		bool get_A1_DY_DT_flag() const;
 		bool get_A1_M4_flag() const;
 		bool get_A1_M3_flag() const;
@@ -168,7 +168,7 @@ class ROBO_DS3231: public ROBO_thread
 		void set_control_status(const uint8_t control_status);
 		void set_aging_offset(const int8_t aging_offset);
 		esp_err_t read();
-		void write_date_time();
+		esp_err_t write_date_time();
 		void write_A1();
 		void write_A2();
 		void write_control();

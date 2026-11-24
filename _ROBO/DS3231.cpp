@@ -513,8 +513,12 @@ void ROBO_DS3231::set_aging_offset(const int8_t aging_offset)
 }
 
 // Date, time
-void ROBO_DS3231::write_date_time()
+esp_err_t ROBO_DS3231::write_date_time()
 {
+	if (!detect())
+	{
+		return ESP_FAIL;
+	}
 	_data[__register_year] = (uint8_t)(_date_time.year % 10) | ((uint8_t)(_date_time.year / 10) << 4);
 	_data[__register_century_month] = (uint8_t)(_date_time.month % 10) | (((uint8_t)(_date_time.month / 10) << 4) & __bit_4);
 	if (_date_time.century_flag)
@@ -545,10 +549,7 @@ void ROBO_DS3231::write_date_time()
 	}
 	_data[__register_minutes] = (uint8_t)(_date_time.minutes % 10) | (((uint8_t)(_date_time.minutes / 10) << 4) & (__bit_6 | __bit_5 | __bit_4));
 	_data[__register_seconds] = (uint8_t)(_date_time.seconds % 10) | (((uint8_t)(_date_time.seconds / 10) << 4) & (__bit_6 | __bit_5 | __bit_4));
-	if (detect())
-	{
-		ROBO_I2C::register_write_data(_device, __register_date_time, _data + __register_date_time, __size_date_time);
-	}
+	return ROBO_I2C::register_write_data(_device, __register_date_time, _data + __register_date_time, __size_date_time);
 }
 
 // A1
@@ -698,7 +699,7 @@ esp_err_t ROBO_DS3231::initialize()
 }
 
 // Update
-void ROBO_DS3231::update()
+esp_err_t ROBO_DS3231::update()
 {
 	time_t timestamp = time(NULL);
 	struct tm timeinfo;
@@ -712,7 +713,7 @@ void ROBO_DS3231::update()
 	set_hour(timeinfo.tm_hour);
 	set_minutes(timeinfo.tm_min);
 	set_seconds(timeinfo.tm_sec);
-	write_date_time();
+	return write_date_time();
 }
 
 // I2C read
