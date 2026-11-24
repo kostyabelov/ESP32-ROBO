@@ -38,12 +38,17 @@ esp_err_t ROBO_BMP280::read_calibration()
 			err = ROBO_I2C::register_write_byte(_device, __REGISTERS::CTRL_MEAS, sleep_ctrl);
 			return err == ESP_OK ? ESP_ERR_INVALID_STATE : err;
 		}
-		err = ROBO_I2C::register_write_byte(_device, __REGISTERS::CONFIG, _defaults._CONFIG);
+		uint8_t status = 0;
+		err = ROBO_I2C::register_read_byte(_device, __REGISTERS::STATUS, status);
 		if (err != ESP_OK)
 		{
 			return err;
 		}
-		err = ROBO_I2C::register_write_byte(_device, __REGISTERS::CTRL_MEAS, _defaults._CTRL_MEAS);
+		if ((status & __im_update_mask) != 0)
+		{
+			return ESP_ERR_INVALID_STATE;
+		}
+		err = ROBO_I2C::register_write_byte(_device, __REGISTERS::CONFIG, _defaults._CONFIG);
 		if (err != ESP_OK)
 		{
 			return err;
@@ -95,6 +100,11 @@ esp_err_t ROBO_BMP280::read_calibration()
 		if (ROBO_I2C::register_read_LSB_MSB(_device, __REGISTERS::DIG_P9, _calibration._DIG_P9) != ESP_OK)
 		{
 			return ESP_FAIL;
+		}
+		err = ROBO_I2C::register_write_byte(_device, __REGISTERS::CTRL_MEAS, _defaults._CTRL_MEAS);
+		if (err != ESP_OK)
+		{
+			return err;
 		}
 		_calibration_read = true;
 	}
