@@ -2,9 +2,20 @@
 #include "std.h"
 #include <cstring>
 
+void ROBO_SHT30::reset()
+{
+	_humidity = std::nullopt;
+	_temperature = std::nullopt;
+	_state = __states::idle;
+	set_ready();
+}
+
 esp_err_t ROBO_SHT30::initialize()
 {
-	ROBO_I2C::device(_address, _device);
+	if (_device == nullptr)
+	{
+		ROBO_I2C::device(_address, _device);
+	}
 	return ESP_OK;
 }
 
@@ -16,15 +27,20 @@ void ROBO_SHT30::process_event()
 		{
 			static constexpr auto __buffer_size = 2;
 			uint8_t buffer[__buffer_size] = {__trigger_1, __trigger_2};
-			ROBO_I2C::write_data(_device, buffer, __buffer_size);
-			_delay_millis = ROBO_timer::millis();
-			_state = __states::delay;
+			if (ROBO_I2C::write_data(_device, buffer, __buffer_size) == ESP_OK)
+			{
+				_delay_millis = ROBO_timer::millis();
+				_state = __states::delay;
+			}
+			else
+			{
+				reset();
+				reset_event();
+			}
 		}
 		else
 		{
-			_humidity = NAN;
-			_temperature = NAN;
-			set_ready();
+			reset();
 			reset_event();
 		}
 	}

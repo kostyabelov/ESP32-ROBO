@@ -1,5 +1,6 @@
 #pragma once
 
+#include "std.h"
 #include <cmath>
 #include "settings.h"
 #include "thread.h"
@@ -20,20 +21,21 @@ class ROBO_SHT30: public ROBO_thread
 		};
 		ROBO_I2C::__type_device _device = {};
 		ROBO_I2C::__type_address _address = {ROBO_I2C::__address::SHT30};
-		float _humidity = {NAN};
-		float _temperature = {NAN};
+		__type_float_optional _humidity = {std::nullopt};
+		__type_float_optional _temperature = {std::nullopt};
 		ROBO_timer::__type _delay_millis = {};
 		__states _state = {__states::idle};
-	public:
 		inline bool detect() const
 		{
 			return ROBO_I2C::detect(_address);
 		}
-		inline float humidity() const
+		void reset();
+	public:
+		inline __type_float_optional humidity() const
 		{
 			return _humidity;
 		}
-		inline float temperature() const
+		inline __type_float_optional temperature() const
 		{
 			return _temperature;
 		}
