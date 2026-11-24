@@ -729,6 +729,13 @@ esp_err_t ROBO_DS3231::initialize()
 // Update
 esp_err_t ROBO_DS3231::update()
 {
+	if (_device == nullptr)
+	{
+		if (const esp_err_t err = ROBO_I2C::device(_address, _device); err != ESP_OK)
+		{
+			return err;
+		}
+	}
 	time_t timestamp = time(NULL);
 	struct tm timeinfo;
 	localtime_r(&timestamp, &timeinfo);
