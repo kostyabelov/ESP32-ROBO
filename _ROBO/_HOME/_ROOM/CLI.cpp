@@ -90,35 +90,35 @@ bool ROOM_CLI::set_parameter(const std::string& name, const std::string& value)
 	}
 	else if (name == __ROOM::variables::power_relay_mode)
 	{
-		set_power_relay_mode(value);
+		return set_power_relay_mode(value);
 	}
 	else if (name == __ROOM::variables::max_heaters)
 	{
-		set_max_heaters(value);
+		return set_max_heaters(value);
 	}
 	else if (name == __ROOM::variables::lights_12_mode)
 	{
-		set_lights_12_mode(value);
+		return set_lights_12_mode(value);
 	}
 	else if (name == __ROOM::variables::lights_23_mode)
 	{
-		set_lights_23_mode(value);
+		return set_lights_23_mode(value);
 	}
 	else if (name == __ROOM::variables::lights_34_mode)
 	{
-		set_lights_34_mode(value);
+		return set_lights_34_mode(value);
 	}
 	else if (name == __ROOM::variables::lights_timeout)
 	{
-		set_lights_timeout(value);
+		return set_lights_timeout(value);
 	}
 	else if (name == __ROOM::variables::max_lights)
 	{
-		set_max_lights(value);
+		return set_max_lights(value);
 	}
 	else if (name == __ROOM::variables::heating_mode)
 	{
-		set_heating_mode(value);
+		return set_heating_mode(value);
 	}
 	else if (name == __ROOM::variables::RS_name)
 	{
@@ -126,27 +126,27 @@ bool ROOM_CLI::set_parameter(const std::string& name, const std::string& value)
 	}
 	else if (name == __ROOM::variables::RS_state)
 	{
-		set_RS_state(value);
+		return set_RS_state(value);
 	}
 	else if (name == __ROOM::variables::RS_timer_enabled)
 	{
-		set_RS_timer_enabled(value);
+		return set_RS_timer_enabled(value);
 	}
 	else if (name == __ROOM::variables::RS_timer_hour_on)
 	{
-		set_RS_timer_hour_on(value);
+		return set_RS_timer_hour_on(value);
 	}
 	else if (name == __ROOM::variables::RS_timer_hour_off)
 	{
-		set_RS_timer_hour_off(value);
+		return set_RS_timer_hour_off(value);
 	}
 	else if (name == __ROOM::variables::power_overriden)
 	{
-		set_power_overriden(value);
+		return set_power_overriden(value);
 	}
 	else if (name == __ROOM::variables::S_connection_change_delay)
 	{
-		set_S_connection_change_delay(value);
+		return set_S_connection_change_delay(value);
 	}
 	else
 	{
@@ -154,14 +154,12 @@ bool ROOM_CLI::set_parameter(const std::string& name, const std::string& value)
 		{
 			if (std::string(__ROOM::variables::button_mode_button) + char(__char_1 + light) + __ROOM::variables::button_mode_mode == name)
 			{
-				set_button_mode(light, value);
 				message_need_to_restart();
-				return true;
+				return set_button_mode(light, value);
 			}
 			if (std::string(__ROOM::variables::light_state_light) + char(__char_1 + light) + __ROOM::variables::light_state_state == name)
 			{
-				set_light_state(light, value);
-				return true;
+				return set_light_state(light, value);
 			}
 		}
 		return false;
@@ -181,22 +179,40 @@ void ROOM_CLI::set_automatic_temperature(const std::string& value)
 	print_parameter(__ROOM::titles::NVRAM::automatic_temperature, _settings.automatic_temperature());
 }
 
-void ROOM_CLI::set_power_relay_mode(const std::string& value)
+bool ROOM_CLI::set_power_relay_mode(const std::string& value)
 {
-	_settings.set_power_relay_mode(std::stoi(value));
+	const auto mode = ROBO_std::stoi_optional(value, 0, ROOM_settings::__power_relay::max_mode);
+	if (!mode)
+	{
+		return false;
+	}
+	_settings.set_power_relay_mode(static_cast<uint8_t>(*mode));
 	print_parameter(__ROOM::titles::NVRAM::power_relay_mode, _settings.power_relay_mode());
+	return true;
 }
 
-void ROOM_CLI::set_max_heaters(const std::string& value)
+bool ROOM_CLI::set_max_heaters(const std::string& value)
 {
-	_settings.set_max_heaters(std::stoi(value));
+	const auto heaters = ROBO_std::stoi_optional(value, 0, __max_heaters);
+	if (!heaters)
+	{
+		return false;
+	}
+	_settings.set_max_heaters(static_cast<uint8_t>(*heaters));
 	print_parameter(__ROOM::titles::NVRAM::max_heaters, _settings.max_heaters());
+	return true;
 }
 
-void ROOM_CLI::set_heating_mode(const std::string& value)
+bool ROOM_CLI::set_heating_mode(const std::string& value)
 {
-	_settings.set_heating_mode(std::stoi(value));
+	const auto mode = ROBO_std::stoi_optional(value, ROOM_settings::__heating_modes::off, ROOM_settings::__heating_modes::automatic);
+	if (!mode)
+	{
+		return false;
+	}
+	_settings.set_heating_mode(static_cast<uint8_t>(*mode));
 	print_parameter(__ROOM::titles::NVRAM::heating_mode, _settings.heating_mode());
+	return true;
 }
 
 void ROOM_CLI::set_RS_name(const std::string& value)
@@ -205,82 +221,160 @@ void ROOM_CLI::set_RS_name(const std::string& value)
 	print_parameter(__ROOM::titles::NVRAM::RS_name, _settings.RS_name());
 }
 
-void ROOM_CLI::set_RS_state(const std::string& value)
+bool ROOM_CLI::set_RS_state(const std::string& value)
 {
-	_settings.set_RS_state(std::stoi(value));
+	const auto state = ROBO_std::stoi_optional(value, 0, 2);
+	if (!state)
+	{
+		return false;
+	}
+	_settings.set_RS_state(static_cast<uint8_t>(*state));
 	print_parameter(__ROOM::titles::NVRAM::RS_state, _settings.RS_state());
+	return true;
 }
 
-void ROOM_CLI::set_RS_timer_enabled(const std::string& value)
+bool ROOM_CLI::set_RS_timer_enabled(const std::string& value)
 {
-	_settings.set_RS_timer_enabled(std::stoi(value));
+	const auto state = ROBO_std::stoi_optional(value, 0, 2);
+	if (!state)
+	{
+		return false;
+	}
+	_settings.set_RS_timer_enabled(static_cast<uint8_t>(*state));
 	print_parameter(__ROOM::titles::NVRAM::RS_timer_enabled, _settings.RS_timer_enabled());
+	return true;
 }
 
-void ROOM_CLI::set_RS_timer_hour_on(const std::string& value)
+bool ROOM_CLI::set_RS_timer_hour_on(const std::string& value)
 {
-	_settings.set_RS_timer_hour_on(std::stoi(value));
+	const auto hour = ROBO_std::stoi_optional(value, 0, ROOM_settings::__RS_timer_max_hour);
+	if (!hour)
+	{
+		return false;
+	}
+	_settings.set_RS_timer_hour_on(static_cast<uint8_t>(*hour));
 	print_parameter(__ROOM::titles::NVRAM::RS_timer_hour_on, _settings.RS_timer_hour_on());
+	return true;
 }
 
-void ROOM_CLI::set_RS_timer_hour_off(const std::string& value)
+bool ROOM_CLI::set_RS_timer_hour_off(const std::string& value)
 {
-	_settings.set_RS_timer_hour_off(std::stoi(value));
+	const auto hour = ROBO_std::stoi_optional(value, 0, ROOM_settings::__RS_timer_max_hour);
+	if (!hour)
+	{
+		return false;
+	}
+	_settings.set_RS_timer_hour_on(static_cast<uint8_t>(*hour));
 	print_parameter(__ROOM::titles::NVRAM::RS_timer_hour_off, _settings.RS_timer_hour_off());
+	return true;
 }
 
-void ROOM_CLI::set_lights_12_mode(const std::string& value)
+bool ROOM_CLI::set_lights_12_mode(const std::string& value)
 {
-	_settings.set_lights_12_mode(std::stoi(value));
+	const auto mode = ROBO_std::stoi_optional(value, 0, 255);
+	if (!mode)
+	{
+		return false;
+	}
+	_settings.set_lights_12_mode(static_cast<uint8_t>(*mode));
 	print_parameter(__ROOM::titles::NVRAM::lights_12_mode, _settings.lights_12_mode());
+	return true;
 }
 
-void ROOM_CLI::set_lights_23_mode(const std::string& value)
+bool ROOM_CLI::set_lights_23_mode(const std::string& value)
 {
-	_settings.set_lights_23_mode(std::stoi(value));
+	const auto mode = ROBO_std::stoi_optional(value, 0, 255);
+	if (!mode)
+	{
+		return false;
+	}
+	_settings.set_lights_23_mode(static_cast<uint8_t>(*mode));
 	print_parameter(__ROOM::titles::NVRAM::lights_23_mode, _settings.lights_23_mode());
+	return true;
 }
 
-void ROOM_CLI::set_lights_34_mode(const std::string& value)
+bool ROOM_CLI::set_lights_34_mode(const std::string& value)
 {
-	_settings.set_lights_34_mode(std::stoi(value));
+	const auto mode = ROBO_std::stoi_optional(value, 0, 255);
+	if (!mode)
+	{
+		return false;
+	}
+	_settings.set_lights_34_mode(static_cast<uint8_t>(*mode));
 	print_parameter(__ROOM::titles::NVRAM::lights_34_mode, _settings.lights_34_mode());
+	return true;
 }
 
-void ROOM_CLI::set_lights_timeout(const std::string& value)
+bool ROOM_CLI::set_lights_timeout(const std::string& value)
 {
-	_settings.set_lights_timeout(std::stoi(value));
+	const auto timeout = ROBO_std::stoi_optional(value, ROOM_settings::__min_lights_timeout, ROOM_settings::__max_lights_timeout);
+	if (!timeout)
+	{
+		return false;
+	}
+	_settings.set_lights_timeout(static_cast<uint8_t>(*timeout));
 	print_parameter(__ROOM::titles::NVRAM::lights_timeout, _settings.lights_timeout());
+	return true;
 }
 
-void ROOM_CLI::set_max_lights(const std::string& value)
+bool ROOM_CLI::set_max_lights(const std::string& value)
 {
-	_settings.set_max_lights(std::stoi(value));
+	const auto lights = ROBO_std::stoi_optional(value, 0, __max_lights);
+	if (!lights)
+	{
+		return false;
+	}
+	_settings.set_max_lights(static_cast<uint8_t>(*lights));
 	print_parameter(__ROOM::titles::NVRAM::max_lights, _settings.max_lights());
+	return true;
 }
 
-void ROOM_CLI::set_button_mode(const uint8_t button, const std::string& value)
+bool ROOM_CLI::set_button_mode(const uint8_t button, const std::string& value)
 {
-	_settings.set_button_mode(button, std::stoi(value));
+	const auto mode = ROBO_std::stoi_optional(value, ROOM_settings::__button_modes::LOW, ROOM_settings::__button_modes::CHANGE);
+	if (!mode)
+	{
+		return false;
+	}
+	_settings.set_button_mode(button, static_cast<uint8_t>(*mode));
 	print_parameter((std::string() + __ROOM::titles::NVRAM::button_mode_button + char(__char_1 + button) + __ROOM::titles::NVRAM::button_mode_mode).c_str(), _settings.button_mode(button));
+	return true;
 }
 
-void ROOM_CLI::set_light_state(const uint8_t light, const std::string& value)
+bool ROOM_CLI::set_light_state(const uint8_t light, const std::string& value)
 {
-	_settings.set_light_state(light, std::stoi(value));
+	const auto state = ROBO_std::stoi_optional(value, 0, 2);
+	if (!state)
+	{
+		return false;
+	}
+	_settings.set_light_state(light, static_cast<uint8_t>(*state));
 	print_parameter((std::string() + __ROOM::titles::NVRAM::light_state_light + char(__char_1 + light) + __ROOM::titles::NVRAM::light_state_state).c_str(), _settings.light_state(light));
+	return true;
 }
 
-void ROOM_CLI::set_power_overriden(const std::string& value)
+bool ROOM_CLI::set_power_overriden(const std::string& value)
 {
-	_room.set_S_connection_overriden((bool)std::stoi(value));
+	const auto overriden = ROBO_std::stoi_optional(value, 0, 1);
+	if (!overriden)
+	{
+		return false;
+	}
+	_room.set_S_connection_overriden(static_cast<bool>(overriden));
 	print_parameter(__ROOM::titles::power::overriden, _room.S_connection_overriden());
+	return true;
 }
 
-void ROOM_CLI::set_S_connection_change_delay(const std::string& value)
+bool ROOM_CLI::set_S_connection_change_delay(const std::string& value)
 {
-	_settings.set_S_connection_change_delay(std::stoi(value));
+	const auto delay = ROBO_std::stoi_optional(value, ROOM_settings::__minimal_S_connection_change_delay, ROOM_settings::__maximal_S_connection_change_delay);
+	if (!delay)
+	{
+		return false;
+	}
+	_settings.set_S_connection_change_delay(static_cast<uint8_t>(*delay));
 	print_parameter(__ROOM::titles::NVRAM::S_connection_change_delay, _settings.S_connection_change_delay());
+	return true;
 }
 
 void ROOM_CLI::welcome_2()

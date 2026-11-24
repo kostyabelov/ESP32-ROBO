@@ -42,9 +42,9 @@ class ROOM_settings: public HOME_settings
 		};
 		struct __button_modes
 		{
-			static constexpr auto _LOW = 0;
-			static constexpr auto _HIGH = 1;
-			static constexpr auto _CHANGE = 2;
+			static constexpr auto LOW = 0;
+			static constexpr auto HIGH = 1;
+			static constexpr auto CHANGE = 2;
 		};
 		struct __lights
 		{
@@ -54,13 +54,13 @@ class ROOM_settings: public HOME_settings
 			static constexpr auto _4 = 3;
 		};
 		static constexpr auto __RS_timer_max_hour = 23;
+		static constexpr auto __minimal_S_connection_change_delay = 1;
+		static constexpr auto __maximal_S_connection_change_delay = 60;
+		static constexpr auto __min_lights_timeout = 500;
+		static constexpr auto __max_lights_timeout = 5000;
 	private:
 		static constexpr auto __TAG = "ROOM_settings";
 		static constexpr auto __max_button_mode = 2;
-		static constexpr auto __min_lights_timeout = 500;
-		static constexpr auto __max_lights_timeout = 5000;
-		static constexpr auto __minimal_S_connection_change_delay = 1;
-		static constexpr auto __maximal_S_connection_change_delay = 60;
 		struct __data_3
 		{
 			struct defaults

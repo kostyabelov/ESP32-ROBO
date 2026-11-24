@@ -141,12 +141,12 @@ void ROOM_settings::correct_button_mode(const uint8_t button)
 	{
 		if (_data_3._button_mode[button] > __max_button_mode)
 		{
-			_data_3._button_mode[button] = __button_modes::_LOW;
+			_data_3._button_mode[button] = __button_modes::LOW;
 		}
 	}
 	else
 	{
-		_data_3._button_mode[button] = __button_modes::_LOW;
+		_data_3._button_mode[button] = __button_modes::LOW;
 	}
 }
 
@@ -490,7 +490,7 @@ uint8_t ROOM_settings::button_mode(const uint8_t button)
 {
 	if (!(button < __max_lights))
 	{
-		return __button_modes::_LOW;
+		return __button_modes::LOW;
 	}
 	return _data_3._button_mode[button];
 }
