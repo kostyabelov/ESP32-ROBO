@@ -52,7 +52,10 @@ extern "C" void app_main()
 
 	// SYSTEM
 	_SYSTEM_WIFI.initialize();
-	_SYSTEM_SHT30.initialize();
+	if (const esp_err_t err = _SYSTEM_SHT30.initialize(); err != ESP_OK)
+	{
+		ESP_LOGW(__TAG, "SHT30 init failed: %s", esp_err_to_name(err));
+	}
 	_SYSTEM_SHT30.set_interval_seconds(_BASE_settings.update_interval());
 	_SYSTEM_SNTP_protocol.initialize();
 	_SYSTEM_SNTP.initialize();

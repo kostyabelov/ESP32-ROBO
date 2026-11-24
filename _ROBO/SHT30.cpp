@@ -25,6 +25,12 @@ esp_err_t ROBO_SHT30::initialize()
 
 void ROBO_SHT30::process_event()
 {
+	if (_device == nullptr && initialize() != ESP_OK)
+	{
+		reset();
+		reset_event();
+		return;
+	}
 	if (__states::idle == _state)
 	{
 		if (detect())

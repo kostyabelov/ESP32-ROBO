@@ -34,7 +34,8 @@ class ROBO_I2C
 		static esp_err_t raw_write_data(__type_device& device, const uint8_t* data, const size_t size);
 		static esp_err_t raw_write_read_data(__type_device& device, const uint8_t* write_data, const size_t write_size, uint8_t* read_data, const size_t read_size);
 	public:
-		static bool detect(const __type_address slave_address);
+		static esp_err_t probe(const __type_address address);
+		static bool detect(const __type_address address);
 		static esp_err_t device(const __type_address address, __type_device& i2c_master_dev_handle, const uint32_t frequency = __frequency);
 		static esp_err_t initialize(const gpio_num_t SDA_gpio_num, const gpio_num_t SCL_gpio_num);
 		esp_err_t reset();

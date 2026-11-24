@@ -36,10 +36,15 @@ esp_err_t ROBO_I2C::reset()
 	return i2c_master_bus_reset(_i2c_master_bus_handle);
 }
 
-bool ROBO_I2C::detect(const __type_address address)
+esp_err_t ROBO_I2C::probe(const __type_address address)
 {
 	std::lock_guard lock(_mutex);
-	return i2c_master_probe(_i2c_master_bus_handle, address, __master_timeout_ms) == ESP_OK;
+	return i2c_master_probe(_i2c_master_bus_handle, address, __master_timeout_ms);
+}
+
+bool ROBO_I2C::detect(const __type_address address)
+{
+	return probe(address) == ESP_OK;
 }
 
 esp_err_t ROBO_I2C::raw_read_data(__type_device& device, uint8_t* data, const size_t size)
