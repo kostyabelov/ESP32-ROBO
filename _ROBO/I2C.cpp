@@ -29,31 +29,31 @@ void ROBO_I2C::initialize(const gpio_num_t SDA_gpio_num, const gpio_num_t SCL_gp
 
 void ROBO_I2C::reset()
 {
-	std::lock_guard<std::mutex> lock(_mutex);
+	std::lock_guard lock(_mutex);
 	ESP_ERROR_CHECK(i2c_master_bus_reset(_i2c_master_bus_handle));
 }
 
 bool ROBO_I2C::detect(const __type_address address)
 {
-	std::lock_guard<std::mutex> lock(_mutex);
+	std::lock_guard lock(_mutex);
 	return i2c_master_probe(_i2c_master_bus_handle, address, __master_timeout_ms) == ESP_OK;
 }
 
 void ROBO_I2C::raw_read_data(__type_device& device, uint8_t* data, const size_t size)
 {
-	std::lock_guard<std::mutex> lock(_mutex);
+	std::lock_guard lock(_mutex);
 	ESP_ERROR_CHECK(i2c_master_receive(device, data, size, __master_timeout_ms));
 }
 
-void ROBO_I2C::raw_write_data(__type_device& device, const uint8_t* data, const size_t size)
+esp_err_t ROBO_I2C::raw_write_data(__type_device& device, const uint8_t* data, const size_t size)
 {
-	std::lock_guard<std::mutex> lock(_mutex);
-	ESP_ERROR_CHECK(i2c_master_transmit(device, data, size, __master_timeout_ms));
+	std::lock_guard lock(_mutex);
+	return i2c_master_transmit(device, data, size, __master_timeout_ms);
 }
 
 void ROBO_I2C::raw_write_read_data(__type_device& device, const uint8_t* write_data, const size_t write_size, uint8_t* read_data, const size_t read_size)
 {
-	std::lock_guard<std::mutex> lock(_mutex);
+	std::lock_guard lock(_mutex);
 	ESP_ERROR_CHECK(i2c_master_transmit_receive(device, write_data, write_size, read_data, read_size, __master_timeout_ms));
 }
 
@@ -61,7 +61,7 @@ void ROBO_I2C::address_read_data(__type_device& device, const uint16_t address, 
 {
 	constexpr auto __TX_size = 2;
 	uint8_t buffer[__TX_size] = {uint8_t(address >> 8), uint8_t(address & 0xff)};
-	std::lock_guard<std::mutex> lock(_mutex);
+	std::lock_guard lock(_mutex);
 	ESP_ERROR_CHECK(i2c_master_transmit_receive(device, buffer, __TX_size, data, size, __master_timeout_ms));
 }
 
@@ -77,13 +77,13 @@ void ROBO_I2C::address_write_data(__type_device& device, const uint16_t address,
 
 esp_err_t ROBO_I2C::register_read_byte(__type_device& device, const uint8_t request, uint8_t& byte)
 {
-	std::lock_guard<std::mutex> lock(_mutex);
+	std::lock_guard lock(_mutex);
 	return i2c_master_transmit_receive(device, &request, 1, &byte, 1, __master_timeout_ms);
 }
 
 void ROBO_I2C::register_read_data(__type_device& device, const uint8_t request, uint8_t* data, const size_t size)
 {
-	std::lock_guard<std::mutex> lock(_mutex);
+	std::lock_guard lock(_mutex);
 	ESP_ERROR_CHECK(i2c_master_transmit_receive(device, &request, 1, data, size, __master_timeout_ms));
 }
 
@@ -91,17 +91,17 @@ void ROBO_I2C::register_write_byte(__type_device& device, const uint8_t request,
 {
 	constexpr auto __TX_size = 2;
 	uint8_t buffer[__TX_size] = {request, byte};
-	std::lock_guard<std::mutex> lock(_mutex);
+	std::lock_guard lock(_mutex);
 	ESP_ERROR_CHECK(i2c_master_transmit(device, buffer, __TX_size, __master_timeout_ms));
 }
 
-void ROBO_I2C::register_write_data(__type_device& device, const uint8_t request, const uint8_t* data, const size_t size)
+esp_err_t ROBO_I2C::register_write_data(__type_device& device, const uint8_t request, const uint8_t* data, const size_t size)
 {
 	const size_t __TX_size = size + 1;
 	uint8_t buffer[__TX_size];
 	buffer[0] = request;
 	memcpy(buffer + 1, data, size);
-	raw_write_data(device, buffer, __TX_size);
+	return raw_write_data(device, buffer, __TX_size);
 }
 
 void ROBO_I2C::register_read_LSB_MSB(__type_device& device, const uint8_t request, uint16_t& word)
@@ -120,19 +120,19 @@ void ROBO_I2C::register_read_LSB_MSB(__type_device& device, const uint8_t reques
 
 esp_err_t ROBO_I2C::read_data(__type_device& device, uint8_t* data, const size_t size)
 {
-	std::lock_guard<std::mutex> lock(_mutex);
+	std::lock_guard lock(_mutex);
 	return i2c_master_receive(device, data, size, __master_timeout_ms);
 }
 
 void ROBO_I2C::write_data(__type_device& device, const uint8_t* data, const size_t size)
 {
-	std::lock_guard<std::mutex> lock(_mutex);
+	std::lock_guard lock(_mutex);
 	ESP_ERROR_CHECK(i2c_master_transmit(device, data, size, __master_timeout_ms));
 }
 
 void ROBO_I2C::write_read_data(__type_device& device, const uint8_t* write_data, const size_t write_size, uint8_t* read_data, const size_t read_size)
 {
-	std::lock_guard<std::mutex> lock(_mutex);
+	std::lock_guard lock(_mutex);
 	ESP_ERROR_CHECK(i2c_master_transmit_receive(device, write_data, write_size, read_data, read_size, __master_timeout_ms));
 }
 

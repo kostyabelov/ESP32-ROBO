@@ -62,7 +62,12 @@ void ROBO_AHT21::process_event()
 		}
 		static constexpr auto __buffer_size = 2;
 		uint8_t buffer[__buffer_size] = {__TRIGGER::BYTE_1, __TRIGGER::BYTE_2};
-		ROBO_I2C::register_write_data(_device, __REGISTERS::TRIGGER, buffer, __buffer_size);
+		if (ROBO_I2C::register_write_data(_device, __REGISTERS::TRIGGER, buffer, __buffer_size) != ESP_OK)
+		{
+			reset();
+			reset_event();
+			return;
+		}
 		_task = __tasks::waiting_80;
 		_last_millis = ROBO_timer::millis();
 		reset_event();

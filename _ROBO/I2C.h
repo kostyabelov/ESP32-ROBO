@@ -31,7 +31,7 @@ class ROBO_I2C
 		static i2c_master_bus_handle_t _i2c_master_bus_handle;
 		static std::mutex _mutex;
 		static void raw_read_data(__type_device& device, uint8_t* data, const size_t size);
-		static void raw_write_data(__type_device& device, const uint8_t* data, const size_t size);
+		static esp_err_t raw_write_data(__type_device& device, const uint8_t* data, const size_t size);
 		static void raw_write_read_data(__type_device& device, const uint8_t* write_data, const size_t write_size, uint8_t* read_data, const size_t read_size);
 	public:
 		static bool detect(const __type_address slave_address);
@@ -44,7 +44,7 @@ class ROBO_I2C
 		static esp_err_t register_read_byte(__type_device& device, const uint8_t request, uint8_t& byte);
 		static void register_read_data(__type_device& device, const uint8_t request, uint8_t* data, const size_t size);
 		static void register_write_byte(__type_device& device, const uint8_t request, uint8_t byte);
-		static void register_write_data(__type_device& device, const uint8_t request, const uint8_t* data, const size_t size);
+		static esp_err_t register_write_data(__type_device& device, const uint8_t request, const uint8_t* data, const size_t size);
 		static void register_read_LSB_MSB(__type_device& device, const uint8_t request, uint16_t& word);
 		static void register_read_LSB_MSB(__type_device& device, const uint8_t request, int16_t& word);
 		static esp_err_t read_data(__type_device& device, uint8_t* data, const size_t size);
