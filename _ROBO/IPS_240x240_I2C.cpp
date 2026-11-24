@@ -1,35 +1,49 @@
 #include "IPS_240x240_I2C.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
 #include <esp_log.h>
 
-bool ROBO_IPS_240x240_I2C::detected()
+esp_err_t ROBO_IPS_240x240_I2C::write_command(const uint8_t command, const uint8_t data_1, const uint8_t data_2)
 {
-	if (_detected)
+	if (!_online)
 	{
-		_detected = ROBO_I2C::detect(ROBO_I2C::__address::IPS_240x240);
+		return ESP_ERR_INVALID_STATE;
 	}
-	return _detected;
-}
-
-void ROBO_IPS_240x240_I2C::write_command(const uint8_t command, const uint8_t data_1, const uint8_t data_2)
-{
-	if (detected())
+	const bool long_wait = command == __command_RESET || _last_accepted_command == __command_RESET || _last_accepted_command == __command_CLEAR;
+	const ROBO_timer::__type deadline = ROBO_timer::millis() + (long_wait ? __longwait_timeout_millis : __timeout_millis);
+	const uint8_t request[] = {command, data_1, data_2};
+	uint8_t response[3] = {};
+	esp_err_t err = {};
+	for (;;)
 	{
-		static constexpr auto __request_size = 3;
-		static constexpr auto __response_size = 3;
-		uint8_t request[__request_size] = {command, data_1, data_2};
-		uint8_t response[__response_size] = {0xFF, 0, 0};
-		while (true)
+		err = ROBO_I2C::write_read_data(_device, request, sizeof(request), response, sizeof(response));
+		if (err != ESP_OK)
 		{
-			ROBO_I2C::write_read_data(_device, request, __request_size, response, __response_size);
-			if (0 == response[0])
-			{
-				break;
-			}
+			break;
 		}
-		uint16_t range = response[1] + (response[2] << 8);
-		_range_changed |= _range != range;
-		_range = range;
+		if (response[0] == __status_ok)
+		{
+			const uint16_t range = response[1] | (uint16_t(response[2]) << 8);
+			_range_changed |= _range != range;
+			_range = range;
+			_last_accepted_command = command;
+			return ESP_OK;
+		}
+		if (response[0] != __status_busy)
+		{
+			err = ESP_ERR_INVALID_RESPONSE;
+			break;
+		}
+		vTaskDelay(1);
+		if (ROBO_timer::millis() >= deadline)
+		{
+			err = ESP_ERR_TIMEOUT;
+			break;
+		}
 	}
+	_online = false;
+	ESP_LOGW(__TAG, "Command 0x%02x failed: %s", static_cast<unsigned>(command), esp_err_to_name(err));
+	return err;
 }
 
 void ROBO_IPS_240x240_I2C::clear()
@@ -54,18 +68,37 @@ uint16_t ROBO_IPS_240x240_I2C::range() const
 	return _range;
 }
 
-esp_err_t ROBO_IPS_240x240_I2C::initialize() 
+esp_err_t ROBO_IPS_240x240_I2C::initialize()
 {
-	const esp_err_t err = ROBO_I2C::device(ROBO_I2C::__address::IPS_240x240, _device);
+	ROBO_IPS_240x240::set_font(_font_6x8);
+	ROBO_IPS_240x240::set_font_scale(2);
+	_online = false;
+	if (_device == nullptr)
+	{
+		const esp_err_t err = ROBO_I2C::device(ROBO_I2C::__address::IPS_240x240, _device);
+		if (err != ESP_OK)
+		{
+			return err;
+		}
+	}
+	_online = true;
+	_last_accepted_command = __command_NOP;
+	esp_err_t err = write_command(__command_RESET, 0, 0);
 	if (err != ESP_OK)
 	{
 		return err;
 	}
-	write_command(__command_RESET, 0, 0);
-	set_rotation(1);
-	set_font(_font_6x8);
-	set_font_scale(2);
-	return ESP_OK;
+	err = write_command(__command_SET_ROTATION, 1, 0);
+	if (err != ESP_OK)
+	{
+		return err;
+	}
+	err = write_command(__command_SET_FONT, 0, 0);
+	if (err != ESP_OK)
+	{
+		return err;
+	}
+	return write_command(__command_SET_SCALE, 2, 0);
 }
 
 void ROBO_IPS_240x240_I2C::process_raw() 

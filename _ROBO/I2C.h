@@ -30,17 +30,17 @@ class ROBO_I2C
 		static constexpr auto __master_timeout_ms = 50;
 		static i2c_master_bus_handle_t _i2c_master_bus_handle;
 		static std::mutex _mutex;
-		static void raw_read_data(__type_device& device, uint8_t* data, const size_t size);
+		static esp_err_t raw_read_data(__type_device& device, uint8_t* data, const size_t size);
 		static esp_err_t raw_write_data(__type_device& device, const uint8_t* data, const size_t size);
-		static void raw_write_read_data(__type_device& device, const uint8_t* write_data, const size_t write_size, uint8_t* read_data, const size_t read_size);
+		static esp_err_t raw_write_read_data(__type_device& device, const uint8_t* write_data, const size_t write_size, uint8_t* read_data, const size_t read_size);
 	public:
 		static bool detect(const __type_address slave_address);
 		static esp_err_t device(const __type_address address, __type_device& i2c_master_dev_handle, const uint32_t frequency = __frequency);
-		static void initialize(const gpio_num_t SDA_gpio_num, const gpio_num_t SCL_gpio_num);
-		void reset();
+		static esp_err_t initialize(const gpio_num_t SDA_gpio_num, const gpio_num_t SCL_gpio_num);
+		esp_err_t reset();
 
-		static void address_read_data(__type_device& device, const uint16_t address, uint8_t* data, const size_t size);
-		static void address_write_data(__type_device& device, const uint16_t address, const uint8_t* data, const size_t size);
+		static esp_err_t address_read_data(__type_device& device, const uint16_t address, uint8_t* data, const size_t size);
+		static esp_err_t address_write_data(__type_device& device, const uint16_t address, const uint8_t* data, const size_t size);
 		static esp_err_t register_read_byte(__type_device& device, const uint8_t request, uint8_t& byte);
 		static esp_err_t register_read_data(__type_device& device, const uint8_t request, uint8_t* data, const size_t size);
 		static esp_err_t register_write_byte(__type_device& device, const uint8_t request, uint8_t byte);
@@ -49,5 +49,5 @@ class ROBO_I2C
 		static esp_err_t register_read_LSB_MSB(__type_device& device, const uint8_t request, int16_t& word);
 		static esp_err_t read_data(__type_device& device, uint8_t* data, const size_t size);
 		static esp_err_t write_data(__type_device& device, const uint8_t* data, const size_t size);
-		static void write_read_data(__type_device& device, const uint8_t* write_data, const size_t write_size, uint8_t* read_data, const size_t read_size);
+		static esp_err_t write_read_data(__type_device& device, const uint8_t* write_data, const size_t write_size, uint8_t* read_data, const size_t read_size);
 };

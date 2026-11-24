@@ -662,10 +662,9 @@ extern "C" void app_main()
 	ROBO_date_time::set();
 
 	// SYSTEM
-	const esp_err_t DS3231_err = _SYSTEM_DS3231.initialize();
-	if (DS3231_err != ESP_OK)
+	if (const esp_err_t err = _SYSTEM_DS3231.initialize(); err != ESP_OK)
 	{
-		ESP_LOGW(__TAG, "DS3231 init failed: %s", esp_err_to_name(DS3231_err));
+		ESP_LOGW(__TAG, "DS3231 init failed: %s", esp_err_to_name(err));
 	}
 	ESP_ERROR_CHECK(_SYSTEM_WIFI.initialize());
 	ESP_ERROR_CHECK(_SYSTEM_SNTP.initialize());
@@ -683,7 +682,10 @@ extern "C" void app_main()
 	ESP_ERROR_CHECK(_SYSTEM_MQTT_processor.initialize());
 
 	// DISPLAY
-	ESP_ERROR_CHECK(_IPS_240x240.initialize());
+	if (const esp_err_t err = _IPS_240x240.initialize(); err != ESP_OK)
+	{
+		ESP_LOGW(__TAG, "IPS_240x240 init failed: %s", esp_err_to_name(err));
+	}
 	_IPS_240x240.set_striked_out_color(ROBO_IPS_240x240::__color_RED);
 	_DISPLAY_WIFI.initialize();
 	_DISPLAY_MQTT.initialize();

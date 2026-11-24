@@ -30,13 +30,17 @@ class ROBO_IPS_240x240_I2C: public ROBO_IPS_240x240
 		static constexpr auto __command_SET_DELAY = 0x90;
 		static constexpr auto __font_style_STRIKED_OUT = 0x01;
 	private:
+		static constexpr ROBO_timer::__type __longwait_timeout_millis = 500;
+		static constexpr ROBO_timer::__type __timeout_millis = 100;
+		static constexpr uint8_t __status_ok = 0;
+		static constexpr uint8_t __status_busy = 1;
 		ROBO_I2C::__type_device _device = {};
 		uint16_t _range = {0};
-		bool _detected = {true};
+		uint8_t _last_accepted_command = {__command_NOP};
 		bool _range_changed = {true};
+		bool _online = {false};
 		void draw_character(const char character) override;
-		bool detected();
-		void write_command(const uint8_t command, const uint8_t data_1, const uint8_t data_2);
+		esp_err_t write_command(const uint8_t command, const uint8_t data_1, const uint8_t data_2);
 	public:
 		void clear() override;
 		void NOP();
