@@ -76,7 +76,15 @@ void ROBO_AHT21::process_raw()
 				if (detect())
 				{
 					uint8_t data[7];
-					ROBO_I2C::read_data(_device, data, sizeof(data));
+					if (ROBO_I2C::read_data(_device, data, sizeof(data)) != ESP_OK)
+					{
+						set_temperature(std::nullopt);
+						set_humidity(std::nullopt);
+						_initialized = false;
+						_task = __tasks::idle;
+						set_ready();
+						break;
+					}
 					if (0 == (data[0] & 0x80))
 					{
 						uint64_t raw_humidity = (data[1] << 12) | (data[2] << 4) | (data[3] >> 4);
@@ -98,6 +106,7 @@ void ROBO_AHT21::process_raw()
 					set_humidity(std::nullopt);
 					_initialized = false;
 					_task = __tasks::idle;
+					set_ready();
 				}
 				break;
 			}
