@@ -123,11 +123,6 @@ bool ROBO_BMP280::detect()
 
 void ROBO_BMP280::process_event()
 {
-	if (!detect())
-	{
-		reset();
-		return;
-	}
 	if (read_calibration() != ESP_OK)
 	{
 		reset();
