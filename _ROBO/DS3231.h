@@ -167,7 +167,6 @@ class ROBO_DS3231: public ROBO_thread
 		void set_control(const uint8_t control);
 		void set_control_status(const uint8_t control_status);
 		void set_aging_offset(const int8_t aging_offset);
-		bool valid() const;
 		esp_err_t read();
 		void write_date_time();
 		void write_A1();

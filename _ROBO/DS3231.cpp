@@ -188,7 +188,7 @@ void ROBO_DS3231::clear(void* data, const uint16_t size) const
 // Date, time
 void ROBO_DS3231::read_date_time()
 {
-	if (valid())
+	if (_valid)
 	{
 		_date_time.year = ((_data[__register_year] & (__bit_7 | __bit_6 | __bit_5 | __bit_4)) >> 4) * 10 + (_data[__register_year] & (__bit_3 | __bit_2 | __bit_1 | __bit_0));
 		_date_time.century_flag = (_data[__register_century_month] & __bit_7) != 0;
@@ -218,7 +218,7 @@ void ROBO_DS3231::read_date_time()
 // A1
 void ROBO_DS3231::read_A1()
 {
-	if (valid())
+	if (_valid)
 	{
 		_A1.M4_flag = (_data[__register_A1_day_date] & __bit_7) != 0;
 		_A1.DY_DT_flag = (_data[__register_A1_day_date] & __bit_6) != 0;
@@ -256,7 +256,7 @@ void ROBO_DS3231::read_A1()
 // A2
 void ROBO_DS3231::read_A2()
 {
-	if (valid())
+	if (_valid)
 	{
 		_A2.M4_flag = (_data[__register_A2_day_date] & __bit_7) != 0;
 		_A2.DY_DT_flag = (_data[__register_A2_day_date] & __bit_6) != 0;
@@ -292,7 +292,7 @@ void ROBO_DS3231::read_A2()
 // Control
 void ROBO_DS3231::read_control()
 {
-	if (valid())
+	if (_valid)
 	{
 		_control = _data[__register_control];
 	}
@@ -305,7 +305,7 @@ void ROBO_DS3231::read_control()
 // Control/Status
 void ROBO_DS3231::read_control_status()
 {
-	if (valid())
+	if (_valid)
 	{
 		_control_status = _data[__register_control_status];
 	}
@@ -318,7 +318,7 @@ void ROBO_DS3231::read_control_status()
 // Aging offset
 void ROBO_DS3231::read_aging_offset()
 {
-	if (valid())
+	if (_valid)
 	{
 		_aging_offset = _data[__register_aging_offset];
 	}
@@ -331,7 +331,7 @@ void ROBO_DS3231::read_aging_offset()
 // Temperature
 void ROBO_DS3231::read_temperature()
 {
-	if (valid())
+	if (_valid)
 	{
 		_temperature = (float)((int16_t)((_data[__register_temperature_MSB] & __bit_7) ? -1 : 1) * ((((uint16_t)_data[__register_temperature_MSB] & (__bit_6 | __bit_5 | __bit_4 | __bit_3 | __bit_2 | __bit_1 | __bit_0)) << 2) + ((uint16_t)(_data[__register_temperature_LSB]) >> 6))) / 4;
 	}
@@ -669,11 +669,12 @@ esp_err_t ROBO_DS3231::initialize()
 	{
 		ROBO_I2C::device(_address, _device);
 	}
-	if (read() != ESP_OK)
+	const esp_err_t err = read();
+	if (err != ESP_OK)
 	{
-		return ESP_FAIL;
+		return err;
 	}
-	if (valid())
+	if (_valid)
 	{
 		struct tm timeinfo;
 		timeinfo.tm_sec = get_seconds();
@@ -719,39 +720,28 @@ esp_err_t ROBO_DS3231::read_data()
 {
 	_valid = false;
 	clear(_data, __data_size);
-	if (detect())
-	{
-		if (ROBO_I2C::register_read_data(_device, (uint8_t)__register_date_time, _data, __data_size) != ESP_OK)
-		{
-			return ESP_FAIL;
-		}
-		_valid = true;
-	}
-	return ESP_OK;
-}
 
-// Get valid
-bool ROBO_DS3231::valid() const
-{
-	return _valid;
+	if (_device == nullptr)
+	{
+		return ESP_ERR_INVALID_STATE;
+	}
+	const esp_err_t err = ROBO_I2C::register_read_data(_device, __register_date_time, _data, __data_size);
+	_valid = (err == ESP_OK);
+	return err;
 }
 
 // Read
 esp_err_t ROBO_DS3231::read()
 {
-	esp_err_t err = read_data();
-	if (err != ESP_OK)
-	{
-		return ESP_FAIL;
-	}
-	read_date_time();
-	read_A1();
-	read_A2();
-	read_control();
-	read_control_status();
-	read_aging_offset();
-	read_temperature();
-	return ESP_OK;
+    const esp_err_t err = read_data();
+    read_date_time();
+    read_A1();
+    read_A2();
+    read_control();
+    read_control_status();
+    read_aging_offset();
+    read_temperature();
+    return err;
 }
 
 // Control

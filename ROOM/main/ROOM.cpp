@@ -662,7 +662,11 @@ extern "C" void app_main()
 	ROBO_date_time::set();
 
 	// SYSTEM
-	_SYSTEM_DS3231.initialize();
+	const esp_err_t DS3231_err = _SYSTEM_DS3231.initialize();
+	if (DS3231_err != ESP_OK)
+	{
+		ESP_LOGW(__TAG, "DS3231 init failed: %s", esp_err_to_name(DS3231_err));
+	}
 	ESP_ERROR_CHECK(_SYSTEM_WIFI.initialize());
 	ESP_ERROR_CHECK(_SYSTEM_SNTP.initialize());
 	_SYSTEM_AHT21.initialize();
