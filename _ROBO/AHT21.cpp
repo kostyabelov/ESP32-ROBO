@@ -104,7 +104,28 @@ void ROBO_AHT21::process_raw()
 						reset();
 						break;
 					}
-					if (0 == (data[0] & __busy_mask))
+					const auto valid_crc = [&data]()
+					{
+						uint8_t crc = 0xFF;
+
+						for (int i = 0; i < 6; ++i)
+						{
+							crc ^= data[i];
+
+							for (int bit = 0; bit < 8; ++bit)
+							{
+								const bool high_bit = (crc & 0x80) != 0;
+								crc = static_cast<uint8_t>(crc << 1);
+								if (high_bit)
+								{
+									crc ^= 0x31;
+								}
+							}
+						}
+
+						return crc == data[6];
+					};
+					if (0 == (data[0] & __busy_mask) && valid_crc())
 					{
 						uint64_t raw_humidity = (data[1] << 12) | (data[2] << 4) | (data[3] >> 4);
 						uint64_t raw_temperature = ((data[3] & 0xf) << 16) | (data[4] << 8) | data[5];

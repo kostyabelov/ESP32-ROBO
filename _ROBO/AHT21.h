@@ -17,7 +17,7 @@ class ROBO_AHT21: public ROBO_thread
 		};
 		struct __TRIGGER
 		{
-			static constexpr auto BYTE_1 = 0x30;
+			static constexpr auto BYTE_1 = 0x33;
 			static constexpr auto BYTE_2 = 0x00;
 		};
 		static constexpr auto __STATUS_READY = 0x18;
