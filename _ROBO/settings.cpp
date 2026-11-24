@@ -477,7 +477,7 @@ void ROBO_settings::process_raw()
 			return;
 		}
 	}
-	else
+	if (_write_started)
 	{
 		err = _NVS_storage.write_result();
 		_write_started = false;
