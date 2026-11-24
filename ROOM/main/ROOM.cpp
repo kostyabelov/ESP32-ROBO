@@ -662,7 +662,7 @@ extern "C" void app_main()
 	ROBO_date_time::set();
 
 	// SYSTEM
-	ESP_ERROR_CHECK(_SYSTEM_DS3231.initialize());
+	_SYSTEM_DS3231.initialize();
 	ESP_ERROR_CHECK(_SYSTEM_WIFI.initialize());
 	ESP_ERROR_CHECK(_SYSTEM_SNTP.initialize());
 	_SYSTEM_AHT21.initialize();
