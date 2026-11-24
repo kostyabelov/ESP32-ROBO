@@ -76,13 +76,19 @@ void ROOM_MQTT_processor::on_DATA(const std::string& topic, const std::string& p
 	}
 	if (_ROOM_topics.SITE_UNIT_PWR_OVR_CTL() == topic)
 	{
-		_room.set_S_connection_overriden(ROBO_std::stoi(payload));
+		if (const auto value = ROBO_std::stoi_optional(payload, 0, 1))
+		{
+			_room.set_S_connection_overriden(*value == 1);
+		}
 	}
 	if (_settings.heating_enabled())
 	{
 		if (_ROOM_topics.SITE_HTN_MOD_CTL() == topic || _ROOM_topics.SITE_UNIT_HTN_MOD_CTL() == topic)
 		{
-			_settings.set_heating_mode(ROBO_std::stol(payload));
+			if (const auto value = ROBO_std::stoi_optional(payload, ROOM_settings::__heating_modes::off, ROOM_settings::__heating_modes::automatic))
+			{
+				_settings.set_heating_mode(static_cast<uint8_t>(*value));
+			}
 		}
 		if (_ROOM_topics.SITE_UNIT_HTN_TMP_INC() == topic)
 		{
@@ -97,11 +103,17 @@ void ROOM_MQTT_processor::on_DATA(const std::string& topic, const std::string& p
 	{
 		if (_ROOM_topics.SITE_UNIT_RMS_CTL() == topic)
 		{
-			_settings.set_RS_state(ROBO_std::stoi(payload));
+			if (const auto value = ROBO_std::stoi_optional(payload, 0, ROBO_settings::__toggle))
+			{
+				_settings.set_RS_state(*value);
+			}
 		}
 		if (_ROOM_topics.SITE_UNIT_RMS_TMR_CTL() == topic)
 		{
-			_settings.set_RS_timer_enabled(ROBO_std::stoi(payload));
+			if (const auto value = ROBO_std::stoi_optional(payload, 0, ROBO_settings::__toggle))
+			{
+				_settings.set_RS_timer_enabled(*value);
+			}
 		}
 		if (_ROOM_topics.SITE_UNIT_RMS_TMR_HON_INC() == topic)
 		{
@@ -128,7 +140,10 @@ void ROOM_MQTT_processor::on_DATA(const std::string& topic, const std::string& p
 			{
 				if (_ROOM_topics.SITE_UNIT_LGT_CTL(i) == topic)
 				{
-					_settings.set_light_state(i, ROBO_std::stoi(payload));
+					if (const auto value = ROBO_std::stoi_optional(payload, 0, ROBO_settings::__toggle))
+					{
+						_settings.set_light_state(i, *value);
+					}
 				}
 			}
 		}
