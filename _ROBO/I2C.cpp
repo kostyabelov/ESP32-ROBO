@@ -81,10 +81,10 @@ esp_err_t ROBO_I2C::register_read_byte(__type_device& device, const uint8_t requ
 	return i2c_master_transmit_receive(device, &request, 1, &byte, 1, __master_timeout_ms);
 }
 
-void ROBO_I2C::register_read_data(__type_device& device, const uint8_t request, uint8_t* data, const size_t size)
+esp_err_t ROBO_I2C::register_read_data(__type_device& device, const uint8_t request, uint8_t* data, const size_t size)
 {
 	std::lock_guard lock(_mutex);
-	ESP_ERROR_CHECK(i2c_master_transmit_receive(device, &request, 1, data, size, __master_timeout_ms));
+	return i2c_master_transmit_receive(device, &request, 1, data, size, __master_timeout_ms);
 }
 
 void ROBO_I2C::register_write_byte(__type_device& device, const uint8_t request, const uint8_t byte)

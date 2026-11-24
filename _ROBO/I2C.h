@@ -42,7 +42,7 @@ class ROBO_I2C
 		static void address_read_data(__type_device& device, const uint16_t address, uint8_t* data, const size_t size);
 		static void address_write_data(__type_device& device, const uint16_t address, const uint8_t* data, const size_t size);
 		static esp_err_t register_read_byte(__type_device& device, const uint8_t request, uint8_t& byte);
-		static void register_read_data(__type_device& device, const uint8_t request, uint8_t* data, const size_t size);
+		static esp_err_t register_read_data(__type_device& device, const uint8_t request, uint8_t* data, const size_t size);
 		static void register_write_byte(__type_device& device, const uint8_t request, uint8_t byte);
 		static esp_err_t register_write_data(__type_device& device, const uint8_t request, const uint8_t* data, const size_t size);
 		static void register_read_LSB_MSB(__type_device& device, const uint8_t request, uint16_t& word);

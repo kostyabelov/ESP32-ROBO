@@ -86,7 +86,7 @@ class ROBO_DS3231: public ROBO_thread
 		ROBO_I2C::__type_device _device = {};
 		bool _valid = {false};
 		void clear(void* data, const uint16_t size) const;
-		void read_data();
+		esp_err_t read_data();
 		void read_date_time();
 		void read_A1();
 		void read_A2();
@@ -167,8 +167,8 @@ class ROBO_DS3231: public ROBO_thread
 		void set_control(const uint8_t control);
 		void set_control_status(const uint8_t control_status);
 		void set_aging_offset(const int8_t aging_offset);
-		bool get_valid() const;
-		void read();
+		bool valid() const;
+		esp_err_t read();
 		void write_date_time();
 		void write_A1();
 		void write_A2();
