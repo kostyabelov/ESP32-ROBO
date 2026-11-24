@@ -515,9 +515,9 @@ void ROBO_DS3231::set_aging_offset(const int8_t aging_offset)
 // Date, time
 esp_err_t ROBO_DS3231::write_date_time()
 {
-	if (!detect())
+	if (_device == nullptr)
 	{
-		return ESP_FAIL;
+		return ESP_ERR_INVALID_STATE;
 	}
 	_data[__register_year] = (uint8_t)(_date_time.year % 10) | ((uint8_t)(_date_time.year / 10) << 4);
 	_data[__register_century_month] = (uint8_t)(_date_time.month % 10) | (((uint8_t)(_date_time.month / 10) << 4) & __bit_4);
