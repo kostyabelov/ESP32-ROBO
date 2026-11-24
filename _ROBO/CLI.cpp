@@ -13,14 +13,12 @@ ROBO_server ROBO_CLI::_telnet_server;
 
 __type_int_optional ROBO_CLI::parse_int(const std::string& text, const int min_value, const int max_value)
 {
-    int value = 0;
-    const char* end = text.data() + text.size();
-    const auto [ptr, ec] = std::from_chars(text.data(), end, value);
-    if (ec != std::errc{} || ptr != end || value < min_value || value > max_value)
-    {
-        return std::nullopt;
-    }
-    return value;
+	const auto value = ROBO_std::stoi_optional(text);
+	if (!value || *value < min_value || *value > max_value)
+	{
+		return std::nullopt;
+	}
+	return value;
 }
 
 void ROBO_CLI::print_parameter(const std::string& name, const std::string& value, const bool tabulation)

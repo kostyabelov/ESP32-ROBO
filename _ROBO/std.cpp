@@ -1,5 +1,9 @@
 #include "std.h"
 #include <algorithm>
+#include <cerrno>
+#include <charconv>
+#include <cmath>
+#include <cstdlib>
 #include "lwip/dns.h"
 
 namespace ROBO_std
@@ -98,5 +102,33 @@ namespace ROBO_std
 		{
 			return 0;
 		}
+	}
+	__type_int_optional stoi_optional(const std::string& str) noexcept
+	{
+		int value = 0;
+		const char* end = str.data() + str.size();
+		const auto [ptr, ec] = std::from_chars(str.data(), end, value);
+
+		if (ec != std::errc{} || ptr != end)
+		{
+			return std::nullopt;
+		}
+		return value;
+	}
+
+	__type_float_optional stof_optional(const std::string& str) noexcept
+	{
+		const char* begin = str.c_str();
+		char* end = nullptr;
+
+		errno = 0;
+		const float value = std::strtof(begin, &end);
+
+		if (end == begin || end != begin + str.size() ||
+				errno == ERANGE || !std::isfinite(value))
+		{
+			return std::nullopt;
+		}
+		return value;
 	}
 }

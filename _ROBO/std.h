@@ -37,4 +37,7 @@ namespace ROBO_std
 	int stoi(const std::string& str) noexcept;
 	long stol(const std::string& str) noexcept;
 	long long stoll(const std::string& str) noexcept;
+
+	__type_int_optional stoi_optional(const std::string& str) noexcept;
+	__type_float_optional stof_optional(const std::string& str) noexcept;
 }

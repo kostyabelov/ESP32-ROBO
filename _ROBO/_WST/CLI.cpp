@@ -1,4 +1,5 @@
 #include "CLI.h"
+#include <charconv>
 
 void WST_CLI::sh_NVRAM()
 {
