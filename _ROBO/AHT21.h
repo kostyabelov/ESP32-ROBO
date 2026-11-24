@@ -35,6 +35,7 @@ class ROBO_AHT21: public ROBO_thread
 		__type_float_optional _temperature = {std::nullopt};
 		ROBO_timer::__type _last_millis = {};
 		__tasks _task = {__tasks::idle};
+		bool _initialized = {false};
 		bool _status = {false};
 		inline void set_temperature(const __type_float_optional temperature)
 		{

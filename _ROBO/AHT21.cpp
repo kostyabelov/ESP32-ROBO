@@ -10,17 +10,35 @@ esp_err_t ROBO_AHT21::initialize()
 	uint8_t status;
 	ROBO_I2C::register_read_byte(_device, __REGISTERS::STATUS, status);
 	_status = __STATUS_READY == (status & __STATUS_READY);
-	return ESP_OK;
+	if (_status)
+	{
+		_initialized = true;
+		return ESP_OK;
+	}
+	return ESP_FAIL;
 }
 
 void ROBO_AHT21::process_event()
 {
-	if (!detect() && !_status)
+	if (!detect())
 	{
 		set_temperature(std::nullopt);
 		set_humidity(std::nullopt);
 		reset_event();
+		set_ready();
+		_initialized = false;
 		return;
+	}
+	else
+	{
+		if (!_initialized)
+		{
+			if (initialize() != ESP_OK)
+			{
+				reset_event();
+				return;
+			}
+		}
 	}
 	if (__tasks::idle == _task)
 	{
