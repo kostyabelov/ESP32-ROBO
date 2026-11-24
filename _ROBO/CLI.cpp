@@ -11,16 +11,6 @@
 
 ROBO_server ROBO_CLI::_telnet_server;
 
-__type_int_optional ROBO_CLI::parse_int(const std::string& text, const int min_value, const int max_value)
-{
-	const auto value = ROBO_std::stoi_optional(text);
-	if (!value || *value < min_value || *value > max_value)
-	{
-		return std::nullopt;
-	}
-	return value;
-}
-
 void ROBO_CLI::print_parameter(const std::string& name, const std::string& value, const bool tabulation)
 {
 	_CLI_device.print(name + ":");

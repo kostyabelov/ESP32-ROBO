@@ -55,7 +55,7 @@ bool WST_CLI::set_parameter(const std::string& name, const std::string& value)
 
 bool WST_CLI::set_update_interval(const std::string& value)
 {
-	const auto seconds = parse_int(value, WST_settings::__update_interval::minimal, WST_settings::__update_interval::maximal);
+	const auto seconds = ROBO_std::stoi_optional(value, WST_settings::__update_interval::minimal, WST_settings::__update_interval::maximal);
 	if (!seconds)
 	{
 		return false;

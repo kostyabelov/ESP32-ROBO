@@ -69,7 +69,10 @@ void ROOM_MQTT_processor::on_DATA(const std::string& topic, const std::string& p
 	}
 	if (_ROOM_topics.SITE_PWR_SRC() == topic)
 	{
-		_room.set_S_connection(ROBO_std::stoi(payload));
+		if (const auto value = ROBO_std::stoi_optional(payload, 0, 2))
+		{
+			_room.set_S_connection(*value);
+		}
 	}
 	if (_ROOM_topics.SITE_UNIT_PWR_OVR_CTL() == topic)
 	{
