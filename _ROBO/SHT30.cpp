@@ -14,7 +14,11 @@ esp_err_t ROBO_SHT30::initialize()
 {
 	if (_device == nullptr)
 	{
-		ROBO_I2C::device(_address, _device);
+		const esp_err_t err = ROBO_I2C::device(_address, _device);
+		if (err != ESP_OK)
+		{
+			return err;
+		}
 	}
 	return ESP_OK;
 }
