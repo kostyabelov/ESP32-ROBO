@@ -154,8 +154,12 @@ bool ROOM_CLI::set_parameter(const std::string& name, const std::string& value)
 		{
 			if (std::string(__ROOM::variables::button_mode_button) + char(__char_1 + light) + __ROOM::variables::button_mode_mode == name)
 			{
-				message_need_to_restart();
-				return set_button_mode(light, value);
+				const bool success = set_button_mode(light, value);
+				if (success)
+				{
+					message_need_to_restart();
+				}
+				return success;
 			}
 			if (std::string(__ROOM::variables::light_state_light) + char(__char_1 + light) + __ROOM::variables::light_state_state == name)
 			{
@@ -264,7 +268,7 @@ bool ROOM_CLI::set_RS_timer_hour_off(const std::string& value)
 	{
 		return false;
 	}
-	_settings.set_RS_timer_hour_on(static_cast<uint8_t>(*hour));
+	_settings.set_RS_timer_hour_off(static_cast<uint8_t>(*hour));
 	print_parameter(__ROOM::titles::NVRAM::RS_timer_hour_off, _settings.RS_timer_hour_off());
 	return true;
 }
@@ -312,7 +316,7 @@ bool ROOM_CLI::set_lights_timeout(const std::string& value)
 	{
 		return false;
 	}
-	_settings.set_lights_timeout(static_cast<uint8_t>(*timeout));
+	_settings.set_lights_timeout(*timeout);
 	print_parameter(__ROOM::titles::NVRAM::lights_timeout, _settings.lights_timeout());
 	return true;
 }
@@ -360,7 +364,7 @@ bool ROOM_CLI::set_power_overriden(const std::string& value)
 	{
 		return false;
 	}
-	_room.set_S_connection_overriden(static_cast<bool>(overriden));
+	_room.set_S_connection_overriden(*overriden == 1);
 	print_parameter(__ROOM::titles::power::overriden, _room.S_connection_overriden());
 	return true;
 }
