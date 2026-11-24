@@ -25,10 +25,6 @@ class ROBO_SHT30: public ROBO_thread
 		__type_float_optional _temperature = {std::nullopt};
 		ROBO_timer::__type _delay_millis = {};
 		__states _state = {__states::idle};
-		inline bool detect() const
-		{
-			return ROBO_I2C::detect(_address);
-		}
 		void reset();
 	public:
 		inline __type_float_optional humidity() const
