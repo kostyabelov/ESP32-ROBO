@@ -677,23 +677,34 @@ esp_err_t ROBO_DS3231::initialize()
 	}
 	if (_valid)
 	{
-		struct tm timeinfo;
+		struct tm timeinfo = {};
 		timeinfo.tm_sec = get_seconds();
 		timeinfo.tm_min = get_minutes();
 		timeinfo.tm_hour = get_hour();
 		timeinfo.tm_mday = get_date();
 		timeinfo.tm_mon = get_month() - 1;
- 		timeinfo.tm_year = get_year() + 100;
-		timeinfo.tm_wday = 0;
-		timeinfo.tm_yday = 0;
-		timeinfo.tm_isdst = 0;
-		time_t timestamp = mktime(&timeinfo);
-		struct timeval tv =
+		timeinfo.tm_year = get_year() + 100;
+		timeinfo.tm_isdst = -1;
+		const struct tm original = timeinfo;
+		const time_t timestamp = mktime(&timeinfo);
+		if (
+				timestamp == static_cast<time_t>(-1) ||
+				timeinfo.tm_year != original.tm_year ||
+				timeinfo.tm_mon  != original.tm_mon  ||
+				timeinfo.tm_mday != original.tm_mday ||
+				timeinfo.tm_hour != original.tm_hour ||
+				timeinfo.tm_min  != original.tm_min  ||
+				timeinfo.tm_sec  != original.tm_sec
+		   )
 		{
-			.tv_sec = timestamp,
-			.tv_usec = 0
-		};
-		settimeofday(&tv, NULL);
+			return ESP_ERR_INVALID_RESPONSE;
+		}
+
+		const struct timeval tv = {timestamp, 0};
+		if (settimeofday(&tv, nullptr) != 0)
+		{
+			return ESP_FAIL;
+		}
 	}
 	return ESP_OK;
 }
@@ -707,7 +718,7 @@ esp_err_t ROBO_DS3231::update()
 	set_year(timeinfo.tm_year % 100);
 	set_month(timeinfo.tm_mon + 1);
 	set_date(timeinfo.tm_mday);
-	set_day(timeinfo.tm_wday);
+	set_day(static_cast<uint8_t>(timeinfo.tm_wday + 1));
 	set_AM_PM_flag(false);
 	set_PM_flag(false);
 	set_hour(timeinfo.tm_hour);
