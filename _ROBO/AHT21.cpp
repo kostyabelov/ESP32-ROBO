@@ -9,8 +9,7 @@ esp_err_t ROBO_AHT21::initialize()
 	}
 	uint8_t status;
 	ROBO_I2C::register_read_byte(_device, __REGISTERS::STATUS, status);
-	_status = __STATUS_READY == (status & __STATUS_READY);
-	if (_status)
+	if (__STATUS_READY == (status & __STATUS_READY))
 	{
 		_initialized = true;
 		return ESP_OK;
