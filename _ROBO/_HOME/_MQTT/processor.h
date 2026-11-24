@@ -31,7 +31,16 @@ class HOME_MQTT_processor: public ROBO_MQTT_processor
 		WST_MQTT_topics _WST_topics;
 		__type_float_optional _WST_temperature = {std::nullopt};
 		__type_float_optional _WST_humidity = {std::nullopt};
-		__type_ROBO_timer_optional _WST_timestamp = {std::nullopt};
+		__type_ROBO_timer_optional _WST_temperature_timestamp = {std::nullopt};
+		__type_ROBO_timer_optional _WST_humidity_timestamp = {std::nullopt};
+		inline bool WST_temprature_expired() const
+		{
+			return _WST_temperature_timestamp == std::nullopt ? true : ROBO_timer::exceeded(ROBO_timer::seconds(), *_WST_temperature_timestamp, __WST_expiration_seconds);
+		}
+		inline bool WST_humidity_expired() const
+		{
+			return _WST_humidity_timestamp == std::nullopt ? true : ROBO_timer::exceeded(ROBO_timer::seconds(), *_WST_humidity_timestamp, __WST_expiration_seconds);
+		}
 	protected:
 		void subscribe() override;
 		void publish(const bool on_connected = false) override;
@@ -47,17 +56,13 @@ class HOME_MQTT_processor: public ROBO_MQTT_processor
 			_WST_topics.set_SITE_UNIT(_settings.MQTT_site(), _settings.MQTT_WST_unit());
 			return ESP_OK;
 		}
-		inline bool WST_expired() const
-		{
-			return _WST_timestamp == std::nullopt ? true : ROBO_timer::exceeded(ROBO_timer::seconds(), *_WST_timestamp, __WST_expiration_seconds);
-		}
 		inline __type_float_optional WST_temperature() const
 		{
-			return WST_expired() ? std::nullopt : _WST_temperature;
+			return WST_temprature_expired() ? std::nullopt : _WST_temperature;
 		}
 		inline __type_float_optional WST_humidity() const
 		{
-			return WST_expired() ? std::nullopt : _WST_humidity;
+			return WST_humidity_expired() ? std::nullopt : _WST_humidity;
 		}
 		HOME_MQTT_processor(HOME_settings& settings, HOME_MQTT_topics& MQTT_topics, HOME& home):
 			ROBO_MQTT_processor(settings, MQTT_topics),

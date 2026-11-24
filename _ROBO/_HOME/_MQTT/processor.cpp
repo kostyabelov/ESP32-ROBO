@@ -34,7 +34,7 @@ void HOME_MQTT_processor::on_DATA(const std::string& topic, const std::string& p
 	if (_WST_topics.SITE_UNIT_TMP() == topic)
 	{
 		_WST_temperature = ROBO_std::stof_optional(payload);
-		_WST_timestamp = ROBO_timer::seconds();
+		_WST_temperature_timestamp = ROBO_timer::seconds();
 		__received::WST_temperature.set();
 	}
 	if (_WST_topics.SITE_UNIT_HMD() == topic)
@@ -44,6 +44,7 @@ void HOME_MQTT_processor::on_DATA(const std::string& topic, const std::string& p
 		{
 			_WST_humidity.reset();
 		}
+		_WST_humidity_timestamp = ROBO_timer::seconds();
 		__received::WST_humidity.set();
 	}
 }
