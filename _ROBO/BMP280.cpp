@@ -1,29 +1,80 @@
 #include "BMP280.h"
 
-void ROBO_BMP280::read_calibration()
+void ROBO_BMP280::reset()
+{
+	_temperature = std::nullopt;
+	_pressure = std::nullopt;
+	reset_event();
+	set_ready();
+}
+
+esp_err_t ROBO_BMP280::read_calibration()
 {
 	if (!detect())
 	{
-		return;
+		return ESP_FAIL;
 	}
 	if (!_calibration_read)
 	{
-		ROBO_I2C::register_write_byte(_device, __REGISTERS::CTRL_MEAS, _defaults._CTRL_MEAS);
-		ROBO_I2C::register_write_byte(_device, __REGISTERS::CONFIG, _defaults._CONFIG);
-		ROBO_I2C::register_read_LSB_MSB(_device, __REGISTERS::DIG_T1, _calibration._DIG_T1);
-		ROBO_I2C::register_read_LSB_MSB(_device, __REGISTERS::DIG_T2, _calibration._DIG_T2);
-		ROBO_I2C::register_read_LSB_MSB(_device, __REGISTERS::DIG_T3, _calibration._DIG_T3);
-		ROBO_I2C::register_read_LSB_MSB(_device, __REGISTERS::DIG_P1, _calibration._DIG_P1);
-		ROBO_I2C::register_read_LSB_MSB(_device, __REGISTERS::DIG_P2, _calibration._DIG_P2);
-		ROBO_I2C::register_read_LSB_MSB(_device, __REGISTERS::DIG_P3, _calibration._DIG_P3);
-		ROBO_I2C::register_read_LSB_MSB(_device, __REGISTERS::DIG_P4, _calibration._DIG_P4);
-		ROBO_I2C::register_read_LSB_MSB(_device, __REGISTERS::DIG_P5, _calibration._DIG_P5);
-		ROBO_I2C::register_read_LSB_MSB(_device, __REGISTERS::DIG_P6, _calibration._DIG_P6);
-		ROBO_I2C::register_read_LSB_MSB(_device, __REGISTERS::DIG_P7, _calibration._DIG_P7);
-		ROBO_I2C::register_read_LSB_MSB(_device, __REGISTERS::DIG_P8, _calibration._DIG_P8);
-		ROBO_I2C::register_read_LSB_MSB(_device, __REGISTERS::DIG_P9, _calibration._DIG_P9);
+		if (ROBO_I2C::register_write_byte(_device, __REGISTERS::CTRL_MEAS, _defaults._CTRL_MEAS) != ESP_OK)
+		{
+			return ESP_FAIL;
+		}
+		if (ROBO_I2C::register_write_byte(_device, __REGISTERS::CONFIG, _defaults._CONFIG) != ESP_OK)
+		{
+			return ESP_FAIL;
+		}
+		if (ROBO_I2C::register_read_LSB_MSB(_device, __REGISTERS::DIG_T1, _calibration._DIG_T1) != ESP_OK)
+		{
+			return ESP_FAIL;
+		}
+		if (ROBO_I2C::register_read_LSB_MSB(_device, __REGISTERS::DIG_T2, _calibration._DIG_T2) != ESP_OK)
+		{
+			return ESP_FAIL;
+		}
+		if (ROBO_I2C::register_read_LSB_MSB(_device, __REGISTERS::DIG_T3, _calibration._DIG_T3) != ESP_OK)
+		{
+			return ESP_FAIL;
+		}
+		if (ROBO_I2C::register_read_LSB_MSB(_device, __REGISTERS::DIG_P1, _calibration._DIG_P1) != ESP_OK)
+		{
+			return ESP_FAIL;
+		}
+		if (ROBO_I2C::register_read_LSB_MSB(_device, __REGISTERS::DIG_P2, _calibration._DIG_P2) != ESP_OK)
+		{
+			return ESP_FAIL;
+		}
+		if (ROBO_I2C::register_read_LSB_MSB(_device, __REGISTERS::DIG_P3, _calibration._DIG_P3) != ESP_OK)
+		{
+			return ESP_FAIL;
+		}
+		if (ROBO_I2C::register_read_LSB_MSB(_device, __REGISTERS::DIG_P4, _calibration._DIG_P4) != ESP_OK)
+		{
+			return ESP_FAIL;
+		}
+		if (ROBO_I2C::register_read_LSB_MSB(_device, __REGISTERS::DIG_P5, _calibration._DIG_P5) != ESP_OK)
+		{
+			return ESP_FAIL;
+		}
+		if (ROBO_I2C::register_read_LSB_MSB(_device, __REGISTERS::DIG_P6, _calibration._DIG_P6) != ESP_OK)
+		{
+			return ESP_FAIL;
+		}
+		if (ROBO_I2C::register_read_LSB_MSB(_device, __REGISTERS::DIG_P7, _calibration._DIG_P7) != ESP_OK)
+		{
+			return ESP_FAIL;
+		}
+		if (ROBO_I2C::register_read_LSB_MSB(_device, __REGISTERS::DIG_P8, _calibration._DIG_P8) != ESP_OK)
+		{
+			return ESP_FAIL;
+		}
+		if (ROBO_I2C::register_read_LSB_MSB(_device, __REGISTERS::DIG_P9, _calibration._DIG_P9) != ESP_OK)
+		{
+			return ESP_FAIL;
+		}
 		_calibration_read = true;
 	}
+	return ESP_OK;
 }
 
 bool ROBO_BMP280::detect()
@@ -40,14 +91,20 @@ void ROBO_BMP280::process_event()
 {
 	if (!detect())
 	{
-		_temperature = std::nullopt;
-		_pressure = std::nullopt;
-		reset_event();
+		reset();
 		return;
 	}
-	read_calibration();
+	if (read_calibration() != ESP_OK)
+	{
+		reset();
+		return;
+	}
 	uint8_t data[6];
-	ROBO_I2C::register_read_data(_device, __REGISTERS::PRESS_MSB, data, sizeof(data));
+	if (ROBO_I2C::register_read_data(_device, __REGISTERS::PRESS_MSB, data, sizeof(data)) != ESP_OK)
+	{
+		reset();
+		return;
+	}
 	int32_t raw_pressure = (uint32_t)data[0] << 12 | (uint32_t)data[1] << 4 | (uint32_t)data[2] >> 4;
 	int32_t raw_temperature = (uint32_t)data[3] << 12 | (uint32_t)data[4] << 4 | (uint32_t)data[5] >> 4;
 	int32_t t_fine;
@@ -85,9 +142,11 @@ void ROBO_BMP280::process_event()
 
 esp_err_t ROBO_BMP280::initialize()
 {
-	ROBO_I2C::device(_address, _device);
-	read_calibration();
-	return ESP_OK;
+	if (_device == nullptr)
+	{
+		ROBO_I2C::device(_address, _device);
+	}
+	return read_calibration();
 }
 
 /* PA

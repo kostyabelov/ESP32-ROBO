@@ -101,7 +101,8 @@ class ROBO_BMP280: public ROBO_thread
 		__type_float_optional _temperature = {std::nullopt};
 		__type_float_optional _pressure = {std::nullopt};
 		bool _calibration_read = {false};
-		void read_calibration();
+		esp_err_t read_calibration();
+		void reset();
 	public:
 		bool detect();
 		inline __type_float_optional pressure() const
