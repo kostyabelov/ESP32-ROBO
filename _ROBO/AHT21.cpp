@@ -34,22 +34,19 @@ esp_err_t ROBO_AHT21::initialize()
 
 void ROBO_AHT21::process_event()
 {
-	if (!detect())
+	if (!_initialized)
+	{
+		if (initialize() != ESP_OK)
+		{
+			reset_event();
+			return;
+		}
+	}
+	else if (!detect())
 	{
 		reset();
 		reset_event();
 		return;
-	}
-	else
-	{
-		if (!_initialized)
-		{
-			if (initialize() != ESP_OK)
-			{
-				reset_event();
-				return;
-			}
-		}
 	}
 	if (__tasks::idle == _task)
 	{
