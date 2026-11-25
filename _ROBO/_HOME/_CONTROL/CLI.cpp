@@ -63,7 +63,6 @@ bool CONTROL_CLI::set_parameter(const std::string& name, const std::string& valu
 		if (std::format("{}{}", __CONTROL::variables::V_calibration, channel) == name)
 		{
 			return set_V_calibration(channel, value);
-			return true;
 		}
 	}
 	if (__CONTROL::variables::beeper_frequency == name)
@@ -78,7 +77,6 @@ bool CONTROL_CLI::set_parameter(const std::string& name, const std::string& valu
 	{
 		return false;
 	}
-	return true;
 }
 
 bool CONTROL_CLI::handler_commands(const std::string& command, const std::string& token_1, const std::string& token_2)
