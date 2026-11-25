@@ -30,9 +30,9 @@ class HOME_CLI: public ROBO_CLI
 		HOME_settings& _settings;
 		HOME& _home;
 		void set_MQTT_WST_unit(const std::string& value);
-		void set_display_mode(const std::string& value);
-		void set_display_detect_range(const std::string& value);
-		void set_display_delay(const std::string& value);
+		bool set_display_mode(const std::string& value);
+		bool set_display_detect_range(const std::string& value);
+		bool set_display_delay(const std::string& value);
 	protected:
 		virtual void sh_NVRAM() override;
 		bool set_parameter(const std::string& parameter, const std::string& value) override;

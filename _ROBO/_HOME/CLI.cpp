@@ -21,15 +21,15 @@ bool HOME_CLI::set_parameter(const std::string& name, const std::string& value)
 	}
 	else if (name == __HOME::variables::display_mode)
 	{
-		set_display_mode(value);
+		return set_display_mode(value);
 	}
 	else if (name == __HOME::variables::display_detect_range)
 	{
-		set_display_detect_range(value);
+		return set_display_detect_range(value);
 	}
 	else if (name == __HOME::variables::display_delay)
 	{
-		set_display_delay(value);
+		return set_display_delay(value);
 	}
 	else
 	{
@@ -44,20 +44,38 @@ void HOME_CLI::set_MQTT_WST_unit(const std::string& value)
 	print_parameter(__HOME::titles::NVRAM::MQTT_WST_unit, _settings.MQTT_WST_unit());
 }
 
-void HOME_CLI::set_display_mode(const std::string& value)
+bool HOME_CLI::set_display_mode(const std::string& value)
 {
-	_settings.set_display_mode(std::stol(value));
+	const auto mode = ROBO_std::stoi_optional(value, HOME_settings::__display_modes::off, HOME_settings::__display_modes::automatic);
+	if (!mode)
+	{
+		return false;
+	}
+	_settings.set_display_mode(static_cast<uint8_t>(*mode));
 	print_parameter(__HOME::titles::NVRAM::display_mode, _settings.display_mode());
+	return true;
 }
 
-void HOME_CLI::set_display_detect_range(const std::string& value)
+bool HOME_CLI::set_display_detect_range(const std::string& value)
 {
-	_settings.set_display_detect_range(std::stol(value));
+	const auto range = ROBO_std::stoi_optional(value, HOME_settings::__minimal_display_detect_range, HOME_settings::__maximal_display_detect_range);
+	if (!range)
+	{
+		return false;
+	}
+	_settings.set_display_detect_range(static_cast<uint16_t>(*range));
 	print_parameter(__HOME::titles::NVRAM::display_detect_range, _settings.display_detect_range());
+	return true;
 }
 
-void HOME_CLI::set_display_delay(const std::string& value)
+bool HOME_CLI::set_display_delay(const std::string& value)
 {
-	_settings.set_display_delay(std::stol(value));
+	const auto delay = ROBO_std::stoi_optional(value, HOME_settings::__minimal_display_delay, HOME_settings::__maximal_display_delay);
+	if (!delay)
+	{
+		return false;
+	}
+	_settings.set_display_delay(static_cast<uint8_t>(*delay));
 	print_parameter(__HOME::titles::NVRAM::display_delay, _settings.display_delay());
+	return true;
 }

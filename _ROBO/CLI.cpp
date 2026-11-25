@@ -136,7 +136,7 @@ void ROBO_CLI::sh_NVRAM()
 
 bool ROBO_CLI::handler_commands(const std::string& command, const std::string& token_1, const std::string& token_2)
 {
-	return true;
+	return false;
 }
 
 void ROBO_CLI::sh_system()

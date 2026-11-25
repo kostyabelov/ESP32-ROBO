@@ -18,12 +18,12 @@ class HOME_settings: public ROBO_settings
 			static constexpr auto on = 1;
 			static constexpr auto automatic = 2;
 		};
-	private:
-		static constexpr auto __TAG = "HOME_settings";
 		static constexpr auto __minimal_display_detect_range = 20;
 		static constexpr auto __maximal_display_detect_range = 900;
 		static constexpr auto __minimal_display_delay = 3;
 		static constexpr auto __maximal_display_delay = 60;
+	private:
+		static constexpr auto __TAG = "HOME_settings";
 		struct __data
 		{
 			struct sizes
