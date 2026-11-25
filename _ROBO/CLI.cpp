@@ -863,20 +863,16 @@ void ROBO_CLI::FWOTA()
 		bool need_LN{};
 		while (total_read < content_length)
 		{
-			int bytes_read = ROBO_FWOTA::HTTP_read();
+			const int bytes_read = ROBO_FWOTA::HTTP_read();
 			if (bytes_read <= 0)
 			{
 				break;
 			}
-			if (bytes_read > 0)
+			if (ROBO_FWOTA::OTA_write() != ESP_OK)
 			{
-				if (ROBO_FWOTA::OTA_write() != ESP_OK)
-				{
-					ROBO_FWOTA::OTA_abort();
-					_CLI_device.print("OTA write error");
-					_CLI_device.flush();
-					break;
-				}
+				_CLI_device.println("OTA write error");
+				_CLI_device.flush();
+				break;
 			}
 			total_read += bytes_read;
 			_CLI_device.print(ROBO_CLI_device::__special_characters::CR + std::to_string(total_read) + " bytes written");
