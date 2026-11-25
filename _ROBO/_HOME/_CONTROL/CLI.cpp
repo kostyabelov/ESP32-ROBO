@@ -144,8 +144,8 @@ bool CONTROL_CLI::set_V_calibration(int channel, const std::string& value)
 
 bool CONTROL_CLI::set_beeper_frequency(const std::string& value)
 {
-	const auto frequency = ROBO_std::stoi_optional(value, CONTROL_settings::__beeped_frequency::minimal, CONTROL_settings::__beeper_frequency::maximal);
-	if (!frequency)
+	const auto frequency = ROBO_std::stoi_optional(value, 0, CONTROL_settings::__beeper_frequency::maximal);
+	if (!frequency || (*frequency != 0 && *frequency < CONTROL_settings::__beeper_frequency::minimal))
 	{
 		return false;
 	}

@@ -15,13 +15,13 @@ class CONTROL_settings: public HOME_settings
 			static constexpr auto channels = 8;
 			static constexpr auto max_value = 4095;
 		};
-	private:
 		struct __beeper_frequency
 		{
 			static constexpr auto factory = 1953;
 			static constexpr auto minimal = 1024;
 			static constexpr auto maximal = 4096;
 		};
+	private:
 		struct __data
 		{
 			uint16_t _V_calibration[__V::channels];
