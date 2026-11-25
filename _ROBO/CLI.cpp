@@ -801,7 +801,17 @@ void ROBO_CLI::process_raw()
 				{
 					std::string command = _CLI_device._command_line.token(ROBO_CLI_device::__command_line::__token_0);
 					ROBO_std::to_upper(command);
-					if (command == __ROBO::commands::NTP)
+					const bool no_arguments_allowed =
+						command == __ROBO::commands::NTP ||
+						command == __ROBO::commands::restart ||
+						command == __ROBO::commands::update ||
+						command == __ROBO::commands::exit ||
+						command == __ROBO::commands::quit;
+					if (no_arguments_allowed && _CLI_device._command_line.tokens_quantity() != 1)
+					{
+						_CLI_device.error();
+					}
+					else if (command == __ROBO::commands::NTP)
 					{
 						ROBO_SNTP::__flags::time_request.set();
 						message_NTP_synchronization_forced();
