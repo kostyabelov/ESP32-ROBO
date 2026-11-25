@@ -69,9 +69,9 @@ class CONTROL_CLI: public HOME_CLI
 		bool sh_section(const std::string& section) override;
 		bool set_parameter(const std::string& name, const std::string& value) override;
 		bool handler_commands(const std::string& command, const std::string& token_1, const std::string& token_2) override;
-		void set_V_calibration(const int channel, const std::string& value);
-		void set_beeper_frequency(const std::string& value);
-		void set_beeper_disabled(const std::string& value);
+		bool set_V_calibration(const int channel, const std::string& value);
+		bool set_beeper_frequency(const std::string& value);
+		bool set_beeper_disabled(const std::string& value);
 		void welcome_2() override;
 	public:
 		CONTROL_CLI(CONTROL_settings& settings, CONTROL& control):

@@ -62,17 +62,17 @@ bool CONTROL_CLI::set_parameter(const std::string& name, const std::string& valu
 	{
 		if (std::format("{}{}", __CONTROL::variables::V_calibration, channel) == name)
 		{
-			set_V_calibration(channel, value);
+			return set_V_calibration(channel, value);
 			return true;
 		}
 	}
 	if (__CONTROL::variables::beeper_frequency == name)
 	{
-		set_beeper_frequency(value);
+		return set_beeper_frequency(value);
 	}
 	else if (__CONTROL::variables::beeper_disabled == name)
 	{
-		set_beeper_disabled(value);
+		return set_beeper_disabled(value);
 	}
 	else
 	{
@@ -130,22 +130,40 @@ bool CONTROL_CLI::handler_commands(const std::string& command, const std::string
 	return false;
 }
 
-void CONTROL_CLI::set_V_calibration(const int channel, const std::string& value)
+bool CONTROL_CLI::set_V_calibration(int channel, const std::string& value)
 {
-	_settings.set_V_calibration(channel, ROBO_std::stoi(value));
+	const auto calibration = ROBO_std::stoi_optional(value, 0, CONTROL_settings::__V::max_value);
+	if (!calibration)
+	{
+		return false;
+	}
+	_settings.set_V_calibration(channel, static_cast<uint16_t>(*calibration));
 	print_parameter(std::format("{} {}", __CONTROL::titles::NVRAM::V_calibration, channel + 1), _settings.V_calibration(channel));
+	return true;
 }
 
-void CONTROL_CLI::set_beeper_frequency(const std::string& value)
+bool CONTROL_CLI::set_beeper_frequency(const std::string& value)
 {
-	_settings.set_beeper_frequency(ROBO_std::stoi(value));
+	const auto frequency = ROBO_std::stoi_optional(value, CONTROL_settings::__beeped_frequency::minimal, CONTROL_settings::__beeper_frequency::maximal);
+	if (!frequency)
+	{
+		return false;
+	}
+	_settings.set_beeper_frequency(static_cast<uint32_t>(*frequency));
 	print_parameter(__CONTROL::titles::NVRAM::beeper_frequency, _settings.beeper_frequency());
+	return true;
 }
 
-void CONTROL_CLI::set_beeper_disabled(const std::string& value)
+bool CONTROL_CLI::set_beeper_disabled(const std::string& value)
 {
-	_settings.set_beeper_disabled(ROBO_std::stoi(value));
+	const auto disabled = ROBO_std::stoi_optional(value, 0, 1);
+	if (!disabled)
+	{
+		return false;
+	}
+	_settings.set_beeper_disabled(*disabled == 1);
 	print_parameter(__CONTROL::titles::NVRAM::beeper_disabled, _settings.beeper_disabled());
+	return true;
 }
 
 void CONTROL_CLI::welcome_2()

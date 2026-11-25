@@ -3,23 +3,24 @@
 
 ssize_t ROBO_socket::read(char* buffer, const size_t size)
 {
-	if (connected())
+	if (!connected())
 	{
-		ssize_t bytes_read = ::recv(_socket_fd, buffer, size, MSG_DONTWAIT);
-		if (-1 == bytes_read)
-		{
-			if (EAGAIN == errno)
-			{
-				return 0;
-			}
-			else
-			{
-				close();
-				return -1;
-			}
-		}
+		return -1;
+	}
+	if (size == 0)
+	{
+		return 0;
+	}
+	const ssize_t bytes_read = ::recv(_socket_fd, buffer, size, MSG_DONTWAIT);
+	if (bytes_read > 0)
+	{
 		return bytes_read;
 	}
+	if (bytes_read < 0 && (errno == EAGAIN || errno == EWOULDBLOCK))
+	{
+		return 0;
+	}
+	close();
 	return -1;
 }
 
