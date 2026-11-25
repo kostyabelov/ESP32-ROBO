@@ -845,6 +845,12 @@ const std::string ROBO_CLI::get_header_value(const std::string& line, const std:
 
 void ROBO_CLI::FWOTA()
 {
+	if (_restart_required)
+	{
+		_CLI_device.println("OTA already completed. Restart required.");
+		_CLI_device.flush();
+		return;
+	}
 	_CLI_device.println(std::string("Fetching http://") + _settings.update_host() + ":" + std::to_string(_settings.update_port()) + _settings.update_binary());
 	_CLI_device.flush();
 	int content_length = ROBO_FWOTA::HTTP_open(_settings.update_host(), _settings.update_port(), _settings.update_binary());
@@ -892,7 +898,9 @@ void ROBO_CLI::FWOTA()
 				err = ROBO_FWOTA::OTA_set_boot_partition();
 				if (ESP_OK == err)
 				{
+					_restart_required = true;
 					_CLI_device.println(std::string("OTA completed"));
+					message_need_to_restart();
 					_CLI_device.flush();
 				}
 				else

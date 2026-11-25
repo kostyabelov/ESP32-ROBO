@@ -134,6 +134,7 @@ class ROBO_CLI: public ROBO_thread
 				};
 			};
 		};
+		bool _restart_required = false;
 	protected:
 		struct __values
 		{
@@ -145,7 +146,6 @@ class ROBO_CLI: public ROBO_thread
 		};
 		ROBO_CLI_device _CLI_device;
 		static ROBO_server _telnet_server;
-	protected:
 		void print_section(const std::string& name);
 		void print_parameter(const std::string& name, const std::string& value, const bool tabulation = false);
 		void print_parameter(const std::string& name, const char* value, const bool tabulation = false);
