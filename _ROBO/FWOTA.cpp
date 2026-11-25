@@ -57,9 +57,17 @@ namespace ROBO_FWOTA
 	{
 		return esp_ota_set_boot_partition(_update_partition);
 	}
-	esp_err_t OTA_start()
+	esp_err_t OTA_start(int content_length)
 	{
 		_update_partition = esp_ota_get_next_update_partition(nullptr);
+		if (_update_partition == nullptr)
+		{
+			return ESP_ERR_NOT_FOUND;
+		}
+		if (content_length <= 0 || static_cast<std::size_t>(content_length) > _update_partition->size)
+		{
+			return ESP_ERR_INVALID_SIZE;
+		}
 		esp_ota_handle_t handle = {};
 		const esp_err_t err = esp_ota_begin(_update_partition, OTA_WITH_SEQUENTIAL_WRITES, &handle);
 		if (err == ESP_OK)

@@ -856,7 +856,7 @@ void ROBO_CLI::FWOTA()
 	int content_length = ROBO_FWOTA::HTTP_open(_settings.update_host(), _settings.update_port(), _settings.update_binary());
 	if (content_length > 0)
 	{
-		if (const esp_err_t err = ROBO_FWOTA::OTA_start(); err != ESP_OK)
+		if (const esp_err_t err = ROBO_FWOTA::OTA_start(content_length); err != ESP_OK)
 		{
 			ROBO_FWOTA::HTTP_close();
 			_CLI_device.println(std::string("OTA start failed: ") + esp_err_to_name(err));

@@ -19,6 +19,6 @@ namespace ROBO_FWOTA
 	void OTA_abort();
 	esp_err_t OTA_finish();
 	esp_err_t OTA_set_boot_partition();
-	esp_err_t OTA_start();
+	esp_err_t OTA_start(int content_length);
 	esp_err_t OTA_write();
 }
