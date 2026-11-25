@@ -41,4 +41,5 @@ namespace ROBO_std
 	__type_int_optional stoi_optional(const std::string& str) noexcept;
 	__type_int_optional stoi_optional(const std::string& str, const int min_value, const int max_value) noexcept;
 	__type_float_optional stof_optional(const std::string& str) noexcept;
+	__type_float_optional stof_optional(const std::string& str, const float min_value, const float max_value) noexcept;
 }

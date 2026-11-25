@@ -90,7 +90,7 @@ class ROOM_CLI: public HOME_CLI
 		void sh_sections_override() override;
 		bool set_parameter(const std::string& variable, const std::string& value) override;
 		void set_MQTT_control_unit(const std::string& value);
-		void set_automatic_temperature(const std::string& value);
+		bool set_automatic_temperature(const std::string& value);
 		bool set_power_relay_mode(const std::string& value);
 		bool set_max_heaters(const std::string& value);
 		bool set_heating_mode(const std::string& value);

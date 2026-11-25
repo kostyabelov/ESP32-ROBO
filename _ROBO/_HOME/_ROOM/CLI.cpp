@@ -86,7 +86,7 @@ bool ROOM_CLI::set_parameter(const std::string& name, const std::string& value)
 	}
 	else if (name == __ROOM::variables::automatic_temperature)
 	{
-		set_automatic_temperature(value);
+		return set_automatic_temperature(value);
 	}
 	else if (name == __ROOM::variables::power_relay_mode)
 	{
@@ -154,12 +154,7 @@ bool ROOM_CLI::set_parameter(const std::string& name, const std::string& value)
 		{
 			if (std::string(__ROOM::variables::button_mode_button) + char(__char_1 + light) + __ROOM::variables::button_mode_mode == name)
 			{
-				const bool success = set_button_mode(light, value);
-				if (success)
-				{
-					message_need_to_restart();
-				}
-				return success;
+				return set_button_mode(light, value);
 			}
 			if (std::string(__ROOM::variables::light_state_light) + char(__char_1 + light) + __ROOM::variables::light_state_state == name)
 			{
@@ -177,10 +172,16 @@ void ROOM_CLI::set_MQTT_control_unit(const std::string& value)
 	print_parameter(__ROOM::titles::NVRAM::MQTT_control_unit, _settings.MQTT_control_unit());
 }
 
-void ROOM_CLI::set_automatic_temperature(const std::string& value)
+bool ROOM_CLI::set_automatic_temperature(const std::string& value)
 {
-	_settings.set_automatic_temperature(std::stod(value));
+	const auto temperature = ROBO_std::stof_optional(value, ROOM_settings::__automatic_temperature::minimal, ROOM_settings::__automatic_temperature::maximal);
+	if (!temperature)
+	{
+		return false;
+	}
+	_settings.set_automatic_temperature(*temperature);
 	print_parameter(__ROOM::titles::NVRAM::automatic_temperature, _settings.automatic_temperature());
+	return true;
 }
 
 bool ROOM_CLI::set_power_relay_mode(const std::string& value)
@@ -342,6 +343,7 @@ bool ROOM_CLI::set_button_mode(const uint8_t button, const std::string& value)
 	}
 	_settings.set_button_mode(button, static_cast<uint8_t>(*mode));
 	print_parameter((std::string() + __ROOM::titles::NVRAM::button_mode_button + char(__char_1 + button) + __ROOM::titles::NVRAM::button_mode_mode).c_str(), _settings.button_mode(button));
+	message_need_to_restart();
 	return true;
 }
 

@@ -115,7 +115,6 @@ namespace ROBO_std
 		}
 		return value;
 	}
-
 	__type_int_optional stoi_optional(const std::string& str, const int min_value, const int max_value) noexcept
 	{
 		const auto value = stoi_optional(str);
@@ -125,7 +124,6 @@ namespace ROBO_std
 		}
 		return value;
 	}
-
 	__type_float_optional stof_optional(const std::string& str) noexcept
 	{
 		const char* begin = str.c_str();
@@ -141,4 +139,14 @@ namespace ROBO_std
 		}
 		return value;
 	}
+	__type_float_optional stof_optional(const std::string& str, const float min_value, const float max_value) noexcept
+	{
+		const auto value = stof_optional(str);
+		if (!value || *value < min_value || *value > max_value)
+		{
+			return std::nullopt;
+		}
+		return value;
+	}
+
 }
