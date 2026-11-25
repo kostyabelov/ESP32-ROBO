@@ -850,7 +850,13 @@ void ROBO_CLI::FWOTA()
 	int content_length = ROBO_FWOTA::HTTP_open(_settings.update_host(), _settings.update_port(), _settings.update_binary());
 	if (content_length > 0)
 	{
-		ROBO_FWOTA::OTA_start();
+		if (const esp_err_t err = ROBO_FWOTA::OTA_start(); err != ESP_OK)
+		{
+			ROBO_FWOTA::HTTP_close();
+			_CLI_device.println(std::string("OTA start failed: ") + esp_err_to_name(err));
+			_CLI_device.flush();
+			return;
+		}
 		_CLI_device.println(std::string("FW size: " + std::to_string(content_length) + " bytes"));
 		_CLI_device.flush();
 		int total_read{};
@@ -858,9 +864,8 @@ void ROBO_CLI::FWOTA()
 		while (total_read < content_length)
 		{
 			int bytes_read = ROBO_FWOTA::HTTP_read();
-			if (bytes_read < 0)
+			if (bytes_read <= 0)
 			{
-				ROBO_FWOTA::OTA_abort();
 				break;
 			}
 			if (bytes_read > 0)
