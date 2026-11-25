@@ -506,10 +506,16 @@ void ROBO_CLI::set_update_host(const std::string& value)
 	print_parameter(__ROBO::titles::NVRAM::update_host, _settings.update_host());
 }
 
-void ROBO_CLI::set_update_port(const std::string& value)
+bool ROBO_CLI::set_update_port(const std::string& value)
 {
-	_settings.set_update_port(stol(value));
+	const auto port = ROBO_std::stoi_optional(value, ROBO_settings::__min_port, ROBO_settings::__max_port);
+	if (!port)
+	{
+		return false;
+	}
+	_settings.set_update_port(static_cast<uint16_t>(*port));
 	print_parameter(__ROBO::titles::NVRAM::update_port, _settings.update_port());
+	return true;
 }
 
 void ROBO_CLI::set_update_binary(const std::string& value)
@@ -525,11 +531,17 @@ void ROBO_CLI::set_MQTT_host(const std::string& value)
 	message_need_to_restart();
 }
 
-void ROBO_CLI::set_MQTT_port(const std::string& value)
+bool ROBO_CLI::set_MQTT_port(const std::string& value)
 {
-	_settings.set_MQTT_port(stol(value));
+	const auto port = ROBO_std::stoi_optional(value, ROBO_settings::__min_port, ROBO_settings::__max_port);
+	if (!port)
+	{
+		return false;
+	}
+	_settings.set_MQTT_port(static_cast<uint16_t>(*port));
 	print_parameter(__ROBO::titles::NVRAM::MQTT_port, _settings.MQTT_port());
 	message_need_to_restart();
+	return true;
 }
 
 void ROBO_CLI::set_MQTT_login(const std::string& value)
@@ -579,18 +591,30 @@ void ROBO_CLI::set_NTP_secondary_host(const std::string& value)
 	print_parameter(__ROBO::titles::NVRAM::NTP_secondary_host, _settings.NTP_secondary_host());
 }
 
-void ROBO_CLI::set_NTP_request_interval(const std::string& value)
+bool ROBO_CLI::set_NTP_request_interval(const std::string& value)
 {
-	_settings.set_NTP_request_interval(std::stol(value));
+	const auto interval = ROBO_std::stoi_optional(value, 0, ROBO_settings::__NTP::maximal_request_interval);
+	if (!interval)
+	{
+		return false;
+	}
+	_settings.set_NTP_request_interval(static_cast<uint16_t>(*interval));
 	print_parameter(__ROBO::titles::NVRAM::NTP_request_interval, _settings.NTP_request_interval());
 	message_NTP_synchronization_forced();
 	ROBO_SNTP::__flags::time_request.set();
+	return true;
 }
 
-void ROBO_CLI::set_NTP_retry_interval(const std::string& value)
+bool ROBO_CLI::set_NTP_retry_interval(const std::string& value)
 {
-	_settings.set_NTP_retry_interval(std::stol(value));
+	const auto interval = ROBO_std::stoi_optional(value, ROBO_settings::__NTP::minimal_retry_interval, ROBO_settings::__NTP::maximal_retry_interval);
+	if (!interval)
+	{
+		return false;
+	}
+	_settings.set_NTP_retry_interval(static_cast<uint8_t>(*interval));
 	print_parameter(__ROBO::titles::NVRAM::NTP_retry_interval, _settings.NTP_retry_interval());
+	return true;
 }
 
 void ROBO_CLI::set_TZ(const std::string& value)
@@ -600,10 +624,16 @@ void ROBO_CLI::set_TZ(const std::string& value)
 	ROBO_date_time::TZ_set(_settings.TZ());
 }
 
-void ROBO_CLI::set_tabulation(const std::string& value)
+bool ROBO_CLI::set_tabulation(const std::string& value)
 {
-	_settings.set_tabulation(std::stol(value));
+	const auto tabulation = ROBO_std::stoi_optional(value, 0, 1);
+	if (!tabulation)
+	{
+		return false;
+	}
+	_settings.set_tabulation(tabulation == 1);
 	print_parameter(__ROBO::titles::NVRAM::tabulation, _settings.tabulation());
+	return true;
 }
 
 bool ROBO_CLI::set_parameter(const std::string& name, const std::string& value)
@@ -630,7 +660,7 @@ bool ROBO_CLI::set_parameter(const std::string& name, const std::string& value)
 	}
 	else if (name == __ROBO::variables::update_port)
 	{
-		set_update_port(value);
+		return set_update_port(value);
 	}
 	else if (name == __ROBO::variables::update_binary)
 	{
@@ -642,7 +672,7 @@ bool ROBO_CLI::set_parameter(const std::string& name, const std::string& value)
 	}
 	else if (name == __ROBO::variables::MQTT_port)
 	{
-		set_MQTT_port(value);
+		return set_MQTT_port(value);
 	}
 	else if (name == __ROBO::variables::MQTT_login)
 	{
@@ -674,11 +704,11 @@ bool ROBO_CLI::set_parameter(const std::string& name, const std::string& value)
 	}
 	else if (name == __ROBO::variables::NTP_request_interval)
 	{
-		set_NTP_request_interval(value);
+		return set_NTP_request_interval(value);
 	}
 	else if (name == __ROBO::variables::NTP_retry_interval)
 	{
-		set_NTP_retry_interval(value);
+		return set_NTP_retry_interval(value);
 	}
 	else if (name == __ROBO::variables::TZ)
 	{
@@ -686,7 +716,7 @@ bool ROBO_CLI::set_parameter(const std::string& name, const std::string& value)
 	}
 	else if (name == __ROBO::variables::tabulation)
 	{
-		set_tabulation(value);
+		return set_tabulation(value);
 	}
 	else
 	{

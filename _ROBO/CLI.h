@@ -182,10 +182,10 @@ class ROBO_CLI: public ROBO_thread
 		void set_WIFI_SSID(const std::string& value);
 		void set_WIFI_password(const std::string& value);
 		void set_update_host(const std::string& value);
-		void set_update_port(const std::string& value);
+		bool set_update_port(const std::string& value);
 		void set_update_binary(const std::string& value);
 		void set_MQTT_host(const std::string& value);
-		void set_MQTT_port(const std::string& value);
+		bool set_MQTT_port(const std::string& value);
 		void set_MQTT_login(const std::string& value);
 		void set_MQTT_password(const std::string& value);
 		void set_MQTT_ID(const std::string& value);
@@ -193,10 +193,10 @@ class ROBO_CLI: public ROBO_thread
 		void set_MQTT_unit(const std::string& value);
 		void set_NTP_host(const std::string& value);
 		void set_NTP_secondary_host(const std::string& value);
-		void set_NTP_request_interval(const std::string& value);
-		void set_NTP_retry_interval(const std::string& value);
+		bool set_NTP_request_interval(const std::string& value);
+		bool set_NTP_retry_interval(const std::string& value);
 		void set_TZ(const std::string& value);
-		void set_tabulation(const std::string& value);
+		bool set_tabulation(const std::string& value);
 		const std::string get_header_value(const std::string& line, const std::string& header) const;
 		void FWOTA();
 		void welcome();

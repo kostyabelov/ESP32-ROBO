@@ -9,6 +9,15 @@ class ROBO_settings: public ROBO_base_thread
 {
 	public:
 		static constexpr auto __toggle = 2;
+		static constexpr auto __min_port = 0;
+		static constexpr auto __max_port = 65535;
+		struct __NTP
+		{
+			static constexpr auto default_request_interval = 720;
+			static constexpr auto maximal_request_interval = 1440;
+			static constexpr auto minimal_retry_interval = 10;
+			static constexpr auto maximal_retry_interval = 60;
+		};
 	protected:
 		typedef uint16_t __type_checksum;
 		struct __data_item
@@ -45,13 +54,6 @@ class ROBO_settings: public ROBO_base_thread
 		bool _RESET = {false};
 		__type_checksum calculate_checksum(const uint8_t* bank) const;
 		void clear();
-		struct __NTP
-		{
-			static constexpr auto default_request_interval = 720;
-			static constexpr auto maximal_request_interval = 1440;
-			static constexpr auto minimal_retry_interval = 10;
-			static constexpr auto maximal_retry_interval = 60;
-		};
 		struct __data
 		{
 			struct defaults
