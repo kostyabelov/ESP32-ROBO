@@ -136,7 +136,7 @@ bool CONTROL_CLI::set_V_calibration(int channel, const std::string& value)
 		return false;
 	}
 	_settings.set_V_calibration(channel, static_cast<uint16_t>(*calibration));
-	print_parameter(std::format("{} {}", __CONTROL::titles::NVRAM::V_calibration, channel + 1), _settings.V_calibration(channel));
+	print_parameter(std::format("{} {}", __CONTROL::titles::NVRAM::V_calibration, channel), _settings.V_calibration(channel));
 	return true;
 }
 

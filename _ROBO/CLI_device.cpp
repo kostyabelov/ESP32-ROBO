@@ -1,5 +1,9 @@
 #include "CLI_device.h"
 #include "std.h"
+#include "timer.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+
 
 // CLI::_command_line
 void ROBO_CLI_device::__command_line::clear()
@@ -179,9 +183,20 @@ void ROBO_CLI_device::error()
 bool ROBO_CLI_device::flush()
 {
 	write_buffer();
+	const auto started = ROBO_timer::millis();
 	while (_socket.connected() && !_socket.buffer_write_empty())
 	{
 		_socket.process();
+		if (!_socket.connected() || _socket.buffer_write_empty())
+		{
+			break;
+		}
+		if (ROBO_timer::exceeded(ROBO_timer::millis(), started, __flush_timeout_millis))
+		{
+			_socket.close();
+			return false;
+		}
+		vTaskDelay(1);
 	}
 	return _socket.connected();
 }
