@@ -500,9 +500,13 @@ void ROBO_CLI::set_WIFI_SSID(const std::string& value)
 
 void ROBO_CLI::set_WIFI_password(const std::string& value)
 {
-	if (value.size() > ROBO_settings::__WIFI_password_max_length)
+	if (value.size() < ROBO_settings::__WIFI_password_min_length ||
+	    value.size() > ROBO_settings::__WIFI_password_max_length)
 	{
-		_CLI_device.println(std::format("Wi-Fi password is too long (maximum {} bytes).", ROBO_settings::__WIFI_password_max_length));
+		_CLI_device.println(std::format(
+			"Wi-Fi password must be {} to {} bytes.",
+			ROBO_settings::__WIFI_password_min_length,
+			ROBO_settings::__WIFI_password_max_length));
 		return;
 	}
 	_settings.set_WIFI_password(value);
