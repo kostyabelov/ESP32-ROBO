@@ -3,6 +3,7 @@
 #include <esp_wifi.h>
 #include "lwip/dns.h"
 #include <mdns.h>
+#include <esp_log.h>
 
 namespace ROBO_WIFI_device
 {
@@ -18,7 +19,7 @@ namespace ROBO_WIFI_device
 			{
 				if (const esp_err_t err = esp_wifi_connect(); err != ESP_OK)
 				{
-					ESP_LOGW("ROBO_WIFI", "Connect failed: %s", esp_err_to_name(err));
+					ESP_LOGW(__TAG, "Connect failed: %s", esp_err_to_name(err));
 				}
 				return;
 			}
@@ -31,7 +32,7 @@ namespace ROBO_WIFI_device
 				xEventGroupClearBits(_event_group, __BIT_connected);
 				if (const esp_err_t err = esp_wifi_connect(); err != ESP_OK)
 				{
-					ESP_LOGW("ROBO_WIFI", "Connect failed: %s", esp_err_to_name(err));
+					ESP_LOGW(__TAG, "Connect failed: %s", esp_err_to_name(err));
 				}
 				return;
 			}
