@@ -356,7 +356,7 @@ bool ROBO_CLI_device::process()
 						_escape_state = __escape_states::none;
 						if (character == __escape_characters::cursor_up)
 						{
-							if (_command_line.previous_length() && _previous == false)
+							if (!_authorization && _command_line.previous_length() && !_previous)
 							{
 								for (int i = 0; i < _command_line.length(); ++i)
 								{

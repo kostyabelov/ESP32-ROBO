@@ -790,6 +790,7 @@ void ROBO_CLI::process_raw()
 				{
 					_CLI_device.set_authorization(false);
 				}
+				_CLI_device._command_line.clear_line();
 			}
 			else
 			{
