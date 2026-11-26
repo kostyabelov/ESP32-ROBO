@@ -116,7 +116,11 @@ void ROBO_MQTT_processor::mqtt_event_handler(void* handler_args, esp_event_base_
 
 void ROBO_MQTT_processor::subscribe_topic(const std::string& topic)
 {
-	esp_mqtt_client_subscribe(_mqtt_client_handle, topic.c_str(), 0);
+	const int message_id = esp_mqtt_client_subscribe(_mqtt_client_handle, topic.c_str(), 0);
+	if (message_id < 0)
+	{
+		ESP_LOGW(__TAG, "MQTT subscribe failed: %s, %d", topic.c_str(), message_id);
+	}
 }
 
 void ROBO_MQTT_processor::publish_topic(const bool on_connected, const bool flag, const std::string& topic, const std::string& value, const bool retain)
@@ -208,15 +212,8 @@ void ROBO_MQTT_processor::process_raw()
 {
 	if (ROBO_WIFI_device::connected() && !_started)
 	{
-		esp_err_t err = esp_mqtt_client_start(_mqtt_client_handle);
-		if (err == ESP_OK)
-		{
-			_started = true;
-		}
-		else
-		{
-			ESP_LOGE(__TAG, "MQTT start failed: %s", esp_err_to_name(err));
-		}
+		ESP_ERROR_CHECK(esp_mqtt_client_start(_mqtt_client_handle));
+		_started = true;
 	}
 	bool state = {};
 	if (xQueueReceive(_state_queue_handle, &state, (TickType_t)0))

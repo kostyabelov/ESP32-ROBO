@@ -16,7 +16,10 @@ ROBO_IR::__type_packet_optional ROBO_IR::next_packet()
 
 void ROBO_IR::queue_packet(const __packet& packet)
 {
-	xQueueSend(_QueueHandle, &packet, (TickType_t)0);
+	if (pdPASS != xQueueSend(_QueueHandle, &packet, 0))
+	{
+		ESP_LOGW(__TAG, "IR packet queue full");
+	}
 }
 
 QueueHandle_t ROBO_IR::_QueueHandle = {};
