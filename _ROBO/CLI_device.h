@@ -2,6 +2,7 @@
 
 #include "socket.h"
 #include "timer.h"
+#include <string_view>
 
 class ROBO_CLI_device
 {
@@ -108,6 +109,12 @@ class ROBO_CLI_device
 		bool _previous = {};
 		bool _end_of_file = {};
 		bool _end_of_text = {};
+		static constexpr std::size_t __max_line_size = 512;
+		static constexpr std::size_t __max_pending_input = 4 * 1024;
+		static constexpr std::size_t __max_output_batch = 8 * 1024;
+		bool process_socket();
+		bool append_input(char character);
+		void append_output(std::string_view text);
 		void prompt();
 		void print_tabs(const bool is_tabs, const uint8_t quantity);
 	public:

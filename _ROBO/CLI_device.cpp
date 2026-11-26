@@ -180,20 +180,43 @@ void ROBO_CLI_device::error()
 	println(__error_message);
 }
 
+bool ROBO_CLI_device::process_socket()
+{
+	_socket.process();
+	if (!_socket.connected())
+	{
+		return false;
+	}
+
+	const std::string received = _socket.read();
+	if (received.size() > __max_pending_input - _buffer_read.size())
+	{
+		quit();
+		return false;
+	}
+	_buffer_read += received;
+	return true;
+}
+
 bool ROBO_CLI_device::flush()
 {
-	write_buffer();
 	const auto started = ROBO_timer::millis();
-	while (_socket.connected() && !_socket.buffer_write_empty())
+	write_buffer();
+	while (_socket.connected() && (!_buffer_write.empty() || !_socket.buffer_write_empty()))
 	{
-		_socket.process();
-		if (!_socket.connected() || _socket.buffer_write_empty())
+		if (!process_socket())
+		{
+			return false;
+		}
+
+		write_buffer();
+		if (_buffer_write.empty() && _socket.buffer_write_empty())
 		{
 			break;
 		}
 		if (ROBO_timer::exceeded(ROBO_timer::millis(), started, __flush_timeout_millis))
 		{
-			_socket.close();
+			quit();
 			return false;
 		}
 		vTaskDelay(1);
@@ -201,35 +224,55 @@ bool ROBO_CLI_device::flush()
 	return _socket.connected();
 }
 
+bool ROBO_CLI_device::append_input(char character)
+{
+	if (_command_line._line.size() >= __max_line_size)
+	{
+		quit();
+		return false;
+	}
+	_command_line._line += character;
+	return true;
+}
+
+void ROBO_CLI_device::append_output(std::string_view text)
+{
+	if (!_socket.connected())
+	{
+		return;
+	}
+	if (text.size() > __max_output_batch - _buffer_write.size())
+	{
+		quit();
+		return;
+	}
+	_buffer_write.append(text);
+}
+
 void ROBO_CLI_device::print(const char character)
 {
-	_buffer_write += character;
+	append_output(std::string_view(&character, 1));
 }
 
 void ROBO_CLI_device::print(const std::string& buffer)
 {
-	_buffer_write += buffer;
+	append_output(buffer);
 }
 
 void ROBO_CLI_device::println(const std::string& buffer)
 {
-	_buffer_write += buffer + __special_characters::CR + __special_characters::LF;
+	append_output(buffer);
+	append_output("\r\n");
 }
 
 bool ROBO_CLI_device::process()
 {
-	if (!_socket.connected())
-	{
-		return false;
-	}
-	_socket.process();
-	if (!_socket.connected())
+	if (!_socket.connected() || !process_socket())
 	{
 		return false;
 	}
 	bool status = false;
-	_buffer_read += _socket.read();
-	while (_buffer_read.length())
+	while (_socket.connected() && !_buffer_read.empty())
 	{
 		char character = _buffer_read.at(0);
 		_buffer_read.erase(0, 1);
@@ -390,7 +433,10 @@ bool ROBO_CLI_device::process()
 					case __character_types::digit:
 					case __character_types::character:
 						{
-							_command_line._line += char(character);
+							if (!append_input(character))
+							{
+								return false;
+							}
 							if (_authorization)
 							{
 								print(__special_characters::asterisk);
@@ -416,8 +462,11 @@ bool ROBO_CLI_device::process()
 										{
 											if (_command_line._line.at(_command_line.length() - 1) != __special_characters::space)
 											{
+												if (!append_input(character))
+												{
+													return false;
+												}
 												print(char(__special_characters::space));
-												_command_line._line += char(__special_characters::space);
 											}
 										}
 										break;
@@ -479,12 +528,14 @@ bool ROBO_CLI_device::process()
 		}
 	}
 	write_buffer();
-	return status;
+	return status && _socket.connected();
 }
 
 void ROBO_CLI_device::quit()
 {
 	_socket.close();
+	_buffer_read.clear();
+	_buffer_write.clear();
 }
 
 void ROBO_CLI_device::request()
@@ -508,9 +559,15 @@ void ROBO_CLI_device::set_device_name(const std::string& device_name)
 
 void ROBO_CLI_device::set_socket_fd(int socket_fd)
 {
-	_socket.close();
-	_buffer_read.erase();
-	_buffer_write.erase();
+	quit();
+	_command_line = {};
+	_command_state = __command_states::none;
+	_escape_state = __escape_states::none;
+	_command = 0;
+	_option = 0;
+	_previous = false;
+	_end_of_text = false;
+	_end_of_file = false;
 	_socket.set_socket_fd(socket_fd);
 	std::string telnet_commands;
 	telnet_commands += char(__commands::IAC);
@@ -524,6 +581,9 @@ void ROBO_CLI_device::set_socket_fd(int socket_fd)
 
 void ROBO_CLI_device::write_buffer()
 {
-	_socket.write(_buffer_write);
-	_buffer_write.erase();
+	if (_socket.connected() && _socket.buffer_write_empty() && !_buffer_write.empty())
+	{
+		_socket.write(_buffer_write);
+		_buffer_write.clear();
+	}
 }
