@@ -14,9 +14,9 @@ void IRAM_ATTR ROBO_IR_NEC::ISR(void* args)
 
 esp_err_t ROBO_IR_NEC::initialize()
 {
-	if (const esp_err_t err = _QueueHandle = xQueueCreate(__queue_size, sizeof(__ISR_event)); err != ESP_OK)
+	if (_QueueHandle = xQueueCreate(__queue_size, sizeof(__ISR_event)); _QueueHandle == nullptr)
 	{
-		return err;
+		return ESP_FAIL;
 	}
 	if (const esp_err_t err = ROBO_IR::initialize(); err != ESP_OK)
 	{
