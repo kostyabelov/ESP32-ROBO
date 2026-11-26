@@ -569,7 +569,7 @@ namespace __DISPLAY
 	{
 		_DISPLAY_RS.set_visible(_BASE_settings.RS_enabled());
 		_DISPLAY_RS.set_disabled(!_SYSTEM_room.power_status());
-		_DISPLAY_RS.set_header(_BASE_settings.RS_name());
+		_DISPLAY_RS.set_header(std::format("{:2}", _BASE_settings.RS_name()));
 		_DISPLAY_RS.set_value_color(_BASE_settings.RS_state() ? ROBO_IPS_240x240::__color_GREEN : ROBO_IPS_240x240::__color_OFF);
 		_DISPLAY_RS.set_value(_BASE_settings.RS_state() ? __characters::on : __characters::off);
 	}

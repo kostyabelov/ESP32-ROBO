@@ -16,7 +16,10 @@ namespace ROBO_WIFI_device
 		{
 			if (WIFI_EVENT_STA_START == event_id)
 			{
-				esp_wifi_connect();
+				if (const esp_err_t err = esp_wifi_connect(); err != ESP_OK)
+				{
+					ESP_LOGW("ROBO_WIFI", "Connect failed: %s", esp_err_to_name(err));
+				}
 				return;
 			}
 			if (WIFI_EVENT_STA_CONNECTED == event_id)
@@ -26,7 +29,10 @@ namespace ROBO_WIFI_device
 			if (WIFI_EVENT_STA_DISCONNECTED == event_id)
 			{
 				xEventGroupClearBits(_event_group, __BIT_connected);
-				esp_wifi_connect();
+				if (const esp_err_t err = esp_wifi_connect(); err != ESP_OK)
+				{
+					ESP_LOGW("ROBO_WIFI", "Connect failed: %s", esp_err_to_name(err));
+				}
 				return;
 			}
 			return;
@@ -136,7 +142,7 @@ namespace ROBO_WIFI_device
 		{
 			return wifi_ap_record.rssi;
 		}
-		return 0;
+		return -127;
 	}
 }
 

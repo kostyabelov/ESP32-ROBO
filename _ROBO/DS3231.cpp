@@ -235,7 +235,7 @@ void ROBO_DS3231::read_A1()
 		_A1.hour = (_data[__register_A1_hour] & (__bit_3 | __bit_2 | __bit_1 | __bit_0)) + ((_data[__register_A1_hour] & __bit_4) >> 4) * 10;
 		if (_A1.AM_PM_flag)
 		{
-			_A1.PM_flag = (_data[__register_hour] & __bit_5) != 0;
+			_A1.PM_flag = (_data[__register_A1_hour] & __bit_5) != 0;
 		}
 		else
 		{
@@ -273,7 +273,7 @@ void ROBO_DS3231::read_A2()
 		_A2.hour = (_data[__register_A2_hour] & (__bit_3 | __bit_2 | __bit_1 | __bit_0)) + ((_data[__register_A2_hour] & __bit_4) >> 4) * 10;
 		if (_A2.AM_PM_flag)
 		{
-			_A2.PM_flag = (_data[__register_hour] & __bit_5) != 0;
+			_A2.PM_flag = (_data[__register_A2_hour] & __bit_5) != 0;
 		}
 		else
 		{
@@ -333,7 +333,7 @@ void ROBO_DS3231::read_temperature()
 {
 	if (_valid)
 	{
-		_temperature = (float)((int16_t)((_data[__register_temperature_MSB] & __bit_7) ? -1 : 1) * ((((uint16_t)_data[__register_temperature_MSB] & (__bit_6 | __bit_5 | __bit_4 | __bit_3 | __bit_2 | __bit_1 | __bit_0)) << 2) + ((uint16_t)(_data[__register_temperature_LSB]) >> 6))) / 4;
+		_temperature = static_cast<int8_t>(_data[__register_temperature_MSB]) + (_data[__register_temperature_LSB] >> 6) * 0.25f;
 	}
 	else
 	{
@@ -577,7 +577,7 @@ esp_err_t ROBO_DS3231::write_A1()
 	if (_A1.AM_PM_flag)
 	{
 		_data[__register_A1_hour] |= __bit_6;
-		if (_date_time.PM_flag)
+		if (_A1.PM_flag)
 		{
 			_data[__register_A1_hour] |= __bit_5;
 		}
@@ -628,7 +628,7 @@ esp_err_t ROBO_DS3231::write_A2()
 	if (_A2.AM_PM_flag)
 	{
 		_data[__register_A2_hour] |= __bit_6;
-		if (_date_time.PM_flag)
+		if (_A2.PM_flag)
 		{
 			_data[__register_A2_hour] |= __bit_5;
 		}
