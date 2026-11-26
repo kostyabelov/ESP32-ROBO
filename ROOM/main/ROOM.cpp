@@ -672,8 +672,8 @@ extern "C" void app_main()
 	_SYSTEM_AHT21.set_interval_seconds(__sensors_update_interval_seconds);
 	_SYSTEM_BMP280.initialize();
 	_SYSTEM_BMP280.set_interval_seconds(__sensors_update_interval_seconds);
-	_SYSTEM_IR_NEC.initialize();
-	_SYSTEM_buttons.initialize();
+	ESP_ERROR_CHECK(_SYSTEM_IR_NEC.initialize());
+	ESP_ERROR_CHECK(_SYSTEM_buttons.initialize());
 	_SYSTEM_gptimer.start();
 	_SYSTEM_room.update_heating_state();
 	__SYSTEM::set_pins();

@@ -14,9 +14,16 @@ void IRAM_ATTR ROBO_IR_NEC::ISR(void* args)
 
 esp_err_t ROBO_IR_NEC::initialize()
 {
-	_QueueHandle = xQueueCreate(__queue_size, sizeof(__ISR_event));
-	ESP_RETURN_ON_FALSE(_QueueHandle != nullptr, ESP_FAIL, __TAG, "Failed to create Queue");
-	ROBO_IR::initialize();
+	if (const esp_err_t err = _QueueHandle = xQueueCreate(__queue_size, sizeof(__ISR_event)); err != ESP_OK)
+	{
+		return err;
+	}
+	if (const esp_err_t err = ROBO_IR::initialize(); err != ESP_OK)
+	{
+		vQueueDelete(_QueueHandle);
+		_QueueHandle = nullptr;
+		return err;
+	}
 	ROBO_GPIO::set_input_pullup(_gpio_num);
 	ROBO_GPIO::attach_ISR_ANYEDGE(_gpio_num, ISR);
 	return ESP_OK;
