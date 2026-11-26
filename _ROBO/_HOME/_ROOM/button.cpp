@@ -24,6 +24,7 @@ void IRAM_ATTR ROOM_button::ISR(const ROBO_timer::__type current_millis)
 			if (current_millis - _millis >= __minimal_pressed_millis)
 			{
 				_level = level;
+				_millis = 0;
 				auto set_event_bit = [*this]()
 				{
 					xEventGroupSetBitsFromISR(_EventGroupHandle, _EventBit, nullptr);
