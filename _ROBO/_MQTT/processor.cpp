@@ -71,6 +71,11 @@ void ROBO_MQTT_processor::mqtt_event_handler(void* handler_args, esp_event_base_
 					}
 					if (event->data_len > 0)
 					{
+						if (memchr(event->data, '\0', event->data_len) != nullptr)
+						{
+							_message_assembly.reset();
+							return;
+						}
 						memcpy(_message_assembly.message_queue_item.data + _message_assembly.received_data_len, event->data, event->data_len);
 					}
 					_message_assembly.received_data_len += event->data_len;
