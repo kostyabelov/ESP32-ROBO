@@ -51,6 +51,7 @@ namespace ROBO_WIFI_device
 		ESP_ERROR_CHECK(mdns_init());
 		ESP_ERROR_CHECK(mdns_hostname_set(hostname.c_str()));
 		_esp_netif = esp_netif_create_default_wifi_sta();
+		ESP_ERROR_CHECK(_esp_netif != nullptr ? ESP_OK : ESP_ERR_NO_MEM);
 		wifi_init_config_t wifi_init_config = WIFI_INIT_CONFIG_DEFAULT();
 		ESP_ERROR_CHECK(esp_wifi_init(&wifi_init_config));
 		ESP_ERROR_CHECK(esp_wifi_set_mode(WIFI_MODE_STA));
