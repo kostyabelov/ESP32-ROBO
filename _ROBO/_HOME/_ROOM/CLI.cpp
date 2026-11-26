@@ -3,7 +3,6 @@
 void ROOM_CLI::sh_NVRAM()
 {
 	HOME_CLI::sh_NVRAM();
-	print_parameter(__ROOM::titles::NVRAM::MQTT_control_unit, _settings.MQTT_control_unit(), true);
 	print_parameter(__ROOM::titles::NVRAM::automatic_temperature, _settings.automatic_temperature(), true);
 	print_parameter(__ROOM::titles::NVRAM::power_relay_mode, _settings.power_relay_mode(), true);
 	print_parameter(__ROOM::titles::NVRAM::max_heaters, _settings.max_heaters(), true);
@@ -80,11 +79,7 @@ bool ROOM_CLI::set_parameter(const std::string& name, const std::string& value)
 	{
 		return true;
 	}
-	if (name == __ROOM::variables::MQTT_control_unit)
-	{
-		set_MQTT_control_unit(value);
-	}
-	else if (name == __ROOM::variables::automatic_temperature)
+	if (name == __ROOM::variables::automatic_temperature)
 	{
 		return set_automatic_temperature(value);
 	}
@@ -164,12 +159,6 @@ bool ROOM_CLI::set_parameter(const std::string& name, const std::string& value)
 		return false;
 	}
 	return true;
-}
-
-void ROOM_CLI::set_MQTT_control_unit(const std::string& value)
-{
-	_settings.set_MQTT_control_unit(value.c_str());
-	print_parameter(__ROOM::titles::NVRAM::MQTT_control_unit, _settings.MQTT_control_unit());
 }
 
 bool ROOM_CLI::set_automatic_temperature(const std::string& value)

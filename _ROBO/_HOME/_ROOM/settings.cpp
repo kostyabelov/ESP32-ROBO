@@ -178,18 +178,6 @@ void ROOM_settings::correct_S_connection_change_delay()
 	}
 }
 
-const std::string ROOM_settings::MQTT_control_unit()
-{
-	return _data_3._MQTT_control_unit;
-}
-
-void ROOM_settings::set_MQTT_control_unit(const std::string& MQTT_control_unit)
-{
-	std::string last = _data_3._MQTT_control_unit;
-	zero_strncpy(MQTT_control_unit, _data_3._MQTT_control_unit, __data_3::sizes::MQTT_control_unit);
-	set_changed(last != _data_3._MQTT_control_unit);
-}
-
 float ROOM_settings::automatic_temperature()
 {
 	return _data_3._automatic_temperature;

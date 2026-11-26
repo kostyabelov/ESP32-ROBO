@@ -19,7 +19,6 @@ class ROOM_CLI: public HOME_CLI
 			};
 			struct variables
 			{
-				static constexpr auto MQTT_control_unit = "MQTTCONTROLUNIT";
 				static constexpr auto automatic_temperature = "AUTOMATICTEMPERATURE";
 				static constexpr auto power_relay_mode = "POWERRELAYMODE";
 				static constexpr auto max_heaters = "MAXHEATERS";
@@ -45,7 +44,6 @@ class ROOM_CLI: public HOME_CLI
 			{
 				struct NVRAM
 				{
-					static constexpr auto MQTT_control_unit = "MQTT control unit";
 					static constexpr auto automatic_temperature = "Automatic temperature";
 					static constexpr auto power_relay_mode = "Power relay mode";
 					static constexpr auto max_heaters = "Max heaters";
@@ -89,7 +87,6 @@ class ROOM_CLI: public HOME_CLI
 		bool sh_section(const std::string& name) override;
 		void sh_sections_override() override;
 		bool set_parameter(const std::string& variable, const std::string& value) override;
-		void set_MQTT_control_unit(const std::string& value);
 		bool set_automatic_temperature(const std::string& value);
 		bool set_power_relay_mode(const std::string& value);
 		bool set_max_heaters(const std::string& value);

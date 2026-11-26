@@ -111,8 +111,6 @@ class ROOM_settings: public HOME_settings
 	protected:
 		void correct_data() override;
 	public:
-		const std::string MQTT_control_unit();
-		void set_MQTT_control_unit(const std::string& MQTT_control_unit);
 		float automatic_temperature();
 		void set_automatic_temperature(const float automatic_temperature);
 		void step_down_automatic_temperature();
