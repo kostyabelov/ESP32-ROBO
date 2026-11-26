@@ -139,6 +139,7 @@ void ROBO_BMP280::process_event()
 	uint8_t data[6];
 	if (ROBO_I2C::register_read_data(_device, __REGISTERS::PRESS_MSB, data, sizeof(data)) != ESP_OK)
 	{
+		_calibration_read = false;
 		reset();
 		return;
 	}

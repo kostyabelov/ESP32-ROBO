@@ -62,7 +62,7 @@ namespace ROBO_WIFI_device
 		wifi_init_config_t wifi_init_config = WIFI_INIT_CONFIG_DEFAULT();
 		ESP_ERROR_CHECK(esp_wifi_init(&wifi_init_config));
 		ESP_ERROR_CHECK(esp_wifi_set_mode(WIFI_MODE_STA));
-		esp_wifi_set_ps(WIFI_PS_NONE);
+		ESP_ERROR_CHECK(esp_wifi_set_ps(WIFI_PS_NONE));
 		ESP_ERROR_CHECK(esp_event_handler_instance_register(WIFI_EVENT, ESP_EVENT_ANY_ID, &event_handler, NULL, &_instance_any_id));
 		ESP_ERROR_CHECK(esp_event_handler_instance_register(IP_EVENT, IP_EVENT_STA_GOT_IP, &event_handler, NULL, &_instance_got_ip));
 		wifi_config_t wifi_config{};
@@ -113,7 +113,10 @@ namespace ROBO_WIFI_device
 		static constexpr auto __MAC_cstr_size = 18;
 		uint8_t MAC[6] = {0};
 		char MAC_cstr[__MAC_cstr_size] = {0};
-		esp_wifi_get_mac((wifi_interface_t)ESP_IF_WIFI_STA, MAC);
+		if (esp_wifi_get_mac((wifi_interface_t)ESP_IF_WIFI_STA, MAC) != ESP_OK)
+		{
+			return std::string();
+		}
 		snprintf(MAC_cstr, __MAC_cstr_size, "%02X:%02X:%02X:%02X:%02X:%02X", MAC[0], MAC[1], MAC[2], MAC[3], MAC[4], MAC[5]);
 		return MAC_cstr;
 	}
