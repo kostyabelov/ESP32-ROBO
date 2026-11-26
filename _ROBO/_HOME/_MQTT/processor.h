@@ -25,6 +25,8 @@ class HOME_MQTT_processor: public ROBO_MQTT_processor
 	private:
 		static constexpr auto __TAG = "HOME_MQTT_processor";
 		static constexpr auto __WST_expiration_seconds = 60;
+		static constexpr auto __WST_temperature_min = -50.0f;
+		static constexpr auto __WST_temperature_max = 80.0f;
 		HOME_settings& _settings;
 		HOME_MQTT_topics& _HOME_topics;
 		HOME& _home;

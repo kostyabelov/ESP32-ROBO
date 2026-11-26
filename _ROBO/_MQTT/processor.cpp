@@ -236,8 +236,12 @@ void ROBO_MQTT_processor::process_raw()
 	if (connected())
 	{
 		__message_queue_item message_queue_item = {};
-		while (xQueueReceive(_message_queue_handle, &message_queue_item, (TickType_t)0))
+		for (int i = 0; i < __message_queue_size; ++i)
 		{
+			if (pdPASS != xQueueReceive(_message_queue_handle, &message_queue_item, 0))
+			{
+				break;
+			}
 			on_DATA(std::string(message_queue_item.topic), std::string(message_queue_item.data));
 		}
 		publish();
