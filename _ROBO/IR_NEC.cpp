@@ -68,6 +68,10 @@ void ROBO_IR_NEC::process_raw()
 										queue_packet({true, _data._4x8._address, _data._4x8._command});
 									}
 								}
+								else
+								{
+									_received = false;
+								}
 								_state = __states::waiting_preamble;
 								break;
 							}
