@@ -172,7 +172,7 @@ esp_err_t ROBO_MQTT_processor::initialize()
 	_mqtt_client_config.credentials.username = _settings.MQTT_login();
 	_mqtt_client_config.credentials.authentication.password = _settings.MQTT_password();
 	_mqtt_client_config.session.keepalive = __session_keep_alive;
-	_mqtt_client_config.session.last_will.topic = strdup(_ROBO_topics->SITE_UNIT_ONL().c_str());
+	_mqtt_client_config.session.last_will.topic = _ROBO_topics->SITE_UNIT_ONL().c_str();
 	_mqtt_client_config.session.last_will.msg = __last_will_offline;
 	_mqtt_client_config.session.last_will.msg_len = strlen(__last_will_offline);
 	_mqtt_client_config.session.last_will.qos = 1;
