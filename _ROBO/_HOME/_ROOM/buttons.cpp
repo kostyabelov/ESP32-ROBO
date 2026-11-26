@@ -77,7 +77,7 @@ void ROOM_buttons::process_raw()
 	if (EventBits & __BITS::L1)
 	{
 		uint8_t mode = _settings.lights_12_mode();
-		if (mode)
+		if (mode && _settings.light_exists(ROOM_settings::__lights::_2))
 		{
 			process_lights(mode, current_millis, _lights_12_millis, ROOM_settings::__lights::_1);
 		}
@@ -89,7 +89,7 @@ void ROOM_buttons::process_raw()
 	if (EventBits & __BITS::L2)
 	{
 		uint8_t mode = _settings.lights_23_mode();
-		if (mode)
+		if (mode && _settings.light_exists(ROOM_settings::__lights::_3))
 		{
 			process_lights(mode, current_millis, _lights_23_millis, ROOM_settings::__lights::_2);
 		}
@@ -101,7 +101,7 @@ void ROOM_buttons::process_raw()
 	if (EventBits & __BITS::L3)
 	{
 		uint8_t mode = _settings.lights_34_mode();
-		if (mode)
+		if (mode && _settings.light_exists(ROOM_settings::__lights::_4))
 		{
 			process_lights(mode, current_millis, _lights_34_millis, ROOM_settings::__lights::_3);
 		}
