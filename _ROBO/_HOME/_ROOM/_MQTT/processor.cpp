@@ -7,7 +7,7 @@ ROBO_flag ROOM_MQTT_processor::__publish::RS_state;
 
 void ROOM_MQTT_processor::publish(const bool on_connected)
 {
-	bool on_connected_request = on_connected || __publish::request.is_set_reset();
+	bool on_connected_request = __publish::request.is_set_reset() || on_connected;
 	HOME_MQTT_processor::publish(on_connected_request);
 	bool power_status = __publish::power_status.is_set_reset();
 	publish_topic(on_connected_request, power_status, _ROOM_topics.SITE_UNIT_PWR_SRC(), static_cast<int>(_room.S_connection()));
