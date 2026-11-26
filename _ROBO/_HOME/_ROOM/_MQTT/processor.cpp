@@ -24,7 +24,7 @@ void ROOM_MQTT_processor::publish(const bool on_connected)
 		{
 			heating_state += std::to_string(_room.heating_state());
 		}
-		publish_topic(on_connected_request, __publish::heating_state.is_set_reset(), _ROOM_topics.SITE_UNIT_HTN_MOD(), heating_state);
+		publish_topic(on_connected_request, heating_state_changed, _ROOM_topics.SITE_UNIT_HTN_MOD(), heating_state);
 	}
 	publish_topic(on_connected_request, __publish::RS_state.is_set_reset(), _ROOM_topics.SITE_UNIT_RMS(), _settings.RS_state());
 	if (_settings.RS_enabled())
