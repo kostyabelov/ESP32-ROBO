@@ -89,8 +89,6 @@ class ROOM_settings: public HOME_settings
 			bool _light_state[__max_lights];
 			uint8_t _S_connection_change_delay;
 		} _data_3;
-		// Preserve the prefix of the stored ROOM settings block.
-		uint8_t _reserved_nvram_prefix[16] = {};
 		void correct_automatic_temperature();
 		void correct_power_relay_mode();
 		void correct_max_heaters();
@@ -161,7 +159,6 @@ class ROOM_settings: public HOME_settings
 		ROOM_settings(ROBO_NVS_storage& NVS_storage):
 			HOME_settings(NVS_storage)
 		{
-			add_data_item({sizeof(_reserved_nvram_prefix), _reserved_nvram_prefix});
 			add_data_item({sizeof(_data_3), (uint8_t*)&_data_3});
 		}
 };
