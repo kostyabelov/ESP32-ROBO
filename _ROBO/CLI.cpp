@@ -794,8 +794,7 @@ void ROBO_CLI::welcome_2()
 esp_err_t ROBO_CLI::initialize()
 {
 	_CLI_device.set_device_name(_settings.device_name());
-	_telnet_server.start(__telnet_port);
-	return ESP_OK;
+	return _telnet_server.start(__telnet_port);
 }
 
 void ROBO_CLI::process_raw()

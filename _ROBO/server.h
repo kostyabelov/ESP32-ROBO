@@ -2,6 +2,7 @@
 
 #include <esp_netif.h>
 #include <lwip/sockets.h>
+#include <esp_err.h>
 
 class ROBO_server
 {
@@ -13,7 +14,7 @@ class ROBO_server
 		int _server_socket_fd = {-1};
 	public:
 		int accept_socket();
-		void start(const uint16_t port);
+		esp_err_t start(const uint16_t port);
 		void stop();
 		~ROBO_server();
 };

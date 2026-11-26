@@ -677,7 +677,7 @@ extern "C" void app_main()
 	_SYSTEM_gptimer.start();
 	_SYSTEM_room.update_heating_state();
 	__SYSTEM::set_pins();
-	_SYSTEM_CLI.initialize();
+	ESP_ERROR_CHECK(_SYSTEM_CLI.initialize());
 	_SYSTEM_MQTT_topics.set_SITE_UNIT(_BASE_settings.MQTT_site(), _BASE_settings.MQTT_unit());
 	ESP_ERROR_CHECK(_SYSTEM_MQTT_processor.initialize());
 
