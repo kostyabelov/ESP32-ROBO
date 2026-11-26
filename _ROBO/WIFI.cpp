@@ -44,6 +44,7 @@ namespace ROBO_WIFI_device
 	void connect(const std::string& SSID, const std::string& password, const std::string& hostname)
 	{
 		_event_group = xEventGroupCreate();
+		ESP_ERROR_CHECK(_event_group != nullptr ? ESP_OK : ESP_ERR_NO_MEM);
 		ESP_ERROR_CHECK(esp_netif_init());
 		ESP_ERROR_CHECK(esp_event_loop_create_default());
 		// mDNS
