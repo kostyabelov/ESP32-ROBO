@@ -31,7 +31,7 @@ ssize_t ROBO_socket::write(const char* buffer, const size_t size)
 		ssize_t bytes_written = ::send(_socket_fd, buffer, size, MSG_DONTWAIT);
 		if (-1 == bytes_written)
 		{
-			if (EAGAIN == errno)
+			if (EAGAIN == errno || EWOULDBLOCK == errno)
 			{
 				return 0;
 			}
