@@ -22,9 +22,9 @@ void ROOM_MQTT_processor::publish(const bool on_connected)
 		}
 		publish_topic(on_connected_request, __publish::heating_state.is_set_reset(), _ROOM_topics.SITE_UNIT_HTN_MOD(), heating_state);
 	}
+	publish_topic(on_connected_request, __publish::RS_state.is_set_reset(), _ROOM_topics.SITE_UNIT_RMS(), _settings.RS_state());
 	if (_settings.RS_enabled())
 	{
-		publish_topic(on_connected_request, __publish::RS_state.is_set_reset(), _ROOM_topics.SITE_UNIT_RMS(), _settings.RS_state());
 		publish_topic(on_connected_request, ROOM_settings::__fields::RS_timer_enabled.is_set_reset(), _ROOM_topics.SITE_UNIT_RMS_TMR(), _settings.RS_timer_enabled());
 		publish_topic(on_connected_request, ROOM_settings::__fields::RS_timer_hour_on.is_set_reset(), _ROOM_topics.SITE_UNIT_RMS_TMR_HON(), _settings.RS_timer_hour_on());
 		publish_topic(on_connected_request, ROOM_settings::__fields::RS_timer_hour_off.is_set_reset(), _ROOM_topics.SITE_UNIT_RMS_TMR_HOF(), _settings.RS_timer_hour_off());
