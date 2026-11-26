@@ -1,4 +1,5 @@
 #include "date_time.h"
+#include <esp_log.h>
 
 struct tm ROBO_date_time::_tm = {};
 
