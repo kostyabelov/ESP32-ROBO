@@ -56,7 +56,9 @@ class ROBO_SNTP_protocol: public ROBO_thread
 			static constexpr auto transmit_timestamp_2 = 42;
 			static constexpr auto transmit_timestamp_3 = 43;
 		};
-		static constexpr auto __seconds_NTP_epoch = 2208988800;
+		static constexpr int64_t __seconds_NTP_epoch = 2208988800LL;
+		static constexpr int64_t __seconds_NTP_era = 4294967296LL;
+		static constexpr int64_t __maximal_valid_timestamp = 4102444800LL;
 		static constexpr time_t __minimal_valid_timestamp = 1735689600;
 		ip_addr_t _ip_addr = {};
 		ROBO_DNS _ROBO_DNS;
