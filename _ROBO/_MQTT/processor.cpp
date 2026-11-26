@@ -29,7 +29,7 @@ void ROBO_MQTT_processor::mqtt_event_handler(void* handler_args, esp_event_base_
 			{
 				ESP_LOGI(__TAG, "MQTT_EVENT_CONNECTED");
 				bool state = true;
-				xQueueSend(_state_queue_handle, (void*)&state, 0);
+				xQueueOverwrite(_state_queue_handle, &state);
 				break;
 			}
 		case MQTT_EVENT_DISCONNECTED:
@@ -37,7 +37,7 @@ void ROBO_MQTT_processor::mqtt_event_handler(void* handler_args, esp_event_base_
 				ESP_LOGI(__TAG, "MQTT_EVENT_DISCONNECTED");
 				_message_assembly.reset();
 				bool state = false;
-				xQueueSend(_state_queue_handle, (void*)&state, 0);
+				xQueueOverwrite(_state_queue_handle, &state);
 				break;
 			}
 		case MQTT_EVENT_DATA:
@@ -77,7 +77,10 @@ void ROBO_MQTT_processor::mqtt_event_handler(void* handler_args, esp_event_base_
 					if (_message_assembly.received_data_len == _message_assembly.total_data_len)
 					{
 						_message_assembly.message_queue_item.data[_message_assembly.total_data_len] = '\0';
-						xQueueSend(_message_queue_handle, (void*)&_message_assembly.message_queue_item, 0);
+						if (pdPASS != xQueueSend(_message_queue_handle, (void*)&_message_assembly.message_queue_item, 0))
+						{
+							ESP_LOGW(__TAG, "MQTT message queue full: %s", _message_assembly.message_queue_item.topic);
+						}
 						_message_assembly.reset();
 					}
 				}
@@ -166,10 +169,16 @@ void ROBO_MQTT_processor::on_CONNECTED()
 
 esp_err_t ROBO_MQTT_processor::initialize()
 {
-	_message_queue_handle = xQueueCreate(__message_queue_size, sizeof(__message_queue_item));
-	ESP_RETURN_ON_FALSE(_message_queue_handle != nullptr, ESP_FAIL, __TAG, "Failed to create message Queue");
-	_state_queue_handle = xQueueCreate(__state_queue_size, sizeof(bool));
-	ESP_RETURN_ON_FALSE(_state_queue_handle != nullptr, ESP_FAIL, __TAG, "Failed to create state Queue");
+	if (_message_queue_handle = xQueueCreate(__message_queue_size, sizeof(__message_queue_item)); _message_queue_handle == nullptr)
+	{
+		ESP_LOGE(__TAG, "Failed to create message Queue");
+		return ESP_FAIL;
+	}
+	if (_state_queue_handle = xQueueCreate(__state_queue_size, sizeof(bool)); _state_queue_handle == nullptr)
+	{
+		ESP_LOGE(__TAG, "Failed to create state Queue");
+		return ESP_FAIL;
+	}
 	_mqtt_client_config.broker.address.transport = MQTT_TRANSPORT_OVER_TCP;
 	_mqtt_client_config.broker.address.hostname = _settings.MQTT_host();
 	_mqtt_client_config.broker.address.port = _settings.MQTT_port();
@@ -182,9 +191,16 @@ esp_err_t ROBO_MQTT_processor::initialize()
 	_mqtt_client_config.session.last_will.msg_len = strlen(__last_will_offline);
 	_mqtt_client_config.session.last_will.qos = 1;
 	_mqtt_client_config.session.last_will.retain = true;
-	_mqtt_client_handle = esp_mqtt_client_init(&_mqtt_client_config);
-	ESP_RETURN_ON_FALSE(_mqtt_client_handle != nullptr, ESP_FAIL, __TAG, "MQTT client initialization failed");
-	ESP_RETURN_ON_ERROR(esp_mqtt_client_register_event(_mqtt_client_handle, (esp_mqtt_event_id_t)ESP_EVENT_ANY_ID, mqtt_event_handler, nullptr), __TAG, "MQTT event registration failed");
+	if (_mqtt_client_handle = esp_mqtt_client_init(&_mqtt_client_config); _mqtt_client_handle == nullptr)
+	{
+		ESP_LOGE(__TAG, "MQTT client initialization failed");
+		return ESP_FAIL;
+	}
+	if (const esp_err_t err = esp_mqtt_client_register_event(_mqtt_client_handle, (esp_mqtt_event_id_t)ESP_EVENT_ANY_ID, mqtt_event_handler, nullptr); err != ESP_OK)
+	{
+		ESP_LOGE(__TAG, "MQTT event registration failed");
+		return err;
+	}
 	return ESP_OK;
 }
 
