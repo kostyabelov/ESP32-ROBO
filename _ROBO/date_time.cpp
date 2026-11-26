@@ -51,7 +51,11 @@ int ROBO_date_time::seconds()
 
 void ROBO_date_time::TZ_set(const std::string& TZ)
 {
-	setenv("TZ", TZ.c_str(), 1);
+	if (0 != setenv("TZ", TZ.c_str(), 1))
+	{
+		ESP_LOGE("ROBO_date_time", "Failed to set TZ");
+		return;
+	}
 	tzset();
 }
 
