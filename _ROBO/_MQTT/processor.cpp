@@ -142,12 +142,18 @@ void ROBO_MQTT_processor::publish_topic(const bool on_connected, const bool flag
 
 void ROBO_MQTT_processor::publish_topic(const bool on_connected, const bool flag, const std::string& topic, const __type_float_optional value, const bool retain)
 {
-	publish_topic(on_connected, flag, topic, value ? std::format("{:.1f}", *value) : __nan, retain);
+	if (on_connected || flag)
+	{
+		publish_topic(on_connected, flag, topic, value ? std::format("{:.1f}", *value) : __nan, retain);
+	}
 }
 
 void ROBO_MQTT_processor::publish_topic(const bool on_connected, const bool flag, const std::string& topic, const int value, const bool retain)
 {
-	publish_topic(on_connected, flag, topic, std::format("{:d}", value), retain);
+	if (on_connected || flag)
+	{
+		publish_topic(on_connected, flag, topic, std::format("{:d}", value), retain);
+	}
 }
 
 void ROBO_MQTT_processor::publish_topic(const bool on_connected, const bool flag, const std::string& topic, const bool value, const bool retain)
@@ -157,12 +163,18 @@ void ROBO_MQTT_processor::publish_topic(const bool on_connected, const bool flag
 
 void ROBO_MQTT_processor::publish_topic(const bool on_connected, const bool flag, const std::string& topic, const float value, const bool retain)
 {
-	publish_topic(on_connected, flag, topic, std::format("{:.1f}", value), retain);
+	if (on_connected || flag)
+	{
+		publish_topic(on_connected, flag, topic, std::format("{:.1f}", value), retain);
+	}
 }
 
 void ROBO_MQTT_processor::publish_topic(const bool on_connected, const bool flag, const std::string& topic, const ROBO_timer::__type value, const bool retain)
 {
-	publish_topic(on_connected, flag, topic, std::format("{}", value), retain);
+	if (on_connected || flag)
+	{
+		publish_topic(on_connected, flag, topic, std::format("{}", value), retain);
+	}
 }
 
 void ROBO_MQTT_processor::publish(const bool on_connected)
