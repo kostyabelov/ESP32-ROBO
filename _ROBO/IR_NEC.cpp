@@ -16,6 +16,7 @@ esp_err_t ROBO_IR_NEC::initialize()
 {
 	if (_QueueHandle = xQueueCreate(__queue_size, sizeof(__ISR_event)); _QueueHandle == nullptr)
 	{
+		ESP_LOGE(__TAG, "Failed to create Queue");
 		return ESP_FAIL;
 	}
 	if (const esp_err_t err = ROBO_IR::initialize(); err != ESP_OK)
@@ -50,7 +51,7 @@ void ROBO_IR_NEC::process_raw()
 			{
 				if (compare_pulse_width(ISR_event._pulse_width, __preamble_high))
 				{
-					_micros_interval = ISR_event._micros - _micros_preamble;
+					_micros_interval = _micros_high - _micros_preamble;
 					_micros_preamble = _micros_high;
 					_state = __states::preamble;
 				}

@@ -75,7 +75,7 @@ void ROBO_CLI_device::__command_line::parse()
 		i = _line.find(__two_spaces);
 		if (i != std::string::npos)
 		{
-			_line.replace(i, sizeof(__two_spaces), __space);
+			_line.replace(i, 2, __space);
 		}
 	}
 	while (i != std::string::npos);
