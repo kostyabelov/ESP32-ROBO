@@ -35,12 +35,17 @@ void ROBO_MQTT_processor::mqtt_event_handler(void* handler_args, esp_event_base_
 		case MQTT_EVENT_DISCONNECTED:
 			{
 				ESP_LOGI(__TAG, "MQTT_EVENT_DISCONNECTED");
+				_message_assembly.reset();
 				bool state = false;
 				xQueueSend(_state_queue_handle, (void*)&state, 0);
 				break;
 			}
 		case MQTT_EVENT_DATA:
 			{
+				if (event->current_data_offset == 0)
+				{
+					_message_assembly.reset();
+				}
 				if (event->topic_len < __message_queue_item::sizes::topic && event->data_len < __message_queue_item::sizes::data)
 				{
 					if (event->current_data_offset == 0)
