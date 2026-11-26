@@ -127,6 +127,8 @@ class ROBO_settings: public ROBO_base_thread
 		void set_device_name(const std::string& device_name);
 		const std::string device_password();
 		void set_device_password(const std::string& device_password);
+		static constexpr auto __WIFI_SSID_max_length = __data::sizes::WIFI_SSID - 1;
+		static constexpr auto __WIFI_password_max_length = __data::sizes::WIFI_password - 1;
 		const std::string WIFI_SSID();
 		void set_WIFI_SSID(const std::string& WIFI_SSID);
 		const std::string WIFI_password();
