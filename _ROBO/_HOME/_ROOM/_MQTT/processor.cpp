@@ -31,10 +31,7 @@ void ROOM_MQTT_processor::publish(const bool on_connected)
 	}
 	for (int i = 0; i < __max_lights; ++i)
 	{
-		if (_settings.light_exists(i))
-		{
-			publish_topic(on_connected_request, ROOM_settings::__fields::light_state[i].is_set_reset(), _ROOM_topics.SITE_UNIT_LGT(i), _settings.light_state(i));
-		}
+		publish_topic(on_connected_request, ROOM_settings::__fields::light_state[i].is_set_reset(), _ROOM_topics.SITE_UNIT_LGT(i), _settings.light_state(i));
 	}
 }
 
