@@ -567,6 +567,11 @@ void ROBO_CLI::set_MQTT_login(const std::string& value)
 
 void ROBO_CLI::set_MQTT_password(const std::string& value)
 {
+	if (value.size() > ROBO_settings::__MQTT_password_max_length)
+	{
+		_CLI_device.println(std::format("MQTT password is too long (maximum {} bytes).", ROBO_settings::__MQTT_password_max_length));
+		return;
+	}
 	_settings.set_MQTT_password(value.c_str());
 	print_parameter(__ROBO::titles::NVRAM::MQTT_password, _settings.MQTT_password());
 	message_need_to_restart();
@@ -574,6 +579,11 @@ void ROBO_CLI::set_MQTT_password(const std::string& value)
 
 void ROBO_CLI::set_MQTT_ID(const std::string& value)
 {
+	if (value.size() > ROBO_settings::__MQTT_ID_max_length)
+	{
+		_CLI_device.println(std::format("MQTT client ID is too long (maximum {} bytes).", ROBO_settings::__MQTT_ID_max_length));
+		return;
+	}
 	_settings.set_MQTT_ID(value.c_str());
 	print_parameter(__ROBO::titles::NVRAM::MQTT_ID, _settings.MQTT_ID());
 	message_need_to_restart();
@@ -581,6 +591,11 @@ void ROBO_CLI::set_MQTT_ID(const std::string& value)
 
 void ROBO_CLI::set_MQTT_site(const std::string& value)
 {
+	if (value.size() > ROBO_settings::__MQTT_site_max_length)
+	{
+		_CLI_device.println(std::format("MQTT site is too long (maximum {} bytes).", ROBO_settings::__MQTT_site_max_length));
+		return;
+	}
 	_settings.set_MQTT_site(value.c_str());
 	print_parameter(__ROBO::titles::NVRAM::MQTT_site, _settings.MQTT_site());
 	message_need_to_restart();
@@ -588,6 +603,11 @@ void ROBO_CLI::set_MQTT_site(const std::string& value)
 
 void ROBO_CLI::set_MQTT_unit(const std::string& value)
 {
+	if (value.size() > ROBO_settings::__MQTT_unit_max_length)
+	{
+		_CLI_device.println(std::format("MQTT unit is too long (maximum {} bytes).", ROBO_settings::__MQTT_unit_max_length));
+		return;
+	}
 	_settings.set_MQTT_unit(value.c_str());
 	print_parameter(__ROBO::titles::NVRAM::MQTT_unit, _settings.MQTT_unit());
 	message_need_to_restart();
