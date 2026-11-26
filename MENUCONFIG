@@ -1,0 +1,5 @@
+idf.py menuconfig
+
+ESP-MQTT Configurations
+	MQTT Using custom configurations: ON
+		MQTT transport poll read timeout: 50

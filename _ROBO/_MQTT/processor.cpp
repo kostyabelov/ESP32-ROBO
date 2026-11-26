@@ -115,7 +115,11 @@ void ROBO_MQTT_processor::publish_topic(const bool on_connected, const bool flag
 {
 	if (on_connected || flag)
 	{
-		esp_mqtt_client_publish(_mqtt_client_handle, topic.c_str(), value.c_str(), 0, 1, retain ? 1 : 0);
+		const int message_id = esp_mqtt_client_enqueue(_mqtt_client_handle, topic.c_str(), value.c_str(), 0, 1, retain ? 1 : 0, true);
+		if (message_id < 0)
+		{
+			ESP_LOGW(__TAG, "MQTT enqueue failed: %d", message_id);
+		}
 	}
 }
 
