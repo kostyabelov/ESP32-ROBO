@@ -117,6 +117,11 @@ void ROBO_IR_NEC::process_raw()
 									clear();
 								}
 							}
+							else
+							{
+								_received = false;
+								_state = __states::waiting_preamble;
+							}
 							break;
 						}
 					case __states::packet:
