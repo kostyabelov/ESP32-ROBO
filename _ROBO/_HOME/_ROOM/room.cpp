@@ -45,6 +45,7 @@ void ROOM::process_S_connection()
 			if (_S_connection != *_S_connection_delayed)
 			{
 				_S_connection = *_S_connection_delayed;
+				_last_S_connection_millis = current_millis;
 				if (__S_connection::line == _S_connection)
 				{
 					set_S_connection_overriden(false);
@@ -52,7 +53,6 @@ void ROOM::process_S_connection()
 				ROOM_MQTT_processor::__publish::power_status.set();
 			}
 			_S_connection_delayed = std::nullopt;
-			_last_S_connection_millis = current_millis;
 		}
 	}
 }
