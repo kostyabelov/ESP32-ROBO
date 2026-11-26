@@ -15,13 +15,13 @@ void ROOM_MQTT_processor::publish(const bool on_connected)
 	if (_settings.heating_enabled())
 	{
 		publish_topic(on_connected_request, ROOM_settings::__fields::automatic_temperature.is_set_reset(), _ROOM_topics.SITE_UNIT_HTN_TMP(), _settings.automatic_temperature());
-		std::string heating_state = std::to_string(_settings.heating_mode());
-		if (ROOM_settings::__heating_modes::automatic == _settings.heating_mode())
-		{
-			heating_state += std::to_string(_room.heating_state());
-		}
-		publish_topic(on_connected_request, __publish::heating_state.is_set_reset(), _ROOM_topics.SITE_UNIT_HTN_MOD(), heating_state);
 	}
+	std::string heating_state = std::to_string(_settings.heating_mode());
+	if (ROOM_settings::__heating_modes::automatic == _settings.heating_mode())
+	{
+		heating_state += std::to_string(_room.heating_state());
+	}
+	publish_topic(on_connected_request, __publish::heating_state.is_set_reset(), _ROOM_topics.SITE_UNIT_HTN_MOD(), heating_state);
 	publish_topic(on_connected_request, __publish::RS_state.is_set_reset(), _ROOM_topics.SITE_UNIT_RMS(), _settings.RS_state());
 	if (_settings.RS_enabled())
 	{

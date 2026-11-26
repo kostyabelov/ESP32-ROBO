@@ -5,13 +5,17 @@ namespace ROBO_FWOTA
 {
 	int HTTP_open(const std::string& host, const uint16_t port, const std::string& binary)
 	{
-		esp_http_client_config_t config{};
+		esp_http_client_config_t config = {};
 		config.host = host.c_str();
 		config.port = port;
 		config.path = binary.c_str();
 		config.method =  HTTP_METHOD_GET;
 		config.disable_auto_redirect = true;
 		_esp_http_client_handle = esp_http_client_init(&config);
+		if (_esp_http_client_handle == nullptr)
+		{
+			return -1;
+		}
 		if (esp_http_client_open(_esp_http_client_handle, 0) != ESP_OK)
 		{
 			HTTP_close();

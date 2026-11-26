@@ -35,7 +35,7 @@ namespace ROBO_std
 	}
 	void to_upper(std::string& s)
 	{
-		std::transform(s.begin(), s.end(), s.begin(), ::toupper);
+		std::transform(s.begin(), s.end(), s.begin(), [](unsigned char c) { return static_cast<char>(std::toupper(c)); });
 	}
 	void trim(std::string& s)
 	{
