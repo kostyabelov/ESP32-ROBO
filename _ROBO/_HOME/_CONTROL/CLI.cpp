@@ -44,12 +44,9 @@ bool CONTROL_CLI::sh_section(const std::string& section)
 	if (section == __CONTROL::sections::GSM)
 	{
 		sh_GSM();
+		return true;
 	}
-	else
-	{
-		return false;
-	}
-	return true;
+	return false;
 }
 
 bool CONTROL_CLI::set_parameter(const std::string& name, const std::string& value)
