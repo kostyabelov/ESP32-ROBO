@@ -39,8 +39,9 @@ class ROBO_IPS_240x240: public ROBO_thread
 	protected:
 		static constexpr auto __screen_width = 240;
 		static constexpr auto __screen_height = 240;
+		static constexpr auto __max_font_scale = 3;
 	private:
-		__type_font _font = nullptr;
+		__type_font _font = _font_6x8;
 		__type_color _color{__color_WHITE};
 		__type_color _striked_out_color{__color_RED};
 		__type_position _position_X{0};
@@ -109,11 +110,11 @@ class ROBO_IPS_240x240: public ROBO_thread
 		{
 			return _striked_out_color;
 		}
-		inline uint8_t font_width_scaled() const
+		inline __type_position font_width_scaled() const
 		{
 			return font_width() * font_scale();
 		}
-		static uint8_t font_width_scaled(const __type_font font, const uint8_t font_scale)
+		static __type_position font_width_scaled(const __type_font font, const uint8_t font_scale)
 		{
 			return font[__font::width] * font_scale;
 		}
@@ -132,7 +133,10 @@ class ROBO_IPS_240x240: public ROBO_thread
 		}
 		virtual void set_font_scale(const uint8_t font_scale)
 		{
-			_font_scale = font_scale;
+			if (font_scale >= 1 && font_scale <= __max_font_scale)
+			{
+				_font_scale = font_scale;
+			}
 		}
 		virtual void set_striked_out_color(const __type_color striked_out_color)
 		{

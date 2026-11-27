@@ -8,7 +8,7 @@ void ROBO_IPS_240x240::print(const char character)
 
 void ROBO_IPS_240x240::print(const char* text)
 {
-	if (NULL == text)
+	if (text == nullptr)
 	{
 		return;
 	}
