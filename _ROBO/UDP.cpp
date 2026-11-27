@@ -17,7 +17,7 @@ ssize_t ROBO_UDP::receive(uint8_t* buffer, const size_t length)
 	ssize_t bytes_received = recvfrom(_server_socket, buffer, length, MSG_DONTWAIT, reinterpret_cast<sockaddr*>(&receive_sockaddr_in), &receive_sockaddr_in_length);
 	if (-1 == bytes_received)
 	{
-		if (EWOULDBLOCK == errno)
+		if (EAGAIN == errno || EWOULDBLOCK == errno)
 		{
 			return 0;
 		}

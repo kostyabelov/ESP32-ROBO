@@ -10,11 +10,11 @@ namespace ROBO_timer
 	}
 	__type IRAM_ATTR millis()
 	{
-		return esp_timer_get_time() / 1000ULL;
+		return esp_timer_get_time() / 1000;
 	}
 	__type IRAM_ATTR seconds()
 	{
-		return esp_timer_get_time() / 1000000ULL;
+		return esp_timer_get_time() / 1000000;
 	}
 	void IRAM_ATTR delay_us(const __type us)
 	{

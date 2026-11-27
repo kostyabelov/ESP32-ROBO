@@ -1,4 +1,5 @@
 #include "IR_NEC.h"
+#include <cstdlib>
 #include <esp_timer.h>
 #include <esp_check.h>
 
@@ -47,118 +48,44 @@ void ROBO_IR_NEC::process_raw()
 		};
 		auto compare_pulse_width = [](const ROBO_timer::__type pulse_width, const ROBO_timer::__type reference)
 		{
-			return abs(reference - pulse_width) < reference * __max_error / 100;
+			return std::abs(reference - pulse_width) < reference * __max_error / 100;
 		};
 		if (ISR_event._level)
 		{
-			while (true)
+			if (compare_pulse_width(ISR_event._pulse_width, __preamble_high))
 			{
-				if (compare_pulse_width(ISR_event._pulse_width, __preamble_high))
-				{
-					_micros_interval = _micros_high - _micros_preamble;
-					_micros_preamble = _micros_high;
-					_state = __states::preamble;
-				}
-				else
-				{
-					switch (_state)
-					{
-						case __states::preamble_repeat:
-							{
-								if (compare_pulse_width(ISR_event._pulse_width, __bit_start))
-								{
-									if (_received)
-									{
-										queue_packet({true, _data._4x8._address, _data._4x8._command});
-									}
-								}
-								else
-								{
-									_received = false;
-								}
-								_state = __states::waiting_preamble;
-								break;
-							}
-						case __states::packet_end:
-							{
-								if (compare_pulse_width(ISR_event._pulse_width, __bit_start))
-								{
-									_received = true;
-									queue_packet({false, _data._4x8._address, _data._4x8._command});
-								}
-								_state = __states::waiting_preamble;
-								break;
-							}
-						default:
-							{
-								break;
-							}
-					}
-				}
-				break;
+				_micros_interval = _micros_high - _micros_preamble;
+				_micros_preamble = _micros_high;
+				_state = __states::preamble;
 			}
-		}
-		else
-		{
-			while (true)
+			else
 			{
-				_micros_high = ISR_event._micros;
 				switch (_state)
 				{
-					case __states::preamble:
+					case __states::preamble_repeat:
 						{
-							if (compare_pulse_width(ISR_event._pulse_width, __preamble_low_packet))
+							if (compare_pulse_width(ISR_event._pulse_width, __bit_start))
 							{
-								_bit_micros = ISR_event._micros;
-								_state = __states::packet;
-								clear();
-							}
-							else if (compare_pulse_width(ISR_event._pulse_width, __preamble_low_repeat))
-							{
-								_state = __states::preamble_repeat;
-								if (_micros_interval > __max_interval)
+								if (_received)
 								{
-									clear();
+									queue_packet({true, _data._4x8._address, _data._4x8._command});
 								}
 							}
 							else
 							{
 								_received = false;
-								_state = __states::waiting_preamble;
 							}
+							_state = __states::waiting_preamble;
 							break;
 						}
-					case __states::packet:
+					case __states::packet_end:
 						{
-							ROBO_timer::__type bit_width = ISR_event._micros - _bit_micros;
-							_bit_micros = ISR_event._micros;
-							uint32_t bit = 0;
-							if (compare_pulse_width(bit_width, __bit_0))
+							if (compare_pulse_width(ISR_event._pulse_width, __bit_start))
 							{
-								bit = 0;
+								_received = true;
+								queue_packet({false, _data._4x8._address, _data._4x8._command});
 							}
-							else if (compare_pulse_width(bit_width, __bit_1))
-							{
-								bit = _shift;
-							}
-							else
-							{
-								_state = __states::waiting_preamble;
-								break;
-							}
-							_data._32 |= bit;
-							_shift <<= 1;
-							if (_shift == 0x0)
-							{
-								if (_data._4x8._address == static_cast<uint8_t>(~_data._4x8._address_inverse) && _data._4x8._command == static_cast<uint8_t>(~_data._4x8._command_inverse))
-								{
-									_state = __states::packet_end;
-								}
-								else
-								{
-									_state = __states::waiting_preamble;
-								}
-							}
+							_state = __states::waiting_preamble;
 							break;
 						}
 					default:
@@ -166,7 +93,73 @@ void ROBO_IR_NEC::process_raw()
 							break;
 						}
 				}
-				break;
+			}
+		}
+		else
+		{
+			_micros_high = ISR_event._micros;
+			switch (_state)
+			{
+				case __states::preamble:
+					{
+						if (compare_pulse_width(ISR_event._pulse_width, __preamble_low_packet))
+						{
+							_bit_micros = ISR_event._micros;
+							_state = __states::packet;
+							clear();
+						}
+						else if (compare_pulse_width(ISR_event._pulse_width, __preamble_low_repeat))
+						{
+							_state = __states::preamble_repeat;
+							if (_micros_interval > __max_interval)
+							{
+								clear();
+							}
+						}
+						else
+						{
+							_received = false;
+							_state = __states::waiting_preamble;
+						}
+						break;
+					}
+				case __states::packet:
+					{
+						ROBO_timer::__type bit_width = ISR_event._micros - _bit_micros;
+						_bit_micros = ISR_event._micros;
+						uint32_t bit = 0;
+						if (compare_pulse_width(bit_width, __bit_0))
+						{
+							bit = 0;
+						}
+						else if (compare_pulse_width(bit_width, __bit_1))
+						{
+							bit = _shift;
+						}
+						else
+						{
+							_state = __states::waiting_preamble;
+							break;
+						}
+						_data._32 |= bit;
+						_shift <<= 1;
+						if (_shift == 0x0)
+						{
+							if (_data._4x8._address == static_cast<uint8_t>(~_data._4x8._address_inverse) && _data._4x8._command == static_cast<uint8_t>(~_data._4x8._command_inverse))
+							{
+								_state = __states::packet_end;
+							}
+							else
+							{
+								_state = __states::waiting_preamble;
+							}
+						}
+						break;
+					}
+				default:
+					{
+						break;
+					}
 			}
 		}
 	}
