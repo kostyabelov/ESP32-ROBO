@@ -18,7 +18,7 @@ namespace ROBO_debug
 	}
 	std::string get(const int index)
 	{
-		return index < __values_quantity ? _values[index].get() : std::string();
+		return index >= 0 && index < __values_quantity ? _values[index].get() : std::string();
 	}
 	ROBO_timer::__type get_loop_micros()
 	{
@@ -26,7 +26,7 @@ namespace ROBO_debug
 	}
 	void set(const int index, const std::string& value)
 	{
-		if (index < __values_quantity)
+		if (index >= 0 && index < __values_quantity)
 		{
 			_values[index].set(value);
 		}
