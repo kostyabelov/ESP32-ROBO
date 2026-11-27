@@ -78,7 +78,7 @@ namespace ROBO_ADC
 	void set(const uint32_t channels, const uint32_t max_store_buf_size, const uint32_t conv_frame_size, const uint32_t sample_freq_hz, const adc_atten_t atten, const adc_continuous_callback_t adc_continuous_callback)
 	{
 		_channels = channels;
-		_max_store_buf_size = max_store_buf_size;
+		_max_store_buf_size = max_store_buf_size * SOC_ADC_DIGI_DATA_BYTES_PER_CONV;
 		_conv_frame_size = conv_frame_size * SOC_ADC_DIGI_DATA_BYTES_PER_CONV;
 		_sample_freq_hz = sample_freq_hz;
 		_atten = atten;
