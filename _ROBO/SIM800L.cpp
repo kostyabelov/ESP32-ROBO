@@ -174,7 +174,7 @@ void ROBO_SIM800L::process_event()
 						_RSSI = ROBO_std::stoi_optional(RSSI, 0, __RSSI_max);
 						if (_RSSI)
 						{
-							_RSSI_dBm = __RSSI_52 == _RSSI ? __RSSI_dBm_52 : (_RSSI <= __RSSI_54 && _RSSI >= __RSSI_110 ? __RSSI_dBm_110 + (*_RSSI - 2) * 2 : __RSSI_111);
+							_RSSI_dBm = -113 + *_RSSI * 2;
 						}
 						else
 						{

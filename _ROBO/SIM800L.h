@@ -157,7 +157,7 @@ class ROBO_SIM800L: public ROBO_thread
 		void reset();
 		inline bool connected() const
 		{
-			return _RSSI != std::nullopt;
+			return _RSSI.has_value() && *_RSSI != 0;
 		}
 		inline const std::string& get_IMEI() const
 		{
