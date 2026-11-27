@@ -32,22 +32,7 @@ namespace CONTROL_voltage_measure
 	static constexpr auto __calibration_amplitude_per_volt = __calibration_default_amplitude / __calibration_voltage;
 	static constexpr auto __minimal_V_deviation = 80;
 	static constexpr auto __minimal_D_deviation = __minimal_V_deviation * __calibration_amplitude_per_volt / 2;
-	struct __channel_data
-	{
-		int _samples;
-		uint16_t _D_filtered;
-		uint32_t _D_sum;
-		uint16_t _D_average;
-		bool _completed;
-		uint16_t _D_samples[__samples_per_measure];
-	};
-	enum class __states
-	{
-		minimal_deviation,
-		zero_cross,
-		evaluation
-	};
-	static constexpr auto __queue_Size = 10;
+	static constexpr auto __queue_size = 10;
 	struct __measure_result
 	{
 		bool _valid{false};

@@ -1,6 +1,7 @@
 #include "power_control.h"
 #include <cstdlib>
 #include <cstring>
+#include <algorithm>
 #include <esp_attr.h>
 #include <esp_heap_caps.h>
 #include <freertos/FreeRTOS.h>
@@ -11,6 +12,21 @@ namespace CONTROL_voltage_measure
 {
 	static constexpr auto __buffer_size = 2048;
 	static constexpr auto __measure_timeout_micros = 500000;
+	struct __channel_data
+	{
+		int _samples;
+		uint16_t _D_filtered;
+		uint32_t _D_sum;
+		uint16_t _D_average;
+		bool _completed;
+		uint16_t _D_samples[__samples_per_measure];
+	};
+	enum class __states
+	{
+		minimal_deviation,
+		zero_cross,
+		evaluation
+	};
 	DMA_ATTR static uint8_t buffer[__buffer_size];
 	static __channel_data* _channels_data{nullptr};
 	static __measure_result _measure_results[__channels]{};
@@ -25,7 +41,7 @@ namespace CONTROL_voltage_measure
 		{
 			return ESP_FAIL;
 		}
-		_queue_handle = xQueueCreate(__queue_Size, sizeof(_measure_results));
+		_queue_handle = xQueueCreate(__queue_size, sizeof(_measure_results));
 		if (nullptr == _queue_handle)
 		{
 			heap_caps_free(_channels_data);
@@ -187,20 +203,7 @@ namespace CONTROL_voltage_measure
 								else
 								{
 									const int D_current = channel_data._D_samples[i];
-									if (current_sign)
-									{
-										if (D_current > extremum)
-										{
-											extremum = D_current;
-										}
-									}
-									else
-									{
-										if (D_current < extremum)
-										{
-											extremum = D_current;
-										}
-									}
+									extremum = current_sign ? std::max(extremum, D_current) : std::min(extremum, D_current);
 								}
 								break;
 							}

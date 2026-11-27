@@ -49,37 +49,39 @@ esp_err_t ROBO_beeper::initialize()
 void ROBO_beeper::process_raw()
 {
 	std::lock_guard lock(_mutex);
-	if (_sequence != nullptr)
+	if (_sequence == nullptr)
 	{
-		const ROBO_timer::__type millis = ROBO_timer::millis();
-		const ROBO_timer::__type duration_millis = _pause ? _sequence->_signals[_signal]._pause_millis : _sequence->_signals[_signal]._signal_millis;
-		if (ROBO_timer::exceeded(millis, _millis, duration_millis))
+		return;
+	}
+	const ROBO_timer::__type millis = ROBO_timer::millis();
+	const ROBO_timer::__type duration_millis = _pause ? _sequence->_signals[_signal]._pause_millis : _sequence->_signals[_signal]._signal_millis;
+	if (!ROBO_timer::exceeded(millis, _millis, duration_millis))
+	{
+		return;
+	}
+	if (_pause)
+	{
+		_pause = false;
+		++_signal;
+		if (_signal == _sequence->_size)
 		{
-			if (_pause)
+			_signal = 0;
+			++_cycle;
+			if (_cycle == _repeats)
 			{
-				_pause = false;
-				++_signal;
-				if (_signal == _sequence->_size)
-				{
-					_signal = 0;
-					++_cycle;
-					if (_cycle == _repeats)
-					{
-						reset();
-					}
-				}
-				if (_sequence != nullptr)
-				{
-					_millis = millis;
-					ROBO_ESP_PWM::set_duty(_ledc_channel, ROBO_ESP_PWM::__half_duty);
-				}
-			}
-			else
-			{
-				_pause = true;
-				_millis = millis;
-				ROBO_ESP_PWM::set_duty(_ledc_channel, ROBO_ESP_PWM::__zero_duty);
+				reset();
 			}
 		}
+		if (_sequence != nullptr)
+		{
+			_millis = millis;
+			ROBO_ESP_PWM::set_duty(_ledc_channel, ROBO_ESP_PWM::__half_duty);
+		}
+	}
+	else
+	{
+		_pause = true;
+		_millis = millis;
+		ROBO_ESP_PWM::set_duty(_ledc_channel, ROBO_ESP_PWM::__zero_duty);
 	}
 }

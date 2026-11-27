@@ -38,12 +38,13 @@ class ROBO_beeper: public ROBO_thread
 		{
 			std::lock_guard lock(_mutex);
 			ROBO_ESP_PWM::set_frequency(_ledc_timer, frequency);
+			_frequency = frequency;
 		}
 		void set_disabled(const bool disabled);
 		void set_sequence(const __sequence* sequence, const int repeats);
 		esp_err_t initialize() override;
 		void process_raw() override;
-		ROBO_beeper(ROBO_settings& settings, const gpio_num_t gpio_num, const ledc_channel_t ledc_channel = {LEDC_CHANNEL_0}, const ledc_timer_t ledc_timer = {LEDC_TIMER_0}, const uint32_t frequency = {__frequency}):
+		ROBO_beeper(ROBO_settings& settings, const gpio_num_t gpio_num, const ledc_channel_t ledc_channel = LEDC_CHANNEL_0, const ledc_timer_t ledc_timer = LEDC_TIMER_0, const uint32_t frequency = __frequency):
 			ROBO_thread(settings),
 			_ledc_channel(ledc_channel),
 			_ledc_timer(ledc_timer),
