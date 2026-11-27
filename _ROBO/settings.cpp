@@ -263,7 +263,7 @@ void ROBO_settings::set_MQTT_host(const std::string& MQTT_host)
 {
 	const std::string last = _data._MQTT_host;
 	zero_strncpy(MQTT_host, _data._MQTT_host, __data::sizes::MQTT_host);
-	correct_MQTT_host;
+	correct_MQTT_host();
 	set_changed(last != _data._MQTT_host);
 }
 
