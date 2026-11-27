@@ -37,7 +37,7 @@ void ROBO_SIM800L::reset()
 	_state = __states::RESET_DELAY;
 	_initialization_state = __initialization_states::NONE;
 	_SMS_Ready = false;
-	_GSN.clear();;
+	_GSN.clear();
 	_COPS.clear();
 	_operator.clear();
 	_CSQ.clear();
