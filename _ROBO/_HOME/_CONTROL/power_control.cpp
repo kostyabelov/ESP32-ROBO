@@ -22,6 +22,8 @@ namespace CONTROL_voltage_measure
 		_queue_handle = xQueueCreate(__queue_Size, sizeof(_measure_results));
 		if (nullptr == _queue_handle)
 		{
+			heap_caps_free(_channels_data);
+			_channels_data = nullptr;
 			return ESP_FAIL;
 		}
 		ROBO_ADC::set(__channels, __max_store_buf_size, __conv_frame_size, __sample_freq_hz, ADC_ATTEN_DB_12, NULL);
@@ -74,6 +76,10 @@ namespace CONTROL_voltage_measure
 						uint16_t channel = adc_digi_output_data->type2.channel;
 						uint16_t raw = adc_digi_output_data->type2.data;
 #endif
+						if (channel >= __channels)
+						{
+							continue;
+						}
 						__channel_data& channel_data = _channels_data[channel];
 						if (!channel_data._completed)
 						{
@@ -212,14 +218,12 @@ namespace CONTROL_voltage_measure
 
 const CONTROL_voltage_measure::__measure_result& CONTROL_power_control::measure_result(const int channel)
 {
-	if (channel >= CONTROL_voltage_measure::__channels)
+	static constexpr CONTROL_voltage_measure::__measure_result invalid{false, -1, -1};
+	if (channel < 0 || channel >= CONTROL_voltage_measure::__channels)
 	{
-		return _measure_results[CONTROL_voltage_measure::__channels - 1];
+		return invalid;
 	}
-	else
-	{
-		return _measure_results[channel];
-	}
+	return _measure_results[channel];
 }
 
 void CONTROL_power_control::process_raw()

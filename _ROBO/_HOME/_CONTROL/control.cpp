@@ -29,6 +29,10 @@ void CONTROL::set_power_states()
 	static constexpr const auto __phase_shift_360 = 180;
 	auto samples_to_phase_shift = [](const int samples)
 	{
+		if (samples < 0)
+		{
+			return __phase_shifts::unknown;
+		}
 		if (samples <= __phase_shift_0 + __maximal_phase_deviation || (__phase_shift_360 - __maximal_phase_deviation <= samples && samples <= __phase_shift_360 + __maximal_phase_deviation))
 		{
 			return __phase_shifts::_0;
