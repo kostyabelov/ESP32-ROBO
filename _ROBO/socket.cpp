@@ -111,7 +111,7 @@ void ROBO_socket::set_socket_fd(int socket_fd)
 {
 	close();
 	_socket_fd = socket_fd;
-	while (connected())
+	if (connected())
 	{
 		int one = 1;
 		if (setsockopt(_socket_fd, IPPROTO_TCP, TCP_NODELAY, &one, sizeof(one)) == -1)
@@ -119,7 +119,6 @@ void ROBO_socket::set_socket_fd(int socket_fd)
 			close();
 			break;
 		}
-		break;
 	}
 }
 

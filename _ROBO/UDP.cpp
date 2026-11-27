@@ -3,13 +3,6 @@
 
 #include <esp_log.h>
 
-ROBO_UDP::ROBO_UDP()
-{
-	_server_socket = -1;
-	_remote_IP.addr = 0;
-	_remote_port = 0;
-}
-
 ssize_t ROBO_UDP::receive(uint8_t* buffer, const size_t length)
 {
 	struct sockaddr_in receive_sockaddr_in{};

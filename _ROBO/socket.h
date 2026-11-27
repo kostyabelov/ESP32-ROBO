@@ -14,6 +14,9 @@ class ROBO_socket
 		ssize_t read(char* buffer, const size_t size);
 		ssize_t write(const char* buffer, const size_t size);
 	public:
+		ROBO_socket() = default;
+		ROBO_socket(const ROBO_socket&) = delete;
+		ROBO_socket& operator=(const ROBO_socket&) = delete;
 		bool buffer_write_empty();
 		void close();
 		bool connected() const;

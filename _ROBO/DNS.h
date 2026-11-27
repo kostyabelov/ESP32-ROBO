@@ -25,7 +25,9 @@ class ROBO_DNS
 		static void callback(const char* name, const ip_addr_t* ip_addr, void* arg);
 		static void resolve_on_tcpip(void* arg);
 	public:
+		ROBO_DNS(const ROBO_DNS&) = delete;
+		ROBO_DNS& operator=(const ROBO_DNS&) = delete;
+		ROBO_DNS();
 		__resolve_state state(ip_addr_t &ip_addr);
 		void resolve(const std::string &name);
-		ROBO_DNS();
 };

@@ -11,7 +11,9 @@ class ROBO_UDP
 		esp_ip4_addr_t _remote_IP{};
 		uint16_t _remote_port{};
 	public:
-		ROBO_UDP();
+		ROBO_UDP(const ROBO_UDP&) = delete;
+		ROBO_UDP& operator=(const ROBO_UDP&) = delete;
+		ROBO_UDP() = default;
 		ssize_t receive(uint8_t* buffer, const size_t size);
 		esp_ip4_addr_t remote_IP();
 		uint16_t remote_port();
