@@ -13,7 +13,7 @@ namespace ROBO_FWOTA
 	extern esp_http_client_handle_t _esp_http_client_handle;
 	extern char _buffer[__buffer_size];
 	extern int _bytes_read;
-	esp_err_t HTTP_open(const std::string& host, const uint16_t port, const std::string& binary);
+	int HTTP_open(const std::string& host, const uint16_t port, const std::string& binary);
 	int HTTP_read();
 	void HTTP_close();
 	void OTA_abort();
