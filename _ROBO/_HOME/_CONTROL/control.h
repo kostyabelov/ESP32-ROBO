@@ -109,10 +109,10 @@ class CONTROL: public HOME
 					}
 					else
 					{
-						++_fails;
-						if (_fails > __maximal_measure_fails)
+						if (!_clear)
 						{
-							if (!_clear)
+							++_fails;
+							if (_fails > __maximal_measure_fails)
 							{
 								clear();
 							}
