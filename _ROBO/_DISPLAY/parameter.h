@@ -70,8 +70,8 @@ class ROBO_DISPLAY_parameter: public ROBO_DISPLAY_thread
 			_value_changed |= color_none != _configuration._value._color_none;
 			_configuration._value._color_none = color_none;
 		}
-		void set_visible(const bool visible = {true});
-		void set_disabled(const bool disabled = {true});
+		void set_visible(const bool visible = true);
+		void set_disabled(const bool disabled = true);
 		esp_err_t initialize() override
 		{
 			process_raw();

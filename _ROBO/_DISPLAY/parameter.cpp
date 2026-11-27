@@ -29,7 +29,9 @@ void ROBO_DISPLAY_parameter::display_header()
 		_IPS_240x240.set_font_scale(_configuration._header._font_scale);
 		_IPS_240x240.set_position(_configuration._header._position_X, _configuration._header._position_Y);
 		_IPS_240x240.set_color(_configuration._header._color);
-		_IPS_240x240.print(_configuration._header._text.substr(0, _configuration._header._length));
+		std::string text = _configuration._header._text.substr(0, _configuration._header._length);
+		text.resize(_configuration._header._length, _configuration._value._character_none);
+		_IPS_240x240.print(text);
 		_header_changed = false;
 	}
 }
@@ -41,10 +43,12 @@ void ROBO_DISPLAY_parameter::display_value()
 		_IPS_240x240.set_font(_configuration._value._font, _configuration._disabled);
 		_IPS_240x240.set_font_scale(_configuration._value._font_scale);
 		_IPS_240x240.set_position(_configuration._value._position_X, _configuration._value._position_Y);
-		if (_configuration._value._text != std::nullopt)
+		if (_configuration._value._text)
 		{
 			_IPS_240x240.set_color(_configuration._value._color);
-			_IPS_240x240.print(_configuration._value._text->substr(0, _configuration._value._length));
+			std::string text = _configuration._value._text->substr(0, _configuration._value._length);
+			text.resize(_configuration._value._length, _configuration._value._character_none);
+			_IPS_240x240.print(text);
 		}
 		else
 		{
