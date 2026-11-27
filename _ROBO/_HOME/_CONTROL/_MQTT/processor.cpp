@@ -12,7 +12,7 @@ void CONTROL_MQTT_processor::subscribe()
 
 void CONTROL_MQTT_processor::publish(const bool on_connected)
 {
-	bool on_connected_request = on_connected || __publish::request.is_set_reset();
+	bool on_connected_request = __publish::request.is_set_reset() || on_connected;
 	HOME_MQTT_processor::publish(on_connected_request);
 	publish_topic(on_connected_request, __publish::S_connection.is_set_reset(), _CONTROL_topics.SITE_PWR_SRC(), static_cast<int>(_control.S_connection()));
 	bool voltage = __publish::voltage.is_set_reset();

@@ -40,6 +40,11 @@ void ROBO_CLI::print_parameter(const std::string& name, const char* value, const
 	print_parameter(name, std::string(value), tabulation);
 }
 
+void ROBO_CLI::print_parameter(const std::string& name, const __type_int_optional value, const bool tabulation)
+{
+	print_parameter(name, value ? std::to_string(*value) : __values::no_data, tabulation);
+}
+
 void ROBO_CLI::print_parameter(const std::string& name, const __type_float_optional value, const bool tabulation)
 {
 	print_parameter(name, value ? std::format("{:.1f}", *value) : __values::no_data, tabulation);

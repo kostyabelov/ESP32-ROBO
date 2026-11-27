@@ -554,32 +554,40 @@ extern "C" void app_main()
 				}
 				return __DISPLAY::__V::color_normal_voltage;
 			};
+			auto V_text = [](const int V) -> __type_string_optional
+			{
+				if (V <= 0 || V > 999)
+				{
+					return std::nullopt;
+				}
+				return std::format("{:3d}", V);
+			};
 			int V{};
 			// L1
 			V = _SYSTEM_control.voltage(CONTROL::__ADC_channels::L1);
 			_DISPLAY_L1.set_value_color(V_color(V));
-			_DISPLAY_L1.set_value(V ? __type_string_optional(std::format("{:3d}", V)) : std::nullopt);
+			_DISPLAY_L1.set_value(V_text(V));
 			// L2
 			V = _SYSTEM_control.voltage(CONTROL::__ADC_channels::L2);
 			_DISPLAY_L2.set_value_color(V_color(V));
-			_DISPLAY_L2.set_value(V ? __type_string_optional(std::format("{:3d}", V)) : std::nullopt);
+			_DISPLAY_L2.set_value(V_text(V));
 			// L3
 			V = _SYSTEM_control.voltage(CONTROL::__ADC_channels::L3);
 			_DISPLAY_L3.set_value_color(V_color(V));
-			_DISPLAY_L3.set_value(V ? __type_string_optional(std::format("{:3d}", V)) : std::nullopt);
+			_DISPLAY_L3.set_value(V_text(V));
 			// G
 			V = _SYSTEM_control.voltage(CONTROL::__ADC_channels::G);
 			_DISPLAY_G.set_value_color(V_color(V));
-			_DISPLAY_G.set_value(V ? __type_string_optional(std::format("{:3d}", V)) : std::nullopt);
+			_DISPLAY_G.set_value(V_text(V));
 			// S1
 			V = _SYSTEM_control.voltage(CONTROL::__ADC_channels::S1);
-			_DISPLAY_S1.set_value(V ? __type_string_optional(std::format("{:3d}", V)) : std::nullopt);
+			_DISPLAY_S1.set_value(V_text(V));
 			// S2
 			V = _SYSTEM_control.voltage(CONTROL::__ADC_channels::S2);
-			_DISPLAY_S2.set_value(V ? __type_string_optional(std::format("{:3d}", V)) : std::nullopt);
+			_DISPLAY_S2.set_value(V_text(V));
 			// S3
 			V = _SYSTEM_control.voltage(CONTROL::__ADC_channels::S3);
-			_DISPLAY_S3.set_value(V ? __type_string_optional(std::format("{:3d}", V)) : std::nullopt);
+			_DISPLAY_S3.set_value(V_text(V));
 		}
 		if (ROBO_SNTP::__flags::time_updated.is_set_reset())
 		{
