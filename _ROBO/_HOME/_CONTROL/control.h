@@ -107,15 +107,12 @@ class CONTROL: public HOME
 						_average = sum / counter;
 						_clear = false;
 					}
-					else
+					else if (!_clear)
 					{
-						if (!_clear)
+						++_fails;
+						if (_fails > __maximal_measure_fails)
 						{
-							++_fails;
-							if (_fails > __maximal_measure_fails)
-							{
-								clear();
-							}
+							clear();
 						}
 					}
 				}

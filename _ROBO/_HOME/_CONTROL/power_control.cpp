@@ -133,7 +133,7 @@ namespace CONTROL_voltage_measure
 			int sum_minimum = 0;
 			int count_minimum = 0;
 			int phase = -1;
-			bool current_sign = 0;
+			bool current_sign = false;
 			for (int i = 0; i < __samples_per_measure; ++i)
 			{
 				const int deviation = static_cast<int>(channel_data._D_samples[i]) - static_cast<int>(channel_data._D_average);
