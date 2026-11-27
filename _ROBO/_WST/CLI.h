@@ -16,7 +16,7 @@ class WST_CLI: public ROBO_CLI
 			};
 			struct variables
 			{
-                static constexpr auto update_interval = "UPDATEINTERVAL";
+				static constexpr auto update_interval = "UPDATEINTERVAL";
 			};
 			struct titles
 			{
@@ -45,5 +45,5 @@ class WST_CLI: public ROBO_CLI
 			ROBO_CLI(settings),
 			_settings(settings),
 			_WST(WST)
-	{}
+		{}
 };

@@ -20,9 +20,7 @@ class WST_MQTT_processor: public ROBO_MQTT_processor
 	public:
 		esp_err_t initialize() override
 		{
-			ESP_ERROR_CHECK(ROBO_MQTT_processor::initialize());
-			_WST_topics.set_SITE_UNIT(_settings.MQTT_site(), _settings.MQTT_unit());
-			return ESP_OK;
+			return ROBO_MQTT_processor::initialize();
 		}
 		WST_MQTT_processor(WST_settings& settings, WST_MQTT_topics& WST_topics, WST& WST):
 			ROBO_MQTT_processor(settings, WST_topics),

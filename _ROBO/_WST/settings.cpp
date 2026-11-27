@@ -1,4 +1,5 @@
 #include "settings.h"
+#include <algorithm>
 
 uint16_t WST_settings::update_interval() const
 {
@@ -16,14 +17,7 @@ void WST_settings::set_update_interval(const uint16_t update_interval)
 
 void WST_settings::correct_update_interval()
 {
-	if (_data._update_interval < __update_interval::minimal)
-	{
-		_data._update_interval = __update_interval::minimal;
-	}
-	if (_data._update_interval > __update_interval::maximal)
-	{
-		_data._update_interval = __update_interval::maximal;
-	}
+	_data._update_interval = std::clamp<uint16_t>(_data._update_interval, __update_interval::minimal, __update_interval::maximal);
 }
 
 void WST_settings::correct_data()

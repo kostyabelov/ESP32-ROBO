@@ -23,12 +23,9 @@ bool WST_CLI::sh_section(const std::string& name)
 	if (__WST::sections::sensors == name)
 	{
 		sh_sensors();
+		return true;
 	}
-	else
-	{
-		return false;
-	}
-	return true;
+	return false;
 }
 
 void WST_CLI::sh_sections_override()
@@ -46,11 +43,7 @@ bool WST_CLI::set_parameter(const std::string& name, const std::string& value)
 	{
 		return set_update_interval(value);
 	}
-	else
-	{
-		return false;
-	}
-	return true;
+	return false;
 }
 
 bool WST_CLI::set_update_interval(const std::string& value)

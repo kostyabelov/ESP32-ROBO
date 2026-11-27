@@ -5,7 +5,8 @@ ROBO_flag WST_MQTT_processor::_publish;
 void WST_MQTT_processor::publish(const bool on_connected)
 {
 	ROBO_MQTT_processor::publish(on_connected);
-	if (_publish.is_set_reset())
+	const bool publish = _publish.is_set_reset();
+	if (on_connected || publish)
 	{
 		publish_topic(on_connected, true, _WST_topics.SITE_UNIT_TMP(), _WST.SHT30().temperature(), false);
 		publish_topic(on_connected, true, _WST_topics.SITE_UNIT_HMD(), _WST.SHT30().humidity(), false);
