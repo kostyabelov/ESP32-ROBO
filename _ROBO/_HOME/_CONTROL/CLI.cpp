@@ -66,14 +66,11 @@ bool CONTROL_CLI::set_parameter(const std::string& name, const std::string& valu
 	{
 		return set_beeper_frequency(value);
 	}
-	else if (__CONTROL::variables::beeper_disabled == name)
+	if (__CONTROL::variables::beeper_disabled == name)
 	{
 		return set_beeper_disabled(value);
 	}
-	else
-	{
-		return false;
-	}
+	return false;
 }
 
 bool CONTROL_CLI::handler_commands(const std::string& command, const std::string& token_1, const std::string& token_2)

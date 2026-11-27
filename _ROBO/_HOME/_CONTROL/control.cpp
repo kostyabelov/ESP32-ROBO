@@ -109,9 +109,7 @@ void CONTROL::set_power_states()
 	const bool S_A_up = amplitude(CONTROL::__ADC_channels::S1) != 0;
 	const bool S_B_up = amplitude(CONTROL::__ADC_channels::S2) != 0;
 	const bool S_C_up = amplitude(CONTROL::__ADC_channels::S3) != 0;
-	int S_up = S_A_up ? 1 : 0;
-	S_up += S_B_up ? 1 : 0;
-	S_up += S_C_up ? 1 : 0;
+	const int S_up = static_cast<int>(S_A_up) + static_cast<int>(S_B_up) + static_cast<int>(S_C_up);
 	__L_states S_state = __L_states::down;
 	__phase_shifts S_phase_shift = __phase_shifts::unknown;
 	switch (S_up)
