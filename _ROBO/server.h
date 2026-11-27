@@ -13,6 +13,9 @@ class ROBO_server
 		uint16_t _port{0};
 		int _server_socket_fd{-1};
 	public:
+		ROBO_server() = default;
+		ROBO_server(const ROBO_server&) = delete;
+		ROBO_server& operator=(const ROBO_server&) = delete;
 		int accept_socket();
 		esp_err_t start(const uint16_t port);
 		void stop();

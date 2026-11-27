@@ -82,6 +82,7 @@ class ROBO_DISPLAY_date_time: public ROBO_DISPLAY_thread
 		ROBO_DISPLAY_parameter _minutes;
 		ROBO_DISPLAY_parameter _seconds;
 		ROBO_DISPLAY_parameter _date;
+		int _last_second{-1};
 		void set_values();
 	public:
 		esp_err_t initialize() override;
