@@ -129,7 +129,7 @@ namespace CONTROL_voltage_measure
 			for (int i = 0; i < __samples_per_measure; ++i)
 			{
 				int deviation = static_cast<int>(channel_data._D_samples[i]) - static_cast<int>(channel_data._D_average);
-				if (abs(deviation) >= __minimal_D_deviation)
+				if (std::abs(deviation) >= __minimal_D_deviation)
 				{
 					switch (state)
 					{
