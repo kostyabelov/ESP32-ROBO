@@ -92,15 +92,6 @@ class ROBO_SIM800L: public ROBO_thread
 		static constexpr auto __double_quotes = '"';
 		static constexpr auto __comma = ',';
 		static constexpr auto __RSSI_max = 31;
-		static constexpr auto __RSSI_52 = 31;
-		static constexpr auto __RSSI_54 = 30;
-		static constexpr auto __RSSI_110 = 2;
-		static constexpr auto __RSSI_111 = 1;
-		static constexpr auto __RSSI_115 = 0;
-		static constexpr auto __RSSI_dBm_52 = -52;
-		static constexpr auto __RSSI_dBm_54 = -54;
-		static constexpr auto __RSSI_dBm_110 = -110;
-		static constexpr auto __RSSI_dBm_111 = -111;
 		static constexpr const ROBO_GPIO::__level __RST_set = ROBO_GPIO::__level::LOW;
 		static constexpr const ROBO_GPIO::__level __RST_unset = ROBO_GPIO::__level::HIGH;
 		static constexpr auto __RST_delay = 10;

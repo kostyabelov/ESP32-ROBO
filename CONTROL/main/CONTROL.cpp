@@ -34,7 +34,6 @@
 #include "_ROBO/_HOME/_CONTROL/settings.h"
 #include "_ROBO/_HOME/_CONTROL/CLI.h"
 #include "_ROBO/_HOME/_CONTROL/power_control.h"
-#include "_ROBO/_HOME/_CONTROL/_DISPLAY/power.h"
 #include "_ROBO/_HOME/_CONTROL/_MQTT/processor.h"
 
 const char* __firmware_version = "2.2.0";
