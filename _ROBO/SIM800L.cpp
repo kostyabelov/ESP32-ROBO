@@ -21,6 +21,11 @@ void ROBO_SIM800L::execute_command(__command* command)
 
 void ROBO_SIM800L::reset()
 {
+	if (_command_executing)
+	{
+		_command_executing->reset();
+		_command_executing = nullptr;
+	}
 	if (_RST_gpio_num != GPIO_NUM_NC)
 	{
 		ROBO_GPIO::set_output(_RST_gpio_num);
@@ -43,6 +48,7 @@ void ROBO_SIM800L::reset()
 	_command_AT_CSQ.reset();
 	while (!_commands_queue.empty())
 	{
+		_commands_queue.front()->reset();
 		_commands_queue.pop();
 	}
 	_receive_buffer.clear();
@@ -242,10 +248,15 @@ void ROBO_SIM800L::process_raw()
 	}
 	if (_command_executing)
 	{
-		while (!_receive_queue.empty())
+		while (_command_executing && !_receive_queue.empty())
 		{
 			std::string received_line = _receive_queue.front();
 			_receive_queue.pop();
+			if (__USM_SMS_Ready == received_line)
+			{
+				_SMS_Ready = true;
+				continue;
+			}
 			if (received_line == __command::__response_OK)
 			{
 				_command_executing->_state = __command::__states::OK;
@@ -356,6 +367,11 @@ void ROBO_SIM800L::process_raw()
 								_command.set(__command_AT_CMGF_1);
 								execute_command(_command);
 								_initialization_state = __initialization_states::AT_CMGF_1;
+							}
+							else if (ROBO_timer::exceeded(ROBO_timer::millis(), _delay_millis, __SMS_ready_timeout_millis))
+							{
+								ESP_LOGE(__TAG, "SMS Ready timeout");
+								_initialization_state = __initialization_states::FAILED;
 							}
 							break;
 						}

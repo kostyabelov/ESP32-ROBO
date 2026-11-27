@@ -111,6 +111,7 @@ class ROBO_SIM800L: public ROBO_thread
 		std::string _receive_buffer;
 		std::queue<std::string> _receive_queue;
 		static constexpr auto __reset_delay_millis = 5000;
+		static constexpr auto __SMS_ready_timeout_millis = 60000;
 		ROBO_timer::__type _delay_millis{};
 		static constexpr auto __command_AT = "AT";
 		static constexpr auto __command_ATE0 = "ATE0";
