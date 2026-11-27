@@ -67,8 +67,7 @@ void ROBO_SHT30::process_raw()
 		case __states::read:
 			{
 				static constexpr auto __buffer_size = 6;
-				uint8_t buffer[__buffer_size];
-				memset(buffer, 0, __buffer_size);
+				uint8_t buffer[__buffer_size]{};
 				if (ROBO_I2C::read_data(_device, buffer, __buffer_size) == ESP_OK)
 				{
 					uint16_t raw_temperature = (buffer[0] << 8) | buffer[1];
