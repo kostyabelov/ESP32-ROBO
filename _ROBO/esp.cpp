@@ -46,7 +46,10 @@ namespace ROBO_esp
 		bool corrupted = esp_stack_ptr_is_sane(esp_backtrace_frame.sp) && esp_ptr_executable((void*)esp_cpu_process_stack_pc(esp_backtrace_frame.pc)) ? false : true;
 		for (int i = 1; i < __backtrace_depth && esp_backtrace_frame.next_pc != 0 && !corrupted; ++i)
 		{
-			corrupted = !esp_backtrace_get_next_frame(&esp_backtrace_frame);
+			if (!esp_backtrace_get_next_frame(&esp_backtrace_frame))
+			{
+				break;
+			}
 			_backtrace._frames[i] = esp_cpu_process_stack_pc(esp_backtrace_frame.pc);
 		}
 	}

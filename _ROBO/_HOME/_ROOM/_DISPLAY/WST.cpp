@@ -7,7 +7,7 @@ void ROOM_DISPLAY_WST::set_values()
 	__type_float_optional T_out = _MQTT_processor.WST_temperature();
 	if (T_out)
 	{
-		_T_out.set_value(std::format("{}{:4.1f}", *T_out < 0 ? '-' : '+', abs(*T_out)));
+		_T_out.set_value(std::format("{}{:4.1f}", *T_out < 0 ? '-' : '+', std::abs(*T_out)));
 	}
 	else
 	{
@@ -25,7 +25,7 @@ void ROOM_DISPLAY_WST::set_values()
 	__type_float_optional T_in = _AHT21.temperature();
 	if (T_in)
 	{
-		_T_in.set_value(std::format("{}{:4.1f}", *T_in < 0 ? '-' : '+', abs(*T_in)));
+		_T_in.set_value(std::format("{}{:4.1f}", *T_in < 0 ? '-' : '+', std::abs(*T_in)));
 	}
 	else
 	{
