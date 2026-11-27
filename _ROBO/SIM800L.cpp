@@ -41,8 +41,8 @@ void ROBO_SIM800L::reset()
 	_COPS.clear();
 	_operator.clear();
 	_CSQ.clear();
-	_RSSI = __RSSI_unknown;
-	_RSSI_dBm = __RSSI_dBm_no_signal;
+	_RSSI.reset();
+	_RSSI_dBm.reset();
 	_command_AT_GSN.reset();
 	_command_AT_COPS_.reset();
 	_command_AT_CSQ.reset();
@@ -159,8 +159,8 @@ void ROBO_SIM800L::process_event()
 				else
 				{
 					_CSQ = *CSQ;
-					_RSSI = __RSSI_unknown;
-					_RSSI_dBm = __RSSI_dBm_no_signal;
+					_RSSI.reset();
+					_RSSI_dBm.reset();
 					std::string::size_type space_pos = _CSQ.find(__space);
 					if (space_pos != std::string::npos)
 					{
@@ -171,13 +171,15 @@ void ROBO_SIM800L::process_event()
 							CSQ_len -= space_pos;
 						}
 						std::string RSSI = _CSQ.substr(space_pos, CSQ_len);
-						try
+						_RSSI = ROBO_std::stoi_optional(RSSI, 0, __RSSI_max);
+						if (_RSSI)
 						{
-							_RSSI = std::stoi(RSSI);
-							_RSSI_dBm = __RSSI_52 == _RSSI ? __RSSI_dBm_52 : (_RSSI <= __RSSI_54 && _RSSI >= __RSSI_110 ? __RSSI_dBm_110 + (_RSSI - 2) * 2 : (__RSSI_111 == _RSSI ? __RSSI_dBm_111 : __RSSI_dBm_no_signal));
+							_RSSI_dBm = __RSSI_52 == _RSSI ? __RSSI_dBm_52 : (_RSSI <= __RSSI_54 && _RSSI >= __RSSI_110 ? __RSSI_dBm_110 + (*_RSSI - 2) * 2 : __RSSI_111);
 						}
-						catch (...)
-						{}
+						else
+						{
+							_RSSI_dBm.reset();
+						}
 					}
 				}
 				_command_AT_CSQ.reset();

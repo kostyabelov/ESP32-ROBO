@@ -14,7 +14,7 @@ void ROBO_DISPLAY_GSM::process_event()
 	{
 		set_value_color(__scale::colors::connected);
 		int scale_level = 0;
-		int RSSI = _SIM800L.get_RSSI();
+		__type_int_optional RSSI = _SIM800L.get_RSSI();
 		scale_level += RSSI >= __scale::RSSI::level_1;
 		scale_level += RSSI >= __scale::RSSI::level_2;
 		scale_level += RSSI >= __scale::RSSI::level_3;

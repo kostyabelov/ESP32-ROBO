@@ -90,7 +90,7 @@ class ROBO_SIM800L: public ROBO_thread
 		static constexpr auto __space = ' ';
 		static constexpr auto __double_quotes = '"';
 		static constexpr auto __comma = ',';
-		static constexpr auto __RSSI_unknown = 99;
+		static constexpr auto __RSSI_max = 31;
 		static constexpr auto __RSSI_52 = 31;
 		static constexpr auto __RSSI_54 = 30;
 		static constexpr auto __RSSI_110 = 2;
@@ -100,7 +100,6 @@ class ROBO_SIM800L: public ROBO_thread
 		static constexpr auto __RSSI_dBm_54 = -54;
 		static constexpr auto __RSSI_dBm_110 = -110;
 		static constexpr auto __RSSI_dBm_111 = -111;
-		static constexpr auto __RSSI_dBm_no_signal = -115;
 		static constexpr const ROBO_GPIO::__level __RST_set = ROBO_GPIO::__level::LOW;
 		static constexpr const ROBO_GPIO::__level __RST_unset = ROBO_GPIO::__level::HIGH;
 		static constexpr auto __RST_delay = 10;
@@ -152,13 +151,13 @@ class ROBO_SIM800L: public ROBO_thread
 		std::string _COPS;
 		std::string _operator;
 		std::string _CSQ;
-		int _RSSI{__RSSI_unknown};
-		int _RSSI_dBm{__RSSI_dBm_no_signal};
+		__type_int_optional _RSSI;
+		__type_int_optional _RSSI_dBm;
 	public:
 		void reset();
 		inline bool connected() const
 		{
-			return _RSSI != __RSSI_115 && _RSSI != __RSSI_unknown;
+			return _RSSI != std::nullopt;
 		}
 		inline const std::string& get_IMEI() const
 		{
@@ -168,11 +167,11 @@ class ROBO_SIM800L: public ROBO_thread
 		{
 			return _operator;
 		}
-		inline int get_RSSI() const
+		inline __type_int_optional get_RSSI() const
 		{
 			return _RSSI;
 		}
-		inline int get_RSSI_dBm() const
+		inline __type_int_optional get_RSSI_dBm() const
 		{
 			return _RSSI_dBm;
 		}
