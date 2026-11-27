@@ -21,12 +21,12 @@ ssize_t ROBO_UDP::receive(uint8_t* buffer, const size_t length)
 	return bytes_received;
 }
 
-esp_ip4_addr_t ROBO_UDP::remote_IP()
+esp_ip4_addr_t ROBO_UDP::remote_IP() const
 {
 	return _remote_IP;
 }
 
-uint16_t ROBO_UDP::remote_port()
+uint16_t ROBO_UDP::remote_port() const
 {
 	return _remote_port;
 }

@@ -15,8 +15,8 @@ class ROBO_UDP
 		ROBO_UDP& operator=(const ROBO_UDP&) = delete;
 		ROBO_UDP() = default;
 		ssize_t receive(uint8_t* buffer, const size_t size);
-		esp_ip4_addr_t remote_IP();
-		uint16_t remote_port();
+		esp_ip4_addr_t remote_IP() const;
+		uint16_t remote_port() const;
 		ssize_t send(const esp_ip4_addr_t esp_ip4_addr, const uint16_t port, const uint8_t* buffer, const size_t length);
 		bool start(const esp_ip4_addr_t esp_ip4_addr, const uint16_t port);
 		bool start(const uint16_t port);
