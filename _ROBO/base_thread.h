@@ -38,16 +38,16 @@ class ROBO_base_thread: public ROBO_base
 		{
 			_as_timer = true;
 		}
-		inline void set_interval_micros(ROBO_timer::__type interval_micros)
+		inline void set_interval_micros(const ROBO_timer::__type interval_micros)
 		{
 			_interval_micros = interval_micros;
 			_last_micros = 0;
 		}
-		inline void set_interval_millis(ROBO_timer::__type interval_millis)
+		inline void set_interval_millis(const ROBO_timer::__type interval_millis)
 		{
 			set_interval_micros(interval_millis * 1000);
 		}
-		inline void set_interval_seconds(ROBO_timer::__type interval_seconds)
+		inline void set_interval_seconds(const ROBO_timer::__type interval_seconds)
 		{
 			set_interval_millis(interval_seconds * 1000);
 		}

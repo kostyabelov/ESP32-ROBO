@@ -32,6 +32,6 @@ namespace ROBO_UART
 	}
 	int write(const uart_port_t UART_port, const char* buffer, const uint32_t size)
 	{
-		return write(UART_port, reinterpret_cast<const uint8_t*>(buffer), size);
+		return write(UART_port, buffer, size);
 	}
 }

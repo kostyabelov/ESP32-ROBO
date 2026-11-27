@@ -1,6 +1,6 @@
 #include "gptimer.h"
 
-ROBO_gptimer::ROBO_gptimer(const uint32_t resolution_hz, const uint64_t alarm_count, gptimer_alarm_cb_t gptimer_alarm_cb)
+ROBO_gptimer::ROBO_gptimer(const uint32_t resolution_hz, const uint64_t alarm_count, const gptimer_alarm_cb_t gptimer_alarm_cb)
 {
 	gptimer_config_t gptimer_config{};
 	gptimer_config.clk_src = GPTIMER_CLK_SRC_DEFAULT;
@@ -14,7 +14,7 @@ ROBO_gptimer::ROBO_gptimer(const uint32_t resolution_hz, const uint64_t alarm_co
 	ESP_ERROR_CHECK(gptimer_set_alarm_action(_gptimer_handle, &gptimer_alarm_config));
 	gptimer_event_callbacks_t gptimer_event_callbacks{};
 	gptimer_event_callbacks.on_alarm = gptimer_alarm_cb;
-	ESP_ERROR_CHECK(gptimer_register_event_callbacks(_gptimer_handle, &gptimer_event_callbacks, NULL));
+	ESP_ERROR_CHECK(gptimer_register_event_callbacks(_gptimer_handle, &gptimer_event_callbacks, nullptr));
 	enable();
 }
 
@@ -30,24 +30,25 @@ void ROBO_gptimer::enable()
 
 void ROBO_gptimer::start()
 {
-	if (!active)
+	if (!_active)
 	{
 		ESP_ERROR_CHECK(gptimer_start(_gptimer_handle));
-		active = true;
+		_active = true;
 	}
 }
 
 void ROBO_gptimer::stop()
 {
-	if (active)
+	if (_active)
 	{
 		ESP_ERROR_CHECK(gptimer_stop(_gptimer_handle));
-		active = false;
+		_active = false;
 	}
 }
 
 ROBO_gptimer::~ROBO_gptimer()
 {
+	stop();
 	disable();
 	ESP_ERROR_CHECK(gptimer_del_timer(_gptimer_handle));
 }
