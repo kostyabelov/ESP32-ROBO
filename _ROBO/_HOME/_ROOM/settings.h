@@ -159,6 +159,6 @@ class ROOM_settings: public HOME_settings
 		ROOM_settings(ROBO_NVS_storage& NVS_storage):
 			HOME_settings(NVS_storage)
 		{
-			add_data_item({sizeof(_data_3), (uint8_t*)&_data_3});
+			add_data_item({sizeof(_data_3), reinterpret_cast<uint8_t*>(&_data_3)});
 		}
 };

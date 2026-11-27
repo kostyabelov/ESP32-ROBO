@@ -29,7 +29,7 @@ void ROBO_SNTP_protocol::process_raw()
 			_request_stamp[0] |= 0x01;
 			memcpy(&_packet[__packet::transmit_timestamp_0], _request_stamp, sizeof(_request_stamp));
 			_packet[__packet::LI_VN_mode] = 0b00100000 | 0b00000011;
-			if (_UDP.send((esp_ip4_addr_t){.addr = _ip_addr.u_addr.ip4.addr}, __NTP_port, _packet, __packet::size) == __packet::size)
+			if (_UDP.send(esp_ip4_addr_t{.addr = _ip_addr.u_addr.ip4.addr}, __NTP_port, _packet, __packet::size) == __packet::size)
 			{
 				_last_millis = ROBO_timer::millis();
 				_state = __states::waiting;
@@ -82,7 +82,12 @@ void ROBO_SNTP_protocol::process_raw()
 			_state = __states::error;
 			return;
 		}
-		time_t timestamp = ((time_t)_packet[__packet::transmit_timestamp_0] << 24 | (time_t)_packet[__packet::transmit_timestamp_1] << 16 | (time_t)_packet[__packet::transmit_timestamp_2] << 8 | (time_t)_packet[__packet::transmit_timestamp_3]) - __seconds_NTP_epoch;
+		const uint32_t ntp_seconds =
+			(static_cast<uint32_t>(_packet[__packet::transmit_timestamp_0]) << 24) |
+			(static_cast<uint32_t>(_packet[__packet::transmit_timestamp_1]) << 16) |
+			(static_cast<uint32_t>(_packet[__packet::transmit_timestamp_2]) << 8) |
+			static_cast<uint32_t>(_packet[__packet::transmit_timestamp_3]);
+		int64_t timestamp = static_cast<int64_t>(ntp_seconds) - __seconds_NTP_epoch;
 		if (timestamp < __minimal_valid_timestamp)
 		{
 			timestamp += __seconds_NTP_era;
@@ -94,7 +99,7 @@ void ROBO_SNTP_protocol::process_raw()
 		}
 		struct timeval tv =
 		{
-			.tv_sec = timestamp,
+			.tv_sec = static_cast<time_t>(timestamp),
 			.tv_usec = 0
 		};
 		if (settimeofday(&tv, NULL) != 0)

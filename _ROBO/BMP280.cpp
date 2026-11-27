@@ -143,8 +143,10 @@ void ROBO_BMP280::process_event()
 		reset();
 		return;
 	}
-	int32_t raw_pressure = (uint32_t)data[0] << 12 | (uint32_t)data[1] << 4 | (uint32_t)data[2] >> 4;
-	int32_t raw_temperature = (uint32_t)data[3] << 12 | (uint32_t)data[4] << 4 | (uint32_t)data[5] >> 4;
+	const int32_t raw_pressure = (static_cast<int32_t>(data[0]) << 12) |
+		(static_cast<int32_t>(data[1]) << 4) | (static_cast<int32_t>(data[2]) >> 4);
+	const int32_t raw_temperature = (static_cast<int32_t>(data[3]) << 12) |
+		(static_cast<int32_t>(data[4]) << 4) | (static_cast<int32_t>(data[5]) >> 4);
 	if (raw_pressure == __skipped_measurement || raw_temperature == __skipped_measurement)
 	{
 		if ((_defaults._CTRL_MEAS & __mode_mask) == __CTRL_MEAS::MODE_NORMAL)
@@ -161,19 +163,23 @@ void ROBO_BMP280::process_event()
 	}
 	int32_t t_fine;
 	{
-		int32_t v1 = ((((raw_temperature >> 3) - ((int32_t)_calibration._DIG_T1 << 1))) * ((int32_t)_calibration._DIG_T2)) >> 11;
-		int32_t v2 = (((((raw_temperature >> 4) - ((int32_t)_calibration._DIG_T1)) * ((raw_temperature >> 4) - ((int32_t)_calibration._DIG_T1))) >> 12) * ((int32_t)_calibration._DIG_T3)) >> 14;
+		const auto dig_t1 = static_cast<int32_t>(_calibration._DIG_T1);
+		const int32_t delta = (raw_temperature >> 4) - dig_t1;
+		const int32_t v1 = (((raw_temperature >> 3) - (dig_t1 << 1)) *
+			static_cast<int32_t>(_calibration._DIG_T2)) >> 11;
+		const int32_t v2 = (((delta * delta) >> 12) *
+			static_cast<int32_t>(_calibration._DIG_T3)) >> 14;
 		t_fine = v1 + v2;
 		_temperature = t_fine / 5120.0;
 	}
 	{
 		int64_t p;
-		int64_t v1 = ((int64_t)t_fine) - 128000;
-		int64_t v2 = v1 * v1 * (int64_t)_calibration._DIG_P6;
-		v2 = v2 + ((v1 * (int64_t)_calibration._DIG_P5) << 17);
-		v2 = v2 + (((int64_t)_calibration._DIG_P4) << 35);
-		v1 = ((v1 * v1 * (int64_t)_calibration._DIG_P3) >> 8) + ((v1 * (int64_t)_calibration._DIG_P2) << 12);
-		v1 = (((((int64_t)1) << 47) + v1)) * ((int64_t)_calibration._DIG_P1) >> 33;
+		int64_t v1 = static_cast<int64_t>(t_fine) - 128000;
+		int64_t v2 = v1 * v1 * static_cast<int64_t>(_calibration._DIG_P6);
+		v2 = v2 + ((v1 * static_cast<int64_t>(_calibration._DIG_P5)) << 17);
+		v2 = v2 + ((static_cast<int64_t>(_calibration._DIG_P4)) << 35);
+		v1 = ((v1 * v1 * static_cast<int64_t>(_calibration._DIG_P3)) >> 8) + ((v1 * static_cast<int64_t>(_calibration._DIG_P2)) << 12);
+		v1 = (((int64_t{1} << 47) + v1)) * (static_cast<int64_t>(_calibration._DIG_P1)) >> 33;
 		if (v1 == 0)
 		{
 			_pressure = std::nullopt;
@@ -182,9 +188,9 @@ void ROBO_BMP280::process_event()
 		{
 			p = 1048576 - raw_pressure;
 			p = (((p << 31) - v2) * 3125) / v1;
-			v1 = (((int64_t)_calibration._DIG_P9) * (p >> 13) * (p >> 13)) >> 25;
-			v2 = (((int64_t)_calibration._DIG_P8) * p) >> 19;
-			p = ((p + v1 + v2) >> 8) + (((int64_t)_calibration._DIG_P7) << 4);
+			v1 = ((static_cast<int64_t>(_calibration._DIG_P9)) * (p >> 13) * (p >> 13)) >> 25;
+			v2 = ((static_cast<int64_t>(_calibration._DIG_P8)) * p) >> 19;
+			p = ((p + v1 + v2) >> 8) + ((static_cast<int64_t>(_calibration._DIG_P7)) << 4);
 			_pressure = p / 256.0;
 		}
 	}

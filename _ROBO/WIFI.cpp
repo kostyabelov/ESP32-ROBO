@@ -1,4 +1,5 @@
 #include "WIFI.h"
+#include <algorithm>
 #include <cstring>
 #include <esp_wifi.h>
 #include "lwip/dns.h"
@@ -66,9 +67,10 @@ namespace ROBO_WIFI_device
 		ESP_ERROR_CHECK(esp_event_handler_instance_register(WIFI_EVENT, ESP_EVENT_ANY_ID, &event_handler, NULL, &_instance_any_id));
 		ESP_ERROR_CHECK(esp_event_handler_instance_register(IP_EVENT, IP_EVENT_STA_GOT_IP, &event_handler, NULL, &_instance_got_ip));
 		wifi_config_t wifi_config{};
-		memset(&wifi_config, 0, sizeof(wifi_config));
-		strncpy((char*)wifi_config.sta.ssid, SSID.c_str(), sizeof(wifi_config.sta.ssid) - 1);
-		strncpy((char*)wifi_config.sta.password, password.c_str(), sizeof(wifi_config.sta.password) - 1);
+		std::memcpy(wifi_config.sta.ssid, SSID.data(),
+			std::min(SSID.size(), sizeof(wifi_config.sta.ssid) - 1));
+		std::memcpy(wifi_config.sta.password, password.data(),
+			std::min(password.size(), sizeof(wifi_config.sta.password) - 1));
 		wifi_config.sta.threshold.authmode = WIFI_AUTH_WPA_WPA2_PSK;
 		ESP_ERROR_CHECK(esp_wifi_set_config(WIFI_IF_STA, &wifi_config));
 		ESP_ERROR_CHECK(esp_wifi_start());
@@ -113,7 +115,7 @@ namespace ROBO_WIFI_device
 		static constexpr auto __MAC_cstr_size = 18;
 		uint8_t MAC[6] = {0};
 		char MAC_cstr[__MAC_cstr_size] = {0};
-		if (esp_wifi_get_mac((wifi_interface_t)ESP_IF_WIFI_STA, MAC) != ESP_OK)
+		if (esp_wifi_get_mac(WIFI_IF_STA, MAC) != ESP_OK)
 		{
 			return std::string();
 		}
@@ -135,7 +137,7 @@ namespace ROBO_WIFI_device
 		wifi_ap_record_t wifi_ap_record;
 		if (esp_wifi_sta_get_ap_info(&wifi_ap_record) == ESP_OK)
 		{
-			return (char*)wifi_ap_record.ssid;
+			return reinterpret_cast<const char*>(wifi_ap_record.ssid);
 		}
 		return std::string();
 	}

@@ -33,7 +33,7 @@ esp_err_t ROBO_IR_NEC::initialize()
 void ROBO_IR_NEC::process_raw()
 {
 	__ISR_event ISR_event;
-	while (xQueueReceive(_QueueHandle, &ISR_event, (TickType_t)0) == pdTRUE)
+	while (xQueueReceive(_QueueHandle, &ISR_event, 0) == pdTRUE)
 	{
 		auto clear = []()
 		{
@@ -146,7 +146,7 @@ void ROBO_IR_NEC::process_raw()
 							_shift <<= 1;
 							if (_shift == 0x0)
 							{
-								if (_data._4x8._address == (uint8_t)~_data._4x8._address_inverse && _data._4x8._command == (uint8_t)~_data._4x8._command_inverse)
+								if (_data._4x8._address == static_cast<uint8_t>(~_data._4x8._address_inverse) && _data._4x8._command == static_cast<uint8_t>(~_data._4x8._command_inverse))
 								{
 									_state = __states::packet_end;
 								}

@@ -519,15 +519,15 @@ esp_err_t ROBO_DS3231::write_date_time()
 	{
 		return ESP_ERR_INVALID_STATE;
 	}
-	_data[__register_year] = (uint8_t)(_date_time.year % 10) | ((uint8_t)(_date_time.year / 10) << 4);
-	_data[__register_century_month] = (uint8_t)(_date_time.month % 10) | (((uint8_t)(_date_time.month / 10) << 4) & __bit_4);
+	_data[__register_year] = static_cast<uint8_t>((_date_time.year % 10) | ((_date_time.year / 10) << 4));
+	_data[__register_century_month] = static_cast<uint8_t>((_date_time.month % 10) | (((_date_time.month / 10) << 4) & __bit_4));
 	if (_date_time.century_flag)
 	{
 		_data[__register_century_month] |= __bit_7;
 	}
-	_data[__register_date] = (uint8_t)(_date_time.date % 10) | (((uint8_t)(_date_time.date / 10) << 4) & (__bit_5 | __bit_4));
+	_data[__register_date] = static_cast<uint8_t>((_date_time.date % 10) | (((_date_time.date / 10) << 4) & (__bit_5 | __bit_4)));
 	_data[__register_day] = _date_time.day & (__bit_2 | __bit_1 | __bit_0);
-	_data[__register_hour] = ((uint8_t)(_date_time.hour % 10) & (__bit_3 | __bit_2 | __bit_1 | __bit_0));
+	_data[__register_hour] = static_cast<uint8_t>(((_date_time.hour % 10) & (__bit_3 | __bit_2 | __bit_1 | __bit_0)));
 	if (_date_time.hour >= 10 && _date_time.hour < 20)
 	{
 		_data[__register_hour] |= __bit_4;
@@ -547,8 +547,8 @@ esp_err_t ROBO_DS3231::write_date_time()
 			_data[__register_hour] |= __bit_5;
 		}
 	}
-	_data[__register_minutes] = (uint8_t)(_date_time.minutes % 10) | (((uint8_t)(_date_time.minutes / 10) << 4) & (__bit_6 | __bit_5 | __bit_4));
-	_data[__register_seconds] = (uint8_t)(_date_time.seconds % 10) | (((uint8_t)(_date_time.seconds / 10) << 4) & (__bit_6 | __bit_5 | __bit_4));
+	_data[__register_minutes] = static_cast<uint8_t>((_date_time.minutes % 10) | (((_date_time.minutes / 10) << 4) & (__bit_6 | __bit_5 | __bit_4)));
+	_data[__register_seconds] = static_cast<uint8_t>((_date_time.seconds % 10) | (((_date_time.seconds / 10) << 4) & (__bit_6 | __bit_5 | __bit_4)));
 	return ROBO_I2C::register_write_data(_device, __register_date_time, _data + __register_date_time, __size_date_time);
 }
 
@@ -559,17 +559,17 @@ esp_err_t ROBO_DS3231::write_A1()
 	{
 		return ESP_ERR_INVALID_STATE;
 	}
-	_data[__register_A1_seconds] = (uint8_t)(_A1.seconds % 10) | (((uint8_t)(_A1.seconds / 10) << 4) & (__bit_6 | __bit_5 | __bit_4));
+	_data[__register_A1_seconds] = static_cast<uint8_t>((_A1.seconds % 10) | (((_A1.seconds / 10) << 4) & (__bit_6 | __bit_5 | __bit_4)));
 	if (_A1.M1_flag)
 	{
 		_data[__register_A1_seconds] |= __bit_7;
 	}
-	_data[__register_A1_minutes] = (uint8_t)(_A1.minutes % 10) | (((uint8_t)(_A1.minutes / 10) << 4) & (__bit_6 | __bit_5 | __bit_4));
+	_data[__register_A1_minutes] = static_cast<uint8_t>((_A1.minutes % 10) | (((_A1.minutes / 10) << 4) & (__bit_6 | __bit_5 | __bit_4)));
 	if (_A1.M2_flag)
 	{
 		_data[__register_A1_minutes] |= __bit_7;
 	}
-	_data[__register_A1_hour] = (uint8_t)(_A1.hour % 10) & (__bit_3 | __bit_2 | __bit_1 | __bit_0);
+	_data[__register_A1_hour] = static_cast<uint8_t>((_A1.hour % 10) & (__bit_3 | __bit_2 | __bit_1 | __bit_0));
 	if (_A1.hour >= 10 && _A1.hour < 20)
 	{
 		_data[__register_A1_hour] |= __bit_4;
@@ -595,11 +595,11 @@ esp_err_t ROBO_DS3231::write_A1()
 	}
 	if (_A1.DY_DT_flag)
 	{
-		_data[__register_A1_day_date] = ((uint8_t)_A1.day_date & (__bit_2 | __bit_1 | __bit_0)) | __bit_6;
+		_data[__register_A1_day_date] = static_cast<uint8_t>((_A1.day_date & (__bit_2 | __bit_1 | __bit_0)) | __bit_6);
 	}
 	else
 	{
-		_data[__register_A1_day_date] = (uint8_t)(_A1.day_date % 10) | (((uint8_t)(_A1.day_date / 10) << 4) & (__bit_5 | __bit_4));
+		_data[__register_A1_day_date] = static_cast<uint8_t>((_A1.day_date % 10) | (((_A1.day_date / 10) << 4) & (__bit_5 | __bit_4)));
 	}
 	if (_A1.M4_flag)
 	{
@@ -615,12 +615,12 @@ esp_err_t ROBO_DS3231::write_A2()
 	{
 		return ESP_ERR_INVALID_STATE;
 	}
-	_data[__register_A2_minutes] = (uint8_t)(_A2.minutes % 10) | (((uint8_t)(_A2.minutes / 10) << 4) & (__bit_6 | __bit_5 | __bit_4));
+	_data[__register_A2_minutes] = static_cast<uint8_t>((_A2.minutes % 10) | (((_A2.minutes / 10) << 4) & (__bit_6 | __bit_5 | __bit_4)));
 	if (_A2.M2_flag)
 	{
 		_data[__register_A2_minutes] |= __bit_7;
 	}
-	_data[__register_A2_hour] = (uint8_t)(_A2.hour % 10) & (__bit_3 | __bit_2 | __bit_1 | __bit_0);
+	_data[__register_A2_hour] = static_cast<uint8_t>((_A2.hour % 10) & (__bit_3 | __bit_2 | __bit_1 | __bit_0));
 	if (_A2.hour >= 10 && _A2.hour < 20)
 	{
 		_data[__register_A2_hour] |= __bit_4;
@@ -646,11 +646,11 @@ esp_err_t ROBO_DS3231::write_A2()
 	}
 	if (_A2.DY_DT_flag)
 	{
-		_data[__register_A2_day_date] = ((uint8_t)_A2.day_date & (__bit_2 | __bit_1 | __bit_0)) | __bit_6;
+		_data[__register_A2_day_date] = static_cast<uint8_t>((_A2.day_date & (__bit_2 | __bit_1 | __bit_0)) | __bit_6);
 	}
 	else
 	{
-		_data[__register_A2_day_date] = (uint8_t)(_A2.day_date % 10) | (((uint8_t)(_A2.day_date / 10) << 4) & (__bit_5 | __bit_4));
+		_data[__register_A2_day_date] = static_cast<uint8_t>((_A2.day_date % 10) | (((_A2.day_date / 10) << 4) & (__bit_5 | __bit_4)));
 	}
 	if (_A2.M4_flag)
 	{

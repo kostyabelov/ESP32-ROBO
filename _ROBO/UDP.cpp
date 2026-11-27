@@ -12,8 +12,8 @@ ROBO_UDP::ROBO_UDP()
 ssize_t ROBO_UDP::receive(uint8_t* buffer, const size_t length)
 {
 	struct sockaddr_in receive_sockaddr_in = {};
-	int receive_sockaddr_in_length = sizeof(receive_sockaddr_in);
-	ssize_t bytes_received = recvfrom(_server_socket, buffer, length, MSG_DONTWAIT, (struct sockaddr*)&receive_sockaddr_in, (socklen_t*)&receive_sockaddr_in_length);
+	socklen_t receive_sockaddr_in_length = sizeof(receive_sockaddr_in);
+	ssize_t bytes_received = recvfrom(_server_socket, buffer, length, MSG_DONTWAIT, reinterpret_cast<sockaddr*>(&receive_sockaddr_in), &receive_sockaddr_in_length);
 	if (-1 == bytes_received)
 	{
 		if (EWOULDBLOCK == errno)
@@ -43,7 +43,7 @@ ssize_t ROBO_UDP::send(const esp_ip4_addr_t esp_ip4_addr, const uint16_t port, c
 	remote_sockaddr_in.sin_addr.s_addr = esp_ip4_addr.addr;
 	remote_sockaddr_in.sin_family = AF_INET;
 	remote_sockaddr_in.sin_port = htons(port);
-	return sendto(_server_socket, buffer, length, MSG_DONTWAIT, (struct sockaddr*)&remote_sockaddr_in, sizeof(remote_sockaddr_in));
+	return sendto(_server_socket, buffer, length, MSG_DONTWAIT, reinterpret_cast<const sockaddr*>(&remote_sockaddr_in), sizeof(remote_sockaddr_in));
 }
 
 bool ROBO_UDP::start(const esp_ip4_addr_t address, const uint16_t port)
@@ -61,12 +61,11 @@ bool ROBO_UDP::start(const esp_ip4_addr_t address, const uint16_t port)
 		stop();
 		return false;
 	}
-	struct sockaddr_in addr;
-	memset((uint8_t*)&addr, 0, sizeof(addr));
+	sockaddr_in addr{};
 	addr.sin_family = AF_INET;
 	addr.sin_port = htons(port);
 	addr.sin_addr.s_addr = address.addr;
-	if (bind(_server_socket, (struct sockaddr*)&addr, sizeof(addr)) == -1)
+	if (bind(_server_socket, reinterpret_cast<const sockaddr*>(&addr), sizeof(addr)) == -1)
 	{
 		ESP_LOGE(__TAG, "can not bind socket: %d", errno);
 		stop();
@@ -77,7 +76,7 @@ bool ROBO_UDP::start(const esp_ip4_addr_t address, const uint16_t port)
 
 bool ROBO_UDP::start(const uint16_t port)
 {
-	return start((esp_ip4_addr_t){.addr = INADDR_ANY}, port);
+	return start(esp_ip4_addr_t{.addr = INADDR_ANY}, port);
 }
 
 void ROBO_UDP::stop()

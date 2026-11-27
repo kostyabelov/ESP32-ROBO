@@ -22,7 +22,7 @@ void ROBO_MQTT_processor::log_error_if_nonzero(const char* message, int error_co
 
 void ROBO_MQTT_processor::mqtt_event_handler(void* handler_args, esp_event_base_t base, int32_t event_id, void* event_data)
 {
-	esp_mqtt_event_handle_t event = (esp_mqtt_event_handle_t)event_data;
+	const auto event = static_cast<esp_mqtt_event_handle_t>(event_data);
 	switch (event_id)
 	{
 		case MQTT_EVENT_CONNECTED:
@@ -82,7 +82,7 @@ void ROBO_MQTT_processor::mqtt_event_handler(void* handler_args, esp_event_base_
 					if (_message_assembly.received_data_len == _message_assembly.total_data_len)
 					{
 						_message_assembly.message_queue_item.data[_message_assembly.total_data_len] = '\0';
-						if (pdPASS != xQueueSend(_message_queue_handle, (void*)&_message_assembly.message_queue_item, 0))
+						if (pdPASS != xQueueSend(_message_queue_handle, &_message_assembly.message_queue_item, 0))
 						{
 							ESP_LOGW(__TAG, "MQTT message queue full: %s", _message_assembly.message_queue_item.topic);
 						}
@@ -217,7 +217,7 @@ esp_err_t ROBO_MQTT_processor::initialize()
 		ESP_LOGE(__TAG, "MQTT client initialization failed");
 		return ESP_FAIL;
 	}
-	if (const esp_err_t err = esp_mqtt_client_register_event(_mqtt_client_handle, (esp_mqtt_event_id_t)ESP_EVENT_ANY_ID, mqtt_event_handler, nullptr); err != ESP_OK)
+	if (const esp_err_t err = esp_mqtt_client_register_event(_mqtt_client_handle, static_cast<esp_mqtt_event_id_t>(ESP_EVENT_ANY_ID), mqtt_event_handler, nullptr); err != ESP_OK)
 	{
 		ESP_LOGE(__TAG, "MQTT event registration failed");
 		return err;
@@ -233,7 +233,7 @@ void ROBO_MQTT_processor::process_raw()
 		_started = true;
 	}
 	bool state = {};
-	if (xQueueReceive(_state_queue_handle, &state, (TickType_t)0))
+	if (xQueueReceive(_state_queue_handle, &state, 0))
 	{
 		_connected = state;
 		if (_connected)

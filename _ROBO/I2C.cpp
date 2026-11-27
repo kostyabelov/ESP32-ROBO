@@ -119,7 +119,8 @@ esp_err_t ROBO_I2C::register_read_LSB_MSB(__type_device& device, const uint8_t r
 	{
 		return err;
 	};
-	word = (uint16_t)bytes[0] | (uint16_t)bytes[1] << 8;
+	word = static_cast<uint16_t>(
+		static_cast<unsigned>(bytes[0]) | (static_cast<unsigned>(bytes[1]) << 8));
 	return ESP_OK;
 }
 
@@ -130,7 +131,9 @@ esp_err_t ROBO_I2C::register_read_LSB_MSB(__type_device& device, const uint8_t r
 	{
 		return err;
 	};
-	word = (int16_t)bytes[0] | (int16_t)bytes[1] << 8;
+	const auto raw = static_cast<uint16_t>(
+		static_cast<unsigned>(bytes[0]) | (static_cast<unsigned>(bytes[1]) << 8));
+	word = static_cast<int16_t>(raw);
 	return ESP_OK;
 }
 

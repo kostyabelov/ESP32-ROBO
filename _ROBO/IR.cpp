@@ -11,7 +11,7 @@ esp_err_t ROBO_IR::initialize()
 ROBO_IR::__type_packet_optional ROBO_IR::next_packet()
 {
 	__packet packet;
-	return xQueueReceive(_QueueHandle, &packet, (TickType_t)0) == pdTRUE ? __type_packet_optional(packet) : std::nullopt;
+	return xQueueReceive(_QueueHandle, &packet, 0) == pdTRUE ? __type_packet_optional(packet) : std::nullopt;
 }
 
 void ROBO_IR::queue_packet(const __packet& packet)
