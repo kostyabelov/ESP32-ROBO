@@ -1,6 +1,8 @@
 #include "control.h"
 #include <cstdlib>
 
+static_assert(CONTROL_voltage_measure::__channels == CONTROL_settings::__V::channels);
+
 int CONTROL::amplitude(const int channel)
 {
 	if (channel >=0 && channel < CONTROL_voltage_measure::__channels)
