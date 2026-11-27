@@ -9,11 +9,11 @@ namespace ROBO_timer
 	static constexpr auto __max = std::numeric_limits<__type>::max();
 	inline __type interval(const __type current, const __type last)
 	{
-		return current < last ? __max - last + current : current - last;
+		return current < last ? __max - last + current + 1: current - last;
 	}
-	inline bool exceeded(const __type current, const __type last, const __type interval)
+	inline bool exceeded(const __type current, const __type last, const __type duration)
 	{
-		return (current < last ? __max - last + current : current - last) >= interval;
+		return interval(current, last) >= duration;
 	}
 	__type micros();
 	__type millis();

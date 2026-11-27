@@ -18,7 +18,7 @@ namespace ROBO_timer
 	}
 	void IRAM_ATTR delay_us(const __type us)
 	{
-		__type start_us = ROBO_timer::micros();
-		while (ROBO_timer::micros() - start_us <= us);
+		const __type start_us = ROBO_timer::micros();
+		while (ROBO_timer::micros() - start_us < us);
 	}
 }

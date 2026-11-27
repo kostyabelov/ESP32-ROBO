@@ -35,10 +35,7 @@ namespace ROBO_GPIO
 	}
 	void set(const gpio_num_t GPIO_num, const gpio_mode_t GPIO_mode, const gpio_pullup_t GPIO_pullup, const gpio_pulldown_t GPIO_pulldown)
 	{
-		if (!GPIO_IS_VALID_GPIO(GPIO_num))
-		{
-			return;
-		}
+		ESP_ERROR_CHECK(!GPIO_IS_VALID_GPIO(GPIO_num));
 		gpio_config_t s_gpio_config{};
 		s_gpio_config.intr_type = GPIO_INTR_DISABLE;
 		s_gpio_config.mode = GPIO_mode;
@@ -66,6 +63,7 @@ namespace ROBO_GPIO
 	}
 	__level IRAM_ATTR get_level(const gpio_num_t GPIO_num)
 	{
+		ESP_ERROR_CHECK(!GPIO_IS_VALID_GPIO(GPIO_num));
 		return gpio_get_level(GPIO_num) == 0 ? __level::LOW : __level::HIGH;
 	}
 	void IRAM_ATTR set_level(const gpio_num_t GPIO_num, const __level level)
