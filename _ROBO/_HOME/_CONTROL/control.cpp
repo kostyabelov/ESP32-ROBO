@@ -1,4 +1,5 @@
 #include "control.h"
+#include <cstdlib>
 
 int CONTROL::amplitude(const int channel)
 {
@@ -98,9 +99,9 @@ void CONTROL::set_power_states()
 	CONTROL_voltage_measure::__measure_result S_A = _measure_results[CONTROL::__ADC_channels::S1];
 	CONTROL_voltage_measure::__measure_result S_B = _measure_results[CONTROL::__ADC_channels::S2];
 	CONTROL_voltage_measure::__measure_result S_C = _measure_results[CONTROL::__ADC_channels::S3];
-	int S_AB = -1 == S_A._phase || -1 == S_B._phase ? -1 : abs(S_A._phase - S_B._phase);
-	int S_AC = -1 == S_A._phase || -1 == S_C._phase ? -1 : abs(S_A._phase - S_C._phase);
-	int S_BC = -1 == S_B._phase || -1 == S_C._phase ? -1 : abs(S_B._phase - S_C._phase);
+	int S_AB = -1 == S_A._phase || -1 == S_B._phase ? -1 : std::abs(S_A._phase - S_B._phase);
+	int S_AC = -1 == S_A._phase || -1 == S_C._phase ? -1 : std::abs(S_A._phase - S_C._phase);
+	int S_BC = -1 == S_B._phase || -1 == S_C._phase ? -1 : std::abs(S_B._phase - S_C._phase);
 	bool S_A_up = amplitude(CONTROL::__ADC_channels::S1) != 0;
 	bool S_B_up = amplitude(CONTROL::__ADC_channels::S2) != 0;
 	bool S_C_up = amplitude(CONTROL::__ADC_channels::S3) != 0;
