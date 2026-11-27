@@ -21,11 +21,10 @@ void ROBO_IPS_240x240::print(const char* text)
 
 void ROBO_IPS_240x240::print(const std::string& text)
 {
-	if (0 == text.length())
+	for (const char character: text)
 	{
-		return;
+		print(character);
 	}
-	print(text.c_str());
 }
 
 const uint8_t ROBO_IPS_240x240::_font_6x8[]{
