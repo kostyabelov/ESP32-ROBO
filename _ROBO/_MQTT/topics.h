@@ -1,6 +1,7 @@
 #pragma once
 
 #include <string>
+#include <initializer_list>
 
 class ROBO_MQTT_topics
 {
