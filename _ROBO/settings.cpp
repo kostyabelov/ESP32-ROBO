@@ -263,6 +263,7 @@ void ROBO_settings::set_MQTT_host(const std::string& MQTT_host)
 {
 	const std::string last = _data._MQTT_host;
 	zero_strncpy(MQTT_host, _data._MQTT_host, __data::sizes::MQTT_host);
+	correct_MQTT_host;
 	set_changed(last != _data._MQTT_host);
 }
 
@@ -385,7 +386,7 @@ uint8_t ROBO_settings::NTP_retry_interval()
 
 void ROBO_settings::set_NTP_retry_interval(const uint8_t NTP_retry_interval)
 {
-	const uint16_t last = _data._NTP_retry_interval;
+	const uint8_t last = _data._NTP_retry_interval;
 	_data._NTP_retry_interval = NTP_retry_interval;
 	correct_NTP_retry_interval();
 	set_changed(last != _data._NTP_retry_interval);
