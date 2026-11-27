@@ -2,7 +2,6 @@
 
 #include "base.h"
 #include "flag.h"
-#include "bitset.h"
 #include "timer.h"
 
 class ROBO_base_thread: public ROBO_base

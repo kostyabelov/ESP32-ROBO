@@ -272,10 +272,10 @@ bool ROBO_CLI_device::process()
 		return false;
 	}
 	bool status = false;
+	std::size_t processed = 0;
 	while (_socket.connected() && !_buffer_read.empty())
 	{
-		char character = _buffer_read.at(0);
-		_buffer_read.erase(0, 1);
+		const uint8_t character = static_cast<uint8_t>(_buffer_read[processed++]);
 		if (__command_states::complete == _command_state)
 		{
 			_command_state = __command_states::none;
@@ -526,6 +526,10 @@ bool ROBO_CLI_device::process()
 		{
 			break;
 		}
+	}
+	if (processed && _socket.connected())
+	{
+		_buffer_read.erase(0, processed);
 	}
 	write_buffer();
 	return status && _socket.connected();

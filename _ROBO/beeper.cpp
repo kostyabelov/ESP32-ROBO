@@ -13,19 +13,18 @@ void ROBO_beeper::reset()
 
 void ROBO_beeper::set_disabled(const bool disabled)
 {
-	_mutex.lock();
+	std::lock_guard lock(_mutex);
 	bool changed = _disabled != disabled;
 	_disabled = disabled;
 	if (changed && _disabled)
 	{
 		reset();
 	}
-	_mutex.unlock();
 }
 
 void ROBO_beeper::set_sequence(const __sequence* sequence, const int repeats)
 {
-	_mutex.lock();
+	std::lock_guard lock(_mutex);
 	if (!_disabled)
 	{
 		reset();
@@ -40,7 +39,6 @@ void ROBO_beeper::set_sequence(const __sequence* sequence, const int repeats)
 			}
 		}
 	}
-	_mutex.unlock();
 }
 
 esp_err_t ROBO_beeper::initialize()
@@ -53,7 +51,7 @@ esp_err_t ROBO_beeper::initialize()
 
 void ROBO_beeper::process_raw()
 {
-	_mutex.lock();
+	std::lock_guard lock(_mutex);
 	if (_sequence != nullptr)
 	{
 		ROBO_timer::__type millis = ROBO_timer::millis();
@@ -87,5 +85,4 @@ void ROBO_beeper::process_raw()
 			}
 		}
 	}
-	_mutex.unlock();
 }
