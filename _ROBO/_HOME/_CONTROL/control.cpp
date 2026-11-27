@@ -22,11 +22,11 @@ int CONTROL::voltage(const int channel)
 
 void CONTROL::set_power_states()
 {
-	static constexpr const auto __maximal_phase_deviation = 10;
-	static constexpr const auto __phase_shift_0 = 0;
-	static constexpr const auto __phase_shift_120 = 60;
-	static constexpr const auto __phase_shift_240 = 120;
-	static constexpr const auto __phase_shift_360 = 180;
+	static constexpr auto __maximal_phase_deviation = CONTROL_voltage_measure::__samples_per_cycle / 18;
+	static constexpr auto __phase_shift_0 = 0;
+	static constexpr auto __phase_shift_120 = CONTROL_voltage_measure::__samples_per_cycle / 3;
+	static constexpr auto __phase_shift_240 = CONTROL_voltage_measure::__samples_per_cycle * 2 / 3;
+	static constexpr auto __phase_shift_360 = CONTROL_voltage_measure::__samples_per_cycle;
 	auto samples_to_phase_shift = [](const int samples)
 	{
 		if (samples < 0)
