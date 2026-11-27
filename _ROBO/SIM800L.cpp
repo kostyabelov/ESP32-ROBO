@@ -216,8 +216,8 @@ void ROBO_SIM800L::process_raw()
 	int length = ROBO_UART::read(_uart_port, UART_buffer, __UART_buffer_size);
 	for (int i = 0; i < length; ++i)
 	{
-		char c = UART_buffer[i];
-		if (__LF == c || isprint(c))
+		const char c = UART_buffer[i];
+		if (__LF == c || std::isprint(static_cast<unsigned char>(c)))
 		{
 			_receive_buffer += c;
 		}
