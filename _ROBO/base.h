@@ -10,4 +10,5 @@ class ROBO_base
 			return ESP_OK;
 		}
 		virtual void process() {}
+		virtual ~ROBO_base() = default;
 };

@@ -1,12 +1,12 @@
 #include "bitset.h"
 
-bool ROBO_bitset::is_set(const std::size_t bit)
+bool ROBO_bitset::is_set(const std::size_t bit) const
 {
 	const bool result = _bitset.test(bit);
 	return result;
 }
 
-bool ROBO_bitset::is_set()
+bool ROBO_bitset::is_set() const
 {
 	const bool result = _bitset.any();
 	return result;
