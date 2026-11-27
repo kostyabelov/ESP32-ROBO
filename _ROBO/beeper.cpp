@@ -35,7 +35,7 @@ void ROBO_beeper::set_sequence(const __sequence* sequence, const int repeats)
 				_sequence = sequence;
 				_repeats = repeats;
 				_millis = ROBO_timer::millis();
-				ROBO_ESP_PWM::set_duty(_ledc_channel, ROBO_ESP_PWM::__full_duty);
+				ROBO_ESP_PWM::set_duty(_ledc_channel, ROBO_ESP_PWM::__half_duty);
 			}
 		}
 	}
