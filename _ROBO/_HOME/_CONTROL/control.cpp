@@ -201,7 +201,7 @@ void CONTROL::set_power_states()
 			case __L_states::power_on:
 			case __L_states::down:
 				{
-					_S_connection = {__S_connection::unknown};
+					_S_connection = __S_connection::unknown;
 					break;
 				}
 			case __L_states::up_1:
@@ -211,7 +211,7 @@ void CONTROL::set_power_states()
 			case __L_states::up_1_3:
 			case __L_states::up_2_3:
 				{
-					_S_connection = {__S_connection::line};
+					_S_connection = __S_connection::line;
 					break;
 				}
 			case __L_states::up_1_2_3:
@@ -220,17 +220,17 @@ void CONTROL::set_power_states()
 					{
 						case __phase_shifts::unknown:
 							{
-								_S_connection = {__S_connection::unknown};
+								_S_connection = __S_connection::unknown;
 								break;
 							}
 						case __phase_shifts::_0:
 							{
-								_S_connection = {__S_connection::generator};
+								_S_connection = __S_connection::generator;
 								break;
 							}
 						case __phase_shifts::_120:
 							{
-								_S_connection = {__S_connection::line};
+								_S_connection = __S_connection::line;
 								break;
 							}
 					}

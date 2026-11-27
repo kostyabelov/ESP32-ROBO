@@ -376,11 +376,11 @@ static ROBO_DISPLAY_parameter _DISPLAY_S3(_BASE_settings, _IPS_240x240,
 
 static constexpr auto __auxilary_task_name = "auxilary";
 static constexpr auto __auxilary_stack_size = 2048;
-TaskHandle_t _auxilary_task_handle{};
-StackType_t* _auxilary_stack{};
-StaticTask_t _auxilary_static_task{};
+static TaskHandle_t _auxilary_task_handle{};
+static StackType_t* _auxilary_stack{};
+static StaticTask_t _auxilary_static_task{};
 
-void auxilary(void* args)
+static void auxilary(void* args)
 {
 	while (true)
 	{
@@ -533,7 +533,7 @@ extern "C" void app_main()
 			{
 				CONTROL_MQTT_processor::__publish::voltage.set();
 			}
-			const auto V_color = [](int V)
+			const auto V_color = [](const int V)
 			{
 				if (V < __DISPLAY::__V::very_low)
 				{
