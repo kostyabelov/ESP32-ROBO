@@ -432,11 +432,13 @@ extern "C" void app_main()
 	// AUXILARY
 	ESP_ERROR_CHECK(CONTROL_voltage_measure::initialize());
 	_auxilary_stack = static_cast<StackType_t*>(heap_caps_malloc_prefer(__auxilary_stack_size * sizeof(StackType_t), 2, MALLOC_CAP_DEFAULT | MALLOC_CAP_SPIRAM, MALLOC_CAP_DEFAULT | MALLOC_CAP_INTERNAL));
+	ESP_ERROR_CHECK(_auxilary_stack != nullptr ? ESP_OK : ESP_ERR_NO_MEM);
 #if CONFIG_IDF_TARGET_ESP32S2
 	_auxilary_task_handle = xTaskCreateStatic(auxilary, __auxilary_task_name, __auxilary_stack_size, NULL, uxTaskPriorityGet(NULL), _auxilary_stack, &_auxilary_static_task);
 #else
 	_auxilary_task_handle = xTaskCreateStaticPinnedToCore(auxilary, __auxilary_task_name, __auxilary_stack_size, NULL, uxTaskPriorityGet(NULL), _auxilary_stack, &_auxilary_static_task, 1);
 #endif
+	ESP_ERROR_CHECK(_auxilary_task_handle != nullptr ? ESP_OK : ESP_FAIL);
 
 	// DISPLAY
 	if (const esp_err_t err = _IPS_240x240.initialize(); err != ESP_OK)
