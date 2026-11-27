@@ -898,7 +898,7 @@ void ROBO_CLI::FWOTA()
 	}
 	_CLI_device.println(std::string("Fetching http://") + _settings.update_host() + ":" + std::to_string(_settings.update_port()) + _settings.update_binary());
 	_CLI_device.flush();
-	int content_length = ROBO_FWOTA::HTTP_open(_settings.update_host(), _settings.update_port(), _settings.update_binary());
+	const int content_length = ROBO_FWOTA::HTTP_open(_settings.update_host(), _settings.update_port(), _settings.update_binary());
 	if (content_length > 0)
 	{
 		if (const esp_err_t err = ROBO_FWOTA::OTA_start(content_length); err != ESP_OK)
@@ -915,7 +915,7 @@ void ROBO_CLI::FWOTA()
 		while (total_read < content_length)
 		{
 			const int bytes_read = ROBO_FWOTA::HTTP_read();
-			if (bytes_read <= 0)
+			if (bytes_read <= 0 || bytes_read > content_length - total_read)
 			{
 				break;
 			}
