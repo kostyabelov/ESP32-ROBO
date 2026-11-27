@@ -184,7 +184,7 @@ void CONTROL::set_power_states()
 	if (_S_state != S_state)
 	{
 		_S_state = S_state;
-		if (__L_states::down == _S_state)
+		if (__L_states::down == _S_state || __L_states::up_1_2_3 == _S_state)
 		{
 			_S_phase_shift = __phase_shifts::unknown;
 			_S_phase_shift_current = __phase_shifts::unknown;
