@@ -154,7 +154,6 @@ namespace CONTROL_voltage_measure
 							}
 						case __states::zero_cross:
 							{
-								bool sign = sign;sign;
 								if (sign == current_sign)
 								{
 									break;
