@@ -7,6 +7,7 @@ namespace ROBO_log
 	int current_line = 0;
 	std::string get()
 	{
+		std::lock_guard lock(_mutex);
 		std::string lines;
 		for (int i = 0; i < current_line; ++i)
 		{
@@ -16,7 +17,7 @@ namespace ROBO_log
 	}
 	void write(const std::string& line)
 	{
-		_mutex.lock();
+		std::lock_guard lock(_mutex);
 		if (__lines_quantity == current_line)
 		{
 			for (int j = 1; j < __lines_quantity; ++j)
@@ -29,6 +30,5 @@ namespace ROBO_log
 		{
 			_lines[current_line++] = line.substr(0, __line_max_length);
 		}
-		_mutex.unlock();
 	}
 }
