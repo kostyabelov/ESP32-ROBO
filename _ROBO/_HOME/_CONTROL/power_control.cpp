@@ -59,72 +59,68 @@ namespace CONTROL_voltage_measure
 	void process()
 	{
 		const int64_t start_micros = esp_timer_get_time();
-		while (true)
+		if (_reset)
 		{
-			if (_reset)
+			_completed_channels_counter = 0;
+			for (int channel = 0; channel < __channels; ++channel)
 			{
-				_completed_channels_counter = 0;
-				for (int channel = 0; channel < __channels; ++channel)
-				{
-					_channels_data[channel]._samples = 0;
-					_channels_data[channel]._D_filtered = 0;
-					_channels_data[channel]._D_sum = 0;
-					_channels_data[channel]._D_average = 0;
-					_channels_data[channel]._completed = false;
-				}
-				ROBO_ADC::start();
-				int idle_samples = 0;
-				while (idle_samples < __idle_samples)
-				{
-					if (!read_ADC(start_micros))
-					{
-						return;
-					}
-					idle_samples += _results / SOC_ADC_DIGI_RESULT_BYTES;
-				}
-				_reset = false;
+				_channels_data[channel]._samples = 0;
+				_channels_data[channel]._D_filtered = 0;
+				_channels_data[channel]._D_sum = 0;
+				_channels_data[channel]._D_average = 0;
+				_channels_data[channel]._completed = false;
 			}
-			while (true)
+			ROBO_ADC::start();
+			int idle_samples = 0;
+			while (idle_samples < __idle_samples)
 			{
 				if (!read_ADC(start_micros))
 				{
 					return;
 				}
-				for (int i = 0; i < _results; i += SOC_ADC_DIGI_RESULT_BYTES)
-				{
-					const auto* adc_digi_output_data = reinterpret_cast<const adc_digi_output_data_t*>(&buffer[i]);
+				idle_samples += _results / SOC_ADC_DIGI_RESULT_BYTES;
+			}
+			_reset = false;
+		}
+		while (true)
+		{
+			if (!read_ADC(start_micros))
+			{
+				return;
+			}
+			for (int i = 0; i < _results; i += SOC_ADC_DIGI_RESULT_BYTES)
+			{
+				const auto* adc_digi_output_data = reinterpret_cast<const adc_digi_output_data_t*>(&buffer[i]);
 #if CONFIG_IDF_TARGET_ESP32S2
-					uint16_t channel = adc_digi_output_data->type1.channel;
-					uint16_t raw = adc_digi_output_data->type1.data;
+				uint16_t channel = adc_digi_output_data->type1.channel;
+				uint16_t raw = adc_digi_output_data->type1.data;
 #else
-					uint16_t channel = adc_digi_output_data->type2.channel;
-					uint16_t raw = adc_digi_output_data->type2.data;
+				uint16_t channel = adc_digi_output_data->type2.channel;
+				uint16_t raw = adc_digi_output_data->type2.data;
 #endif
-					if (channel >= __channels)
-					{
-						continue;
-					}
-					__channel_data& channel_data = _channels_data[channel];
-					if (!channel_data._completed)
-					{
-						channel_data._D_filtered = channel_data._samples ? (1.0 - __digital_filter_coefficient) * static_cast<float>(raw) + __digital_filter_coefficient * static_cast<float>(channel_data._D_filtered) : raw;
-						channel_data._D_samples[channel_data._samples] = channel_data._D_filtered;
-						channel_data._D_sum += channel_data._D_filtered;
-						++channel_data._samples;
-						if (__samples_per_measure == channel_data._samples)
-						{
-							channel_data._D_average = channel_data._D_sum / __samples_per_measure;
-							channel_data._completed = true;
-							++_completed_channels_counter;
-						}
-					}
-				}
-				if (__channels == _completed_channels_counter)
+				if (channel >= __channels)
 				{
-					break;
+					continue;
+				}
+				__channel_data& channel_data = _channels_data[channel];
+				if (!channel_data._completed)
+				{
+					channel_data._D_filtered = channel_data._samples ? (1.0 - __digital_filter_coefficient) * static_cast<float>(raw) + __digital_filter_coefficient * static_cast<float>(channel_data._D_filtered) : raw;
+					channel_data._D_samples[channel_data._samples] = channel_data._D_filtered;
+					channel_data._D_sum += channel_data._D_filtered;
+					++channel_data._samples;
+					if (__samples_per_measure == channel_data._samples)
+					{
+						channel_data._D_average = channel_data._D_sum / __samples_per_measure;
+						channel_data._completed = true;
+						++_completed_channels_counter;
+					}
 				}
 			}
-			break;
+			if (__channels == _completed_channels_counter)
+			{
+				break;
+			}
 		}
 		if (__channels != _completed_channels_counter)
 		{
@@ -180,7 +176,7 @@ namespace CONTROL_voltage_measure
 								bool sign = get_sign(channel_data._D_samples[i], channel_data._D_average);
 								if (sign != current_sign)
 								{
-									if (sign) // && -1 == phase)
+									if (sign)
 									{
 										phase = i;
 									}
@@ -233,7 +229,7 @@ namespace CONTROL_voltage_measure
 				_measure_results[channel]._amplitude = -1;
 			}
 		}
-		xQueueSend(_queue_handle, _measure_results, portMAX_DELAY);
+		xQueueSend(_queue_handle, _measure_results, 0);
 		_reset = true;
 	}
 }

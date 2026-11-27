@@ -28,7 +28,7 @@ void ROBO_beeper::set_sequence(const __sequence* sequence, const int repeats)
 	if (!_disabled)
 	{
 		reset();
-		if (sequence != nullptr && repeats > 0)
+		if (sequence != nullptr && repeats > 0 && sequence->_size > 0 && sequence->_signals != nullptr)
 		{
 			if (sequence->_size)
 			{
