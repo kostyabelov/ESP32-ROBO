@@ -5,7 +5,7 @@ static_assert(CONTROL_voltage_measure::__channels == CONTROL_settings::__V::chan
 
 int CONTROL::amplitude(const int channel)
 {
-	if (channel >=0 && channel < CONTROL_voltage_measure::__channels)
+	if (channel >= 0 && channel < CONTROL_voltage_measure::__channels)
 	{
 		return _amplitude[channel].average();
 	}
@@ -14,9 +14,9 @@ int CONTROL::amplitude(const int channel)
 
 int CONTROL::voltage(const int channel)
 {
-	if (channel >=0 && channel < CONTROL_voltage_measure::__channels)
+	if (channel >= 0 && channel < CONTROL_voltage_measure::__channels)
 	{
-		int calibration_amplitude = _settings.V_calibration(channel);
+		const int calibration_amplitude = _settings.V_calibration(channel);
 		return static_cast<float>(_amplitude[channel].average()) / static_cast<float>((calibration_amplitude != 0 ? calibration_amplitude : CONTROL_voltage_measure::__calibration_default_amplitude)) * static_cast<float>(CONTROL_voltage_measure::__calibration_voltage);
 	}
 	return 0;
@@ -50,9 +50,9 @@ void CONTROL::set_power_states()
 		}
 		return __phase_shifts::unknown;
 	};
-	bool L_A_up = amplitude(CONTROL::__ADC_channels::L1) != 0;
-	bool L_B_up = amplitude(CONTROL::__ADC_channels::L2) != 0;
-	bool L_C_up = amplitude(CONTROL::__ADC_channels::L3) != 0;
+	const bool L_A_up = amplitude(CONTROL::__ADC_channels::L1) != 0;
+	const bool L_B_up = amplitude(CONTROL::__ADC_channels::L2) != 0;
+	const bool L_C_up = amplitude(CONTROL::__ADC_channels::L3) != 0;
 	int L_up = L_A_up ? 1 : 0;
 	L_up += L_B_up ? 1 : 0;
 	L_up += L_C_up ? 1 : 0;
@@ -103,15 +103,15 @@ void CONTROL::set_power_states()
 		_L_state = L_state;
 		_L_state_changed.set();
 	}
-	CONTROL_voltage_measure::__measure_result S_A = _measure_results[CONTROL::__ADC_channels::S1];
-	CONTROL_voltage_measure::__measure_result S_B = _measure_results[CONTROL::__ADC_channels::S2];
-	CONTROL_voltage_measure::__measure_result S_C = _measure_results[CONTROL::__ADC_channels::S3];
-	int S_AB = -1 == S_A._phase || -1 == S_B._phase ? -1 : std::abs(S_A._phase - S_B._phase);
-	int S_AC = -1 == S_A._phase || -1 == S_C._phase ? -1 : std::abs(S_A._phase - S_C._phase);
-	int S_BC = -1 == S_B._phase || -1 == S_C._phase ? -1 : std::abs(S_B._phase - S_C._phase);
-	bool S_A_up = amplitude(CONTROL::__ADC_channels::S1) != 0;
-	bool S_B_up = amplitude(CONTROL::__ADC_channels::S2) != 0;
-	bool S_C_up = amplitude(CONTROL::__ADC_channels::S3) != 0;
+	const auto &S_A = _measure_results[CONTROL::__ADC_channels::S1];
+	const auto &S_B = _measure_results[CONTROL::__ADC_channels::S2];
+	const auto &S_C = _measure_results[CONTROL::__ADC_channels::S3];
+	const int S_AB = -1 == S_A._phase || -1 == S_B._phase ? -1 : std::abs(S_A._phase - S_B._phase);
+	const int S_AC = -1 == S_A._phase || -1 == S_C._phase ? -1 : std::abs(S_A._phase - S_C._phase);
+	const int S_BC = -1 == S_B._phase || -1 == S_C._phase ? -1 : std::abs(S_B._phase - S_C._phase);
+	const bool S_A_up = amplitude(CONTROL::__ADC_channels::S1) != 0;
+	const bool S_B_up = amplitude(CONTROL::__ADC_channels::S2) != 0;
+	const bool S_C_up = amplitude(CONTROL::__ADC_channels::S3) != 0;
 	int S_up = S_A_up ? 1 : 0;
 	S_up += S_B_up ? 1 : 0;
 	S_up += S_C_up ? 1 : 0;
@@ -157,9 +157,9 @@ void CONTROL::set_power_states()
 		case 3:
 			{
 				S_state = __L_states::up_1_2_3;
-				__phase_shifts phase_shift_AB = samples_to_phase_shift(S_AB);
-				__phase_shifts phase_shift_AC = samples_to_phase_shift(S_AC);
-				__phase_shifts phase_shift_BC = samples_to_phase_shift(S_BC);
+				const __phase_shifts phase_shift_AB = samples_to_phase_shift(S_AB);
+				const __phase_shifts phase_shift_AC = samples_to_phase_shift(S_AC);
+				const __phase_shifts phase_shift_BC = samples_to_phase_shift(S_BC);
 				if (__phase_shifts::_0 == phase_shift_AB && __phase_shifts::_0 == phase_shift_AC && __phase_shifts::_0 == phase_shift_BC)
 				{
 					S_phase_shift = __phase_shifts::_0;
