@@ -217,24 +217,24 @@ void ROOM_CLI::set_RS_name(const std::string& value)
 
 bool ROOM_CLI::set_RS_state(const std::string& value)
 {
-	const auto state = ROBO_std::stoi_optional(value, 0, 2);
+	const auto state = ROBO_std::stoi_optional(value, 0, ROBO_settings::__toggle);
 	if (!state)
 	{
 		return false;
 	}
-	_settings.set_RS_state(static_cast<uint8_t>(*state));
+	_settings.set_RS_state(*state);
 	print_parameter(__ROOM::titles::NVRAM::RS_state, _settings.RS_state());
 	return true;
 }
 
 bool ROOM_CLI::set_RS_timer_enabled(const std::string& value)
 {
-	const auto state = ROBO_std::stoi_optional(value, 0, 2);
+	const auto state = ROBO_std::stoi_optional(value, 0, ROBO_settings::__toggle);
 	if (!state)
 	{
 		return false;
 	}
-	_settings.set_RS_timer_enabled(static_cast<uint8_t>(*state));
+	_settings.set_RS_timer_enabled(*state);
 	print_parameter(__ROOM::titles::NVRAM::RS_timer_enabled, _settings.RS_timer_enabled());
 	return true;
 }
@@ -338,12 +338,12 @@ bool ROOM_CLI::set_button_mode(const uint8_t button, const std::string& value)
 
 bool ROOM_CLI::set_light_state(const uint8_t light, const std::string& value)
 {
-	const auto state = ROBO_std::stoi_optional(value, 0, 2);
+	const auto state = ROBO_std::stoi_optional(value, 0, ROBO_settings::__toggle);
 	if (!state)
 	{
 		return false;
 	}
-	_settings.set_light_state(light, static_cast<uint8_t>(*state));
+	_settings.set_light_state(light, *state);
 	print_parameter((std::string() + __ROOM::titles::NVRAM::light_state_light + char(__char_1 + light) + __ROOM::titles::NVRAM::light_state_state).c_str(), _settings.light_state(light));
 	return true;
 }
