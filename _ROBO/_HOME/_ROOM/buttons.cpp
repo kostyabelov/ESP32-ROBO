@@ -24,11 +24,13 @@ esp_err_t ROOM_buttons::initialize()
 
 void ROOM_buttons::process_lights(const uint8_t mode, const ROBO_timer::__type current_millis, ROBO_timer::__type& lights_millis, const uint8_t light_1)
 {
-	uint8_t pairs[4];
-	pairs[0] = mode & (__bit_0 | __bit_1);
-	pairs[1] = (mode >> 2) & (__bit_0 | __bit_1);
-	pairs[2] = (mode >> 4) & (__bit_0 | __bit_1);
-	pairs[3] = (mode >> 6) & (__bit_0 | __bit_1);
+	const uint8_t pairs[4]
+	{
+		static_cast<uint8_t>(mode & 0x03),
+		static_cast<uint8_t>((mode >> 2) & 0x03),
+		static_cast<uint8_t>((mode >> 4) & 0x03),
+		static_cast<uint8_t>((mode >> 6) & 0x03)
+	};
 	uint8_t pair = 0;
 	if (_settings.light_state(light_1))
 	{
