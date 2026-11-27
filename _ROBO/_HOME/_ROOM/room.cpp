@@ -11,7 +11,7 @@ void ROOM::update_heating_state()
 		if (T && (_settings.heating_mode() == ROOM_settings::__heating_modes::automatic))
 		{
 			float d_T = _settings.automatic_temperature() - *T;
-			if (abs(d_T) >= ROOM_settings::__automatic_temperature::hysteresis)
+			if (std::abs(d_T) >= ROOM_settings::__automatic_temperature::hysteresis)
 			{
 				_heating_state = d_T > 0;
 			}

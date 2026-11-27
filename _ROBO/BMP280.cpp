@@ -143,8 +143,7 @@ void ROBO_BMP280::process_event()
 		reset();
 		return;
 	}
-	const int32_t raw_pressure = (static_cast<int32_t>(data[0]) << 12) |
-		(static_cast<int32_t>(data[1]) << 4) | (static_cast<int32_t>(data[2]) >> 4);
+	const int32_t raw_pressure = (static_cast<int32_t>(data[0]) << 12) | (static_cast<int32_t>(data[1]) << 4) | (static_cast<int32_t>(data[2]) >> 4);
 	const int32_t raw_temperature = (static_cast<int32_t>(data[3]) << 12) |
 		(static_cast<int32_t>(data[4]) << 4) | (static_cast<int32_t>(data[5]) >> 4);
 	if (raw_pressure == __skipped_measurement || raw_temperature == __skipped_measurement)
@@ -165,10 +164,8 @@ void ROBO_BMP280::process_event()
 	{
 		const auto dig_t1 = static_cast<int32_t>(_calibration._DIG_T1);
 		const int32_t delta = (raw_temperature >> 4) - dig_t1;
-		const int32_t v1 = (((raw_temperature >> 3) - (dig_t1 << 1)) *
-			static_cast<int32_t>(_calibration._DIG_T2)) >> 11;
-		const int32_t v2 = (((delta * delta) >> 12) *
-			static_cast<int32_t>(_calibration._DIG_T3)) >> 14;
+		const int32_t v1 = (((raw_temperature >> 3) - (dig_t1 << 1)) * static_cast<int32_t>(_calibration._DIG_T2)) >> 11;
+		const int32_t v2 = static_cast<int32_t>((((static_cast<int64_t>(delta) * delta) >> 12) * static_cast<int64_t>(_calibration._DIG_T3)) >> 14);
 		t_fine = v1 + v2;
 		_temperature = t_fine / 5120.0;
 	}
