@@ -273,7 +273,7 @@ bool ROBO_CLI_device::process()
 	}
 	bool status = false;
 	std::size_t processed = 0;
-	while (_socket.connected() && !_buffer_read.empty())
+	while (_socket.connected() && processed < _buffer_read.size())
 	{
 		const uint8_t character = static_cast<uint8_t>(_buffer_read[processed++]);
 		if (__command_states::complete == _command_state)
