@@ -220,6 +220,11 @@ void ROBO_SIM800L::process_raw()
 		if (__LF == c || std::isprint(static_cast<unsigned char>(c)))
 		{
 			_receive_buffer += c;
+			if (_receive_buffer.size() > __receive_buffer_max_size)
+			{
+				_receive_buffer.clear();
+				ESP_LOGE(__TAG, "Receive buffer overflow");
+			}
 		}
 	}
 	for (size_t EOL = std::string::npos; (EOL = _receive_buffer.find(__LF)) != std::string::npos;)

@@ -82,6 +82,7 @@ class ROBO_SIM800L: public ROBO_thread
 		static constexpr auto __TAG = "ROBO_SIM800L";
 		static constexpr auto __UART_baud_rate = 115200;
 		static constexpr auto __UART_buffer_size = 256;
+		static constexpr auto __receive_buffer_max_size = 1024;
 		static constexpr auto __system_update_interval_millis = 1000;
 		static constexpr auto __LF = '\x0a';
 		static constexpr auto __EOL = "\x0d\x0a";
