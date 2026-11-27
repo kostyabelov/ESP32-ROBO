@@ -35,11 +35,16 @@ void CONTROL::set_power_states()
 		{
 			return __phase_shifts::unknown;
 		}
-		if (samples <= __phase_shift_0 + __maximal_phase_deviation || (__phase_shift_360 - __maximal_phase_deviation <= samples && samples <= __phase_shift_360 + __maximal_phase_deviation))
+		const int phase = samples % CONTROL_voltage_measure::__samples_per_cycle;
+		if (phase <= __maximal_phase_deviation ||
+				phase >= __phase_shift_360 - __maximal_phase_deviation)
 		{
 			return __phase_shifts::_0;
 		}
-		if ((__phase_shift_120 - __maximal_phase_deviation <= samples && samples <= __phase_shift_120 + __maximal_phase_deviation) || (__phase_shift_240 - __maximal_phase_deviation <= samples && samples <= __phase_shift_240 + __maximal_phase_deviation))
+		if ((__phase_shift_120 - __maximal_phase_deviation <= phase &&
+					phase <= __phase_shift_120 + __maximal_phase_deviation) ||
+				(__phase_shift_240 - __maximal_phase_deviation <= phase &&
+				 phase <= __phase_shift_240 + __maximal_phase_deviation))
 		{
 			return __phase_shifts::_120;
 		}
