@@ -8,16 +8,13 @@ namespace ROBO_debug
 	ROBO_timer::__type _loop_last_micros = {};
 	std::string __value::get()
 	{
-		_mutex.lock();
-		std::string value = _value;
-		_mutex.unlock();
-		return value;
+		std::lock_guard lock(_mutex);
+		return _value;
 	}
 	void __value::set(const std::string& value)
 	{
-		_mutex.lock();
+		std::lock_guard lock(_mutex);
 		_value = value;
-		_mutex.unlock();
 	}
 	std::string get(unsigned int index)
 	{
