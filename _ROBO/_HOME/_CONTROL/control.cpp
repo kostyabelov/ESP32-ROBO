@@ -52,9 +52,7 @@ void CONTROL::set_power_states()
 	const bool L_A_up = amplitude(CONTROL::__ADC_channels::L1) != 0;
 	const bool L_B_up = amplitude(CONTROL::__ADC_channels::L2) != 0;
 	const bool L_C_up = amplitude(CONTROL::__ADC_channels::L3) != 0;
-	int L_up = L_A_up ? 1 : 0;
-	L_up += L_B_up ? 1 : 0;
-	L_up += L_C_up ? 1 : 0;
+	const int L_up = static_cast<int>(L_A_up) + static_cast<int>(L_B_up) + static_cast<int>(L_C_up);
 	__L_states L_state = __L_states::down;
 	switch (L_up)
 	{

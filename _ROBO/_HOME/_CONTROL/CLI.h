@@ -5,7 +5,6 @@
 #include "_ROBO/_HOME/_CONTROL/control.h"
 #include "_ROBO/_HOME/_CONTROL/power_control.h"
 #include "_ROBO/_HOME/_CONTROL/settings.h"
-#include "_ROBO/_HOME/_CONTROL/_MQTT/processor.h"
 
 class CONTROL_CLI: public HOME_CLI
 {
@@ -54,11 +53,6 @@ class CONTROL_CLI: public HOME_CLI
 					static constexpr auto operator_ = "Operator";
 					static constexpr auto IMEI = "IMEI";
 				};
-			};
-			struct values
-			{
-				static constexpr auto low = "low";
-				static constexpr auto full = "full";
 			};
 		};
 		CONTROL_settings& _settings;

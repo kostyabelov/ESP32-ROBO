@@ -125,7 +125,7 @@ bool CONTROL_CLI::handler_commands(const std::string& command, const std::string
 	return false;
 }
 
-bool CONTROL_CLI::set_V_calibration(int channel, const std::string& value)
+bool CONTROL_CLI::set_V_calibration(const int channel, const std::string& value)
 {
 	const auto calibration = ROBO_std::stoi_optional(value, 0, CONTROL_settings::__V::max_value);
 	if (!calibration)
