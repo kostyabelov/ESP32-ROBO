@@ -181,12 +181,6 @@ float ROBO_DS3231::get_temperature() const
 	return _temperature;
 }
 
-// Clear
-void ROBO_DS3231::clear(void* data, const uint16_t size) const
-{
-	memset(data, 0, size);
-}
-
 // Date, time
 void ROBO_DS3231::read_date_time()
 {
@@ -213,7 +207,7 @@ void ROBO_DS3231::read_date_time()
 	}
 	else
 	{
-		clear(&_date_time, sizeof(_date_time));
+		_date_time = {};
 	}
 }
 
@@ -251,7 +245,7 @@ void ROBO_DS3231::read_A1()
 	}
 	else
 	{
-		clear(&_A1, sizeof(_A1));
+		_A1 = {};
 	}
 }
 
@@ -287,7 +281,7 @@ void ROBO_DS3231::read_A2()
 	}
 	else
 	{
-		clear(&_A2, sizeof(_A2));
+		_A2 = {};
 	}
 }
 
@@ -300,7 +294,7 @@ void ROBO_DS3231::read_control()
 	}
 	else
 	{
-		clear(&_control, sizeof(_control));
+		_control = 0;
 	}
 }
 
@@ -313,7 +307,7 @@ void ROBO_DS3231::read_control_status()
 	}
 	else
 	{
-		clear(&_control_status, sizeof(_control_status));
+		_control_status = 0;
 	}
 }
 
@@ -326,7 +320,7 @@ void ROBO_DS3231::read_aging_offset()
 	}
 	else
 	{
-		clear(&_aging_offset, sizeof(_aging_offset));
+		_aging_offset = 0;
 	}
 }
 
@@ -339,7 +333,7 @@ void ROBO_DS3231::read_temperature()
 	}
 	else
 	{
-		clear(&_temperature, sizeof(_temperature));
+		_temperature = 0.0f;
 	}
 }
 
@@ -740,7 +734,10 @@ esp_err_t ROBO_DS3231::update()
 	}
 	time_t timestamp = time(NULL);
 	struct tm timeinfo;
-	localtime_r(&timestamp, &timeinfo);
+	if (localtime_r(&timestamp, &timeinfo) == nullptr)
+	{
+		return ESP_FAIL;
+	}
 	set_year(timeinfo.tm_year % 100);
 	set_month(timeinfo.tm_mon + 1);
 	set_date(timeinfo.tm_mday);
@@ -757,8 +754,7 @@ esp_err_t ROBO_DS3231::update()
 esp_err_t ROBO_DS3231::read_data()
 {
 	_valid = false;
-	clear(_data, __data_size);
-
+	std::memset(_data, 0, sizeof(_data));
 	if (_device == nullptr)
 	{
 		return ESP_ERR_INVALID_STATE;

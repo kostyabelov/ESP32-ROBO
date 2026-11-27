@@ -3,7 +3,7 @@
 
 namespace ROBO_FWOTA
 {
-	int HTTP_open(const std::string& host, const uint16_t port, const std::string& binary)
+	esp_err_t HTTP_open(const std::string& host, const uint16_t port, const std::string& binary)
 	{
 		esp_http_client_config_t config{};
 		config.host = host.c_str();

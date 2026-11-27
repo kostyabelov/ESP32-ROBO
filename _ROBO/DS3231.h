@@ -85,7 +85,6 @@ class ROBO_DS3231: public ROBO_thread
 		ROBO_I2C::__type_address _address{ROBO_I2C::__address::DS3231};
 		ROBO_I2C::__type_device _device{};
 		bool _valid{false};
-		void clear(void* data, const uint16_t size) const;
 		esp_err_t read_data();
 		void read_date_time();
 		void read_A1();
