@@ -5,8 +5,12 @@ struct tm ROBO_date_time::_tm{};
 
 time_t ROBO_date_time::set()
 {
-	time_t timestamp = time(NULL);
-	localtime_r(&timestamp, &_tm);
+	const time_t timestamp = time(nullptr);
+	struct tm timeinfo{};
+	if (localtime_r(&timestamp, &timeinfo) != nullptr)
+	{
+		_tm = timeinfo;
+	}
 	return timestamp;
 }
 

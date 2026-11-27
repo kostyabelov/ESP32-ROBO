@@ -3,8 +3,11 @@
 void ROBO_NVS_24LC::reset()
 {
 	_address = 0;
-	_size = 0;
-	_data = NULL;
+	_data = nullptr;
+	_write_size = 0;
+	_offset = 0;
+	_page_size = 0;
+	_write_deadline = 0;
 	set_idle();
 }
 
@@ -85,7 +88,6 @@ esp_err_t ROBO_NVS_24LC::write(off_t offset, size_t size, const uint8_t* data)
 		return ESP_OK;
 	}
 	_address = offset;
-	_size = size;
 	_data = data;
 	_write_size = size;
 	_offset = 0;
