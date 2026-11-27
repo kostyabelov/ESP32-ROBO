@@ -26,12 +26,12 @@ namespace ROBO_esp
 	__NOINIT_ATTR static __backtrace _backtrace;
 	__type_backtrace_optional backtrace()
 	{
-		esp_reset_reason_t reset_reason = esp_reset_reason();
+		const esp_reset_reason_t reset_reason = esp_reset_reason();
 		return ESP_RST_UNKNOWN == reset_reason || ESP_RST_SW == reset_reason || ESP_RST_POWERON == reset_reason ? std::nullopt : __type_backtrace_optional(_backtrace);
 	}
 	void reset_backtrace()
 	{
-		esp_reset_reason_t reset_reason = esp_reset_reason();
+		const esp_reset_reason_t reset_reason = esp_reset_reason();
 		if (ESP_RST_UNKNOWN == reset_reason || ESP_RST_SW == reset_reason || ESP_RST_POWERON == reset_reason)
 		{
 			memset(&_backtrace, 0, sizeof(_backtrace));
@@ -43,7 +43,7 @@ namespace ROBO_esp
 		esp_backtrace_frame_t esp_backtrace_frame;
 		esp_backtrace_get_start(&esp_backtrace_frame.pc, &esp_backtrace_frame.sp, &esp_backtrace_frame.next_pc);
 		_backtrace._frames[0] = esp_cpu_process_stack_pc(esp_backtrace_frame.pc);
-		bool corrupted = esp_stack_ptr_is_sane(esp_backtrace_frame.sp) && esp_ptr_executable(reinterpret_cast<void*>(esp_cpu_process_stack_pc(esp_backtrace_frame.pc))) ? false : true;
+		const bool corrupted = !esp_stack_ptr_is_sane(esp_backtrace_frame.sp) || !esp_ptr_executable(reinterpret_cast<void*>(esp_cpu_process_stack_pc(esp_backtrace_frame.pc)));
 		for (int i = 1; i < __backtrace_depth && esp_backtrace_frame.next_pc != 0 && !corrupted; ++i)
 		{
 			if (!esp_backtrace_get_next_frame(&esp_backtrace_frame))
