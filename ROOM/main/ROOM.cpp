@@ -725,8 +725,8 @@ extern "C" void app_main()
 
 		// ACTIONS
 		_SYSTEM_room.process_S_connection();
-		_SYSTEM_room.update_heating_state();
 		__SYSTEM::process_RC();
+		_SYSTEM_room.update_heating_state();
 		__SYSTEM::process_RS_timer();
 		__SYSTEM::set_pins();
 
