@@ -30,13 +30,10 @@ void ROBO_beeper::set_sequence(const __sequence* sequence, const int repeats)
 		reset();
 		if (sequence != nullptr && repeats > 0 && sequence->_size > 0 && sequence->_signals != nullptr)
 		{
-			if (sequence->_size)
-			{
-				_sequence = sequence;
-				_repeats = repeats;
-				_millis = ROBO_timer::millis();
-				ROBO_ESP_PWM::set_duty(_ledc_channel, ROBO_ESP_PWM::__half_duty);
-			}
+			_sequence = sequence;
+			_repeats = repeats;
+			_millis = ROBO_timer::millis();
+			ROBO_ESP_PWM::set_duty(_ledc_channel, ROBO_ESP_PWM::__half_duty);
 		}
 	}
 }
@@ -74,7 +71,7 @@ void ROBO_beeper::process_raw()
 				if (_sequence != nullptr)
 				{
 					_millis = millis;
-					ROBO_ESP_PWM::set_duty(_ledc_channel, ROBO_ESP_PWM::__full_duty);
+					ROBO_ESP_PWM::set_duty(_ledc_channel, ROBO_ESP_PWM::__half_duty);
 				}
 			}
 			else

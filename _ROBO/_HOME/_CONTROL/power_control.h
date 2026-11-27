@@ -21,7 +21,7 @@ namespace CONTROL_voltage_measure
 	static constexpr auto __idle_samples = __idle_cycles * __samples_per_cycle * __channels;
 	static constexpr auto __sample_freq_hz_per_channel = __samples_per_cycle * 50;
 	static constexpr auto __sample_freq_hz = __channels * __sample_freq_hz_per_channel;
-	static constexpr auto __digital_filter_coefficient = 0.9;
+	static constexpr auto __digital_filter_coefficient = 0.9f;
 	static constexpr auto __D_max = 4096;
 	static constexpr auto __calibration_voltage = 220;
 #if CONFIG_IDF_TARGET_ESP32S2
@@ -54,7 +54,6 @@ namespace CONTROL_voltage_measure
 		int _phase;
 		int _amplitude;
 	};
-	extern QueueHandle_t _queue_handle;
 	esp_err_t initialize();
 	void process();
 }

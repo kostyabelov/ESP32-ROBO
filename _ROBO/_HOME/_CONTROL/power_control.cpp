@@ -12,12 +12,12 @@ namespace CONTROL_voltage_measure
 	static constexpr auto __buffer_size = 2048;
 	static constexpr auto __measure_timeout_micros = 500000;
 	DMA_ATTR static uint8_t buffer[__buffer_size];
-	__channel_data* _channels_data{nullptr};
-	__measure_result _measure_results[__channels]{};
-	QueueHandle_t _queue_handle{};
-	int _completed_channels_counter{};
-	uint32_t _results{};
-	bool _reset{true};
+	static __channel_data* _channels_data{nullptr};
+	static __measure_result _measure_results[__channels]{};
+	static QueueHandle_t _queue_handle{};
+	static int _completed_channels_counter{};
+	static uint32_t _results{};
+	static bool _reset{true};
 	esp_err_t initialize()
 	{
 		_channels_data = static_cast<__channel_data*>(heap_caps_malloc(sizeof(__channel_data) * __channels, MALLOC_CAP_SPIRAM));
@@ -105,7 +105,7 @@ namespace CONTROL_voltage_measure
 				__channel_data& channel_data = _channels_data[channel];
 				if (!channel_data._completed)
 				{
-					channel_data._D_filtered = channel_data._samples ? (1.0 - __digital_filter_coefficient) * static_cast<float>(raw) + __digital_filter_coefficient * static_cast<float>(channel_data._D_filtered) : raw;
+					channel_data._D_filtered = channel_data._samples ? (1.0f - __digital_filter_coefficient) * static_cast<float>(raw) + __digital_filter_coefficient * static_cast<float>(channel_data._D_filtered) : raw;
 					channel_data._D_samples[channel_data._samples] = channel_data._D_filtered;
 					channel_data._D_sum += channel_data._D_filtered;
 					++channel_data._samples;
@@ -121,10 +121,6 @@ namespace CONTROL_voltage_measure
 			{
 				break;
 			}
-		}
-		if (__channels != _completed_channels_counter)
-		{
-			return;
 		}
 		ROBO_ADC::stop();
 		for (int channel = 0; channel < __channels; ++channel)
