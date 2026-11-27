@@ -3,10 +3,14 @@
 #include <cstring>
 #include <esp_attr.h>
 #include <esp_heap_caps.h>
+#include <freertos/FreeRTOS.h>
+#include <freertos/task.h>
+#include <esp_timer.h>
 
 namespace CONTROL_voltage_measure
 {
 	static constexpr auto __buffer_size = 2048;
+	static constexpr auto __measure_timeout_micros = 500000;
 	DMA_ATTR static uint8_t buffer[__buffer_size];
 	__channel_data* _channels_data{nullptr};
 	__measure_result _measure_results[__channels]{};
@@ -32,8 +36,29 @@ namespace CONTROL_voltage_measure
 		ROBO_ADC::initialize();
 		return ESP_OK;
 	}
+	static bool read_ADC(const int64_t start_micros)
+	{
+		while (esp_timer_get_time() - start_micros < __measure_timeout_micros)
+		{
+			const esp_err_t err = ROBO_ADC::read(buffer, __buffer_size, _results);
+			if (ESP_OK == err)
+			{
+				return true;
+			}
+			if (ESP_ERR_TIMEOUT != err)
+			{
+				break;
+			}
+			vTaskDelay(1);
+		}
+		ROBO_ADC::stop();
+		ROBO_ADC::flush();
+		_reset = true;
+		return false;
+	}
 	void process()
 	{
+		const int64_t start_micros = esp_timer_get_time();
 		while (true)
 		{
 			if (_reset)
@@ -49,53 +74,49 @@ namespace CONTROL_voltage_measure
 				}
 				ROBO_ADC::start();
 				int idle_samples = 0;
-				while (true)
+				while (idle_samples < __idle_samples)
 				{
-					esp_err_t err = ROBO_ADC::read(buffer, __buffer_size, _results);
-					if (ESP_OK == err)
+					if (!read_ADC(start_micros))
 					{
-						idle_samples += _results / SOC_ADC_DIGI_RESULT_BYTES;
+						return;
 					}
-					if (idle_samples >= __idle_samples)
-					{
-						break;
-					}
+					idle_samples += _results / SOC_ADC_DIGI_RESULT_BYTES;
 				}
 				_reset = false;
 			}
 			while (true)
 			{
-				esp_err_t err = ROBO_ADC::read(buffer, __buffer_size, _results);
-				if (ESP_OK == err)
+				if (!read_ADC(start_micros))
 				{
-					for (int i = 0; i < _results; i += SOC_ADC_DIGI_RESULT_BYTES)
-					{
-						const auto* adc_digi_output_data = reinterpret_cast<const adc_digi_output_data_t*>(&buffer[i]);
+					return;
+				}
+				for (int i = 0; i < _results; i += SOC_ADC_DIGI_RESULT_BYTES)
+				{
+					const auto* adc_digi_output_data = reinterpret_cast<const adc_digi_output_data_t*>(&buffer[i]);
 #if CONFIG_IDF_TARGET_ESP32S2
-						uint16_t channel = adc_digi_output_data->type1.channel;
-						uint16_t raw = adc_digi_output_data->type1.data;
+					uint16_t channel = adc_digi_output_data->type1.channel;
+					uint16_t raw = adc_digi_output_data->type1.data;
 #else
-						uint16_t channel = adc_digi_output_data->type2.channel;
-						uint16_t raw = adc_digi_output_data->type2.data;
+					uint16_t channel = adc_digi_output_data->type2.channel;
+					uint16_t raw = adc_digi_output_data->type2.data;
 #endif
-						if (channel >= __channels)
+					if (channel >= __channels)
+					{
+						continue;
+					}
+					__channel_data& channel_data = _channels_data[channel];
+					if (!channel_data._completed)
+					{
+						channel_data._D_filtered = channel_data._samples ? (1.0 - __digital_filter_coefficient) * static_cast<float>(raw) + __digital_filter_coefficient * static_cast<float>(channel_data._D_filtered) : raw;
+						channel_data._D_samples[channel_data._samples] = channel_data._D_filtered;
+						channel_data._D_sum += channel_data._D_filtered;
+						++channel_data._samples;
+						if (__samples_per_measure == channel_data._samples)
 						{
-							continue;
-						}
-						__channel_data& channel_data = _channels_data[channel];
-						if (!channel_data._completed)
-						{
-							channel_data._D_filtered = channel_data._samples ? (1.0 - __digital_filter_coefficient) * static_cast<float>(raw) + __digital_filter_coefficient * static_cast<float>(channel_data._D_filtered) : raw;
-							channel_data._D_samples[channel_data._samples] = channel_data._D_filtered;
-							channel_data._D_sum += channel_data._D_filtered;
-							++channel_data._samples;
-							if (__samples_per_measure == channel_data._samples)
-							{
-								channel_data._D_average = channel_data._D_sum / __samples_per_measure;
-								channel_data._completed = true;
-								++_completed_channels_counter;
-								break;
-							}
+							channel_data._D_average = channel_data._D_sum / __samples_per_measure;
+							channel_data._completed = true;
+							++_completed_channels_counter;
+							break;
 						}
 					}
 				}
