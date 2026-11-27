@@ -24,8 +24,8 @@ void CONTROL_CLI::sh_GSM()
 	if (connected)
 	{
 		print_parameter(__CONTROL::titles::GSM::RSSI, _control.SIM800L().get_RSSI_dBm(), true);
-		print_parameter(__CONTROL::titles::GSM::operator_, _control.SIM800L().get_operator().length() == 0 ? __values::no_data : _control.SIM800L().get_operator(), true);
-		print_parameter(__CONTROL::titles::GSM::IMEI, _control.SIM800L().get_IMEI().length() == 0 ? __values::no_data : _control.SIM800L().get_IMEI(), true);
+		print_parameter(__CONTROL::titles::GSM::operator_, _control.SIM800L().get_operator().empty() ? __values::no_data : _control.SIM800L().get_operator(), true);
+		print_parameter(__CONTROL::titles::GSM::IMEI, _control.SIM800L().get_IMEI().empty() ? __values::no_data : _control.SIM800L().get_IMEI(), true);
 	}
 }
 
@@ -83,7 +83,7 @@ bool CONTROL_CLI::handler_commands(const std::string& command, const std::string
 {
 	if (__CONTROL::commands::GSM_reset == command)
 	{
-		if (token_1.length() == 0 && token_2.length() == 0)
+		if (token_1.empty() && token_2.empty())
 		{
 			_control.SIM800L().reset();
 			return true;
@@ -91,7 +91,7 @@ bool CONTROL_CLI::handler_commands(const std::string& command, const std::string
 	}
 	else if (__CONTROL::commands::V_calibrate == command)
 	{
-		if (token_1.length() == 0 && token_2.length() == 0)
+		if (token_1.empty() && token_2.empty())
 		{
 			bool all_valid = true;
 			for (int channel = 0; channel < CONTROL_voltage_measure::__channels; ++channel)
@@ -119,7 +119,7 @@ bool CONTROL_CLI::handler_commands(const std::string& command, const std::string
 	}
 	else if (__CONTROL::commands::beeper_test == command)
 	{
-		if (token_1.length() == 0 && token_2.length() == 0)
+		if (token_1.empty() && token_2.empty())
 		{
 			__actions::beeper_test.set();
 			return true;
