@@ -21,7 +21,12 @@ namespace ROBO_ADC
 	}
 	void initialize()
 	{
-		adc_channel_t adc_channel[]{
+		if (_adc_continuous_handle != nullptr)
+		{
+			return;
+		}
+		adc_channel_t adc_channel[]
+		{
 			ADC_CHANNEL_0,
 			ADC_CHANNEL_1,
 			ADC_CHANNEL_2,
@@ -33,6 +38,7 @@ namespace ROBO_ADC
 			ADC_CHANNEL_8,
 			ADC_CHANNEL_9
 		};
+		ESP_ERROR_CHECK(_channels == 0 || _channels > sizeof(adc_channel) / sizeof(adc_channel[0]) || _channels > SOC_ADC_PATT_LEN_MAX ? ESP_ERR_INVALID_ARG : ESP_OK);
 		adc_continuous_handle_cfg_t adc_continuous_handle_cfg{};
 		adc_continuous_handle_cfg.max_store_buf_size = _max_store_buf_size;
 		adc_continuous_handle_cfg.conv_frame_size = _conv_frame_size;
