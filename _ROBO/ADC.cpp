@@ -12,7 +12,12 @@ namespace ROBO_ADC
 	static bool _active{false};
 	void deinitialize()
 	{
-		ESP_ERROR_CHECK(adc_continuous_deinit(_adc_continuous_handle));
+		if (_adc_continuous_handle != nullptr)
+		{
+			stop();
+			ESP_ERROR_CHECK(adc_continuous_deinit(_adc_continuous_handle));
+			_adc_continuous_handle = nullptr;
+		}
 	}
 	void initialize()
 	{

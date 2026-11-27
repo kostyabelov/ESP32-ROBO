@@ -1,9 +1,10 @@
 #include "topics.h"
+#include <initializer_list>
 
 std::string ROBO_MQTT_topics::concatenate(std::initializer_list<std::string> list) const
 {
 	std::string result;
-	for (std::string item: list)
+	for (const auto& item: list)
 	{
 		if (result.length())
 		{
