@@ -2,10 +2,10 @@
 
 namespace ROBO_debug
 {
-	__value _values[__values_quantity]{};
-	ROBO_timer::__type _profile_micros{};
-	ROBO_timer::__type _loop_micros{};
-	ROBO_timer::__type _loop_last_micros{};
+	static __value _values[__values_quantity]{};
+	static ROBO_timer::__type _profile_micros{};
+	static ROBO_timer::__type _loop_micros{};
+	static ROBO_timer::__type _loop_last_micros{};
 	std::string __value::get()
 	{
 		std::lock_guard lock(_mutex);
@@ -16,7 +16,7 @@ namespace ROBO_debug
 		std::lock_guard lock(_mutex);
 		_value = value;
 	}
-	std::string get(unsigned int index)
+	std::string get(const int index)
 	{
 		return index < __values_quantity ? _values[index].get() : std::string();
 	}
@@ -24,7 +24,7 @@ namespace ROBO_debug
 	{
 		return _loop_micros;
 	}
-	void set(unsigned int index, const std::string& value)
+	void set(const int index, const std::string& value)
 	{
 		if (index < __values_quantity)
 		{

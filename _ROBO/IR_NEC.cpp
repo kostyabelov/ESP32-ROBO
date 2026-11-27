@@ -10,7 +10,7 @@ void IRAM_ATTR ROBO_IR_NEC::ISR(void* args)
 	ISR_event._pulse_width = ISR_event._micros - _micros;
 	_micros = ISR_event._micros;
 	ISR_event._level = gpio_get_level(_gpio_num) != 0;
-	xQueueSendFromISR(_QueueHandle, &ISR_event, NULL);
+	xQueueSendFromISR(_QueueHandle, &ISR_event, nullptr);
 }
 
 esp_err_t ROBO_IR_NEC::initialize()
@@ -40,13 +40,13 @@ void ROBO_IR_NEC::process_raw()
 		{
 			break;
 		}
-		auto clear = []()
+		const auto clear = []()
 		{
 			_data._32 = 0;
 			_shift = 0x1;
 			_received = false;
 		};
-		auto compare_pulse_width = [](const ROBO_timer::__type pulse_width, const ROBO_timer::__type reference)
+		const auto compare_pulse_width = [](const ROBO_timer::__type pulse_width, const ROBO_timer::__type reference)
 		{
 			return std::abs(reference - pulse_width) < reference * __max_error / 100;
 		};
@@ -88,6 +88,15 @@ void ROBO_IR_NEC::process_raw()
 							_state = __states::waiting_preamble;
 							break;
 						}
+					case __states::packet:
+						{
+							if (!compare_pulse_width(ISR_event._pulse_width, __bit_start))
+							{
+								_received = false;
+								_state = __states::waiting_preamble;
+							}
+							break;
+						}
 					default:
 						{
 							break;
@@ -125,7 +134,7 @@ void ROBO_IR_NEC::process_raw()
 					}
 				case __states::packet:
 					{
-						ROBO_timer::__type bit_width = ISR_event._micros - _bit_micros;
+						const ROBO_timer::__type bit_width = ISR_event._micros - _bit_micros;
 						_bit_micros = ISR_event._micros;
 						uint32_t bit = 0;
 						if (compare_pulse_width(bit_width, __bit_0))

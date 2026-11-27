@@ -6,15 +6,15 @@
 class ROBO_IR_NEC: public ROBO_IR
 {
 	private:
-		static constexpr const auto __TAG = "ROBO_IR_NEC";
-		static constexpr const auto __max_error = 10;
-		static constexpr const auto __max_interval = 120000;
-		static constexpr const auto __preamble_high = 9000;
-		static constexpr const auto __preamble_low_packet = 4500;
-		static constexpr const auto __preamble_low_repeat = 2250;
-		static constexpr const auto __bit_start = 560;
-		static constexpr const auto __bit_0 = 1120;
-		static constexpr const auto __bit_1 = 2250;
+		static constexpr auto __TAG = "ROBO_IR_NEC";
+		static constexpr auto __max_error = 10;
+		static constexpr auto __max_interval = 120000;
+		static constexpr auto __preamble_high = 9000;
+		static constexpr auto __preamble_low_packet = 4500;
+		static constexpr auto __preamble_low_repeat = 2250;
+		static constexpr auto __bit_start = 560;
+		static constexpr auto __bit_0 = 1120;
+		static constexpr auto __bit_1 = 2250;
 		static union __data
 		{
 			uint32_t _32{};

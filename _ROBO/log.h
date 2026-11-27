@@ -2,7 +2,6 @@
 
 #include <string>
 #include <mutex>
-#include "timer.h"
 
 namespace ROBO_log
 {

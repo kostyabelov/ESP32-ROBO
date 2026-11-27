@@ -2,14 +2,14 @@
 
 namespace ROBO_log
 {
-	std::mutex _mutex;
-	std::string _lines[__lines_quantity]{};
-	int current_line = 0;
+	static std::mutex _mutex;
+	static std::string _lines[__lines_quantity]{};
+	static int _current_line = 0;
 	std::string get()
 	{
 		std::lock_guard lock(_mutex);
 		std::string lines;
-		for (int i = 0; i < current_line; ++i)
+		for (int i = 0; i < _current_line; ++i)
 		{
 			lines += _lines[i] + __CRLF;
 		}
@@ -18,7 +18,7 @@ namespace ROBO_log
 	void write(const std::string& line)
 	{
 		std::lock_guard lock(_mutex);
-		if (__lines_quantity == current_line)
+		if (__lines_quantity == _current_line)
 		{
 			for (int j = 1; j < __lines_quantity; ++j)
 			{
@@ -28,7 +28,7 @@ namespace ROBO_log
 		}
 		else
 		{
-			_lines[current_line++] = line.substr(0, __line_max_length);
+			_lines[_current_line++] = line.substr(0, __line_max_length);
 		}
 	}
 }
