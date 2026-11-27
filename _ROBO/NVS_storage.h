@@ -1,5 +1,8 @@
 #pragma once
 
+#include <sys/types.h>
+#include <cstddef>
+#include <cstdint>
 #include "base_thread.h"
 
 class ROBO_NVS_storage: public ROBO_base_thread

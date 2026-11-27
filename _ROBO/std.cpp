@@ -30,7 +30,7 @@ namespace ROBO_std
 	{
 		static constexpr auto __IP_cstr_size = 16;
 		char IP_cstr[__IP_cstr_size]{0};
-		uint8_t* addr = (uint8_t*)&esp_ip4_addr.addr;
+		const auto* addr = reinterpret_cast<const uint8_t*>(&esp_ip4_addr.addr);
 		snprintf(IP_cstr, __IP_cstr_size, "%d.%d.%d.%d", addr[0], addr[1], addr[2], addr[3]);
 		return IP_cstr;
 	}

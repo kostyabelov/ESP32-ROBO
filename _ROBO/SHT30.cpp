@@ -1,6 +1,5 @@
 #include "SHT30.h"
 #include "std.h"
-#include <cstring>
 
 void ROBO_SHT30::reset()
 {
