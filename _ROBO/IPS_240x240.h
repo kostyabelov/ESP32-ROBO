@@ -122,7 +122,7 @@ class ROBO_IPS_240x240: public ROBO_thread
 		{
 			return font_height() * font_scale();
 		}
-		virtual void set_font(const uint8_t* font, const bool striked_out = false)
+		virtual void set_font(const __type_font font, const bool striked_out = false)
 		{
 			_font = font;
 			_striked_out = striked_out;
