@@ -344,7 +344,7 @@ void ROBO_CLI::sh_memory()
 	print_parameter(__ROBO::titles::memory::PSRAM_size, int(ROBO_esp::PSRAM_size()), true);
 	print_parameter(__ROBO::titles::memory::PSRAM_heap_size, int(ROBO_esp::PSRAM_heap_size()), true);
 	print_parameter(__ROBO::titles::memory::DRAM_heap_size, int(ROBO_esp::DRAM_heap_size()), true);
-	print_parameter(__ROBO::titles::memory::stack_high_water_mark, int(uxTaskGetStackHighWaterMark(NULL)), true);
+	print_parameter(__ROBO::titles::memory::stack_high_water_mark, int(uxTaskGetStackHighWaterMark(nullptr)), true);
 }
 
 void ROBO_CLI::sh_WIFI()

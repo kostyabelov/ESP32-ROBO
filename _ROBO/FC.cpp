@@ -244,6 +244,6 @@ void ROBO_FC::start()
 {
 	_EventGroupHandle = xEventGroupCreate();
 	_vectors_QueueHandle = xQueueCreate(1, sizeof(__vectors));
-	xTaskCreatePinnedToCore(Task, __Task_name, __Task_stack_size, NULL, 1, &_TaskHandle, 1);
+	xTaskCreatePinnedToCore(Task, __Task_name, __Task_stack_size, nullptr, 1, &_TaskHandle, 1);
 	xEventGroupWaitBits(_EventGroupHandle, __Event_started, pdTRUE, pdTRUE, portMAX_DELAY);
 }

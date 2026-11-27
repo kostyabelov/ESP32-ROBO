@@ -59,7 +59,7 @@ class ROBO_IPS_240x240: public ROBO_thread
 	protected:
 		const uint8_t* font_character_offset(const uint8_t character) const
 		{
-			return character >= font_start_character() && character <= font_end_character() ? font() + __font::data + (character - font_start_character()) * font_width() * font_height_bytes() : NULL;
+			return character >= font_start_character() && character <= font_end_character() ? font() + __font::data + (character - font_start_character()) * font_width() * font_height_bytes() : nullptr;
 		}
 		inline uint8_t font_scale() const
 		{
@@ -118,7 +118,7 @@ class ROBO_IPS_240x240: public ROBO_thread
 		{
 			return font[__font::width] * font_scale;
 		}
-		inline uint8_t font_height_scaled() const
+		inline __type_position font_height_scaled() const
 		{
 			return font_height() * font_scale();
 		}

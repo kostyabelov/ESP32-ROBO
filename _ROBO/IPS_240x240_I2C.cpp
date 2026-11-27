@@ -160,6 +160,10 @@ void ROBO_IPS_240x240_I2C::set_font(__type_font font, const bool striked_out)
 
 void ROBO_IPS_240x240_I2C::set_font_scale(const uint8_t font_scale)
 {
+	if (font_scale < 1 || font_scale > __max_font_scale)
+	{
+		return;
+	}
 	const bool changed = ROBO_IPS_240x240_I2C::font_scale() != font_scale;
 	ROBO_IPS_240x240::set_font_scale(font_scale);
 	if (changed)

@@ -103,7 +103,7 @@ void ROBO_SNTP_protocol::process_raw()
 			.tv_sec = static_cast<time_t>(timestamp),
 			.tv_usec = 0
 		};
-		if (settimeofday(&tv, NULL) != 0)
+		if (settimeofday(&tv, nullptr) != 0)
 		{
 			_state = __states::error;
 			return;

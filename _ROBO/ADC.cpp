@@ -64,7 +64,7 @@ namespace ROBO_ADC
 		ESP_ERROR_CHECK(::adc_continuous_config(_adc_continuous_handle, &adc_continuous_config));
 		adc_continuous_evt_cbs_t adc_continuous_evt_cbs{};
 		adc_continuous_evt_cbs.on_conv_done = _adc_continuous_callback;
-		ESP_ERROR_CHECK(adc_continuous_register_event_callbacks(_adc_continuous_handle, &adc_continuous_evt_cbs, NULL));
+		ESP_ERROR_CHECK(adc_continuous_register_event_callbacks(_adc_continuous_handle, &adc_continuous_evt_cbs, nullptr));
 	}
 	esp_err_t read(uint8_t* buffer, const size_t buffer_length, uint32_t& results)
 	{

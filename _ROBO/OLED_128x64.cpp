@@ -152,7 +152,7 @@ void ROBO_OLED_128x64::set_position(const uint16_t position_X, const uint16_t po
 void ROBO_OLED_128x64::draw_character(const char character)
 {
 	const uint8_t* offset = font_character_offset(character);
-	if (NULL == offset)
+	if (offset == nullptr)
 	{
 		return;
 	}

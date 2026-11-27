@@ -732,7 +732,7 @@ esp_err_t ROBO_DS3231::update()
 			return err;
 		}
 	}
-	time_t timestamp = time(NULL);
+	time_t timestamp = time(nullptr);
 	struct tm timeinfo;
 	if (localtime_r(&timestamp, &timeinfo) == nullptr)
 	{
