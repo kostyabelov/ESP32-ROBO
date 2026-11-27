@@ -250,7 +250,7 @@ void CONTROL::set_measure_results()
 	for (int channel = 0; channel < CONTROL_voltage_measure::__channels; ++channel)
 	{
 		_measure_results[channel] = power_control().measure_result(channel);
-		_amplitude[channel].set(_measure_results[channel]._amplitude);
+		_amplitude[channel].set(_measure_results[channel]._valid ? _measure_results[channel]._amplitude : -1);
 	}
 	set_power_states();
 }

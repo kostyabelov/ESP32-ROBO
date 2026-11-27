@@ -92,11 +92,11 @@ namespace CONTROL_voltage_measure
 			{
 				const auto* adc_digi_output_data = reinterpret_cast<const adc_digi_output_data_t*>(&buffer[i]);
 #if CONFIG_IDF_TARGET_ESP32S2
-				uint16_t channel = adc_digi_output_data->type1.channel;
-				uint16_t raw = adc_digi_output_data->type1.data;
+				const uint16_t channel = adc_digi_output_data->type1.channel;
+				const uint16_t raw = adc_digi_output_data->type1.data;
 #else
-				uint16_t channel = adc_digi_output_data->type2.channel;
-				uint16_t raw = adc_digi_output_data->type2.data;
+				const uint16_t channel = adc_digi_output_data->type2.channel;
+				const uint16_t raw = adc_digi_output_data->type2.data;
 #endif
 				if (channel >= __channels)
 				{
@@ -129,7 +129,7 @@ namespace CONTROL_voltage_measure
 			{
 				return (D_sample - D_average) >= 0;
 			};
-			__channel_data& channel_data = _channels_data[channel];
+			const __channel_data& channel_data = _channels_data[channel];
 			__states state = __states::minimal_deviation;
 			int extremum = 0;
 			int sum_maximum = 0;
@@ -140,20 +140,21 @@ namespace CONTROL_voltage_measure
 			bool current_sign = 0;
 			for (int i = 0; i < __samples_per_measure; ++i)
 			{
-				int deviation = static_cast<int>(channel_data._D_samples[i]) - static_cast<int>(channel_data._D_average);
+				const int deviation = static_cast<int>(channel_data._D_samples[i]) - static_cast<int>(channel_data._D_average);
+				const bool sign = deviation >= 0;
 				if (std::abs(deviation) >= __minimal_D_deviation)
 				{
 					switch (state)
 					{
 						case __states::minimal_deviation:
 							{
-								current_sign = get_sign(channel_data._D_samples[i], channel_data._D_average);
+								current_sign = sign;
 								state = __states::zero_cross;
 								break;
 							}
 						case __states::zero_cross:
 							{
-								bool sign = get_sign(channel_data._D_samples[i], channel_data._D_average);
+								bool sign = sign;sign;
 								if (sign == current_sign)
 								{
 									break;
@@ -169,7 +170,6 @@ namespace CONTROL_voltage_measure
 							}
 						case __states::evaluation:
 							{
-								bool sign = get_sign(channel_data._D_samples[i], channel_data._D_average);
 								if (sign != current_sign)
 								{
 									if (sign)
@@ -191,7 +191,7 @@ namespace CONTROL_voltage_measure
 								}
 								else
 								{
-									int D_current = channel_data._D_samples[i];
+									const int D_current = channel_data._D_samples[i];
 									if (current_sign)
 									{
 										if (D_current > extremum)
