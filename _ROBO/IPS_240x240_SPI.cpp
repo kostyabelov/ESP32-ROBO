@@ -101,20 +101,20 @@ esp_err_t ROBO_IPS_240x240_SPI::initialize()
 void ROBO_IPS_240x240_SPI::draw_character(const char character)
 {
 	const uint8_t* character_offset = font_character_offset(character);
-	if (NULL == character_offset)
+	if (nullptr == character_offset)
 	{
 		return;
 	}
 	start_window(position_X(), position_Y(), position_X() + font_width_scaled() - 1, position_Y() + font_height_scaled() - 1);
-	__type_position disabled_y = 4 * font_height_bytes() - 1;
-	int buffer_size = font_height_bytes() * 8 * font_scale() * font_width_scaled() * sizeof(__type_color);
-	uint8_t buffer[buffer_size];
+	const __type_position disabled_y = 4 * font_height_bytes() - 1;
+	const int pixels = font_height_bytes() * 8 * font_scale() * font_width_scaled();
+	__type_color buffer[pixels];
 	int buffer_offset = 0;
 	for (int byte_y = 0; byte_y < font_height_bytes(); ++byte_y)
 	{
 		for (int bit_y = 0; bit_y < 8; ++bit_y)
 		{
-			__type_position y = byte_y * 8 + bit_y;
+			const __type_position y = byte_y * 8 + bit_y;
 			for (int scale_y = 0; scale_y < font_scale(); ++scale_y)
 			{
 				for (int x = 0; x < font_width(); ++x)
@@ -126,7 +126,7 @@ void ROBO_IPS_240x240_SPI::draw_character(const char character)
 					}
 					for (int scale_x = 0; scale_x < font_scale(); ++scale_x)
 					{
-						(reinterpret_cast<__type_color*>(buffer))[buffer_offset++] = swap_color(pixel_color);
+						buffer[buffer_offset++] = swap_color(pixel_color);
 					}
 				}
 			}
@@ -138,16 +138,16 @@ void ROBO_IPS_240x240_SPI::draw_character(const char character)
 
 void ROBO_IPS_240x240_SPI::fill_rectangle(const __type_position x, const __type_position y, const __type_position width, const __type_position height, const __type_color color) 
 {
-	if (x >= __screen_width || y >= __screen_height || x + width - 1 >= __screen_width || y + height - 1 >= __screen_height)
+	if (x < 0 || y < 0 || width <= 0 || height <= 0 || x >= __screen_width || y >= __screen_height || width > __screen_width - x || height > __screen_height - y)
 	{
 		return;
 	}
-	int buffer_size = width * height * 2;
-	uint8_t* buffer = new uint8_t[buffer_size];
-	__type_color swapped_color = swap_color(color);
+	const int buffer_size = width * height;
+	__type_color* buffer = new __type_color[buffer_size];
+	const __type_color swapped_color = swap_color(color);
 	for (int i = 0; i < width * height; ++i)
 	{
-		(reinterpret_cast<__type_color*>(buffer))[i] = swapped_color;
+		buffer[i] = swapped_color;
 	}
 	start_window(x, y, x + width - 1, y + height - 1);
 	set_DC_data();
@@ -157,10 +157,10 @@ void ROBO_IPS_240x240_SPI::fill_rectangle(const __type_position x, const __type_
 
 void ROBO_IPS_240x240_SPI::fill_screen(const __type_color color) 
 {
-	static constexpr const auto __segments_x = 6;
-	static constexpr const auto __segments_y = 6;
-	static constexpr const auto __segment_width = __screen_width / __segments_x;
-	static constexpr const auto __segment_height = __screen_height / __segments_y;
+	static constexpr auto __segments_x = 6;
+	static constexpr auto __segments_y = 6;
+	static constexpr auto __segment_width = __screen_width / __segments_x;
+	static constexpr auto __segment_height = __screen_height / __segments_y;
 	for (int x = 0; x < __segments_x; ++x)
 	{
 		for (int y = 0; y < __segments_y; ++y)
@@ -263,15 +263,15 @@ const uint8_t ROBO_IPS_240x240_SPI::_initialization_commands_240x240[]{
 	4,
 	0x00,
 	ROBO_IPS_240x240_SPI::__240x240_XSTART,
-	(ROBO_IPS_240x240_SPI::__screen_width + ROBO_IPS_240x240_SPI::__240x240_XSTART) >> 8,
-	(ROBO_IPS_240x240_SPI::__screen_width + ROBO_IPS_240x240_SPI::__240x240_XSTART) & 0xFF,
+	(ROBO_IPS_240x240_SPI::__screen_width + ROBO_IPS_240x240_SPI::__240x240_XSTART - 1) >> 8,
+	(ROBO_IPS_240x240_SPI::__screen_width + ROBO_IPS_240x240_SPI::__240x240_XSTART - 1) & 0xFF,
 	// 6: Row addr set, 4 args, no delay:
 	ROBO_IPS_240x240_SPI::__command_RASET,
 	4,  					
 	0x00,
 	ROBO_IPS_240x240_SPI::__240x240_YSTART,
-	(ROBO_IPS_240x240_SPI::__screen_height + ROBO_IPS_240x240_SPI::__240x240_YSTART) >> 8,
-	(ROBO_IPS_240x240_SPI::__screen_height + ROBO_IPS_240x240_SPI::__240x240_YSTART) & 0xFF,
+	(ROBO_IPS_240x240_SPI::__screen_height + ROBO_IPS_240x240_SPI::__240x240_YSTART - 1) >> 8,
+	(ROBO_IPS_240x240_SPI::__screen_height + ROBO_IPS_240x240_SPI::__240x240_YSTART - 1) & 0xFF,
 	// 7: Inversion ON
 	ROBO_IPS_240x240_SPI::__command_INVON,
 	ROBO_IPS_240x240_SPI::__mask_DELAY, 

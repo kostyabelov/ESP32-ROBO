@@ -34,7 +34,7 @@ esp_err_t ROBO_IPS_240x240_I2C::write_command(const uint8_t command, const uint8
 			err = ESP_ERR_INVALID_RESPONSE;
 			break;
 		}
-		vTaskDelay(1);
+		vTaskDelay(__DELAY_BUSY);
 		if (ROBO_timer::millis() >= deadline)
 		{
 			err = ESP_ERR_TIMEOUT;
@@ -58,8 +58,8 @@ void ROBO_IPS_240x240_I2C::NOP()
 
 bool ROBO_IPS_240x240_I2C::range_changed()
 {
-	bool result = _range_changed;
-	_range_changed = {false};
+	const bool result = _range_changed;
+	_range_changed = false;
 	return result;
 }
 
@@ -109,7 +109,7 @@ void ROBO_IPS_240x240_I2C::process_raw()
 void ROBO_IPS_240x240_I2C::draw_character(const char character)
 {
 	write_command(__command_SET_PIXEL, position_X(), position_Y());
-	uint8_t style = striked_out() ? __font_style_STRIKED_OUT : 0;
+	const uint8_t style = striked_out() ? __font_style_STRIKED_OUT : 0;
 	write_command(__command_DRAW_CHARACTER, character, style);
 }
 
@@ -135,7 +135,7 @@ void ROBO_IPS_240x240_I2C::set_color(const __type_color color)
 
 void ROBO_IPS_240x240_I2C::set_font(__type_font font, const bool striked_out)
 {
-	bool changed = ROBO_IPS_240x240_I2C::font() != font;
+	const bool changed = ROBO_IPS_240x240_I2C::font() != font;
 	ROBO_IPS_240x240::set_font(font, striked_out);
 	if (changed)
 	{
@@ -160,7 +160,7 @@ void ROBO_IPS_240x240_I2C::set_font(__type_font font, const bool striked_out)
 
 void ROBO_IPS_240x240_I2C::set_font_scale(const uint8_t font_scale)
 {
-	bool changed = ROBO_IPS_240x240_I2C::font_scale() != font_scale;
+	const bool changed = ROBO_IPS_240x240_I2C::font_scale() != font_scale;
 	ROBO_IPS_240x240::set_font_scale(font_scale);
 	if (changed)
 	{
