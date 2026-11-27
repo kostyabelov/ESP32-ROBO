@@ -1,7 +1,6 @@
 #pragma once
 
 #include <bitset>
-#include <mutex>
 
 #include <esp_log.h>
 
@@ -25,7 +24,6 @@ class ROBO_bitset
 {
 	private:
 		static constexpr auto __max_bit = 256;
-		std::mutex _mutex;
 		std::bitset<__max_bit> _bitset;
 	public:
 		bool is_set(const std::size_t bit);
