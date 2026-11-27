@@ -182,9 +182,9 @@ bool COPTER_settings::ICM20948_FCHOICE() const
 
 void COPTER_settings::set_ICM20948_FCHOICE(const bool ICM20948_FCHOICE)
 {
-	bool last_ICM20948_FCHOICE = _data_3._ICM20948_FCHOICE;
+	const bool last_ICM20948_FCHOICE = _data_3._ICM20948_FCHOICE;
 	_data_3._ICM20948_FCHOICE = ICM20948_FCHOICE;
-	bool changed = _data_3._ICM20948_FCHOICE != last_ICM20948_FCHOICE;
+	const bool changed = _data_3._ICM20948_FCHOICE != last_ICM20948_FCHOICE;
 	set_changed(changed);
 }
 
@@ -195,10 +195,10 @@ uint8_t COPTER_settings::ICM20948_SMPLRT_DIV() const
 
 void COPTER_settings::set_ICM20948_SMPLRT_DIV(const uint8_t ICM20948_SMPLRT_DIV)
 {
-	uint8_t last_ICM20948_SMPLRT_DIV = _data_3._ICM20948_SMPLRT_DIV;
+	const uint8_t last_ICM20948_SMPLRT_DIV = _data_3._ICM20948_SMPLRT_DIV;
 	_data_3._ICM20948_SMPLRT_DIV = ICM20948_SMPLRT_DIV;
 	correct_ICM20948_SMPLRT_DIV();
-	bool changed = _data_3._ICM20948_SMPLRT_DIV != last_ICM20948_SMPLRT_DIV;
+	const bool changed = _data_3._ICM20948_SMPLRT_DIV != last_ICM20948_SMPLRT_DIV;
 	set_changed(changed);
 }
 
@@ -209,10 +209,10 @@ uint8_t COPTER_settings::ICM20948_GYRO_FS() const
 
 void COPTER_settings::set_ICM20948_GYRO_FS(const uint8_t ICM20948_GYRO_FS)
 {
-	uint8_t last_ICM20948_GYRO_FS = _data_3._ICM20948_GYRO_FS;
+	const uint8_t last_ICM20948_GYRO_FS = _data_3._ICM20948_GYRO_FS;
 	_data_3._ICM20948_GYRO_FS = ICM20948_GYRO_FS;
 	correct_ICM20948_GYRO_FS();
-	bool changed = _data_3._ICM20948_GYRO_FS != last_ICM20948_GYRO_FS;
+	const bool changed = _data_3._ICM20948_GYRO_FS != last_ICM20948_GYRO_FS;
 	set_changed(changed);
 }
 
@@ -223,10 +223,10 @@ uint8_t COPTER_settings::ICM20948_GYRO_DLPFCFG() const
 
 void COPTER_settings::set_ICM20948_GYRO_DLPFCFG(const uint8_t ICM20948_GYRO_DLPFCFG)
 {
-	uint8_t last_ICM20948_GYRO_DLPFCFG = _data_3._ICM20948_GYRO_DLPFCFG;
+	const uint8_t last_ICM20948_GYRO_DLPFCFG = _data_3._ICM20948_GYRO_DLPFCFG;
 	_data_3._ICM20948_GYRO_DLPFCFG = ICM20948_GYRO_DLPFCFG;
 	correct_ICM20948_GYRO_DLPFCFG();
-	bool changed = _data_3._ICM20948_GYRO_DLPFCFG != last_ICM20948_GYRO_DLPFCFG;
+	const bool changed = _data_3._ICM20948_GYRO_DLPFCFG != last_ICM20948_GYRO_DLPFCFG;
 	set_changed(changed);
 }
 
@@ -237,10 +237,10 @@ uint8_t COPTER_settings::ICM20948_ACCEL_FS() const
 
 void COPTER_settings::set_ICM20948_ACCEL_FS(const uint8_t ICM20948_ACCEL_FS)
 {
-	uint8_t last_ICM20948_ACCEL_FS = _data_3._ICM20948_ACCEL_FS;
+	const uint8_t last_ICM20948_ACCEL_FS = _data_3._ICM20948_ACCEL_FS;
 	_data_3._ICM20948_ACCEL_FS = ICM20948_ACCEL_FS;
 	correct_ICM20948_ACCEL_FS();
-	bool changed = _data_3._ICM20948_ACCEL_FS != last_ICM20948_ACCEL_FS;
+	const bool changed = _data_3._ICM20948_ACCEL_FS != last_ICM20948_ACCEL_FS;
 	set_changed(changed);
 }
 
@@ -251,10 +251,10 @@ uint8_t COPTER_settings::ICM20948_ACCEL_DLPFCFG() const
 
 void COPTER_settings::set_ICM20948_ACCEL_DLPFCFG(const uint8_t ICM20948_ACCEL_DLPFCFG)
 {
-	uint8_t last_ICM20948_ACCEL_DLPFCFG = _data_3._ICM20948_ACCEL_DLPFCFG;
+	const uint8_t last_ICM20948_ACCEL_DLPFCFG = _data_3._ICM20948_ACCEL_DLPFCFG;
 	_data_3._ICM20948_ACCEL_DLPFCFG = ICM20948_ACCEL_DLPFCFG;
 	correct_ICM20948_ACCEL_DLPFCFG();
-	bool changed = _data_3._ICM20948_ACCEL_DLPFCFG != last_ICM20948_ACCEL_DLPFCFG;
+	const bool changed = _data_3._ICM20948_ACCEL_DLPFCFG != last_ICM20948_ACCEL_DLPFCFG;
 	set_changed(changed);
 }
 
@@ -270,10 +270,10 @@ float COPTER_settings::IMU_SOR_deviation_g_float() const
 
 void COPTER_settings::set_IMU_SOR_deviation_g(const uint16_t IMU_SOR_deviation_g)
 {
-	uint16_t last_IMU_SOR_deviation_g = _data_3._IMU_SOR_deviation_g;
+	const uint16_t last_IMU_SOR_deviation_g = _data_3._IMU_SOR_deviation_g;
 	_data_3._IMU_SOR_deviation_g = IMU_SOR_deviation_g;
 	correct_IMU_SOR_deviation_g();
-	bool changed = _data_3._IMU_SOR_deviation_g != last_IMU_SOR_deviation_g;
+	const bool changed = _data_3._IMU_SOR_deviation_g != last_IMU_SOR_deviation_g;
 	set_changed(changed);
 }
 
@@ -284,10 +284,10 @@ uint16_t COPTER_settings::IMU_SOR_counts() const
 
 void COPTER_settings::set_IMU_SOR_counts(const uint16_t IMU_SOR_counts)
 {
-	uint16_t last_IMU_SOR_counts = _data_3._IMU_SOR_counts;
+	const uint16_t last_IMU_SOR_counts = _data_3._IMU_SOR_counts;
 	_data_3._IMU_SOR_counts = IMU_SOR_counts;
 	correct_IMU_SOR_counts();
-	bool changed = _data_3._IMU_SOR_counts != last_IMU_SOR_counts;
+	const bool changed = _data_3._IMU_SOR_counts != last_IMU_SOR_counts;
 	set_changed(changed);
 }
 
@@ -303,10 +303,10 @@ float COPTER_settings::IMU_K_gyroscope_float() const
 
 void COPTER_settings::set_IMU_K_gyroscope(const uint16_t IMU_K_gyroscope)
 {
-	uint16_t last_IMU_K_gyroscope = _data_3._IMU_K_gyroscope;
+	const uint16_t last_IMU_K_gyroscope = _data_3._IMU_K_gyroscope;
 	_data_3._IMU_K_gyroscope = IMU_K_gyroscope;
 	correct_IMU_K_gyroscope();
-	bool changed = _data_3._IMU_K_gyroscope != last_IMU_K_gyroscope;
+	const bool changed = _data_3._IMU_K_gyroscope != last_IMU_K_gyroscope;
 	set_changed(changed);
 }
 
@@ -317,10 +317,10 @@ uint8_t COPTER_settings::calmag_degrees_1() const
 
 void COPTER_settings::set_calmag_degrees_1(const uint8_t calmag_degrees_1)
 {
-	uint8_t last_calmag_degrees_1 = _data_3._calmag_degrees_1;
+	const uint8_t last_calmag_degrees_1 = _data_3._calmag_degrees_1;
 	_data_3._calmag_degrees_1 = calmag_degrees_1;
 	correct_calmag_degrees_1();
-	bool changed = _data_3._calmag_degrees_1 != last_calmag_degrees_1;
+	const bool changed = _data_3._calmag_degrees_1 != last_calmag_degrees_1;
 	set_changed(changed);
 }
 
@@ -331,10 +331,10 @@ uint8_t COPTER_settings::calmag_degrees_2() const
 
 void COPTER_settings::set_calmag_degrees_2(const uint8_t calmag_degrees_2)
 {
-	uint8_t last_calmag_degrees_2 = _data_3._calmag_degrees_2;
+	const uint8_t last_calmag_degrees_2 = _data_3._calmag_degrees_2;
 	_data_3._calmag_degrees_2 = calmag_degrees_2;
 	correct_calmag_degrees_2();
-	bool changed = _data_3._calmag_degrees_2 != last_calmag_degrees_2;
+	const bool changed = _data_3._calmag_degrees_2 != last_calmag_degrees_2;
 	set_changed(changed);
 }
 
@@ -345,10 +345,10 @@ uint16_t COPTER_settings::calmag_vectors() const
 
 void COPTER_settings::set_calmag_vectors(const uint16_t calmag_vectors)
 {
-	uint16_t last_calmag_vectors = _data_3._calmag_vectors;
+	const uint16_t last_calmag_vectors = _data_3._calmag_vectors;
 	_data_3._calmag_vectors = calmag_vectors;
 	correct_calmag_vectors();
-	bool changed = _data_3._calmag_vectors != last_calmag_vectors;
+	const bool changed = _data_3._calmag_vectors != last_calmag_vectors;
 	set_changed(changed);
 }
 
@@ -359,9 +359,9 @@ float COPTER_settings::calmag_offset_x() const
 
 void COPTER_settings::set_calmag_offset_x(const float calmag_offset_x)
 {
-	float last_calmag_offset_x = _data_3._calmag_offset_x;
+	const float last_calmag_offset_x = _data_3._calmag_offset_x;
 	_data_3._calmag_offset_x = calmag_offset_x;
-	bool changed = _data_3._calmag_offset_x != last_calmag_offset_x;
+	const bool changed = _data_3._calmag_offset_x != last_calmag_offset_x;
 	set_changed(changed);
 }
 
@@ -372,9 +372,9 @@ float COPTER_settings::calmag_offset_y() const
 
 void COPTER_settings::set_calmag_offset_y(const float calmag_offset_y)
 {
-	float last_calmag_offset_y = _data_3._calmag_offset_y;
+	const float last_calmag_offset_y = _data_3._calmag_offset_y;
 	_data_3._calmag_offset_y = calmag_offset_y;
-	bool changed = _data_3._calmag_offset_y != last_calmag_offset_y;
+	const bool changed = _data_3._calmag_offset_y != last_calmag_offset_y;
 	set_changed(changed);
 }
 
@@ -385,9 +385,9 @@ float COPTER_settings::calmag_offset_z() const
 
 void COPTER_settings::set_calmag_offset_z(const float calmag_offset_z)
 {
-	float last_calmag_offset_z = _data_3._calmag_offset_z;
+	const float last_calmag_offset_z = _data_3._calmag_offset_z;
 	_data_3._calmag_offset_z = calmag_offset_z;
-	bool changed = _data_3._calmag_offset_z != last_calmag_offset_z;
+	const bool changed = _data_3._calmag_offset_z != last_calmag_offset_z;
 	set_changed(changed);
 }
 
@@ -398,10 +398,10 @@ float COPTER_settings::calmag_gain_x() const
 
 void COPTER_settings::set_calmag_gain_x(const float calmag_gain_x)
 {
-	float last_calmag_gain_x = _data_3._calmag_gain_x;
+	const float last_calmag_gain_x = _data_3._calmag_gain_x;
 	_data_3._calmag_gain_x = calmag_gain_x;
 	correct_calmag_gain_x();
-	bool changed = _data_3._calmag_gain_x != last_calmag_gain_x;
+	const bool changed = _data_3._calmag_gain_x != last_calmag_gain_x;
 	set_changed(changed);
 }
 
@@ -412,10 +412,10 @@ float COPTER_settings::calmag_gain_y() const
 
 void COPTER_settings::set_calmag_gain_y(const float calmag_gain_y)
 {
-	float last_calmag_gain_y = _data_3._calmag_gain_y;
+	const float last_calmag_gain_y = _data_3._calmag_gain_y;
 	_data_3._calmag_gain_y = calmag_gain_y;
 	correct_calmag_gain_y();
-	bool changed = _data_3._calmag_gain_y != last_calmag_gain_y;
+	const bool changed = _data_3._calmag_gain_y != last_calmag_gain_y;
 	set_changed(changed);
 }
 
@@ -426,10 +426,10 @@ float COPTER_settings::calmag_gain_z() const
 
 void COPTER_settings::set_calmag_gain_z(const float calmag_gain_z)
 {
-	float last_calmag_gain_z = _data_3._calmag_gain_z;
+	const float last_calmag_gain_z = _data_3._calmag_gain_z;
 	_data_3._calmag_gain_z = calmag_gain_z;
 	correct_calmag_gain_z();
-	bool changed = _data_3._calmag_gain_z != last_calmag_gain_z;
+	const bool changed = _data_3._calmag_gain_z != last_calmag_gain_z;
 	set_changed(changed);
 }
 

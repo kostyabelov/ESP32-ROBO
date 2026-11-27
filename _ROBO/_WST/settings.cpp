@@ -7,10 +7,10 @@ uint16_t WST_settings::update_interval() const
 
 void WST_settings::set_update_interval(const uint16_t update_interval)
 {
-	uint16_t last = _data._update_interval;
+	const uint16_t last = _data._update_interval;
 	_data._update_interval = update_interval;
 	correct_update_interval();
-	bool changed = last != _data._update_interval;
+	const bool changed = last != _data._update_interval;
 	set_changed(changed);
 }
 

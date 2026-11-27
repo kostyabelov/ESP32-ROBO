@@ -128,8 +128,8 @@ void ROBO_AHT21::process_raw()
 					};
 					if (0 == (data[0] & __busy_mask) && valid_crc())
 					{
-						uint64_t raw_humidity = (data[1] << 12) | (data[2] << 4) | (data[3] >> 4);
-						uint64_t raw_temperature = ((data[3] & 0xf) << 16) | (data[4] << 8) | data[5];
+						const uint64_t raw_humidity = (data[1] << 12) | (data[2] << 4) | (data[3] >> 4);
+						const uint64_t raw_temperature = ((data[3] & 0xf) << 16) | (data[4] << 8) | data[5];
 						set_temperature(raw_temperature / 1048576.0 * 200.0 - 50.0);
 						set_humidity(raw_humidity / 1048576.0 * 100.0);
 						_task = __tasks::idle;

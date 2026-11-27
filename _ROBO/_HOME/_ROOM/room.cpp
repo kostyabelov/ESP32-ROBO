@@ -4,13 +4,13 @@
 
 void ROOM::update_heating_state()
 {
-	bool last = _heating_state;
+	const bool last = _heating_state;
 	if (_settings.heating_enabled())
 	{
-		__type_float_optional T = _AHT21.temperature();
+		const __type_float_optional T = _AHT21.temperature();
 		if (T && (_settings.heating_mode() == ROOM_settings::__heating_modes::automatic))
 		{
-			float d_T = _settings.automatic_temperature() - *T;
+			const float d_T = _settings.automatic_temperature() - *T;
 			if (std::abs(d_T) >= ROOM_settings::__automatic_temperature::hysteresis)
 			{
 				_heating_state = d_T > 0;
@@ -40,7 +40,7 @@ void ROOM::process_S_connection()
 {
 	if (_S_connection_delayed)
 	{
-		ROBO_timer::__type current_millis = ROBO_timer::millis();
+		const ROBO_timer::__type current_millis = ROBO_timer::millis();
 		if (0 == _last_S_connection_millis || ROBO_timer::exceeded(current_millis, _last_S_connection_millis, _settings.S_connection_change_delay() * __millis_in_second))
 		{
 			if (_S_connection != *_S_connection_delayed)
@@ -84,7 +84,7 @@ void ROOM::set_S_connection_overriden(const bool S_connection_overriden)
 {
 	if (S_connection_overriden != _S_connection_overriden)
 	{
-		bool last = _S_connection_overriden;
+		const bool last = _S_connection_overriden;
 		if (__S_connection::line == _S_connection)
 		{
 			_S_connection_overriden = false;

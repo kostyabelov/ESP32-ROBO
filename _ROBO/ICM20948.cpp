@@ -290,17 +290,17 @@ void ROBO_ICM20948::process()
 	spi_transaction.rx_buffer = rx_buffer;
 	ESP_ERROR_CHECK(spi_device_polling_transmit(_spi_device_handle, &spi_transaction));
 	const uint8_t* buffer = rx_buffer + 1;
-	int16_t raw_ACCEL_x = (buffer[0] << 8) | (buffer[1] & 0xff);
-	int16_t raw_ACCEL_y = (buffer[2] << 8) | (buffer[3] & 0xff);
-	int16_t raw_ACCEL_z = (buffer[4] << 8) | (buffer[5] & 0xff);
-	int16_t raw_GYRO_x = (buffer[6] << 8) | (buffer[7] & 0xff);
-	int16_t raw_GYRO_y = (buffer[8] << 8) | (buffer[9] & 0xff);
-	int16_t raw_GYRO_z = (buffer[10] << 8) | (buffer[11] & 0xff);
+	const int16_t raw_ACCEL_x = (buffer[0] << 8) | (buffer[1] & 0xff);
+	const int16_t raw_ACCEL_y = (buffer[2] << 8) | (buffer[3] & 0xff);
+	const int16_t raw_ACCEL_z = (buffer[4] << 8) | (buffer[5] & 0xff);
+	const int16_t raw_GYRO_x = (buffer[6] << 8) | (buffer[7] & 0xff);
+	const int16_t raw_GYRO_y = (buffer[8] << 8) | (buffer[9] & 0xff);
+	const int16_t raw_GYRO_z = (buffer[10] << 8) | (buffer[11] & 0xff);
 // TODO: temperature conversion
 //	int16_t raw_TEMP = ((buffer[12] << 8) | (buffer[13] & 0xff));
-	int16_t raw_MAG_x = (buffer[16] << 8) | (buffer[15] & 0xff);
-	int16_t raw_MAG_y = (buffer[18] << 8) | (buffer[17] & 0xff);
-	int16_t raw_MAG_z = (buffer[20] << 8) | (buffer[19] & 0xff);
+	const int16_t raw_MAG_x = (buffer[16] << 8) | (buffer[15] & 0xff);
+	const int16_t raw_MAG_y = (buffer[18] << 8) | (buffer[17] & 0xff);
+	const int16_t raw_MAG_z = (buffer[20] << 8) | (buffer[19] & 0xff);
 	if (__accelerometer_swap_xy)
 	{
 		_v_g =

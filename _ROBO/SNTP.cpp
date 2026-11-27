@@ -17,7 +17,7 @@ void ROBO_SNTP::process_raw()
 {
 	if (ROBO_WIFI_device::connected())
 	{
-		uint64_t current_millis = ROBO_timer::millis();
+		const uint64_t current_millis = ROBO_timer::millis();
 		switch (_SNTP_protocol.get_state())
 		{
 			case ROBO_SNTP_protocol::__states::none:

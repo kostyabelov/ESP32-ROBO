@@ -14,7 +14,7 @@ void ROBO_beeper::reset()
 void ROBO_beeper::set_disabled(const bool disabled)
 {
 	std::lock_guard lock(_mutex);
-	bool changed = _disabled != disabled;
+	const bool changed = _disabled != disabled;
 	_disabled = disabled;
 	if (changed && _disabled)
 	{
@@ -51,8 +51,8 @@ void ROBO_beeper::process_raw()
 	std::lock_guard lock(_mutex);
 	if (_sequence != nullptr)
 	{
-		ROBO_timer::__type millis = ROBO_timer::millis();
-		ROBO_timer::__type duration_millis = _pause ? _sequence->_signals[_signal]._pause_millis : _sequence->_signals[_signal]._signal_millis;
+		const ROBO_timer::__type millis = ROBO_timer::millis();
+		const ROBO_timer::__type duration_millis = _pause ? _sequence->_signals[_signal]._pause_millis : _sequence->_signals[_signal]._signal_millis;
 		if (ROBO_timer::exceeded(millis, _millis, duration_millis))
 		{
 			if (_pause)

@@ -533,7 +533,7 @@ extern "C" void app_main()
 			{
 				CONTROL_MQTT_processor::__publish::voltage.set();
 			}
-			auto V_color = [](int V)
+			const auto V_color = [](int V)
 			{
 				if (V < __DISPLAY::__V::very_low)
 				{
@@ -553,7 +553,7 @@ extern "C" void app_main()
 				}
 				return __DISPLAY::__V::color_normal_voltage;
 			};
-			auto V_text = [](const int V) -> __type_string_optional
+			const auto V_text = [](const int V) -> __type_string_optional
 			{
 				if (V <= 0 || V > 999)
 				{
@@ -597,20 +597,20 @@ extern "C" void app_main()
 		}
 		if (_SYSTEM_AHT21.ready())
 		{
-			__type_float_optional Ti = _SYSTEM_AHT21.temperature();
+			const __type_float_optional Ti = _SYSTEM_AHT21.temperature();
 			_DISPLAY_Ti.set_value(Ti ? __type_string_optional(std::string(Ti < 0.0 ? "-" : (0.0 == Ti) ? " " : "+") + std::format("{:4.1f}", abs(*Ti))) : std::nullopt);
 			HOME_MQTT_processor::__publish::temperature.set();
-			__type_float_optional Hi = _SYSTEM_AHT21.humidity();
+			const __type_float_optional Hi = _SYSTEM_AHT21.humidity();
 			_DISPLAY_Hi.set_value(Hi ? __type_string_optional(std::format("{:5.1f}", abs(*Hi))) : std::nullopt);
 			HOME_MQTT_processor::__publish::humidity.set();
 		}
-		__type_float_optional To = _SYSTEM_MQTT_processor.WST_temperature();
+		const __type_float_optional To = _SYSTEM_MQTT_processor.WST_temperature();
 		_DISPLAY_To.set_value(To ? __type_string_optional(std::string(To < 0.0 ? "-" : (0.0 == To) ? " " : "+") + std::format("{:4.1f}", abs(*To))) : std::nullopt);
-		__type_float_optional Ho = _SYSTEM_MQTT_processor.WST_humidity();
+		const __type_float_optional Ho = _SYSTEM_MQTT_processor.WST_humidity();
 		_DISPLAY_Ho.set_value(Ho ? __type_string_optional(std::format("{:5.1f}", abs(*Ho))) : std::nullopt);
 		if (_SYSTEM_BMP280.ready())
 		{
-			__type_float_optional P = _SYSTEM_BMP280.pressure_mmHg();
+			const __type_float_optional P = _SYSTEM_BMP280.pressure_mmHg();
 			_DISPLAY_P.set_value(P ? __type_string_optional(std::format("{:5.1f}", abs(*P))) : std::nullopt);
 			HOME_MQTT_processor::__publish::pressure.set();
 		}

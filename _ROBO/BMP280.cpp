@@ -113,7 +113,7 @@ esp_err_t ROBO_BMP280::read_calibration()
 
 bool ROBO_BMP280::detect()
 {
-	bool detected = ROBO_I2C::detect(_address);
+	const bool detected = ROBO_I2C::detect(_address);
 	if (!detected)
 	{
 		_calibration_read = false;

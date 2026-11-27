@@ -58,7 +58,7 @@ namespace ROBO_math
 		{
 			return M;
 		}
-		double d = determinant(M);
+		const double d = determinant(M);
 		if (0.0 == d)
 		{
 			return matrix();

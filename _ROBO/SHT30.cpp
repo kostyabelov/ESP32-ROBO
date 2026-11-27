@@ -69,8 +69,8 @@ void ROBO_SHT30::process_raw()
 				uint8_t buffer[__buffer_size]{};
 				if (ROBO_I2C::read_data(_device, buffer, __buffer_size) == ESP_OK)
 				{
-					uint16_t raw_temperature = (buffer[0] << 8) | buffer[1];
-					uint16_t raw_humidity = (buffer[3] << 8) | buffer[4];
+					const uint16_t raw_temperature = (buffer[0] << 8) | buffer[1];
+					const uint16_t raw_humidity = (buffer[3] << 8) | buffer[4];
 					if (ROBO_std::CRC8(0xFF, 0x31, buffer, 2) == buffer[2] && ROBO_std::CRC8(0xFF, 0x31, buffer + 3, 2) == buffer[5])
 					{
 						_temperature = static_cast<float>(raw_temperature) / 65535.0 * 175.0 - 45.0;

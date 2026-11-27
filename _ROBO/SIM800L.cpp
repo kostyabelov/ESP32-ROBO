@@ -12,7 +12,7 @@ void ROBO_SIM800L::execute_command(__command* command)
 	if (nullptr == _command_executing)
 	{
 		_command_executing = command;
-		std::string command_EOL = _command_executing->_command + _command_executing->_EOL;
+		const std::string command_EOL = _command_executing->_command + _command_executing->_EOL;
 		ROBO_UART::write(_uart_port, command_EOL.c_str(), command_EOL.length());
 		_command_executing->_start_millis = ROBO_timer::millis();
 		_command_executing->_state = __command::__states::EXECUTING;
@@ -124,7 +124,7 @@ void ROBO_SIM800L::process_event()
 					if (pos != std::string::npos)
 					{
 						++pos;
-						std::string::size_type pos_end = _COPS.find(__double_quotes, pos);
+						const std::string::size_type pos_end = _COPS.find(__double_quotes, pos);
 						if (pos_end != std::string::npos)
 						{
 							_operator = _COPS.substr(pos, pos_end - pos);
@@ -170,7 +170,7 @@ void ROBO_SIM800L::process_event()
 						{
 							CSQ_len -= space_pos;
 						}
-						std::string RSSI = _CSQ.substr(space_pos, CSQ_len);
+						const std::string RSSI = _CSQ.substr(space_pos, CSQ_len);
 						_RSSI = ROBO_std::stoi_optional(RSSI, 0, __RSSI_max);
 						if (_RSSI)
 						{
@@ -213,7 +213,7 @@ void ROBO_SIM800L::process_event()
 void ROBO_SIM800L::process_raw()
 {
 	uint8_t UART_buffer[__UART_buffer_size]{};
-	int length = ROBO_UART::read(_uart_port, UART_buffer, __UART_buffer_size);
+	const int length = ROBO_UART::read(_uart_port, UART_buffer, __UART_buffer_size);
 	for (int i = 0; i < length; ++i)
 	{
 		const char c = UART_buffer[i];
@@ -271,7 +271,7 @@ void ROBO_SIM800L::process_raw()
 			{
 				_command_executing->_state = __command::__states::PROMPT;
 				_command_executing->_start_millis = ROBO_timer::millis();
-				std::string text_SUB = _command_executing->_text + __SUB;
+				const std::string text_SUB = _command_executing->_text + __SUB;
 				ROBO_UART::write(_uart_port, text_SUB.c_str(), text_SUB.length());
 			}
 			else if (received_line == __command::__response_ERROR)

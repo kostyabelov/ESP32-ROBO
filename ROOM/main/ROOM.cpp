@@ -225,17 +225,17 @@ namespace __SYSTEM
 	{
 		if (_BASE_settings.RS_timer_enabled())
 		{
-			int current_hour = ROBO_date_time::hour();
-			uint8_t RS_timer_hour_on = _BASE_settings.RS_timer_hour_on();
-			uint8_t RS_timer_hour_off = _BASE_settings.RS_timer_hour_off();
-			bool RS_state = RS_timer_hour_off >= RS_timer_hour_on ? (current_hour >= RS_timer_hour_on) && (current_hour <= RS_timer_hour_off) : !((current_hour > RS_timer_hour_off) && (current_hour < RS_timer_hour_on));
+			const int current_hour = ROBO_date_time::hour();
+			const uint8_t RS_timer_hour_on = _BASE_settings.RS_timer_hour_on();
+			const uint8_t RS_timer_hour_off = _BASE_settings.RS_timer_hour_off();
+			const bool RS_state = RS_timer_hour_off >= RS_timer_hour_on ? (current_hour >= RS_timer_hour_on) && (current_hour <= RS_timer_hour_off) : !((current_hour > RS_timer_hour_off) && (current_hour < RS_timer_hour_on));
 			_BASE_settings.set_RS_state(RS_state, true);
 		}
 	}
 	void set_pins()
 	{
 		// K1 (power relay)
-		bool power_status = _SYSTEM_room.power_status();
+		const bool power_status = _SYSTEM_room.power_status();
 		bool K1_state = false;
 		switch (_BASE_settings.power_relay_mode())
 		{
@@ -274,25 +274,25 @@ namespace __SYSTEM
 			ROBO_GPIO::set_level(__SYSTEM::__GPIO_NUM::K3, ROBO_GPIO::to_level(_K3_state));
 		}
 		// L1, L2, L3, L4 (lights)
-		bool L1_state = _BASE_settings.light_state(ROOM_settings::__lights::_1);
+		const bool L1_state = _BASE_settings.light_state(ROOM_settings::__lights::_1);
 		if (_L1_state != L1_state)
 		{
 			_L1_state = L1_state;
 			ROBO_GPIO::set_level(__SYSTEM::__GPIO_NUM::L1, ROBO_GPIO::to_level(_L1_state));
 		}
-		bool L2_state = _BASE_settings.light_state(ROOM_settings::__lights::_2);
+		const bool L2_state = _BASE_settings.light_state(ROOM_settings::__lights::_2);
 		if (_L2_state != L2_state)
 		{
 			_L2_state = L2_state;
 			ROBO_GPIO::set_level(__SYSTEM::__GPIO_NUM::L2, ROBO_GPIO::to_level(_L2_state));
 		}
-		bool L3_state = _BASE_settings.light_state(ROOM_settings::__lights::_3);
+		const bool L3_state = _BASE_settings.light_state(ROOM_settings::__lights::_3);
 		if (_L3_state != L3_state)
 		{
 			_L3_state = L3_state;
 			ROBO_GPIO::set_level(__SYSTEM::__GPIO_NUM::L3, ROBO_GPIO::to_level(_L3_state));
 		}
-		bool L4_state = _BASE_settings.light_state(ROOM_settings::__lights::_4);
+		const bool L4_state = _BASE_settings.light_state(ROOM_settings::__lights::_4);
 		if (_L4_state != L4_state)
 		{
 			_L4_state = L4_state;
@@ -533,13 +533,13 @@ namespace __DISPLAY
 	static void set_A()
 	{
 		_DISPLAY_A.set_visible(_BASE_settings.heating_enabled());
-		float A_T = _BASE_settings.automatic_temperature();
+		const float A_T = _BASE_settings.automatic_temperature();
 		_DISPLAY_A.set_value(std::format("{}{:4.1f}", A_T < 0.0 ? "-" : (0.0 == A_T) ? " " : "+", std::abs(A_T)));
 	}
 	static void set_HMS()
 	{
 		_DISPLAY_HM.set_visible(_BASE_settings.heating_enabled());
-		bool disabled = !_SYSTEM_room.power_status() && (_BASE_settings.heating_mode() != ROOM_settings::__heating_modes::off);
+		const bool disabled = !_SYSTEM_room.power_status() && (_BASE_settings.heating_mode() != ROOM_settings::__heating_modes::off);
 		_DISPLAY_HM.set_disabled(disabled);
 		_DISPLAY_S.set_visible(_BASE_settings.heating_enabled());
 		_DISPLAY_S.set_disabled(disabled);
@@ -775,16 +775,16 @@ extern "C" void app_main()
 		}
 		if (_SYSTEM_AHT21.ready())
 		{
-			__type_float_optional T = _SYSTEM_AHT21.temperature();
+			const __type_float_optional T = _SYSTEM_AHT21.temperature();
 			_DISPLAY_T.set_value(T ? __type_string_optional(std::string(T < 0.0 ? "-" : (0.0 == T) ? " " : "+") + std::format("{:4.1f}", std::abs(*T))) : std::nullopt);
-			__type_float_optional H = _SYSTEM_AHT21.humidity();
+			const __type_float_optional H = _SYSTEM_AHT21.humidity();
 			_DISPLAY_H.set_value(H ? __type_string_optional(std::format("{:5.1f}", std::abs(*H))) : std::nullopt);
 			HOME_MQTT_processor::__publish::temperature.set();
 			HOME_MQTT_processor::__publish::humidity.set();
 		}
 		if (_SYSTEM_BMP280.ready())
 		{
-			__type_float_optional P = _SYSTEM_BMP280.pressure_mmHg();
+			const __type_float_optional P = _SYSTEM_BMP280.pressure_mmHg();
 			_DISPLAY_P.set_value(P ? __type_string_optional(std::format("{:5.1f}", std::abs(*P))) : std::nullopt);
 			HOME_MQTT_processor::__publish::pressure.set();
 		}

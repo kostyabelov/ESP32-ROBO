@@ -193,15 +193,15 @@ extern "C" void app_main()
 			static constexpr const auto __max_pixels = 96;
 			static constexpr const auto __max_pixels_azimuth = 100;
 			static constexpr const auto __spot_R_pixels = 1;
-			ROBO_math::vector v_g_pixels = _FC_vectors._v_g.normalized() * float(__max_pixels) + ROBO_math::vector(__offset_pixels, __offset_pixels, 0);
-			ROBO_math::vector v_K_g_pixels = _FC_vectors._v_K_g * float(__max_pixels) + ROBO_math::vector(__offset_pixels, __offset_pixels, 0);
-			ROBO_math::vector v_azimuth_pixels = _FC_vectors._v_azimuth * float(__max_pixels_azimuth) + ROBO_math::vector(__offset_pixels, __offset_pixels, 0);
-			ROBO_IPS_240x240::__type_position x_g = v_g_pixels.x();
-			ROBO_IPS_240x240::__type_position y_g = v_g_pixels.y();
-			ROBO_IPS_240x240::__type_position x_K_g = v_K_g_pixels.x();
-			ROBO_IPS_240x240::__type_position y_K_g = v_K_g_pixels.y();
-			ROBO_IPS_240x240::__type_position x_azimuth = v_azimuth_pixels.x();
-			ROBO_IPS_240x240::__type_position y_azimuth = v_azimuth_pixels.y();
+			const ROBO_math::vector v_g_pixels = _FC_vectors._v_g.normalized() * float(__max_pixels) + ROBO_math::vector(__offset_pixels, __offset_pixels, 0);
+			const ROBO_math::vector v_K_g_pixels = _FC_vectors._v_K_g * float(__max_pixels) + ROBO_math::vector(__offset_pixels, __offset_pixels, 0);
+			const ROBO_math::vector v_azimuth_pixels = _FC_vectors._v_azimuth * float(__max_pixels_azimuth) + ROBO_math::vector(__offset_pixels, __offset_pixels, 0);
+			const ROBO_IPS_240x240::__type_position x_g = v_g_pixels.x();
+			const ROBO_IPS_240x240::__type_position y_g = v_g_pixels.y();
+			const ROBO_IPS_240x240::__type_position x_K_g = v_K_g_pixels.x();
+			const ROBO_IPS_240x240::__type_position y_K_g = v_K_g_pixels.y();
+			const ROBO_IPS_240x240::__type_position x_azimuth = v_azimuth_pixels.x();
+			const ROBO_IPS_240x240::__type_position y_azimuth = v_azimuth_pixels.y();
 			if (x_g != _last_x_g || y_g != _last_y_g)
 			{
 				if (__g_enabled && (x_g != _last_x_g || y_g != _last_y_g))

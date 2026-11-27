@@ -28,7 +28,7 @@ ssize_t ROBO_socket::write(const char* buffer, const size_t size)
 {
 	if (connected())
 	{
-		ssize_t bytes_written = ::send(_socket_fd, buffer, size, MSG_DONTWAIT);
+		const ssize_t bytes_written = ::send(_socket_fd, buffer, size, MSG_DONTWAIT);
 		if (-1 == bytes_written)
 		{
 			if (EAGAIN == errno || EWOULDBLOCK == errno)
@@ -71,7 +71,7 @@ void ROBO_socket::process()
 {
 	if (connected())
 	{
-		ssize_t bytes_read = read(_buffer, __buffer_size);
+		const ssize_t bytes_read = read(_buffer, __buffer_size);
 		if (bytes_read > 0)
 		{
 			for (int i = 0; i < bytes_read; ++i)
@@ -85,7 +85,7 @@ void ROBO_socket::process()
 	}
 	if (connected() && !_buffer_write.empty())
 	{
-		ssize_t bytes_written = write(_buffer_write.c_str(), _buffer_write.length());
+		const ssize_t bytes_written = write(_buffer_write.c_str(), _buffer_write.length());
 		if (bytes_written > 0)
 		{
 			if (bytes_written < _buffer_write.length())

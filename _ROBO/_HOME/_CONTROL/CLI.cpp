@@ -19,7 +19,7 @@ void CONTROL_CLI::sh_NVRAM()
 void CONTROL_CLI::sh_GSM()
 {
 	print_section(__CONTROL::sections::GSM);
-	bool connected = _control.SIM800L().connected();
+	const bool connected = _control.SIM800L().connected();
 	print_parameter(__CONTROL::titles::GSM::status, connected ? __values::connected : __values::not_connected, true);
 	if (connected)
 	{

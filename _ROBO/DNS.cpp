@@ -9,7 +9,7 @@ ROBO_DNS::ROBO_DNS()
 
 void ROBO_DNS::callback(const char* name, const ip_addr_t* ip_addr, void* arg)
 {
-	auto* DNS = static_cast<ROBO_DNS*>(arg);
+	auto* const DNS = static_cast<ROBO_DNS*>(arg);
 	if (DNS->_resolve_queue_handle == nullptr)
 	{
 		return;
@@ -26,7 +26,7 @@ void ROBO_DNS::callback(const char* name, const ip_addr_t* ip_addr, void* arg)
 
 void ROBO_DNS::resolve_on_tcpip(void* arg)
 {
-	auto* dns = static_cast<ROBO_DNS*>(arg);
+	auto* const dns = static_cast<ROBO_DNS*>(arg);
 	ip_addr_t ip_addr{};
 	const err_t err = dns_gethostbyname_addrtype(dns->_hostname.c_str(), &ip_addr, callback, dns, LWIP_DNS_ADDRTYPE_IPV4);
 	if (err == ERR_OK)

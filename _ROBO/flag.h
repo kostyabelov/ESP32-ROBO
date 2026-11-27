@@ -11,7 +11,7 @@ class ROBO_flag
 		}
 		inline bool is_set_reset()
 		{
-			bool result = _flag;
+			const bool result = _flag;
 			_flag = false;
 			return result;
 		}

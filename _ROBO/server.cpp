@@ -9,7 +9,7 @@ int ROBO_server::accept_socket()
 	{
 		struct sockaddr_in client_sockaddr_in;
 		socklen_t client_sockaddr_in_length = sizeof(client_sockaddr_in);
-		int client_socket = accept(_server_socket_fd, reinterpret_cast<sockaddr*>(&client_sockaddr_in), &client_sockaddr_in_length);
+		const int client_socket = accept(_server_socket_fd, reinterpret_cast<sockaddr*>(&client_sockaddr_in), &client_sockaddr_in_length);
 		return client_socket;
 	}
 	return -1;

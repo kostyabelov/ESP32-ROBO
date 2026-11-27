@@ -4,7 +4,7 @@
 
 void IRAM_ATTR ROOM_buttons::ISR()
 {
-	ROBO_timer::__type current_millis = ROBO_timer::millis();
+	const ROBO_timer::__type current_millis = ROBO_timer::millis();
 	_L1.ISR(current_millis);
 	_L2.ISR(current_millis);
 	_L3.ISR(current_millis);
@@ -40,7 +40,7 @@ void ROOM_buttons::process_lights(const uint8_t mode, const ROBO_timer::__type c
 	{
 		pair |= __bit_1;
 	}
-	bool is_timeout = 0 == lights_millis || (current_millis - lights_millis > _settings.lights_timeout());
+	const bool is_timeout = 0 == lights_millis || (current_millis - lights_millis > _settings.lights_timeout());
 	lights_millis = current_millis;
 	if (pair != 0 && is_timeout)
 	{
@@ -74,11 +74,11 @@ void ROOM_buttons::process_lights(const uint8_t mode, const ROBO_timer::__type c
 
 void ROOM_buttons::process_raw()
 {
-	EventBits_t EventBits = xEventGroupClearBits(_EventGroupHandle, __BITS::L1 | __BITS::L2 | __BITS::L3 | __BITS::L4);
-	ROBO_timer::__type current_millis = ROBO_timer::millis();
+	const EventBits_t EventBits = xEventGroupClearBits(_EventGroupHandle, __BITS::L1 | __BITS::L2 | __BITS::L3 | __BITS::L4);
+	const ROBO_timer::__type current_millis = ROBO_timer::millis();
 	if (EventBits & __BITS::L1)
 	{
-		uint8_t mode = _settings.lights_12_mode();
+		const uint8_t mode = _settings.lights_12_mode();
 		if (mode && _settings.light_exists(ROOM_settings::__lights::_2))
 		{
 			process_lights(mode, current_millis, _lights_12_millis, ROOM_settings::__lights::_1);
@@ -90,7 +90,7 @@ void ROOM_buttons::process_raw()
 	}
 	if (EventBits & __BITS::L2)
 	{
-		uint8_t mode = _settings.lights_23_mode();
+		const uint8_t mode = _settings.lights_23_mode();
 		if (mode && _settings.light_exists(ROOM_settings::__lights::_3))
 		{
 			process_lights(mode, current_millis, _lights_23_millis, ROOM_settings::__lights::_2);
@@ -102,7 +102,7 @@ void ROOM_buttons::process_raw()
 	}
 	if (EventBits & __BITS::L3)
 	{
-		uint8_t mode = _settings.lights_34_mode();
+		const uint8_t mode = _settings.lights_34_mode();
 		if (mode && _settings.light_exists(ROOM_settings::__lights::_4))
 		{
 			process_lights(mode, current_millis, _lights_34_millis, ROOM_settings::__lights::_3);

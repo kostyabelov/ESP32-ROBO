@@ -4,7 +4,7 @@
 
 void ROOM_DISPLAY_WST::set_values()
 {
-	__type_float_optional T_out = _MQTT_processor.WST_temperature();
+	const __type_float_optional T_out = _MQTT_processor.WST_temperature();
 	if (T_out)
 	{
 		_T_out.set_value(std::format("{}{:4.1f}", *T_out < 0 ? '-' : '+', std::abs(*T_out)));
@@ -13,7 +13,7 @@ void ROOM_DISPLAY_WST::set_values()
 	{
 		_T_out.set_value(std::nullopt);
 	}
-	__type_float_optional H_out = _MQTT_processor.WST_humidity();
+	const __type_float_optional H_out = _MQTT_processor.WST_humidity();
 	if (H_out)
 	{
 		_H_out.set_value(std::format("{:3d}", int(round(*H_out))));
@@ -22,7 +22,7 @@ void ROOM_DISPLAY_WST::set_values()
 	{
 		_H_out.set_value(std::nullopt);
 	}
-	__type_float_optional T_in = _AHT21.temperature();
+	const __type_float_optional T_in = _AHT21.temperature();
 	if (T_in)
 	{
 		_T_in.set_value(std::format("{}{:4.1f}", *T_in < 0 ? '-' : '+', std::abs(*T_in)));
@@ -31,7 +31,7 @@ void ROOM_DISPLAY_WST::set_values()
 	{
 		_T_in.set_value(std::nullopt);
 	}
-	__type_float_optional H_in = _AHT21.humidity();
+	const __type_float_optional H_in = _AHT21.humidity();
 	if (H_in)
 	{
 		_H_in.set_value(std::format("{:3d}", int(round(*H_in))));
@@ -40,7 +40,7 @@ void ROOM_DISPLAY_WST::set_values()
 	{
 		_H_in.set_value(std::nullopt);
 	}
-	__type_float_optional P_in = _BMP280.pressure_mmHg();
+	const __type_float_optional P_in = _BMP280.pressure_mmHg();
 	if (P_in)
 	{
 		_P_in.set_value(std::format("{:5.1f}", *P_in));

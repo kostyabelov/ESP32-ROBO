@@ -350,7 +350,7 @@ void ROBO_CLI::sh_memory()
 void ROBO_CLI::sh_WIFI()
 {
 	print_section(__ROBO::sections::WIFI);
-	bool connected = ROBO_WIFI_device::connected();
+	const bool connected = ROBO_WIFI_device::connected();
 	print_parameter(__ROBO::titles::WIFI::status, connected ? __values::connected : __values::not_connected, true);
 	if (connected)
 	{
@@ -774,7 +774,7 @@ void ROBO_CLI::handler_set()
 	}
 	std::string name = _CLI_device._command_line.token(ROBO_CLI_device::__command_line::__token_1);
 	ROBO_std::to_upper(name);
-	std::string value = _CLI_device._command_line.token(ROBO_CLI_device::__command_line::__token_2);
+	const std::string value = _CLI_device._command_line.token(ROBO_CLI_device::__command_line::__token_2);
 	if (set_parameter(name, value))
 	{
 		return;
@@ -805,7 +805,7 @@ esp_err_t ROBO_CLI::initialize()
 
 void ROBO_CLI::process_raw()
 {
-	int socket_fd = _telnet_server.accept_socket();
+	const int socket_fd = _telnet_server.accept_socket();
 	if (socket_fd != -1)
 	{
 		_CLI_device.set_socket_fd(socket_fd);

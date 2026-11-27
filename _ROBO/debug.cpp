@@ -33,7 +33,7 @@ namespace ROBO_debug
 	}
 	void profile(const int index)
 	{
-		ROBO_timer::__type current_micros = ROBO_timer::micros();
+		const ROBO_timer::__type current_micros = ROBO_timer::micros();
 		if (index >= 0 && index < __values_quantity)
 		{
 			set(index, std::to_string(current_micros - _profile_micros));
@@ -42,10 +42,10 @@ namespace ROBO_debug
 	}
 	void set_loop_micros()
 	{
-		ROBO_timer::__type current_micros = ROBO_timer::micros();
+		const ROBO_timer::__type current_micros = ROBO_timer::micros();
 		if (_loop_last_micros != 0)
 		{
-			ROBO_timer::__type loop_micros = current_micros - _loop_last_micros;
+			const ROBO_timer::__type loop_micros = current_micros - _loop_last_micros;
 			if (loop_micros > 0)
 			{
 				_loop_micros = loop_micros;

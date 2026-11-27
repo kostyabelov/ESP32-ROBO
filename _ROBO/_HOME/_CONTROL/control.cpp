@@ -28,7 +28,7 @@ void CONTROL::set_power_states()
 	static constexpr auto __phase_shift_120 = CONTROL_voltage_measure::__samples_per_cycle / 3;
 	static constexpr auto __phase_shift_240 = CONTROL_voltage_measure::__samples_per_cycle * 2 / 3;
 	static constexpr auto __phase_shift_360 = CONTROL_voltage_measure::__samples_per_cycle;
-	auto samples_to_phase_shift = [](const int samples)
+	const auto samples_to_phase_shift = [](const int samples)
 	{
 		if (samples < 0)
 		{
