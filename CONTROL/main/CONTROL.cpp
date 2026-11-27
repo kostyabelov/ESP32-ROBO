@@ -598,20 +598,20 @@ extern "C" void app_main()
 		if (_SYSTEM_AHT21.ready())
 		{
 			const __type_float_optional Ti = _SYSTEM_AHT21.temperature();
-			_DISPLAY_Ti.set_value(Ti ? __type_string_optional(std::string(Ti < 0.0 ? "-" : (0.0 == Ti) ? " " : "+") + std::format("{:4.1f}", abs(*Ti))) : std::nullopt);
+			_DISPLAY_Ti.set_value(Ti ? __type_string_optional(std::string(Ti < 0.0 ? "-" : (0.0 == Ti) ? " " : "+") + std::format("{:4.1f}", std::abs(*Ti))) : std::nullopt);
 			HOME_MQTT_processor::__publish::temperature.set();
 			const __type_float_optional Hi = _SYSTEM_AHT21.humidity();
-			_DISPLAY_Hi.set_value(Hi ? __type_string_optional(std::format("{:5.1f}", abs(*Hi))) : std::nullopt);
+			_DISPLAY_Hi.set_value(Hi ? __type_string_optional(std::format("{:5.1f}", std::abs(*Hi))) : std::nullopt);
 			HOME_MQTT_processor::__publish::humidity.set();
 		}
 		const __type_float_optional To = _SYSTEM_MQTT_processor.WST_temperature();
-		_DISPLAY_To.set_value(To ? __type_string_optional(std::string(To < 0.0 ? "-" : (0.0 == To) ? " " : "+") + std::format("{:4.1f}", abs(*To))) : std::nullopt);
+		_DISPLAY_To.set_value(To ? __type_string_optional(std::string(To < 0.0 ? "-" : (0.0 == To) ? " " : "+") + std::format("{:4.1f}", std::abs(*To))) : std::nullopt);
 		const __type_float_optional Ho = _SYSTEM_MQTT_processor.WST_humidity();
-		_DISPLAY_Ho.set_value(Ho ? __type_string_optional(std::format("{:5.1f}", abs(*Ho))) : std::nullopt);
+		_DISPLAY_Ho.set_value(Ho ? __type_string_optional(std::format("{:5.1f}", std::abs(*Ho))) : std::nullopt);
 		if (_SYSTEM_BMP280.ready())
 		{
 			const __type_float_optional P = _SYSTEM_BMP280.pressure_mmHg();
-			_DISPLAY_P.set_value(P ? __type_string_optional(std::format("{:5.1f}", abs(*P))) : std::nullopt);
+			_DISPLAY_P.set_value(P ? __type_string_optional(std::format("{:5.1f}", std::abs(*P))) : std::nullopt);
 			HOME_MQTT_processor::__publish::pressure.set();
 		}
 		if (_SYSTEM_power_control.ready())
@@ -627,6 +627,7 @@ extern "C" void app_main()
 		}
 		if (_SYSTEM_control.L_state_changed())
 		{
+			const int repeats = CONTROL::__L_states::power_on == _SYSTEM_control.L_state_previous() ? __beeper_repeats_short : __beeper_repeats_long;
 			switch (_SYSTEM_control.L_state())
 			{
 				case CONTROL::__L_states::power_on:
@@ -635,14 +636,7 @@ extern "C" void app_main()
 					}
 				case CONTROL::__L_states::up_1_2_3:
 					{
-						if (CONTROL::__L_states::power_on == _SYSTEM_control.L_state_previous())
-						{
-							_SYSTEM_beeper.set_sequence(&__L_up_sequence, __beeper_repeats_short);
-						}
-						else
-						{
-							_SYSTEM_beeper.set_sequence(&__L_up_sequence, __beeper_repeats_long);
-						}
+						_SYSTEM_beeper.set_sequence(&__L_up_sequence, repeats);
 						break;
 					}
 				case CONTROL::__L_states::up_1:
@@ -652,26 +646,12 @@ extern "C" void app_main()
 				case CONTROL::__L_states::up_1_3:
 				case CONTROL::__L_states::up_2_3:
 					{
-						if (CONTROL::__L_states::power_on == _SYSTEM_control.L_state_previous())
-						{
-							_SYSTEM_beeper.set_sequence(&__L_up_partial_sequence, __beeper_repeats_short);
-						}
-						else
-						{
-							_SYSTEM_beeper.set_sequence(&__L_up_partial_sequence, __beeper_repeats_long);
-						}
+						_SYSTEM_beeper.set_sequence(&__L_up_partial_sequence, repeats);
 						break;
 					}
 				case CONTROL::__L_states::down:
 					{
-						if (CONTROL::__L_states::power_on == _SYSTEM_control.L_state_previous())
-						{
-							_SYSTEM_beeper.set_sequence(&__L_down_sequence, __beeper_repeats_short);
-						}
-						else
-						{
-							_SYSTEM_beeper.set_sequence(&__L_down_sequence, __beeper_repeats_long);
-						}
+						_SYSTEM_beeper.set_sequence(&__L_down_sequence, repeats);
 						break;
 					}
 			}
@@ -688,15 +668,16 @@ extern "C" void app_main()
 					{
 						if (_SYSTEM_control.S_connection() != CONTROL::__S_connection::line)
 						{
+							const auto current_seconds = ROBO_timer::seconds();
 							if (std::nullopt == _last_change_connection_seconds)
 							{
-								_last_change_connection_seconds = ROBO_timer::seconds();
+								_last_change_connection_seconds = current_seconds;
 							}
 							else
 							{
-								if (ROBO_timer::exceeded(ROBO_timer::seconds(), *_last_change_connection_seconds, __beeper_change_connection_interval_seconds))
+								if (ROBO_timer::exceeded(current_seconds, *_last_change_connection_seconds, __beeper_change_connection_interval_seconds))
 								{
-									_last_change_connection_seconds = ROBO_timer::seconds();
+									_last_change_connection_seconds = current_seconds;
 									_SYSTEM_beeper.set_sequence(&__L_up_sequence, __beeper_repeats_long);
 								}
 							}
