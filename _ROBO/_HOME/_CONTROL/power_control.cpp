@@ -125,10 +125,6 @@ namespace CONTROL_voltage_measure
 		ROBO_ADC::stop();
 		for (int channel = 0; channel < __channels; ++channel)
 		{
-			auto get_sign = [](int D_sample, int D_average)
-			{
-				return (D_sample - D_average) >= 0;
-			};
 			const __channel_data& channel_data = _channels_data[channel];
 			__states state = __states::minimal_deviation;
 			int extremum = 0;
