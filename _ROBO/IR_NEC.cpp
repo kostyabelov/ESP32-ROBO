@@ -33,8 +33,12 @@ esp_err_t ROBO_IR_NEC::initialize()
 void ROBO_IR_NEC::process_raw()
 {
 	__ISR_event ISR_event;
-	while (xQueueReceive(_QueueHandle, &ISR_event, 0) == pdTRUE)
+	for (int i = 0; i < __queue_size; ++i)
 	{
+		if (xQueueReceive(_QueueHandle, &ISR_event, 0) != pdTRUE)
+		{
+			break;
+		}
 		auto clear = []()
 		{
 			_data._32 = 0;

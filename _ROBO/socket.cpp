@@ -83,14 +83,14 @@ void ROBO_socket::process()
 			}
 		}
 	}
-	if (connected())
+	if (connected() && !_buffer_write.empty())
 	{
 		ssize_t bytes_written = write(_buffer_write.c_str(), _buffer_write.length());
 		if (bytes_written > 0)
 		{
 			if (bytes_written < _buffer_write.length())
 			{
-				_buffer_write = _buffer_write.substr(bytes_written, std::string::npos);
+				_buffer_write.erase(0, bytes_written);
 			}
 			else
 			{
@@ -102,8 +102,8 @@ void ROBO_socket::process()
 
 std::string ROBO_socket::read()
 {
-	std::string buffer = _buffer_read;
-	_buffer_read.erase();
+	std::string buffer;
+	buffer.swap(_buffer_read);
 	return buffer;
 }
 
