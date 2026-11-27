@@ -18,10 +18,10 @@ void CONTROL_settings::set_V_calibration(const int channel, const uint16_t V_cal
 	{
 		return;
 	}
-	uint16_t last = _data._V_calibration[channel];
+	const uint16_t last = _data._V_calibration[channel];
 	_data._V_calibration[channel] = V_calibration;
 	correct_V_calibration(channel);
-	bool changed = last != _data._V_calibration[channel];
+	const bool changed = last != _data._V_calibration[channel];
 	set_changed(changed);
 }
 
@@ -32,10 +32,10 @@ uint32_t CONTROL_settings::beeper_frequency() const
 
 void CONTROL_settings::set_beeper_frequency(const uint32_t beeper_frequency)
 {
-	uint32_t last = _data._beeper_frequency;
+	const uint32_t last = _data._beeper_frequency;
 	_data._beeper_frequency = beeper_frequency;
 	correct_beeper_frequency();
-	bool changed = last != _data._beeper_frequency;
+	const bool changed = last != _data._beeper_frequency;
 	set_changed(changed, __fields::beeper_frequency);
 }
 
@@ -46,20 +46,17 @@ bool CONTROL_settings::beeper_disabled() const
 
 void CONTROL_settings::set_beeper_disabled(const bool beeper_disabled)
 {
-	bool last = _data._beeper_disabled;
+	const bool last = _data._beeper_disabled;
 	_data._beeper_disabled = beeper_disabled;
-	bool changed = last != _data._beeper_disabled;
+	const bool changed = last != _data._beeper_disabled;
 	set_changed(changed, __fields::beeper_disabled);
 }
 
 void CONTROL_settings::correct_V_calibration(const int channel)
 {
-	if (channel >= 0 && channel < __V::channels)
+	if (channel >= 0 && channel < __V::channels && _data._V_calibration[channel] > __V::max_value)
 	{
-		if (_data._V_calibration[channel] > __V::max_value)
-		{
-			_data._V_calibration[channel] = __V::max_value;
-		}
+		_data._V_calibration[channel] = __V::max_value;
 	}
 }
 

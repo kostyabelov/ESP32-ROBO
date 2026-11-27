@@ -25,12 +25,7 @@ class CONTROL_MQTT_processor: public HOME_MQTT_processor
 	public:
 		esp_err_t initialize() override
 		{
-			esp_err_t err = HOME_MQTT_processor::initialize();
-			if (err != ESP_OK)
-			{
-				return err;
-			}
-			return ESP_OK;
+			return HOME_MQTT_processor::initialize();
 		}
 		CONTROL_MQTT_processor(CONTROL_settings& settings, CONTROL_MQTT_topics& MQTT_topics, CONTROL& control):
 			HOME_MQTT_processor(settings, MQTT_topics, control),

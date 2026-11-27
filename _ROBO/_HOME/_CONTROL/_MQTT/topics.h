@@ -13,7 +13,6 @@ class CONTROL_MQTT_topics: public HOME_MQTT_topics
 		static constexpr auto __VS2 = "VS2";
 		static constexpr auto __VS3 = "VS3";
 		static constexpr auto __VAU = "VAU";
-	private:
 		std::string _SITE_UNIT_VL1;
 		std::string _SITE_UNIT_VL2;
 		std::string _SITE_UNIT_VL3;
