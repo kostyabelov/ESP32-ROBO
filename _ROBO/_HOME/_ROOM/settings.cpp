@@ -1,7 +1,6 @@
 #include "settings.h"
 #include <cmath>
 #include <algorithm>
-#include <esp_log.h>
 #include "_ROBO/std.h"
 
 ROBO_flag ROOM_settings::__fields::automatic_temperature;

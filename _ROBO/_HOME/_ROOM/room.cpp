@@ -1,4 +1,5 @@
 #include "room.h"
+#include <cmath>
 #include "_MQTT/processor.h"
 
 void ROOM::update_heating_state()

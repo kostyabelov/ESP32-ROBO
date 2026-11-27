@@ -1,4 +1,6 @@
 #include "server.h"
+#include <cerrno>
+#include <fcntl.h>
 #include <esp_log.h>
 
 int ROBO_server::accept_socket()

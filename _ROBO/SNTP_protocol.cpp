@@ -1,4 +1,6 @@
 #include "SNTP_protocol.h"
+#include <cstring>
+#include <sys/time.h>
 #include "esp_random.h"
 
 void ROBO_SNTP_protocol::clear()

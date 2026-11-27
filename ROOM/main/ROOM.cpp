@@ -1,4 +1,10 @@
 #include <format>
+#include <cmath>
+#include <esp_system.h>
+#include <freertos/FreeRTOS.h>
+#include <freertos/task.h>
+#include "_ROBO/NVS.h"
+#include "_ROBO/I2C.h"
 #include <esp_task_wdt.h>
 #include <esp_log.h>
 #include "_ROBO/GPIO.h"

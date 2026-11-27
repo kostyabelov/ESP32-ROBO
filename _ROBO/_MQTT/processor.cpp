@@ -1,8 +1,7 @@
 #include "processor.h"
+#include <cstring>
 #include <format>
 #include <esp_log.h>
-#include <esp_check.h>
-#include "_ROBO/debug.h"
 #include "_ROBO/WIFI.h"
 
 ROBO_MQTT_topics* ROBO_MQTT_processor::_ROBO_topics{nullptr};

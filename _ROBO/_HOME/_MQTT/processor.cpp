@@ -1,5 +1,5 @@
-#include "_ROBO/debug.h"
 #include "processor.h"
+#include "_ROBO/std.h"
 
 ROBO_flag HOME_MQTT_processor::__publish::display_mode;
 ROBO_flag HOME_MQTT_processor::__publish::temperature;

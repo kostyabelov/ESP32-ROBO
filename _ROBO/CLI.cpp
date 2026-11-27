@@ -1,4 +1,5 @@
 #include "_ROBO/CLI.h"
+#include <cstring>
 #include <esp_chip_info.h>
 #include <cmath>
 #include <format>

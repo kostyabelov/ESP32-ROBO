@@ -1,10 +1,11 @@
 #include "std.h"
+#include <cctype>
+#include <cstdio>
 #include <algorithm>
 #include <cerrno>
 #include <charconv>
 #include <cmath>
 #include <cstdlib>
-#include "lwip/dns.h"
 
 namespace ROBO_std
 {

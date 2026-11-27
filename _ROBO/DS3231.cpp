@@ -1,4 +1,6 @@
 #include "DS3231.h"
+#include <ctime>
+#include <sys/time.h>
 #include <cstring>
 #include "std.h"
 
