@@ -153,7 +153,7 @@ void CONTROL::set_power_states()
 				__phase_shifts phase_shift_AB = samples_to_phase_shift(S_AB);
 				__phase_shifts phase_shift_AC = samples_to_phase_shift(S_AC);
 				__phase_shifts phase_shift_BC = samples_to_phase_shift(S_BC);
-				if (__phase_shifts::_0 == phase_shift_AB && __phase_shifts::_0 == phase_shift_AC)
+				if (__phase_shifts::_0 == phase_shift_AB && __phase_shifts::_0 == phase_shift_AC && __phase_shifts::_0 == phase_shift_BC)
 				{
 					S_phase_shift = __phase_shifts::_0;
 				}
@@ -184,6 +184,12 @@ void CONTROL::set_power_states()
 	if (_S_state != S_state)
 	{
 		_S_state = S_state;
+		if (__L_states::down == _S_state)
+		{
+			_S_phase_shift = __phase_shifts::unknown;
+			_S_phase_shift_current = __phase_shifts::unknown;
+			_S_phase_shift_counter = 0;
+		}
 		S_changed = true;
 	}
 	if (S_changed)

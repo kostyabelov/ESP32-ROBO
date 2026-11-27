@@ -116,7 +116,6 @@ namespace CONTROL_voltage_measure
 							channel_data._D_average = channel_data._D_sum / __samples_per_measure;
 							channel_data._completed = true;
 							++_completed_channels_counter;
-							break;
 						}
 					}
 				}

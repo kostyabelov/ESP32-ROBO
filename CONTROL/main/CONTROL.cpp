@@ -703,6 +703,7 @@ extern "C" void app_main()
 				case CONTROL::__L_states::power_on:
 				case CONTROL::__L_states::down:
 					{
+						_last_change_connection_seconds = std::nullopt;
 						break;
 					}
 		}

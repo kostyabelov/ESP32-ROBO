@@ -5,11 +5,19 @@ ROBO_flag CONTROL_settings::__fields::beeper_disabled;
 
 uint16_t CONTROL_settings::V_calibration(const int channel) const
 {
+	if (channel < 0 || channel >= __V::channels)
+	{
+		return 0;
+	}
 	return _data._V_calibration[channel];
 }
 
 void CONTROL_settings::set_V_calibration(const int channel, const uint16_t V_calibration)
 {
+	if (channel < 0 || channel >= __V::channels)
+	{
+		return;
+	}
 	uint16_t last = _data._V_calibration[channel];
 	_data._V_calibration[channel] = V_calibration;
 	correct_V_calibration(channel);
