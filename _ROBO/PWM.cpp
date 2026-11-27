@@ -4,7 +4,7 @@ namespace ROBO_ESP_PWM
 {
 	void set_channel(const gpio_num_t gpio_num, const ledc_channel_t ledc_channel, const ledc_timer_t ledc_timer)
 	{
-		ledc_channel_config_t ledc_channel_config = {};
+		ledc_channel_config_t ledc_channel_config{};
 		ledc_channel_config.gpio_num = gpio_num;
 		ledc_channel_config.speed_mode = LEDC_LOW_SPEED_MODE;
 		ledc_channel_config.channel = ledc_channel;
@@ -25,7 +25,7 @@ namespace ROBO_ESP_PWM
 	}
 	void set_timer(const ledc_timer_t ledc_timer, const uint32_t frequency)
 	{
-		ledc_timer_config_t ledc_timer_config = {};
+		ledc_timer_config_t ledc_timer_config{};
 		ledc_timer_config.speed_mode = LEDC_LOW_SPEED_MODE;
 		ledc_timer_config.duty_resolution = LEDC_TIMER_13_BIT;
 		ledc_timer_config.timer_num = ledc_timer;

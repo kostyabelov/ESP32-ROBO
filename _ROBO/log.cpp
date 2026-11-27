@@ -3,7 +3,7 @@
 namespace ROBO_log
 {
 	std::mutex _mutex;
-	std::string _lines[__lines_quantity] = {};
+	std::string _lines[__lines_quantity]{};
 	int current_line = 0;
 	std::string get()
 	{

@@ -8,8 +8,7 @@ class ROBO_DISPLAY_SNTP: public ROBO_DISPLAY_parameter
 	private:
 		static constexpr const auto __TAG = "ROBO_DISPLAY_SNTP";
 		static constexpr const auto __interval_millis = 100;
-		static constexpr ROBO_DISPLAY_parameter::__configuration __configuration =
-		{
+		static constexpr ROBO_DISPLAY_parameter::__configuration __configuration{
 			._header
 			{
 				._position_X = 120,

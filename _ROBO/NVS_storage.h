@@ -7,7 +7,7 @@ class ROBO_NVS_storage: public ROBO_base_thread
 	private:
 		static constexpr auto __TAG = "ROBO_NVS_storage";
 	protected:
-		bool _idle = {true};
+		bool _idle{true};
 		inline void set_busy()
 		{
 			_idle = false;

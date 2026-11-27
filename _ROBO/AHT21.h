@@ -29,14 +29,14 @@ class ROBO_AHT21: public ROBO_thread
 			waiting_80,
 			read
 		};
-		ROBO_I2C::__type_address _address = {ROBO_I2C::__address::AHT21};
-		ROBO_I2C::__type_device _device = {};
+		ROBO_I2C::__type_address _address{ROBO_I2C::__address::AHT21};
+		ROBO_I2C::__type_device _device{};
 		std::mutex _mutex;
-		__type_float_optional _humidity = {std::nullopt};
-		__type_float_optional _temperature = {std::nullopt};
-		ROBO_timer::__type _last_millis = {};
-		__tasks _task = {__tasks::idle};
-		bool _initialized = {false};
+		__type_float_optional _humidity{std::nullopt};
+		__type_float_optional _temperature{std::nullopt};
+		ROBO_timer::__type _last_millis{};
+		__tasks _task{__tasks::idle};
+		bool _initialized{false};
 		inline void set_temperature(const __type_float_optional temperature)
 		{
 			_mutex.lock();

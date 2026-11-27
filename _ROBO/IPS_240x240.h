@@ -41,12 +41,12 @@ class ROBO_IPS_240x240: public ROBO_thread
 		static constexpr auto __screen_height = 240;
 	private:
 		__type_font _font = nullptr;
-		__type_color _color = {__color_WHITE};
-		__type_color _striked_out_color = {__color_RED};
-		__type_position _position_X = {0};
-		__type_position _position_Y = {0};
-		uint8_t _font_scale = {1};
-		bool _striked_out = {false};
+		__type_color _color{__color_WHITE};
+		__type_color _striked_out_color{__color_RED};
+		__type_position _position_X{0};
+		__type_position _position_Y{0};
+		uint8_t _font_scale{1};
+		bool _striked_out{false};
 		uint8_t font_start_character() const
 		{
 			return *(font() + __font::start_character);

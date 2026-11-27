@@ -43,7 +43,7 @@ void ROBO_IMU::process()
 				float tan_ax = std::tan(v_dt_RPS.x());
 				float tan_ay = std::tan(v_dt_RPS.y());
 				float z_d_R = 1.0 / sqrt(1.0 + tan_ax * tan_ax + tan_ay * tan_ay);
-				ROBO_math::vector v_d_R = {z_d_R * tan_ay, z_d_R * tan_ax, z_d_R};
+				ROBO_math::vector v_d_R{z_d_R * tan_ay, z_d_R * tan_ax, z_d_R};
 				ROBO_math::vector e_z{0.0, 0.0, 1.0};
 				float a_z_half = v_dt_RPS.z() / 2.0;
 				ROBO_math::quaternion q_Rz(std::cos(a_z_half), e_z * std::sin(a_z_half));

@@ -46,4 +46,4 @@ void ROBO_bitset::set(const std::size_t bit)
 	_mutex.unlock();
 }
 
-std::size_t ROBO_bitset_bit::_increasing = {0};
+std::size_t ROBO_bitset_bit::_increasing{0};

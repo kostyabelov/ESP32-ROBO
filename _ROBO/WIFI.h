@@ -26,7 +26,7 @@ namespace ROBO_WIFI_device
 class ROBO_WIFI: public ROBO_thread
 {
 	private:
-		bool _connected = {false};
+		bool _connected{false};
 		void set_connected(const bool connected);
 	public:
 		bool get_connected() const

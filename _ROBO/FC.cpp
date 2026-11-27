@@ -1,11 +1,11 @@
 #include "FC.h"
 #include "debug.h"
 
-ROBO_FC::__settings ROBO_FC::_settings = {};
-TaskHandle_t ROBO_FC::_TaskHandle = {};
-EventGroupHandle_t ROBO_FC::_EventGroupHandle = {};
-QueueHandle_t ROBO_FC::_vectors_QueueHandle = {};
-ROBO_FC::__states ROBO_FC::_state = {ROBO_FC::__states::SOR};
+ROBO_FC::__settings ROBO_FC::_settings{};
+TaskHandle_t ROBO_FC::_TaskHandle{};
+EventGroupHandle_t ROBO_FC::_EventGroupHandle{};
+QueueHandle_t ROBO_FC::_vectors_QueueHandle{};
+ROBO_FC::__states ROBO_FC::_state{ROBO_FC::__states::SOR};
 
 void ROBO_FC::Task(void* args)
 {
@@ -86,10 +86,10 @@ void ROBO_FC::Task(void* args)
 	ROBO_math::vector calmag_vector_2;
 	ROBO_math::vector calmag_vector_1;
 	ROBO_math::matrix calmag_D(_settings._calmag._vectors, 6);
-	ROBO_math::vector calmag_offset = {_settings._calmag._offset_x, _settings._calmag._offset_y, _settings._calmag._offset_z};
-	ROBO_math::vector calmag_gain = {_settings._calmag._gain_x, _settings._calmag._gain_y, _settings._calmag._gain_z};
+	ROBO_math::vector calmag_offset{_settings._calmag._offset_x, _settings._calmag._offset_y, _settings._calmag._offset_z};
+	ROBO_math::vector calmag_gain{_settings._calmag._gain_x, _settings._calmag._gain_y, _settings._calmag._gain_z};
 	bool v_azimuth_first = true;
-	unsigned int calmag_vectors_counter = {0};
+	unsigned int calmag_vectors_counter{0};
 	while (true)
 	{
 		ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
@@ -112,7 +112,7 @@ void ROBO_FC::Task(void* args)
 			// AZIMUTH
 			ROBO_math::vector v_uT_calibrated = vectors._v_uT + calmag_offset;
 			v_uT_calibrated *= calmag_gain;
-			ROBO_math::vector e_z = {0.0, 0.0, -1.0};
+			ROBO_math::vector e_z{0.0, 0.0, -1.0};
 			float a_g = std::acos(e_z.scalar_product(vectors._v_K_g)) / 2.0;
 			ROBO_math::quaternion q_Rg(std::cos(a_g), e_z.vector_product(vectors._v_K_g).normalized() * std::sin(a_g));
 			ROBO_math::vector v_uT_Rg = q_Rg * v_uT_calibrated.normalized() * -q_Rg;

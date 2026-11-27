@@ -76,7 +76,7 @@ class ROBO_CLI_device
 			brasket,
 			character
 		};
-		__escape_states _escape_state = {__escape_states::none};
+		__escape_states _escape_state{__escape_states::none};
 		struct __commands
 		{
 			static constexpr auto IAC = 0xff;
@@ -97,18 +97,18 @@ class ROBO_CLI_device
 			static constexpr auto ECHO = 1;
 			static constexpr auto SUPPRESS_GO_AHEAD = 3;
 		};
-		__command_states _command_state = {__command_states::none};
-		uint8_t _command = {};
-		uint8_t _option = {};
-		ROBO_socket _socket = {};
-		std::string _device_name = {__device_name};
-		std::string _section_name = {};
-		std::string _buffer_read = {};
-		std::string _buffer_write = {};
-		bool _authorization = {};
-		bool _previous = {};
-		bool _end_of_file = {};
-		bool _end_of_text = {};
+		__command_states _command_state{__command_states::none};
+		uint8_t _command{};
+		uint8_t _option{};
+		ROBO_socket _socket{};
+		std::string _device_name{__device_name};
+		std::string _section_name{};
+		std::string _buffer_read{};
+		std::string _buffer_write{};
+		bool _authorization{};
+		bool _previous{};
+		bool _end_of_file{};
+		bool _end_of_text{};
 		static constexpr std::size_t __max_line_size = 512;
 		static constexpr std::size_t __max_pending_input = 4 * 1024;
 		static constexpr std::size_t __max_output_batch = 8 * 1024;

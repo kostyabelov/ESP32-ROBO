@@ -60,13 +60,13 @@ class ROBO_SNTP_protocol: public ROBO_thread
 		static constexpr int64_t __seconds_NTP_era = 4294967296LL;
 		static constexpr int64_t __maximal_valid_timestamp = 4102444800LL;
 		static constexpr time_t __minimal_valid_timestamp = 1735689600;
-		ip_addr_t _ip_addr = {};
+		ip_addr_t _ip_addr{};
 		ROBO_DNS _ROBO_DNS;
 		ROBO_UDP _UDP;
-		__states _state = {__states::none};
-		uint8_t _packet[__packet::size + 1] = {};
-		uint8_t _request_stamp[8] = {};
-		ROBO_timer::__type _last_millis = {};
+		__states _state{__states::none};
+		uint8_t _packet[__packet::size + 1]{};
+		uint8_t _request_stamp[8]{};
+		ROBO_timer::__type _last_millis{};
 		int _local_port = __default_local_port;
 		bool _UDP_started = false;
 	public:

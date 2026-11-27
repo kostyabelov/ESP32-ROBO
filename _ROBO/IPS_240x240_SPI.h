@@ -32,16 +32,16 @@ class ROBO_IPS_240x240_SPI: public ROBO_IPS_240x240
 	private:
 		static constexpr auto __reset_delay = 50;
 		static const uint8_t _initialization_commands_240x240[]; 
-		spi_device_handle_t _spi_device_handle = {};
-		uint8_t _column_start = {};
-		uint8_t _row_start = {};
-		uint8_t _x_start = {};
-		uint8_t _y_start = {};
-		gpio_num_t _SCK_GPIO_num = {GPIO_NUM_NC};
-		gpio_num_t _SDA_GPIO_num = {GPIO_NUM_NC};
-		gpio_num_t _RES_GPIO_num = {GPIO_NUM_NC};
-		gpio_num_t _DC_GPIO_num = {GPIO_NUM_NC};
-		gpio_num_t _BLK_GPIO_num = {GPIO_NUM_NC};
+		spi_device_handle_t _spi_device_handle{};
+		uint8_t _column_start{};
+		uint8_t _row_start{};
+		uint8_t _x_start{};
+		uint8_t _y_start{};
+		gpio_num_t _SCK_GPIO_num{GPIO_NUM_NC};
+		gpio_num_t _SDA_GPIO_num{GPIO_NUM_NC};
+		gpio_num_t _RES_GPIO_num{GPIO_NUM_NC};
+		gpio_num_t _DC_GPIO_num{GPIO_NUM_NC};
+		gpio_num_t _BLK_GPIO_num{GPIO_NUM_NC};
 		inline __type_color swap_color(const uint16_t color)
 		{
 			return color >> 8 | color << 8;

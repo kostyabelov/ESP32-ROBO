@@ -13,43 +13,43 @@ class ROBO_FC
 		{
 			struct SPI
 			{
-				gpio_num_t _SCLK_gpio_num = {GPIO_NUM_NC};
-				gpio_num_t _SDO_gpio_num = {GPIO_NUM_NC};
-				gpio_num_t _SDI_gpio_num = {GPIO_NUM_NC};
+				gpio_num_t _SCLK_gpio_num{GPIO_NUM_NC};
+				gpio_num_t _SDO_gpio_num{GPIO_NUM_NC};
+				gpio_num_t _SDI_gpio_num{GPIO_NUM_NC};
 			} _SPI;
 			struct SPI_ICM20948
 			{
-				gpio_num_t _NCS_gpio_num = {GPIO_NUM_NC};
-				gpio_num_t _INT_gpio_num = {GPIO_NUM_NC};
+				gpio_num_t _NCS_gpio_num{GPIO_NUM_NC};
+				gpio_num_t _INT_gpio_num{GPIO_NUM_NC};
 			} _SPI_ICM20948;
 			struct ICM20948
 			{
-				bool _FCHOICE = {false};
-				uint8_t _SMPLRT_DIV = {0};
-				uint8_t _GYRO_FS = {0};
-				uint8_t _GYRO_DLPFCFG = {0};
-				uint8_t _ACCEL_FS = {0};
-				uint8_t _ACCEL_DLPFCFG = {0};
+				bool _FCHOICE{false};
+				uint8_t _SMPLRT_DIV{0};
+				uint8_t _GYRO_FS{0};
+				uint8_t _GYRO_DLPFCFG{0};
+				uint8_t _ACCEL_FS{0};
+				uint8_t _ACCEL_DLPFCFG{0};
 			} _ICM20948;
 			struct IMU
 			{
-				float _SOR_deviation_g_float = {0.030};
-				uint16_t _SOR_counts = {500};
-				float _K_gyroscope_float = {0.995};
+				float _SOR_deviation_g_float{0.030};
+				uint16_t _SOR_counts{500};
+				float _K_gyroscope_float{0.995};
 			} _IMU;
 			struct calmag
 			{
-				uint8_t _degrees_1 = {5};
-				uint8_t _degrees_2 = {10};
-				uint16_t _vectors = {1000};
-				float _offset_x = {0.0};
-				float _offset_y = {0.0};
-				float _offset_z = {0.0};
-				float _gain_x = {1.0};
-				float _gain_y = {1.0};
-				float _gain_z = {1.0};
+				uint8_t _degrees_1{5};
+				uint8_t _degrees_2{10};
+				uint16_t _vectors{1000};
+				float _offset_x{0.0};
+				float _offset_y{0.0};
+				float _offset_z{0.0};
+				float _gain_x{1.0};
+				float _gain_y{1.0};
+				float _gain_z{1.0};
 			} _calmag;
-			float _K_magnetometer = {0.01};
+			float _K_magnetometer{0.01};
 		};
 		static __settings _settings;
 		struct __vectors

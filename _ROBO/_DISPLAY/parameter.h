@@ -10,37 +10,37 @@ class ROBO_DISPLAY_parameter: public ROBO_DISPLAY_thread
 		{
 			struct
 			{
-				ROBO_IPS_240x240::__type_position _position_X = {0};
-				ROBO_IPS_240x240::__type_position _position_Y = {0};
-				ROBO_IPS_240x240::__type_font _font = {ROBO_IPS_240x240::_font_6x8};
-				uint8_t _font_scale = {2};
-				ROBO_IPS_240x240::__type_color _color = {ROBO_IPS_240x240::__color_MAIN};
-				int _length = {0};
-				char _character_zero = {'\0'};
-				std::string _text = {};
-			} _header = {};
+				ROBO_IPS_240x240::__type_position _position_X{0};
+				ROBO_IPS_240x240::__type_position _position_Y{0};
+				ROBO_IPS_240x240::__type_font _font{ROBO_IPS_240x240::_font_6x8};
+				uint8_t _font_scale{2};
+				ROBO_IPS_240x240::__type_color _color{ROBO_IPS_240x240::__color_MAIN};
+				int _length{0};
+				char _character_zero{'\0'};
+				std::string _text{};
+			} _header{};
 			struct
 			{
-				ROBO_IPS_240x240::__type_position _position_X = {-1};
-				ROBO_IPS_240x240::__type_position _position_Y = {-1};
-				ROBO_IPS_240x240::__type_font _font = {ROBO_IPS_240x240::_font_6x8};
-				uint8_t _font_scale = {2};
-				ROBO_IPS_240x240::__type_color _color = {ROBO_IPS_240x240::__color_MAIN};
-				ROBO_IPS_240x240::__type_color _color_none = {ROBO_IPS_240x240::__color_RED};
-				int _length = {0};
-				char _character_zero = {'\0'};
-				char _character_none = {'-'};
-				__type_string_optional _text = {std::nullopt};
-			} _value = {};
-			bool _visible = {true};
-			bool _disabled = {false};
+				ROBO_IPS_240x240::__type_position _position_X{-1};
+				ROBO_IPS_240x240::__type_position _position_Y{-1};
+				ROBO_IPS_240x240::__type_font _font{ROBO_IPS_240x240::_font_6x8};
+				uint8_t _font_scale{2};
+				ROBO_IPS_240x240::__type_color _color{ROBO_IPS_240x240::__color_MAIN};
+				ROBO_IPS_240x240::__type_color _color_none{ROBO_IPS_240x240::__color_RED};
+				int _length{0};
+				char _character_zero{'\0'};
+				char _character_none{'-'};
+				__type_string_optional _text{std::nullopt};
+			} _value{};
+			bool _visible{true};
+			bool _disabled{false};
 		};
 	private:
 		static constexpr auto __TAG = "ROBO_DISPLAY_parameter";
 		__configuration _configuration;
-		bool _header_changed = {true};
-		bool _value_changed = {true};
-		bool _update = {false};
+		bool _header_changed{true};
+		bool _value_changed{true};
+		bool _update{false};
 		void clear();
 		void display_header();
 		void display_value();

@@ -206,7 +206,7 @@ void ROBO_SIM800L::process_event()
 
 void ROBO_SIM800L::process_raw()
 {
-	uint8_t UART_buffer[__UART_buffer_size] = {};
+	uint8_t UART_buffer[__UART_buffer_size]{};
 	int length = ROBO_UART::read(_uart_port, UART_buffer, __UART_buffer_size);
 	for (int i = 0; i < length; ++i)
 	{

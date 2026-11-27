@@ -5,7 +5,7 @@ namespace ROBO_FWOTA
 {
 	int HTTP_open(const std::string& host, const uint16_t port, const std::string& binary)
 	{
-		esp_http_client_config_t config = {};
+		esp_http_client_config_t config{};
 		config.host = host.c_str();
 		config.port = port;
 		config.path = binary.c_str();
@@ -72,7 +72,7 @@ namespace ROBO_FWOTA
 		{
 			return ESP_ERR_INVALID_SIZE;
 		}
-		esp_ota_handle_t handle = {};
+		esp_ota_handle_t handle{};
 		const esp_err_t err = esp_ota_begin(_update_partition, OTA_WITH_SEQUENTIAL_WRITES, &handle);
 		if (err == ESP_OK)
 		{

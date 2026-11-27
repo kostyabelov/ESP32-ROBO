@@ -10,15 +10,15 @@ class ROBO_NVS_24LC: public ROBO_NVS_storage
 		static constexpr const auto __TAG = "ROBO_NVS_24LC";
 		static constexpr const auto __page_size = 16;
 		static constexpr const auto __timeout = 100;
-		ROBO_I2C::__type_device _device = {};
-		uint16_t _address = {};
-		uint16_t _size = {};
-		const uint8_t* _data = {};
-		uint16_t _write_size = {};
-		uint16_t _offset = {};
-		uint16_t _page_size = {};
-		esp_err_t _write_result = {ESP_OK};
-		ROBO_timer::__type _write_deadline = {};
+		ROBO_I2C::__type_device _device{};
+		uint16_t _address{};
+		uint16_t _size{};
+		const uint8_t* _data{};
+		uint16_t _write_size{};
+		uint16_t _offset{};
+		uint16_t _page_size{};
+		esp_err_t _write_result{ESP_OK};
+		ROBO_timer::__type _write_deadline{};
 		void reset();
 	public:
 		inline bool detect() const override

@@ -3,8 +3,7 @@
 
 esp_err_t ROBO_I2C::device(const __type_address address, __type_device& device, const uint32_t frequency)
 {
-	i2c_device_config_t i2c_device_config =
-	{
+	i2c_device_config_t i2c_device_config{
 		.dev_addr_length = {I2C_ADDR_BIT_LEN_7},
 		.device_address = {address},
 		.scl_speed_hz = {frequency},
@@ -68,7 +67,7 @@ esp_err_t ROBO_I2C::raw_write_read_data(__type_device& device, const uint8_t* wr
 esp_err_t ROBO_I2C::address_read_data(__type_device& device, const uint16_t address, uint8_t* data, const size_t size)
 {
 	constexpr auto __TX_size = 2;
-	uint8_t buffer[__TX_size] = {uint8_t(address >> 8), uint8_t(address & 0xff)};
+	uint8_t buffer[__TX_size]{uint8_t(address >> 8), uint8_t(address & 0xff)};
 	std::lock_guard lock(_mutex);
 	return i2c_master_transmit_receive(device, buffer, __TX_size, data, size, __master_timeout_ms);
 }
@@ -98,7 +97,7 @@ esp_err_t ROBO_I2C::register_read_data(__type_device& device, const uint8_t requ
 esp_err_t ROBO_I2C::register_write_byte(__type_device& device, const uint8_t request, const uint8_t byte)
 {
 	constexpr auto __TX_size = 2;
-	uint8_t buffer[__TX_size] = {request, byte};
+	uint8_t buffer[__TX_size]{request, byte};
 	std::lock_guard lock(_mutex);
 	return i2c_master_transmit(device, buffer, __TX_size, __master_timeout_ms);
 }
@@ -155,5 +154,5 @@ esp_err_t ROBO_I2C::write_read_data(__type_device& device, const uint8_t* write_
 	return i2c_master_transmit_receive(device, write_data, write_size, read_data, read_size, __master_timeout_ms);
 }
 
-i2c_master_bus_handle_t ROBO_I2C::_i2c_master_bus_handle = {};
+i2c_master_bus_handle_t ROBO_I2C::_i2c_master_bus_handle{};
 std::mutex ROBO_I2C::_mutex;

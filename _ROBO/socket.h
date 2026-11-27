@@ -7,10 +7,10 @@ class ROBO_socket
 	private:
 		static constexpr auto __TAG = "ROBO_socket";
 		static constexpr auto __buffer_size = 1560;
-		char _buffer[__buffer_size + 1] = {};
-		std::string _buffer_read = {};
-		std::string _buffer_write = {};
-		int _socket_fd = {-1};
+		char _buffer[__buffer_size + 1]{};
+		std::string _buffer_read{};
+		std::string _buffer_write{};
+		int _socket_fd{-1};
 		ssize_t read(char* buffer, const size_t size);
 		ssize_t write(const char* buffer, const size_t size);
 	public:

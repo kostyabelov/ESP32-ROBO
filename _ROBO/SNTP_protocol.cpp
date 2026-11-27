@@ -97,8 +97,7 @@ void ROBO_SNTP_protocol::process_raw()
 			_state = __states::error;
 			return;
 		}
-		struct timeval tv =
-		{
+		struct timeval tv{
 			.tv_sec = static_cast<time_t>(timestamp),
 			.tv_usec = 0
 		};

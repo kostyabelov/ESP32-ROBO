@@ -31,10 +31,10 @@ class HOME_MQTT_processor: public ROBO_MQTT_processor
 		HOME_MQTT_topics& _HOME_topics;
 		HOME& _home;
 		WST_MQTT_topics _WST_topics;
-		__type_float_optional _WST_temperature = {std::nullopt};
-		__type_float_optional _WST_humidity = {std::nullopt};
-		__type_ROBO_timer_optional _WST_temperature_timestamp = {std::nullopt};
-		__type_ROBO_timer_optional _WST_humidity_timestamp = {std::nullopt};
+		__type_float_optional _WST_temperature{std::nullopt};
+		__type_float_optional _WST_humidity{std::nullopt};
+		__type_ROBO_timer_optional _WST_temperature_timestamp{std::nullopt};
+		__type_ROBO_timer_optional _WST_humidity_timestamp{std::nullopt};
 		inline bool WST_temperature_expired() const
 		{
 			return _WST_temperature_timestamp == std::nullopt ? true : ROBO_timer::exceeded(ROBO_timer::seconds(), *_WST_temperature_timestamp, __WST_expiration_seconds);

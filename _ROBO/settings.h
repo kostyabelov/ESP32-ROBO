@@ -40,18 +40,18 @@ class ROBO_settings: public ROBO_base_thread
 		static constexpr auto __retry_timeout = 1000;
 		ROBO_NVS_storage& _NVS_storage;
 		std::vector<__data_item> _data_items;
-		size_t _bank_size = {0};
-		uint8_t* _bank = {nullptr};
-		bool _write_started = {false};
-		ROBO_timer::__type _write_retry_at = {};
+		size_t _bank_size{0};
+		uint8_t* _bank{nullptr};
+		bool _write_started{false};
+		ROBO_timer::__type _write_retry_at{};
 		enum class __tasks
 		{
 			idle,
 			bank_1,
 			bank_2
 		};
-		__tasks _task = {__tasks::idle};
-		bool _RESET = {false};
+		__tasks _task{__tasks::idle};
+		bool _RESET{false};
 		__type_checksum calculate_checksum(const uint8_t* bank) const;
 		void clear();
 		struct __data

@@ -11,7 +11,7 @@ ROBO_UDP::ROBO_UDP()
 
 ssize_t ROBO_UDP::receive(uint8_t* buffer, const size_t length)
 {
-	struct sockaddr_in receive_sockaddr_in = {};
+	struct sockaddr_in receive_sockaddr_in{};
 	socklen_t receive_sockaddr_in_length = sizeof(receive_sockaddr_in);
 	ssize_t bytes_received = recvfrom(_server_socket, buffer, length, MSG_DONTWAIT, reinterpret_cast<sockaddr*>(&receive_sockaddr_in), &receive_sockaddr_in_length);
 	if (-1 == bytes_received)
@@ -39,7 +39,7 @@ uint16_t ROBO_UDP::remote_port()
 
 ssize_t ROBO_UDP::send(const esp_ip4_addr_t esp_ip4_addr, const uint16_t port, const uint8_t* buffer, const size_t length)
 {
-	struct sockaddr_in remote_sockaddr_in = {};
+	struct sockaddr_in remote_sockaddr_in{};
 	remote_sockaddr_in.sin_addr.s_addr = esp_ip4_addr.addr;
 	remote_sockaddr_in.sin_family = AF_INET;
 	remote_sockaddr_in.sin_port = htons(port);

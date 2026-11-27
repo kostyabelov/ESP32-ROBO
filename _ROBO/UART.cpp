@@ -4,8 +4,7 @@ namespace ROBO_UART
 {
 	void initialize(const uart_port_t UART_port, const uint8_t TX_pin, const uint8_t RX_pin, const int UART_baud_rate, const uint16_t buffer_size)
 	{
-		uart_config_t uart_config =
-		{
+		uart_config_t uart_config{
 			.baud_rate = UART_baud_rate,
 			.data_bits = UART_DATA_8_BITS,
 			.parity    = UART_PARITY_DISABLE,

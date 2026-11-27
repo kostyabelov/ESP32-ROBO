@@ -4,8 +4,8 @@
 
 namespace ROBO_SPIFFS
 {
-	static esp_vfs_spiffs_conf_t _esp_vfs_spiffs_conf = {};
-	static bool _mounted = {false};
+	static esp_vfs_spiffs_conf_t _esp_vfs_spiffs_conf{};
+	static bool _mounted{false};
 	void mount()
 	{
 		_esp_vfs_spiffs_conf.base_path = __base_path;

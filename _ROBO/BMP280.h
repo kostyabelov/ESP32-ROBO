@@ -81,32 +81,32 @@ class ROBO_BMP280: public ROBO_thread
 		};
 		struct
 		{
-			uint8_t _CTRL_MEAS = {__CTRL_MEAS::OSRS_T_16 | __CTRL_MEAS::OSRS_P_16 | __CTRL_MEAS::MODE_NORMAL};
-			uint8_t _CONFIG = {0x0};
+			uint8_t _CTRL_MEAS{__CTRL_MEAS::OSRS_T_16 | __CTRL_MEAS::OSRS_P_16 | __CTRL_MEAS::MODE_NORMAL};
+			uint8_t _CONFIG{0x0};
 		} _defaults;
-		ROBO_I2C::__type_address _address = {ROBO_I2C::__address::BMP280};
-		ROBO_I2C::__type_device _device = {};
+		ROBO_I2C::__type_address _address{ROBO_I2C::__address::BMP280};
+		ROBO_I2C::__type_device _device{};
 		/* PA
-		float _pressure_altitude_DLPF = {NAN};
+		float _pressure_altitude_DLPF{NAN};
 		*/
 		struct
 		{
-			uint16_t _DIG_T1 = {};
-			int16_t _DIG_T2 = {};
-			int16_t _DIG_T3 = {};
-			uint16_t _DIG_P1 = {};
-			int16_t _DIG_P2 = {};
-			int16_t _DIG_P3 = {};
-			int16_t _DIG_P4 = {};
-			int16_t _DIG_P5 = {};
-			int16_t _DIG_P6 = {};
-			int16_t _DIG_P7 = {};
-			int16_t _DIG_P8 = {};
-			int16_t _DIG_P9 = {};
+			uint16_t _DIG_T1{};
+			int16_t _DIG_T2{};
+			int16_t _DIG_T3{};
+			uint16_t _DIG_P1{};
+			int16_t _DIG_P2{};
+			int16_t _DIG_P3{};
+			int16_t _DIG_P4{};
+			int16_t _DIG_P5{};
+			int16_t _DIG_P6{};
+			int16_t _DIG_P7{};
+			int16_t _DIG_P8{};
+			int16_t _DIG_P9{};
 		} _calibration;
-		__type_float_optional _temperature = {std::nullopt};
-		__type_float_optional _pressure = {std::nullopt};
-		bool _calibration_read = {false};
+		__type_float_optional _temperature{std::nullopt};
+		__type_float_optional _pressure{std::nullopt};
+		bool _calibration_read{false};
 		esp_err_t read_calibration();
 		void reset();
 	public:

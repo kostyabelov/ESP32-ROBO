@@ -8,8 +8,8 @@
 
 namespace ROBO_WIFI_device
 {
-	static esp_event_handler_instance_t _instance_any_id = {};
-	static esp_event_handler_instance_t _instance_got_ip = {};
+	static esp_event_handler_instance_t _instance_any_id{};
+	static esp_event_handler_instance_t _instance_got_ip{};
 	static esp_netif_t* _esp_netif{};
 	static EventGroupHandle_t _event_group{};
 	static void event_handler(void* arg, esp_event_base_t event_base, int32_t event_id, void* event_data)
@@ -113,8 +113,8 @@ namespace ROBO_WIFI_device
 	std::string MAC_address()
 	{
 		static constexpr auto __MAC_cstr_size = 18;
-		uint8_t MAC[6] = {0};
-		char MAC_cstr[__MAC_cstr_size] = {0};
+		uint8_t MAC[6]{0};
+		char MAC_cstr[__MAC_cstr_size]{0};
 		if (esp_wifi_get_mac(WIFI_IF_STA, MAC) != ESP_OK)
 		{
 			return std::string();

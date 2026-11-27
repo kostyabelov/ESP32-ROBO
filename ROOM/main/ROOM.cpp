@@ -59,13 +59,13 @@ namespace __SYSTEM
 		static constexpr gpio_num_t L3 = GPIO_NUM_16;
 		static constexpr gpio_num_t L4 = GPIO_NUM_4;
 	};
-	bool _K1_state = {false};
-	bool _K2_state = {false};
-	bool _K3_state = {false};
-	bool _L1_state = {false};
-	bool _L2_state = {false};
-	bool _L3_state = {false};
-	bool _L4_state = {false};
+	bool _K1_state{false};
+	bool _K2_state{false};
+	bool _K3_state{false};
+	bool _L1_state{false};
+	bool _L2_state{false};
+	bool _L3_state{false};
+	bool _L4_state{false};
 	static bool IRAM_ATTR ISR(gptimer_handle_t gptimer_handle, const gptimer_alarm_event_data_t* gptimer_alarm_event_data, void* user_ctx)
 	{
 		ROOM_buttons::ISR();

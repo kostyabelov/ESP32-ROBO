@@ -5,12 +5,12 @@
 #include "_ROBO/debug.h"
 #include "_ROBO/WIFI.h"
 
-ROBO_MQTT_topics* ROBO_MQTT_processor::_ROBO_topics = {nullptr};
-esp_mqtt_client_config_t ROBO_MQTT_processor::_mqtt_client_config = {};
-esp_mqtt_client_handle_t ROBO_MQTT_processor::_mqtt_client_handle = {};
-QueueHandle_t ROBO_MQTT_processor::_state_queue_handle = {};
-QueueHandle_t ROBO_MQTT_processor::_message_queue_handle = {};
-ROBO_MQTT_processor::__message_assembly ROBO_MQTT_processor::_message_assembly = {};
+ROBO_MQTT_topics* ROBO_MQTT_processor::_ROBO_topics{nullptr};
+esp_mqtt_client_config_t ROBO_MQTT_processor::_mqtt_client_config{};
+esp_mqtt_client_handle_t ROBO_MQTT_processor::_mqtt_client_handle{};
+QueueHandle_t ROBO_MQTT_processor::_state_queue_handle{};
+QueueHandle_t ROBO_MQTT_processor::_message_queue_handle{};
+ROBO_MQTT_processor::__message_assembly ROBO_MQTT_processor::_message_assembly{};
 
 void ROBO_MQTT_processor::log_error_if_nonzero(const char* message, int error_code)
 {
@@ -232,7 +232,7 @@ void ROBO_MQTT_processor::process_raw()
 		ESP_ERROR_CHECK(esp_mqtt_client_start(_mqtt_client_handle));
 		_started = true;
 	}
-	bool state = {};
+	bool state{};
 	if (xQueueReceive(_state_queue_handle, &state, 0))
 	{
 		_connected = state;
@@ -247,7 +247,7 @@ void ROBO_MQTT_processor::process_raw()
 	}
 	if (connected())
 	{
-		__message_queue_item message_queue_item = {};
+		__message_queue_item message_queue_item{};
 		for (int i = 0; i < __message_queue_size; ++i)
 		{
 			if (pdPASS != xQueueReceive(_message_queue_handle, &message_queue_item, 0))

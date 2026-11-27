@@ -23,16 +23,16 @@ class ROBO_MQTT_processor: public ROBO_thread
 				static constexpr auto topic = 64;
 				static constexpr auto data = 256;
 			};
-			char topic[sizes::topic] = {};
-			char data[sizes::data] = {};
+			char topic[sizes::topic]{};
+			char data[sizes::data]{};
 		};
 		struct __message_assembly
 		{
-			__message_queue_item message_queue_item = {};
-			size_t topic_len = {0};
-			size_t total_data_len = {0};
-			size_t received_data_len = {0};
-			bool active = {false};
+			__message_queue_item message_queue_item{};
+			size_t topic_len{0};
+			size_t total_data_len{0};
+			size_t received_data_len{0};
+			bool active{false};
 			void reset()
 			{
 				message_queue_item.topic[0] = '\0';
@@ -48,8 +48,8 @@ class ROBO_MQTT_processor: public ROBO_thread
 		static QueueHandle_t _state_queue_handle;
 		static QueueHandle_t _message_queue_handle;
 		static __message_assembly _message_assembly;
-		bool _connected = {false};
-		bool _started = {false};
+		bool _connected{false};
+		bool _started{false};
 		static void log_error_if_nonzero(const char* message, int error_code);
 		static void mqtt_event_handler(void* handler_args, esp_event_base_t base, int32_t event_id, void* event_data);
 	protected:

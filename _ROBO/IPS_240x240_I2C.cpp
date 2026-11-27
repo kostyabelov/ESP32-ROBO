@@ -11,9 +11,9 @@ esp_err_t ROBO_IPS_240x240_I2C::write_command(const uint8_t command, const uint8
 	}
 	const bool long_wait = command == __command_RESET || _last_accepted_command == __command_RESET || _last_accepted_command == __command_CLEAR;
 	const ROBO_timer::__type deadline = ROBO_timer::millis() + (long_wait ? __longwait_timeout_millis : __timeout_millis);
-	const uint8_t request[] = {command, data_1, data_2};
-	uint8_t response[3] = {};
-	esp_err_t err = {};
+	const uint8_t request[]{command, data_1, data_2};
+	uint8_t response[3]{};
+	esp_err_t err{};
 	for (;;)
 	{
 		err = ROBO_I2C::write_read_data(_device, request, sizeof(request), response, sizeof(response));

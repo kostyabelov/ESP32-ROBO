@@ -34,7 +34,7 @@ void ROBO_SHT30::process_event()
 	if (__states::idle == _state)
 	{
 		static constexpr auto __buffer_size = 2;
-		uint8_t buffer[__buffer_size] = {__trigger_1, __trigger_2};
+		uint8_t buffer[__buffer_size]{__trigger_1, __trigger_2};
 		if (ROBO_I2C::write_data(_device, buffer, __buffer_size) == ESP_OK)
 		{
 			_delay_millis = ROBO_timer::millis();

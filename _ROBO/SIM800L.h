@@ -67,8 +67,8 @@ class ROBO_SIM800L: public ROBO_thread
 				std::string _command;
 				std::string _EOL;
 				std::string _text;
-				ROBO_timer::__type _start_millis = {};
-				__states _state = {__states::NONE};
+				ROBO_timer::__type _start_millis{};
+				__states _state{__states::NONE};
 				std::queue<std::string> _response_queue;
 			public:
 				__command()
@@ -104,14 +104,14 @@ class ROBO_SIM800L: public ROBO_thread
 		static constexpr const ROBO_GPIO::__level __RST_set = ROBO_GPIO::__level::LOW;
 		static constexpr const ROBO_GPIO::__level __RST_unset = ROBO_GPIO::__level::HIGH;
 		static constexpr auto __RST_delay = 10;
-		uart_port_t _uart_port = {UART_NUM_0};
-		gpio_num_t _TX_gpio_num = {GPIO_NUM_NC};
-		gpio_num_t _RX_gpio_num = {GPIO_NUM_NC};
-		gpio_num_t _RST_gpio_num = {GPIO_NUM_NC};
+		uart_port_t _uart_port{UART_NUM_0};
+		gpio_num_t _TX_gpio_num{GPIO_NUM_NC};
+		gpio_num_t _RX_gpio_num{GPIO_NUM_NC};
+		gpio_num_t _RST_gpio_num{GPIO_NUM_NC};
 		std::string _receive_buffer;
 		std::queue<std::string> _receive_queue;
 		static constexpr auto __reset_delay_millis = 5000;
-		ROBO_timer::__type _delay_millis = {};
+		ROBO_timer::__type _delay_millis{};
 		static constexpr auto __command_AT = "AT";
 		static constexpr auto __command_ATE0 = "ATE0";
 		static constexpr auto __command_AT_GSN = "AT+GSN";
@@ -119,7 +119,7 @@ class ROBO_SIM800L: public ROBO_thread
 		static constexpr auto __command_AT_CSQ = "AT+CSQ";
 		static constexpr std::string __command_AT_CMGS_ = "AT+CMGS=";
 		static constexpr auto __USM_SMS_Ready = "SMS Ready";
-		__command* _command_executing = {};
+		__command* _command_executing{};
 		__command _command_AT_GSN;
 		__command _command_AT_COPS_;
 		__command _command_AT_CSQ;
@@ -134,7 +134,7 @@ class ROBO_SIM800L: public ROBO_thread
 			INITIALIZATION_FAILED,
 			IDLE
 		};
-		__states _state = {__states::RESET_DELAY};
+		__states _state{__states::RESET_DELAY};
 		enum class __initialization_states
 		{
 			NONE,
@@ -145,14 +145,14 @@ class ROBO_SIM800L: public ROBO_thread
 			SUCCESS,
 			FAILED
 		};
-		__initialization_states _initialization_state = {__initialization_states::NONE};
-		bool _SMS_Ready = {false};
+		__initialization_states _initialization_state{__initialization_states::NONE};
+		bool _SMS_Ready{false};
 		std::string _GSN;
 		std::string _COPS;
 		std::string _operator;
 		std::string _CSQ;
-		int _RSSI = {__RSSI_unknown};
-		int _RSSI_dBm = {__RSSI_dBm_no_signal};
+		int _RSSI{__RSSI_unknown};
+		int _RSSI_dBm{__RSSI_dBm_no_signal};
 	public:
 		void reset();
 		inline bool connected() const

@@ -2,10 +2,10 @@
 
 namespace ROBO_debug
 {
-	__value _values[__values_quantity] = {};
-	ROBO_timer::__type _profile_micros = {};
-	ROBO_timer::__type _loop_micros = {};
-	ROBO_timer::__type _loop_last_micros = {};
+	__value _values[__values_quantity]{};
+	ROBO_timer::__type _profile_micros{};
+	ROBO_timer::__type _loop_micros{};
+	ROBO_timer::__type _loop_last_micros{};
 	std::string __value::get()
 	{
 		std::lock_guard lock(_mutex);

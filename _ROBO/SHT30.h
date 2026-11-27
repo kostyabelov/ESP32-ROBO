@@ -19,12 +19,12 @@ class ROBO_SHT30: public ROBO_thread
 			delay,
 			read
 		};
-		ROBO_I2C::__type_device _device = {};
-		ROBO_I2C::__type_address _address = {ROBO_I2C::__address::SHT30};
-		__type_float_optional _humidity = {std::nullopt};
-		__type_float_optional _temperature = {std::nullopt};
-		ROBO_timer::__type _delay_millis = {};
-		__states _state = {__states::idle};
+		ROBO_I2C::__type_device _device{};
+		ROBO_I2C::__type_address _address{ROBO_I2C::__address::SHT30};
+		__type_float_optional _humidity{std::nullopt};
+		__type_float_optional _temperature{std::nullopt};
+		ROBO_timer::__type _delay_millis{};
+		__states _state{__states::idle};
 		void reset();
 	public:
 		inline __type_float_optional humidity() const

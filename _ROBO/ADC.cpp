@@ -2,22 +2,21 @@
 
 namespace ROBO_ADC
 {
-	static uint32_t _channels = {};
-	static uint32_t _max_store_buf_size = {};
-	static uint32_t _conv_frame_size = {};
-	static uint32_t _sample_freq_hz = {};
-	static adc_atten_t _atten = {};
-	static adc_continuous_callback_t _adc_continuous_callback = {};
-	static adc_continuous_handle_t _adc_continuous_handle = {};
-	static bool _active = {false};
+	static uint32_t _channels{};
+	static uint32_t _max_store_buf_size{};
+	static uint32_t _conv_frame_size{};
+	static uint32_t _sample_freq_hz{};
+	static adc_atten_t _atten{};
+	static adc_continuous_callback_t _adc_continuous_callback{};
+	static adc_continuous_handle_t _adc_continuous_handle{};
+	static bool _active{false};
 	void deinitialize()
 	{
 		ESP_ERROR_CHECK(adc_continuous_deinit(_adc_continuous_handle));
 	}
 	void initialize()
 	{
-		adc_channel_t adc_channel[] =
-		{
+		adc_channel_t adc_channel[]{
 			ADC_CHANNEL_0,
 			ADC_CHANNEL_1,
 			ADC_CHANNEL_2,
@@ -29,7 +28,7 @@ namespace ROBO_ADC
 			ADC_CHANNEL_8,
 			ADC_CHANNEL_9
 		};
-		adc_continuous_handle_cfg_t adc_continuous_handle_cfg = {};
+		adc_continuous_handle_cfg_t adc_continuous_handle_cfg{};
 		adc_continuous_handle_cfg.max_store_buf_size = _max_store_buf_size;
 		adc_continuous_handle_cfg.conv_frame_size = _conv_frame_size;
 		ESP_ERROR_CHECK(adc_continuous_new_handle(&adc_continuous_handle_cfg, &_adc_continuous_handle));
@@ -42,7 +41,7 @@ namespace ROBO_ADC
 		adc_continuous_config.format = ADC_DIGI_OUTPUT_FORMAT_TYPE2;
 #endif
 		adc_continuous_config.pattern_num = _channels;
-		adc_digi_pattern_config_t adc_digi_pattern_config[SOC_ADC_PATT_LEN_MAX] = {};
+		adc_digi_pattern_config_t adc_digi_pattern_config[SOC_ADC_PATT_LEN_MAX]{};
 		for (uint32_t i = 0; i < _channels; ++i)
 		{
 			adc_digi_pattern_config[i].atten = _atten;

@@ -168,14 +168,14 @@ void ROBO_IR_NEC::process_raw()
 	}
 }
 
-ROBO_IR_NEC::__data ROBO_IR_NEC::_data = {};
-QueueHandle_t ROBO_IR_NEC::_QueueHandle = {};
-ROBO_IR_NEC::__states ROBO_IR_NEC::_state = {__states::waiting_preamble};
-ROBO_timer::__type ROBO_IR_NEC::_bit_micros = {};
-ROBO_timer::__type ROBO_IR_NEC::_micros = {};
-ROBO_timer::__type ROBO_IR_NEC::_micros_high = {};
-ROBO_timer::__type ROBO_IR_NEC::_micros_interval = {};
-ROBO_timer::__type ROBO_IR_NEC::_micros_preamble = {};
-uint32_t ROBO_IR_NEC::_shift = {0x1};
-gpio_num_t ROBO_IR_NEC::_gpio_num = {GPIO_NUM_NC};
-bool ROBO_IR_NEC::_received = {};
+ROBO_IR_NEC::__data ROBO_IR_NEC::_data{};
+QueueHandle_t ROBO_IR_NEC::_QueueHandle{};
+ROBO_IR_NEC::__states ROBO_IR_NEC::_state{__states::waiting_preamble};
+ROBO_timer::__type ROBO_IR_NEC::_bit_micros{};
+ROBO_timer::__type ROBO_IR_NEC::_micros{};
+ROBO_timer::__type ROBO_IR_NEC::_micros_high{};
+ROBO_timer::__type ROBO_IR_NEC::_micros_interval{};
+ROBO_timer::__type ROBO_IR_NEC::_micros_preamble{};
+uint32_t ROBO_IR_NEC::_shift{0x1};
+gpio_num_t ROBO_IR_NEC::_gpio_num{GPIO_NUM_NC};
+bool ROBO_IR_NEC::_received{};

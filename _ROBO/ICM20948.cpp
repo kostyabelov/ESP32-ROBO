@@ -2,14 +2,14 @@
 #include <esp_log.h>
 #include "SPI.h"
 
-gpio_num_t ROBO_ICM20948::_INT_gpio_num = {GPIO_NUM_NC};
+gpio_num_t ROBO_ICM20948::_INT_gpio_num{GPIO_NUM_NC};
 #if CONFIG_IDF_TARGET_ESP32C3
-spi_host_device_t ROBO_ICM20948::_spi_host_device = {SPI2_HOST};
+spi_host_device_t ROBO_ICM20948::_spi_host_device{SPI2_HOST};
 #else
-spi_host_device_t ROBO_ICM20948::_spi_host_device = {SPI3_HOST};
+spi_host_device_t ROBO_ICM20948::_spi_host_device{SPI3_HOST};
 #endif
-spi_device_handle_t ROBO_ICM20948::_spi_device_handle = {};
-TaskHandle_t ROBO_ICM20948::_Notify_Task_Handle = {nullptr};
+spi_device_handle_t ROBO_ICM20948::_spi_device_handle{};
+TaskHandle_t ROBO_ICM20948::_Notify_Task_Handle{nullptr};
 
 void IRAM_ATTR ROBO_ICM20948::ISR(void* args)
 {
@@ -18,7 +18,7 @@ void IRAM_ATTR ROBO_ICM20948::ISR(void* args)
 
 uint8_t ROBO_ICM20948::SPI_register_read(const uint8_t ID)
 {
-	spi_transaction_t spi_transaction = {};
+	spi_transaction_t spi_transaction{};
 	spi_transaction.flags = SPI_TRANS_USE_TXDATA | SPI_TRANS_USE_RXDATA;
 	spi_transaction.length = 16;
 	spi_transaction.tx_data[0] = (ID & 0x7f) | 0x80;
@@ -28,7 +28,7 @@ uint8_t ROBO_ICM20948::SPI_register_read(const uint8_t ID)
 
 void ROBO_ICM20948::SPI_register_write(const uint8_t ID, const uint8_t value)
 {
-	spi_transaction_t spi_transaction = {};
+	spi_transaction_t spi_transaction{};
 	spi_transaction.flags = SPI_TRANS_USE_TXDATA | SPI_TRANS_USE_RXDATA;
 	spi_transaction.length = 16;
 	spi_transaction.tx_data[0] = ID;
@@ -189,7 +189,7 @@ esp_err_t ROBO_ICM20948::initialize()
 	ESP_LOGI(__TAG, "SMPLRT_DIV: %d", _SMPLRT_DIV);
 	register_set(__REGISTERS::REG_BANK_SEL::USER_BANK_2, __REGISTERS::USER_BANK_2::GYRO_CONFIG_1::ID, __REGISTERS::USER_BANK_2::GYRO_CONFIG_1::GYRO_FCHOICE, _FCHOICE);
 	register_write(__REGISTERS::REG_BANK_SEL::USER_BANK_2, __REGISTERS::USER_BANK_2::GYRO_SMPLRT_DIV::ID, _SMPLRT_DIV);
-	uint8_t GYRO_FS_SEL = {};
+	uint8_t GYRO_FS_SEL{};
 	switch (_GYRO_FS)
 	{
 		case __GYRO_FS::_250DPS:
@@ -227,7 +227,7 @@ esp_err_t ROBO_ICM20948::initialize()
 	// ACCEL setup
 	register_set(__REGISTERS::REG_BANK_SEL::USER_BANK_2, __REGISTERS::USER_BANK_2::ACCEL_CONFIG::ID, __REGISTERS::USER_BANK_2::ACCEL_CONFIG::ACCEL_FCHOICE, _FCHOICE);
 	register_write(__REGISTERS::REG_BANK_SEL::USER_BANK_2, __REGISTERS::USER_BANK_2::ACCEL_SMPLRT_DIV_2::ID, _SMPLRT_DIV);
-	uint8_t ACCEL_FS_SEL = {};
+	uint8_t ACCEL_FS_SEL{};
 	switch (_ACCEL_FS)
 	{
 		case __ACCEL_FS::_2g:
@@ -281,10 +281,10 @@ esp_err_t ROBO_ICM20948::initialize()
 void ROBO_ICM20948::process()
 {
 	static constexpr const auto __buffer_size = 12 + 2 + 9 + 1;
-	uint8_t tx_buffer[__buffer_size] = {};
-	uint8_t rx_buffer[__buffer_size] = {};
+	uint8_t tx_buffer[__buffer_size]{};
+	uint8_t rx_buffer[__buffer_size]{};
 	tx_buffer[0] = __REGISTERS::USER_BANK_0::ACCEL_XOUT_H | 0x80;
-	spi_transaction_t spi_transaction = {};
+	spi_transaction_t spi_transaction{};
 	spi_transaction.length = __buffer_size * 8;
 	spi_transaction.tx_buffer = tx_buffer;
 	spi_transaction.rx_buffer = rx_buffer;

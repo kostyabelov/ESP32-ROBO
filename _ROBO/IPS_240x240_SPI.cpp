@@ -238,8 +238,7 @@ void ROBO_IPS_240x240_SPI::set_rotation(const uint8_t rotation)
 	}
 }
 
-const uint8_t ROBO_IPS_240x240_SPI::_initialization_commands_240x240[] = 
-{
+const uint8_t ROBO_IPS_240x240_SPI::_initialization_commands_240x240[]{
 	// 9 commands in list:
 	9,
 	// 1: Software reset, no args, w/delay

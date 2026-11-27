@@ -8,8 +8,7 @@ class ROBO_DISPLAY_WIFI: public ROBO_DISPLAY_parameter
 	private:
 		static constexpr auto __TAG = "ROBO_DISPLAY_WIFI";
 		static constexpr auto __interval_millis = 1000;
-		static constexpr ROBO_DISPLAY_parameter::__configuration __configuration =
-		{
+		static constexpr ROBO_DISPLAY_parameter::__configuration __configuration{
 			._header
 			{
 				._position_X = 0,

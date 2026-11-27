@@ -14,7 +14,7 @@ void ROBO_DNS::callback(const char* name, const ip_addr_t* ip_addr, void* arg)
 	{
 		return;
 	}
-	__resolve_data resolve_data = {};
+	__resolve_data resolve_data{};
 	resolve_data._state = __resolve_state::failed;
 	if (ip_addr != nullptr)
 	{
@@ -27,7 +27,7 @@ void ROBO_DNS::callback(const char* name, const ip_addr_t* ip_addr, void* arg)
 void ROBO_DNS::resolve_on_tcpip(void* arg)
 {
 	auto* dns = static_cast<ROBO_DNS*>(arg);
-	ip_addr_t ip_addr = {};
+	ip_addr_t ip_addr{};
 	const err_t err = dns_gethostbyname_addrtype(dns->_hostname.c_str(), &ip_addr, callback, dns, LWIP_DNS_ADDRTYPE_IPV4);
 	if (err == ERR_OK)
 	{

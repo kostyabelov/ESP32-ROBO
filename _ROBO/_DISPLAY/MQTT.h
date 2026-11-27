@@ -8,8 +8,7 @@ class ROBO_DISPLAY_MQTT: public ROBO_DISPLAY_parameter
 	private:
 		static constexpr auto __TAG = "ROBO_DISPLAY_MQTT";
 		static constexpr auto __interval_millis = 100;
-		static constexpr ROBO_DISPLAY_parameter::__configuration __configuration =
-		{
+		static constexpr ROBO_DISPLAY_parameter::__configuration __configuration{
 			._header
 			{
 				._position_X = 180,
@@ -76,7 +75,7 @@ class ROBO_DISPLAY_MQTT: public ROBO_DISPLAY_thread
 			};
 		};
 		ROBO_MQTT_processor& _MQTT_processor;
-		bool _connected = {};
+		bool _connected{};
 		void display_header();
 		void display_state();
 		bool set_state();

@@ -9,9 +9,9 @@ class ROBO_base_thread: public ROBO_base
 {
 	private:
 		static constexpr auto __TAG = "ROBO_base_thread";
-		ROBO_timer::__type _interval_micros = {};
-		ROBO_timer::__type _last_micros = {};
-		bool _as_timer = {false};
+		ROBO_timer::__type _interval_micros{};
+		ROBO_timer::__type _last_micros{};
+		bool _as_timer{false};
 	protected:
 		ROBO_flag _awake;
 		ROBO_flag _ready;

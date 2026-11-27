@@ -34,7 +34,7 @@ esp_err_t ROBO_server::start(const uint16_t port)
 			stop();
 			return ESP_FAIL;
 		}
-		struct sockaddr_in server_sockaddr_in = {};
+		struct sockaddr_in server_sockaddr_in{};
 		server_sockaddr_in.sin_family = AF_INET;
 		server_sockaddr_in.sin_addr.s_addr = _server_IP.addr;
 		server_sockaddr_in.sin_port = htons(_port);

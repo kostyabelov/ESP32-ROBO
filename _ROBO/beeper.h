@@ -24,13 +24,13 @@ class ROBO_beeper: public ROBO_thread
 		ledc_timer_t _ledc_timer;
 		gpio_num_t _gpio_num;
 		uint32_t _frequency;
-		bool _disabled = {false};
-		const __sequence* _sequence = {nullptr};
-		ROBO_timer::__type _millis = {};
-		int _repeats = {0};
-		int _cycle = {0};
-		int _signal = {0};
-		bool _pause = {false};
+		bool _disabled{false};
+		const __sequence* _sequence{nullptr};
+		ROBO_timer::__type _millis{};
+		int _repeats{0};
+		int _cycle{0};
+		int _signal{0};
+		bool _pause{false};
 		void reset();
 	public:
 		void set_frequency(const uint32_t frequency)

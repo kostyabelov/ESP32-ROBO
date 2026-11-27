@@ -14,9 +14,9 @@ namespace ROBO_math
 	{
 		private:
 			static constexpr auto __TAG = "ROBO_math";
-			float _x = {0.0};
-			float _y = {0.0};
-			float _z = {0.0};
+			float _x{0.0};
+			float _y{0.0};
+			float _z{0.0};
 		public:
 			vector() {}
 			vector(const float x, const float y, const float z)
@@ -145,7 +145,7 @@ namespace ROBO_math
 	class quaternion
 	{
 		private:
-			float _w = {0.0};
+			float _w{0.0};
 			vector _v;
 		public:
 			quaternion() {}

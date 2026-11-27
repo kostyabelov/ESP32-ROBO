@@ -4,7 +4,7 @@ namespace ROBO_SPI
 {
 	void bus(const spi_host_device_t spi_host_device, const gpio_num_t SCLK_gpio_num, const gpio_num_t MOSI_gpio_num, const gpio_num_t MISO_gpio_num)
 	{
-		spi_bus_config_t spi_bus_config = {};
+		spi_bus_config_t spi_bus_config{};
 		spi_bus_config.miso_io_num = MISO_gpio_num;
 		spi_bus_config.mosi_io_num = MOSI_gpio_num;
 		spi_bus_config.sclk_io_num = SCLK_gpio_num;
@@ -15,7 +15,7 @@ namespace ROBO_SPI
 	}
 	void device(const spi_host_device_t spi_host_device, spi_device_handle_t& spi_device_handle, const int clock_speed_hz, const uint8_t mode, const int queue_size, const gpio_num_t CS_gpio_num)
 	{
-		spi_device_interface_config_t spi_device_interface_config = {};
+		spi_device_interface_config_t spi_device_interface_config{};
 		spi_device_interface_config.command_bits = 0;
 		spi_device_interface_config.address_bits = 0;
 		spi_device_interface_config.dummy_bits = 0;
@@ -36,7 +36,7 @@ namespace ROBO_SPI
 		{
 			return;
 		}
-		spi_transaction_t spi_transaction = {};
+		spi_transaction_t spi_transaction{};
 		spi_transaction.length = size * 8;
 		spi_transaction.tx_buffer = data;
 		ESP_ERROR_CHECK(spi_device_polling_transmit(spi_device_handle, &spi_transaction));

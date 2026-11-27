@@ -668,7 +668,7 @@ bool ROBO_DS3231::detect() const
 // Initialization
 esp_err_t ROBO_DS3231::initialize()
 {
-	esp_err_t err = {};
+	esp_err_t err{};
 	if (_device == nullptr)
 	{
 		err = ROBO_I2C::device(_address, _device);
@@ -684,7 +684,7 @@ esp_err_t ROBO_DS3231::initialize()
 	}
 	if (_valid)
 	{
-		struct tm timeinfo = {};
+		struct tm timeinfo{};
 		timeinfo.tm_sec = get_seconds();
 		timeinfo.tm_min = get_minutes();
 		int hour = get_hour();
@@ -717,7 +717,7 @@ esp_err_t ROBO_DS3231::initialize()
 			return ESP_ERR_INVALID_RESPONSE;
 		}
 
-		const struct timeval tv = {timestamp, 0};
+		const struct timeval tv{timestamp, 0};
 		if (settimeofday(&tv, nullptr) != 0)
 		{
 			return ESP_FAIL;

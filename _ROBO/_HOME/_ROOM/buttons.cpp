@@ -116,11 +116,11 @@ void ROOM_buttons::process_raw()
 	}
 }
 
-EventGroupHandle_t ROOM_buttons::_EventGroupHandle = {};
+EventGroupHandle_t ROOM_buttons::_EventGroupHandle{};
 ROOM_button ROOM_buttons::_L1;
 ROOM_button ROOM_buttons::_L2;
 ROOM_button ROOM_buttons::_L3;
 ROOM_button ROOM_buttons::_L4;
-ROBO_timer::__type ROOM_buttons::_lights_12_millis = {};
-ROBO_timer::__type ROOM_buttons::_lights_23_millis = {};
-ROBO_timer::__type ROOM_buttons::_lights_34_millis = {};
+ROBO_timer::__type ROOM_buttons::_lights_12_millis{};
+ROBO_timer::__type ROOM_buttons::_lights_23_millis{};
+ROBO_timer::__type ROOM_buttons::_lights_34_millis{};

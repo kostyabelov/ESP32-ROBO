@@ -15,7 +15,7 @@ esp_err_t ROBO_NVS_SPIFFS::initialize()
 {
 	if (ROBO_SPIFFS::mounted())
 	{
-		DMA_ATTR static struct stat file_stat = {};
+		DMA_ATTR static struct stat file_stat{};
 		if (stat(__FILE, &file_stat) == 0)
 		{
 			if (__SIZE == file_stat.st_size)

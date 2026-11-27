@@ -3,7 +3,7 @@
 class ROBO_flag
 {
 	private:
-		bool _flag = {false};
+		bool _flag{false};
 	public:
 		inline bool is_set()
 		{

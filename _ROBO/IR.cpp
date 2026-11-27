@@ -22,4 +22,4 @@ void ROBO_IR::queue_packet(const __packet& packet)
 	}
 }
 
-QueueHandle_t ROBO_IR::_QueueHandle = {};
+QueueHandle_t ROBO_IR::_QueueHandle{};
