@@ -38,8 +38,7 @@ void ROBO_OLED_128x64::write_command(const uint8_t command)
 	if (_detected)
 	{
 		static constexpr const ROBO_I2C::__type_size __buffer_size = 2;
-		ROBO_I2C::__type_data buffer[__buffer_size] =
-		{
+		ROBO_I2C::__type_data buffer[__buffer_size]{
 			__command,
 			command
 		};
@@ -52,8 +51,7 @@ void ROBO_OLED_128x64::write_command(const uint8_t command, const uint8_t data)
 	if (_detected)
 	{
 		static constexpr const ROBO_I2C::__type_size __buffer_size = 3;
-		ROBO_I2C::__type_data buffer[__buffer_size] =
-		{
+		ROBO_I2C::__type_data buffer[__buffer_size]{
 			__command,
 			command,
 			data
@@ -67,8 +65,7 @@ void ROBO_OLED_128x64::write_command(const uint8_t command, const uint8_t data_1
 	if (_detected)
 	{
 		static constexpr const ROBO_I2C::__type_size __buffer_size = 4;
-		ROBO_I2C::__type_data buffer[__buffer_size] =
-		{
+		ROBO_I2C::__type_data buffer[__buffer_size]{
 			__command,
 			command,
 			data_1,
@@ -83,8 +80,7 @@ void ROBO_OLED_128x64::write_data(const uint8_t data)
 	if (_detected)
 	{
 		static constexpr const ROBO_I2C::__type_size __buffer_size = 2;
-		ROBO_I2C::__type_data buffer[__buffer_size] =
-		{
+		ROBO_I2C::__type_data buffer[__buffer_size]{
 			__data,
 			data
 		};

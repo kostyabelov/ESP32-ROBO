@@ -1,4 +1,3 @@
-#include "_ROBO/debug.h"
 #include "processor.h"
 
 ROBO_flag CONTROL_MQTT_processor::__publish::request;

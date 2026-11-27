@@ -1,4 +1,3 @@
-#include "_ROBO/debug.h"
 #include "control.h"
 
 int CONTROL::amplitude(const int channel)
@@ -15,7 +14,7 @@ int CONTROL::voltage(const int channel)
 	if (channel >=0 && channel < CONTROL_voltage_measure::__channels)
 	{
 		int calibration_amplitude = _settings.V_calibration(channel);
-		return (float)_amplitude[channel].average() / (float)(calibration_amplitude != 0 ? calibration_amplitude : CONTROL_voltage_measure::__calibration_default_amplitude) * (float)CONTROL_voltage_measure::__calibration_voltage;
+		return static_cast<float>(_amplitude[channel].average()) / static_cast<float>((calibration_amplitude != 0 ? calibration_amplitude : CONTROL_voltage_measure::__calibration_default_amplitude)) * static_cast<float>(CONTROL_voltage_measure::__calibration_voltage);
 	}
 	return 0;
 }

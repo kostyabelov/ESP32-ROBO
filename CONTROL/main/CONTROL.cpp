@@ -1,9 +1,17 @@
 #include <esp_task_wdt.h>
+#include <cmath>
+#include <esp_heap_caps.h>
+#include <esp_system.h>
+#include <freertos/FreeRTOS.h>
+#include <freertos/task.h>
+#include "_ROBO/GPIO.h"
+#include "_ROBO/I2C.h"
 #include <esp_log.h>
 #include <format>
 #include "_ROBO/esp.h"
 #include "_ROBO/debug.h"
 #include "_ROBO/SPIFFS.h"
+#include "_ROBO/NVS.h"
 #include "_ROBO/NVS_SPIFFS.h"
 #include "_ROBO/IPS_240x240_I2C.h"
 #include "_ROBO/DS3231.h"
@@ -58,14 +66,14 @@ static constexpr auto __I2C_SCL_gpio_num = GPIO_NUM_43;
 static constexpr auto __sensors_update_interval_millis = 10000;
 static constexpr auto __timer_1_second_interval_seconds = 1;
 static constexpr auto __voltage_measures_minimal = 10;
-static constexpr ROBO_beeper::__sequence::__signal __test_signals[] = {{100, 100}, {200, 100}, {300, 1000}};
-static constexpr ROBO_beeper::__sequence __test_sequence = {3, __test_signals};
-static constexpr ROBO_beeper::__sequence::__signal __L_up_signals[] = {{100, 100}, {100, 100}, {100, 500}};
-static constexpr ROBO_beeper::__sequence __L_up_sequence = {3, __L_up_signals};
-static constexpr ROBO_beeper::__sequence::__signal __L_up_partial_signals[] = {{700, 100}, {100, 100}};
-static constexpr ROBO_beeper::__sequence __L_up_partial_sequence = {2, __L_up_partial_signals};
-static constexpr ROBO_beeper::__sequence::__signal __L_down_signals[] = {{700, 300}};
-static constexpr ROBO_beeper::__sequence __L_down_sequence = {1, __L_down_signals};
+static constexpr ROBO_beeper::__sequence::__signal __test_signals[]{{100, 100}, {200, 100}, {300, 1000}};
+static constexpr ROBO_beeper::__sequence __test_sequence{3, __test_signals};
+static constexpr ROBO_beeper::__sequence::__signal __L_up_signals[]{{100, 100}, {100, 100}, {100, 500}};
+static constexpr ROBO_beeper::__sequence __L_up_sequence{3, __L_up_signals};
+static constexpr ROBO_beeper::__sequence::__signal __L_up_partial_signals[]{{700, 100}, {100, 100}};
+static constexpr ROBO_beeper::__sequence __L_up_partial_sequence{2, __L_up_partial_signals};
+static constexpr ROBO_beeper::__sequence::__signal __L_down_signals[]{{700, 300}};
+static constexpr ROBO_beeper::__sequence __L_down_sequence{1, __L_down_signals};
 // TODO
 static constexpr auto __beeper_change_connection_interval_seconds = 60;
 static constexpr auto __beeper_repeats_short = 3;
@@ -369,9 +377,9 @@ static ROBO_DISPLAY_parameter _DISPLAY_S3(_BASE_settings, _IPS_240x240,
 
 static constexpr auto __auxilary_task_name = "auxilary";
 static constexpr auto __auxilary_stack_size = 2048;
-TaskHandle_t _auxilary_task_handle = {};
-StackType_t* _auxilary_stack = {};
-StaticTask_t _auxilary_static_task = {};
+TaskHandle_t _auxilary_task_handle{};
+StackType_t* _auxilary_stack{};
+StaticTask_t _auxilary_static_task{};
 
 void auxilary(void* args)
 {
@@ -423,7 +431,7 @@ extern "C" void app_main()
 
 	// AUXILARY
 	ESP_ERROR_CHECK(CONTROL_voltage_measure::initialize());
-	_auxilary_stack = (StackType_t*)heap_caps_malloc_prefer(__auxilary_stack_size * sizeof(StackType_t), 2, MALLOC_CAP_DEFAULT | MALLOC_CAP_SPIRAM, MALLOC_CAP_DEFAULT | MALLOC_CAP_INTERNAL);
+	_auxilary_stack = static_cast<StackType_t*>(heap_caps_malloc_prefer(__auxilary_stack_size * sizeof(StackType_t), 2, MALLOC_CAP_DEFAULT | MALLOC_CAP_SPIRAM, MALLOC_CAP_DEFAULT | MALLOC_CAP_INTERNAL));
 #if CONFIG_IDF_TARGET_ESP32S2
 	_auxilary_task_handle = xTaskCreateStatic(auxilary, __auxilary_task_name, __auxilary_stack_size, NULL, uxTaskPriorityGet(NULL), _auxilary_stack, &_auxilary_static_task);
 #else
@@ -544,7 +552,7 @@ extern "C" void app_main()
 				}
 				return __DISPLAY::__V::color_normal_voltage;
 			};
-			int V = {};
+			int V{};
 			// L1
 			V = _SYSTEM_control.voltage(CONTROL::__ADC_channels::L1);
 			_DISPLAY_L1.set_value_color(V_color(V));

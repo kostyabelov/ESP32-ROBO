@@ -1,6 +1,5 @@
 #pragma once
 
-#include "NVS.h"
 #include "NVS_storage.h"
 
 class ROBO_NVS_SPIFFS: public ROBO_NVS_storage

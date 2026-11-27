@@ -73,8 +73,8 @@ void ROBO_SHT30::process_raw()
 					uint16_t raw_humidity = (buffer[3] << 8) | buffer[4];
 					if (ROBO_std::CRC8(0xFF, 0x31, buffer, 2) == buffer[2] && ROBO_std::CRC8(0xFF, 0x31, buffer + 3, 2) == buffer[5])
 					{
-						_temperature = (float)raw_temperature / 65535.0 * 175.0 - 45.0;
-						_humidity = (float)raw_humidity / 65535.0 * 100.0;
+						_temperature = static_cast<float>(raw_temperature) / 65535.0 * 175.0 - 45.0;
+						_humidity = static_cast<float>(raw_humidity) / 65535.0 * 100.0;
 						_state = __states::idle;
 						set_ready();
 					}

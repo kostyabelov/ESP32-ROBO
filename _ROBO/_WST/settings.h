@@ -26,6 +26,6 @@ class WST_settings: public ROBO_settings
 		WST_settings(ROBO_NVS_storage& NVS_storage):
 			ROBO_settings(NVS_storage)
 		{
-			add_data_item({sizeof(_data), (uint8_t*)&_data});
+			add_data_item({sizeof(_data), reinterpret_cast<uint8_t*>(&_data)});
 		}
 };

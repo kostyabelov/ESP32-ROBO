@@ -126,14 +126,14 @@ void ROBO_IPS_240x240_SPI::draw_character(const char character)
 					}
 					for (int scale_x = 0; scale_x < font_scale(); ++scale_x)
 					{
-						((__type_color*)buffer)[buffer_offset++] = swap_color(pixel_color);
+						(reinterpret_cast<__type_color*>(buffer))[buffer_offset++] = swap_color(pixel_color);
 					}
 				}
 			}
 		}
 	}
 	set_DC_data();
-	SPI_transmit((uint8_t*)buffer, buffer_size);
+	SPI_transmit(reinterpret_cast<const uint8_t*>(buffer), buffer_size);
 }
 
 void ROBO_IPS_240x240_SPI::fill_rectangle(const __type_position x, const __type_position y, const __type_position width, const __type_position height, const __type_color color) 
@@ -147,7 +147,7 @@ void ROBO_IPS_240x240_SPI::fill_rectangle(const __type_position x, const __type_
 	__type_color swapped_color = swap_color(color);
 	for (int i = 0; i < width * height; ++i)
 	{
-		((__type_color*)buffer)[i] = swapped_color;
+		(reinterpret_cast<__type_color*>(buffer))[i] = swapped_color;
 	}
 	start_window(x, y, x + width - 1, y + height - 1);
 	set_DC_data();

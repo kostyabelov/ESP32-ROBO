@@ -44,6 +44,6 @@ class CONTROL_settings: public HOME_settings
 		CONTROL_settings(ROBO_NVS_storage& NVS_storage):
 			HOME_settings(NVS_storage)
 		{
-			add_data_item({sizeof(_data), (uint8_t*)&_data});
+			add_data_item({sizeof(_data), reinterpret_cast<uint8_t*>(&_data)});
 		}
 };

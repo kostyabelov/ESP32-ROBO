@@ -118,6 +118,6 @@ class COPTER_settings: public ROBO_settings
 		COPTER_settings(ROBO_NVS_storage& NVS_storage):
 			ROBO_settings(NVS_storage)
 		{
-			add_data_item({sizeof(_data_3), (uint8_t*)&_data_3});
+			add_data_item({sizeof(_data_3), reinterpret_cast<uint8_t*>(&_data_3)});
 		}
 };

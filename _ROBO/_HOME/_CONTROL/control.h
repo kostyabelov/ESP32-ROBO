@@ -64,11 +64,11 @@ class CONTROL: public HOME
 		{
 			private:
 				static constexpr auto __buffer_size = 20;
-				int _buffer[__buffer_size] = {};
-				int _current = {0};
-				int _fails = {0};
-				int _average = {0};
-				bool _clear = {true};
+				int _buffer[__buffer_size]{};
+				int _current{0};
+				int _fails{0};
+				int _average{0};
+				bool _clear{true};
 			public:
 				int average() const
 				{
@@ -120,16 +120,16 @@ class CONTROL: public HOME
 					}
 				}
 		};
-		__amplitude _amplitude[CONTROL_voltage_measure::__channels] = {};
-		CONTROL_voltage_measure::__measure_result _measure_results[CONTROL_voltage_measure::__channels] = {};
-		__L_states _L_state = {__L_states::power_on};
-		__L_states _L_state_previous = {__L_states::power_on};
+		__amplitude _amplitude[CONTROL_voltage_measure::__channels]{};
+		CONTROL_voltage_measure::__measure_result _measure_results[CONTROL_voltage_measure::__channels]{};
+		__L_states _L_state{__L_states::power_on};
+		__L_states _L_state_previous{__L_states::power_on};
 		ROBO_flag _L_state_changed;
-		__L_states _S_state = {__L_states::power_on};
-		__phase_shifts _S_phase_shift = {__phase_shifts::unknown};
-		__phase_shifts _S_phase_shift_current = {__phase_shifts::unknown};
-		int _S_phase_shift_counter = {0};
-		__S_connection _S_connection = {__S_connection::unknown};
+		__L_states _S_state{__L_states::power_on};
+		__phase_shifts _S_phase_shift{__phase_shifts::unknown};
+		__phase_shifts _S_phase_shift_current{__phase_shifts::unknown};
+		int _S_phase_shift_counter{0};
+		__S_connection _S_connection{__S_connection::unknown};
 	public:
 		inline ROBO_SIM800L& SIM800L()
 		{

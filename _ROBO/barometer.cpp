@@ -3,7 +3,7 @@
 
 float ROBO_barometer::get_altitude(const uint32_t pressure_0) const
 {
-	return __altitude_1 * (1 - std::pow((float)get_pressure() / pressure_0, 1 / __altitude_2));
+	return __altitude_1 * (1 - std::pow(static_cast<float>(get_pressure()) / pressure_0, 1 / __altitude_2));
 }
 
 float ROBO_barometer::get_altitude_QFE() const
@@ -60,6 +60,6 @@ void ROBO_barometer::set_QNH(const int32_t QNH)
 	_QNH = QNH;
 	if (_QNH == 0)
 	{
-		_QNH = (float)get_pressure() / std::pow(1 - ((float)_take_off_point_altitude / __altitude_1), __altitude_2);
+		_QNH = static_cast<float>(get_pressure()) / std::pow(1 - (static_cast<float>(_take_off_point_altitude) / __altitude_1), __altitude_2);
 	}
 }

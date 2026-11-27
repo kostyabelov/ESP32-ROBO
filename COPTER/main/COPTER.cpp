@@ -1,8 +1,13 @@
 #include <esp_task_wdt.h>
+#include <esp_log.h>
+#include <esp_system.h>
+#include <freertos/FreeRTOS.h>
+#include <freertos/task.h>
+#include "_ROBO/GPIO.h"
 #include "_ROBO/flags.h"
 #include "_ROBO/math.h"
-#include "_ROBO/I2C.h"
 #include "_ROBO/SPIFFS.h"
+#include "_ROBO/NVS.h"
 #include "_ROBO/NVS_SPIFFS.h"
 #include "_ROBO/date_time.h"
 #include "_ROBO/WIFI.h"
@@ -12,7 +17,6 @@
 #include "_ROBO/debug.h"
 #include "_ROBO/_DISPLAY/WIFI.h"
 #include "_ROBO/_DISPLAY/MQTT.h"
-#include "_ROBO/_MQTT/processor.h"
 #include "_ROBO/_COPTER/settings.h"
 #include "_ROBO/_COPTER/CLI.h"
 #include "_ROBO/_COPTER/_MQTT/processor.h"
@@ -55,12 +59,12 @@ extern "C" void app_main()
 	ROBO_IPS_240x240_SPI _DISPLAY(_BASE_settings, __DISPLAY_SCK_GPIO_num, __DISPLAY_SDA_GPIO_num, __DISPLAY_RES_GPIO_num, __DISPLAY_DC_GPIO_num, __DISPLAY_BLK_GPIO_num);
 	ROBO_DISPLAY_WIFI _DISPLAY_WIFI(_BASE_settings, _DISPLAY);
 	ROBO_DISPLAY_MQTT _DISPLAY_MQTT(_BASE_settings, _DISPLAY, _SYSTEM_MQTT_processor);
-	ROBO_IPS_240x240::__type_position _last_x_g = {};
-	ROBO_IPS_240x240::__type_position _last_y_g = {};
-	ROBO_IPS_240x240::__type_position _last_x_K_g = {};
-	ROBO_IPS_240x240::__type_position _last_y_K_g = {};
-	ROBO_IPS_240x240::__type_position _last_x_azimuth = {};
-	ROBO_IPS_240x240::__type_position _last_y_azimuth = {};
+	ROBO_IPS_240x240::__type_position _last_x_g{};
+	ROBO_IPS_240x240::__type_position _last_y_g{};
+	ROBO_IPS_240x240::__type_position _last_x_K_g{};
+	ROBO_IPS_240x240::__type_position _last_y_K_g{};
+	ROBO_IPS_240x240::__type_position _last_x_azimuth{};
+	ROBO_IPS_240x240::__type_position _last_y_azimuth{};
 
 	if (__ESP_LOG_GPIO_off)
 	{

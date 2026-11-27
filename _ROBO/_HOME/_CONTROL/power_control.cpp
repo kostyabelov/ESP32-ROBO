@@ -1,20 +1,22 @@
 #include "power_control.h"
+#include <cstdlib>
 #include <cstring>
-#include "_ROBO/debug.h"
+#include <esp_attr.h>
+#include <esp_heap_caps.h>
 
 namespace CONTROL_voltage_measure
 {
 	static constexpr auto __buffer_size = 2048;
 	DMA_ATTR static uint8_t buffer[__buffer_size];
-	__channel_data* _channels_data = {nullptr};
-	__measure_result _measure_results[__channels] = {};
-	QueueHandle_t _queue_handle = {};
-	int _completed_channels_counter = {};
-	uint32_t _results = {};
-	bool _reset = {true};
+	__channel_data* _channels_data{nullptr};
+	__measure_result _measure_results[__channels]{};
+	QueueHandle_t _queue_handle{};
+	int _completed_channels_counter{};
+	uint32_t _results{};
+	bool _reset{true};
 	esp_err_t initialize()
 	{
-		_channels_data = (__channel_data*)heap_caps_malloc(sizeof(__channel_data) * __channels, MALLOC_CAP_SPIRAM);
+		_channels_data = static_cast<__channel_data*>(heap_caps_malloc(sizeof(__channel_data) * __channels, MALLOC_CAP_SPIRAM));
 		if (nullptr == _channels_data)
 		{
 			return ESP_FAIL;
@@ -68,7 +70,7 @@ namespace CONTROL_voltage_measure
 				{
 					for (int i = 0; i < _results; i += SOC_ADC_DIGI_RESULT_BYTES)
 					{
-						adc_digi_output_data_t *adc_digi_output_data = (adc_digi_output_data_t*)&buffer[i];
+						const auto* adc_digi_output_data = reinterpret_cast<const adc_digi_output_data_t*>(&buffer[i]);
 #if CONFIG_IDF_TARGET_ESP32S2
 						uint16_t channel = adc_digi_output_data->type1.channel;
 						uint16_t raw = adc_digi_output_data->type1.data;
@@ -83,7 +85,7 @@ namespace CONTROL_voltage_measure
 						__channel_data& channel_data = _channels_data[channel];
 						if (!channel_data._completed)
 						{
-							channel_data._D_filtered = channel_data._samples ? (1.0 - __digital_filter_coefficient) * (float)raw + __digital_filter_coefficient * (float)channel_data._D_filtered : raw;
+							channel_data._D_filtered = channel_data._samples ? (1.0 - __digital_filter_coefficient) * static_cast<float>(raw) + __digital_filter_coefficient * static_cast<float>(channel_data._D_filtered) : raw;
 							channel_data._D_samples[channel_data._samples] = channel_data._D_filtered;
 							channel_data._D_sum += channel_data._D_filtered;
 							++channel_data._samples;
@@ -126,7 +128,7 @@ namespace CONTROL_voltage_measure
 			bool current_sign = 0;
 			for (int i = 0; i < __samples_per_measure; ++i)
 			{
-				int deviation = (int)channel_data._D_samples[i] - (int)channel_data._D_average;
+				int deviation = static_cast<int>(channel_data._D_samples[i]) - static_cast<int>(channel_data._D_average);
 				if (abs(deviation) >= __minimal_D_deviation)
 				{
 					switch (state)
@@ -202,7 +204,7 @@ namespace CONTROL_voltage_measure
 			{
 				_measure_results[channel]._valid = true;
 				_measure_results[channel]._phase = phase;
-				_measure_results[channel]._amplitude = (float)sum_maximum / (float)count_maximum - (float)sum_minimum / (float)count_minimum;
+				_measure_results[channel]._amplitude = static_cast<float>(sum_maximum) / static_cast<float>(count_maximum) - static_cast<float>(sum_minimum) / static_cast<float>(count_minimum);
 			}
 			else
 			{
@@ -211,7 +213,7 @@ namespace CONTROL_voltage_measure
 				_measure_results[channel]._amplitude = -1;
 			}
 		}
-		xQueueSend(_queue_handle, (void*)_measure_results, portMAX_DELAY);
+		xQueueSend(_queue_handle, _measure_results, portMAX_DELAY);
 		_reset = true;
 	}
 }
@@ -229,7 +231,7 @@ const CONTROL_voltage_measure::__measure_result& CONTROL_power_control::measure_
 void CONTROL_power_control::process_raw()
 {
 	CONTROL_voltage_measure::__measure_result measure_results[CONTROL_voltage_measure::__channels];
-	while (xQueueReceive(CONTROL_voltage_measure::_queue_handle, &measure_results, (TickType_t)0) == pdTRUE)
+	while (xQueueReceive(CONTROL_voltage_measure::_queue_handle, &measure_results, 0) == pdTRUE)
 	{
 		std::memcpy(_measure_results, measure_results, sizeof(_measure_results));
 		set_ready();

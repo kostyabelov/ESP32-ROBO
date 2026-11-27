@@ -1,8 +1,14 @@
 #include <esp_task_wdt.h>
+#include <esp_log.h>
+#include <esp_system.h>
+#include <freertos/FreeRTOS.h>
+#include <freertos/task.h>
+#include "_ROBO/I2C.h"
 #include "_ROBO/GPIO.h"
 #include "_ROBO/debug.h"
 #include "_ROBO/flags.h"
 #include "_ROBO/SPIFFS.h"
+#include "_ROBO/NVS.h"
 #include "_ROBO/NVS_SPIFFS.h"
 #include "_ROBO/date_time.h"
 #include "_ROBO/WIFI.h"
