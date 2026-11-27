@@ -151,6 +151,8 @@ void ROBO_SIM800L::process_event()
 	{
 		case __command::__states::OK:
 			{
+				_RSSI.reset();
+				_RSSI_dBm.reset();
 				__type_string_optional CSQ = _command_AT_CSQ.get_response();
 				if (std::nullopt == CSQ)
 				{
@@ -159,8 +161,6 @@ void ROBO_SIM800L::process_event()
 				else
 				{
 					_CSQ = *CSQ;
-					_RSSI.reset();
-					_RSSI_dBm.reset();
 					std::string::size_type space_pos = _CSQ.find(__space);
 					if (space_pos != std::string::npos)
 					{
@@ -176,10 +176,6 @@ void ROBO_SIM800L::process_event()
 						{
 							_RSSI_dBm = -113 + *_RSSI * 2;
 						}
-						else
-						{
-							_RSSI_dBm.reset();
-						}
 					}
 				}
 				_command_AT_CSQ.reset();
@@ -190,6 +186,8 @@ void ROBO_SIM800L::process_event()
 		case __command::__states::TIMEOUT:
 			{
 				ESP_LOGE(__TAG, "CSQ: command failed");
+				_RSSI.reset();
+				_RSSI_dBm.reset();
 				_command_AT_CSQ.reset();
 				break;
 			}
