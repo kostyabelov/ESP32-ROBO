@@ -2,6 +2,7 @@
 #include <unistd.h>
 #include <fcntl.h>
 #include <cstring>
+#include <cerrno>
 #include <esp_attr.h>
 #include <esp_log.h>
 #include "SPIFFS.h"

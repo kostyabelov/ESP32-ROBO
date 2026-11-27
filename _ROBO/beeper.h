@@ -2,6 +2,7 @@
 
 #include "thread.h"
 #include "PWM.h"
+#include <mutex>
 
 class ROBO_beeper: public ROBO_thread
 {
@@ -35,9 +36,8 @@ class ROBO_beeper: public ROBO_thread
 	public:
 		void set_frequency(const uint32_t frequency)
 		{
-			_mutex.lock();
+			std::lock_guard lock(_mutex);
 			ROBO_ESP_PWM::set_frequency(_ledc_timer, frequency);
-			_mutex.unlock();
 		}
 		void set_disabled(const bool disabled);
 		void set_sequence(const __sequence* sequence, const int repeats);

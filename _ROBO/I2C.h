@@ -30,9 +30,6 @@ class ROBO_I2C
 		static constexpr auto __master_timeout_ms = 50;
 		static i2c_master_bus_handle_t _i2c_master_bus_handle;
 		static std::mutex _mutex;
-		static esp_err_t raw_read_data(__type_device& device, uint8_t* data, const size_t size);
-		static esp_err_t raw_write_data(__type_device& device, const uint8_t* data, const size_t size);
-		static esp_err_t raw_write_read_data(__type_device& device, const uint8_t* write_data, const size_t write_size, uint8_t* read_data, const size_t read_size);
 	public:
 		static esp_err_t probe(const __type_address address);
 		static bool detect(const __type_address address);

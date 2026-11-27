@@ -1,6 +1,7 @@
 #pragma once
 
 #include <vector>
+#include <string>
 #include <esp_log.h>
 #include "_ROBO/base_thread.h"
 #include "_ROBO/NVS_storage.h"

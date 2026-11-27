@@ -46,24 +46,6 @@ bool ROBO_I2C::detect(const __type_address address)
 	return probe(address) == ESP_OK;
 }
 
-esp_err_t ROBO_I2C::raw_read_data(__type_device& device, uint8_t* data, const size_t size)
-{
-	std::lock_guard lock(_mutex);
-	return i2c_master_receive(device, data, size, __master_timeout_ms);
-}
-
-esp_err_t ROBO_I2C::raw_write_data(__type_device& device, const uint8_t* data, const size_t size)
-{
-	std::lock_guard lock(_mutex);
-	return i2c_master_transmit(device, data, size, __master_timeout_ms);
-}
-
-esp_err_t ROBO_I2C::raw_write_read_data(__type_device& device, const uint8_t* write_data, const size_t write_size, uint8_t* read_data, const size_t read_size)
-{
-	std::lock_guard lock(_mutex);
-	return i2c_master_transmit_receive(device, write_data, write_size, read_data, read_size, __master_timeout_ms);
-}
-
 esp_err_t ROBO_I2C::address_read_data(__type_device& device, const uint16_t address, uint8_t* data, const size_t size)
 {
 	constexpr auto __TX_size = 2;
@@ -108,7 +90,7 @@ esp_err_t ROBO_I2C::register_write_data(__type_device& device, const uint8_t req
 	uint8_t buffer[__TX_size];
 	buffer[0] = request;
 	memcpy(buffer + 1, data, size);
-	return raw_write_data(device, buffer, __TX_size);
+	return write_data(device, buffer, __TX_size);
 }
 
 esp_err_t ROBO_I2C::register_read_LSB_MSB(__type_device& device, const uint8_t request, uint16_t& word)
