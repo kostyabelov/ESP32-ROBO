@@ -121,7 +121,7 @@ void ROBO_IPS_240x240_SPI::draw_character(const char character)
 	start_window(position_X(), position_Y(), position_X() + font_width_scaled() - 1, position_Y() + font_height_scaled() - 1);
 	const __type_position disabled_y = 4 * font_height_bytes() - 1;
 	const int pixels = width * height;
-	uint8_t buffer[pixels];
+	__type_color buffer[pixels];
 	int buffer_offset = 0;
 	for (int byte_y = 0; byte_y < font_height_bytes(); ++byte_y)
 	{
