@@ -1,14 +1,14 @@
 #pragma once
 
 #include "std.h"
-#include "thread.h"
-#include "settings.h"
 #include "I2C.h"
+#include "settings.h"
 
 class ROBO_AHT21: public ROBO_thread
 {
 	private:
 		static constexpr auto __TAG = "ROBO_AHT21";
+		static constexpr ROBO_I2C::__type_address __address = ROBO_I2C::__address::AHT21;
 		struct __REGISTERS
 		{
 			static constexpr auto STATUS = 0x71;
@@ -28,7 +28,6 @@ class ROBO_AHT21: public ROBO_thread
 			waiting_80,
 			read
 		};
-		ROBO_I2C::__type_address _address{ROBO_I2C::__address::AHT21};
 		ROBO_I2C::__type_device _device{};
 		__type_float_optional _humidity{std::nullopt};
 		__type_float_optional _temperature{std::nullopt};
@@ -47,17 +46,15 @@ class ROBO_AHT21: public ROBO_thread
 	public:
 		inline bool detect() const
 		{
-			return ROBO_I2C::detect(_address);
+			return ROBO_I2C::detect(__address);
 		}
-		inline __type_float_optional temperature()
+		inline __type_float_optional temperature() const
 		{
-			__type_float_optional result = _temperature;
-			return result;
+			return _temperature;
 		}
-		inline __type_float_optional humidity()
+		inline __type_float_optional humidity() const
 		{
-			__type_float_optional result = _humidity;
-			return result;
+			return _humidity;
 		}
 		esp_err_t initialize() override;
 		void process_event() override;

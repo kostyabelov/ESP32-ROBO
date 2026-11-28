@@ -2,7 +2,6 @@
 
 #include "std.h"
 #include "I2C.h"
-#include "thread.h"
 #include "settings.h"
 
 class ROBO_BMP280: public ROBO_thread
@@ -45,6 +44,7 @@ class ROBO_BMP280: public ROBO_thread
 		};
 	private:
 		static constexpr auto __TAG = "ROBO_BMP280";
+		static constexpr ROBO_I2C::__type_address __address = ROBO_I2C::__address::BMP280;
 		static constexpr auto __mmHg_per_Pa = 0.0075;
 		static constexpr int32_t __skipped_measurement = 0x80000;
 		static constexpr uint8_t __mode_mask = 0x03;
@@ -84,7 +84,6 @@ class ROBO_BMP280: public ROBO_thread
 			uint8_t _CTRL_MEAS{__CTRL_MEAS::OSRS_T_16 | __CTRL_MEAS::OSRS_P_16 | __CTRL_MEAS::MODE_NORMAL};
 			uint8_t _CONFIG{0x0};
 		} _defaults;
-		ROBO_I2C::__type_address _address{ROBO_I2C::__address::BMP280};
 		ROBO_I2C::__type_device _device{};
 		/* PA
 		float _pressure_altitude_DLPF{NAN};
@@ -127,8 +126,7 @@ class ROBO_BMP280: public ROBO_thread
 		*/
 		inline __type_float_optional pressure_mmHg() const
 		{
-			__type_float_optional P = pressure();
-			return P == std::nullopt ? std::nullopt : __type_float_optional(*P * __mmHg_per_Pa);
+			return _pressure ? __type_float_optional(*_pressure * __mmHg_per_Pa) : std::nullopt;
 		}
 		inline __type_float_optional temperature() const
 		{
@@ -136,11 +134,20 @@ class ROBO_BMP280: public ROBO_thread
 		}
 		inline void set_CONFIG(const uint8_t byte)
 		{
-			_defaults._CONFIG = byte;
+			if (_defaults._CONFIG != byte)
+			{
+				_defaults._CONFIG = byte;
+				_calibration_read = false;
+			}
 		}
+
 		inline void set_CTRL_MEAS(const uint8_t byte)
 		{
-			_defaults._CTRL_MEAS = byte;
+			if (_defaults._CTRL_MEAS != byte)
+			{
+				_defaults._CTRL_MEAS = byte;
+				_calibration_read = false;
+			}
 		}
 		esp_err_t initialize() override;
 		void process_event() override;

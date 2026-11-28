@@ -13,7 +13,7 @@ esp_err_t ROBO_AHT21::initialize()
 {
 	if (_device == nullptr)
 	{
-		const esp_err_t err = ROBO_I2C::device(_address, _device);
+		const esp_err_t err = ROBO_I2C::device(__address, _device);
 		if (err != ESP_OK)
 		{
 			return err;
@@ -105,33 +105,12 @@ void ROBO_AHT21::process_raw()
 						reset();
 						break;
 					}
-					const auto valid_crc = [&data]()
+					if (0 == (data[0] & __busy_mask) && ROBO_std::CRC8(0xFF, 0x31, data, 6) == data[6])
 					{
-						uint8_t crc = 0xFF;
-
-						for (int i = 0; i < 6; ++i)
-						{
-							crc ^= data[i];
-
-							for (int bit = 0; bit < 8; ++bit)
-							{
-								const bool high_bit = (crc & 0x80) != 0;
-								crc = static_cast<uint8_t>(crc << 1);
-								if (high_bit)
-								{
-									crc ^= 0x31;
-								}
-							}
-						}
-
-						return crc == data[6];
-					};
-					if (0 == (data[0] & __busy_mask) && valid_crc())
-					{
-						const uint64_t raw_humidity = (data[1] << 12) | (data[2] << 4) | (data[3] >> 4);
-						const uint64_t raw_temperature = ((data[3] & 0xf) << 16) | (data[4] << 8) | data[5];
-						set_temperature(raw_temperature / 1048576.0 * 200.0 - 50.0);
-						set_humidity(raw_humidity / 1048576.0 * 100.0);
+						const uint32_t raw_humidity = (data[1] << 12) | (data[2] << 4) | (data[3] >> 4);
+						const uint32_t raw_temperature = ((data[3] & 0xf) << 16) | (data[4] << 8) | data[5];
+						set_temperature(raw_temperature / 1048576.0f * 200.0f - 50.0f);
+						set_humidity(raw_humidity / 1048576.0f * 100.0f);
 						_task = __tasks::idle;
 						set_ready();
 					}
