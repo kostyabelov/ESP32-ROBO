@@ -4,19 +4,25 @@ void ROBO_DISPLAY_parameter::clear()
 {
 	if (_update)
 	{
-		_IPS_240x240.set_font(_configuration._header._font);
-		_IPS_240x240.set_font_scale(_configuration._header._font_scale);
-		_IPS_240x240.set_position(_configuration._header._position_X, _configuration._header._position_Y);
-		for (int i = 0; i < _configuration._header._length; ++i)
+		if (_configuration._header._length > 0)
 		{
-			_IPS_240x240.print(_configuration._header._character_zero);
+			_IPS_240x240.set_font(_configuration._header._font);
+			_IPS_240x240.set_font_scale(_configuration._header._font_scale);
+			_IPS_240x240.set_position(_configuration._header._position_X, _configuration._header._position_Y);
+			for (int i = 0; i < _configuration._header._length; ++i)
+			{
+				_IPS_240x240.print(_configuration._header._character_zero);
+			}
 		}
-		_IPS_240x240.set_font(_configuration._value._font);
-		_IPS_240x240.set_font_scale(_configuration._value._font_scale);
-		_IPS_240x240.set_position(_configuration._value._position_X, _configuration._value._position_Y);
-		for (int i = 0; i < _configuration._value._length; ++i)
+		if (_configuration._value._length > 0)
 		{
-			_IPS_240x240.print(_configuration._value._character_zero);
+			_IPS_240x240.set_font(_configuration._value._font);
+			_IPS_240x240.set_font_scale(_configuration._value._font_scale);
+			_IPS_240x240.set_position(_configuration._value._position_X, _configuration._value._position_Y);
+			for (int i = 0; i < _configuration._value._length; ++i)
+			{
+				_IPS_240x240.print(_configuration._value._character_zero);
+			}
 		}
 	}
 }

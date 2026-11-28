@@ -208,7 +208,7 @@ void ROBO_SIM800L::process_event()
 				break;
 			}
 	}
-	if (__command::__states::NONE == _command_AT_GSN.get_state())
+	if (_GSN.empty() && __command::__states::NONE == _command_AT_GSN.get_state())
 	{
 		push_command(_command_AT_GSN);
 	}

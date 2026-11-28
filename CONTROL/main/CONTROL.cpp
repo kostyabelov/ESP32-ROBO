@@ -407,6 +407,7 @@ extern "C" void app_main()
 	// SYSTEM
 	int _voltage_measures = 0;
 	__type_ROBO_timer_optional _last_change_connection_seconds = std::nullopt;
+	std::optional<CONTROL::__S_connection> _last_S_connection;
 	if (const esp_err_t err = _SYSTEM_DS3231.initialize(); err != ESP_OK)
 	{
 		ESP_LOGW(__TAG, "DS3231 init failed: %s", esp_err_to_name(err));
@@ -695,32 +696,37 @@ extern "C" void app_main()
 						break;
 					}
 		}
-		switch (_SYSTEM_control.S_connection())
+		const auto S_connection = _SYSTEM_control.S_connection();
+		if (_last_S_connection != S_connection)
 		{
-			case CONTROL::__S_connection::unknown:
-				{
-					_DISPLAY_header_S.set_header_color(HOME::__DISPLAY::S_connection::colors::unknown);
-					_DISPLAY_header_S.set_header(HOME::__DISPLAY::S_connection::headers::unknown);
-					_DISPLAY_header_S_L.set_visible(false);
-					_DISPLAY_header_S_G.set_visible(false);
-					break;
-				}
-			case CONTROL::__S_connection::line:
-				{
-					_DISPLAY_header_S.set_header_color(HOME::__DISPLAY::S_connection::colors::line);
-					_DISPLAY_header_S.set_header(HOME::__DISPLAY::S_connection::headers::line);
-					_DISPLAY_header_S_L.set_visible();
-					_DISPLAY_header_S_G.set_visible(false);
-					break;
-				}
-			case CONTROL::__S_connection::generator:
-				{
-					_DISPLAY_header_S.set_header_color(HOME::__DISPLAY::S_connection::colors::generator);
-					_DISPLAY_header_S.set_header(HOME::__DISPLAY::S_connection::headers::generator);
-					_DISPLAY_header_S_L.set_visible(false);
-					_DISPLAY_header_S_G.set_visible();
-					break;
-				}
+			_last_S_connection = S_connection;
+			switch (S_connection)
+			{
+				case CONTROL::__S_connection::unknown:
+					{
+						_DISPLAY_header_S.set_header_color(HOME::__DISPLAY::S_connection::colors::unknown);
+						_DISPLAY_header_S.set_header(HOME::__DISPLAY::S_connection::headers::unknown);
+						_DISPLAY_header_S_L.set_visible(false);
+						_DISPLAY_header_S_G.set_visible(false);
+						break;
+					}
+				case CONTROL::__S_connection::line:
+					{
+						_DISPLAY_header_S.set_header_color(HOME::__DISPLAY::S_connection::colors::line);
+						_DISPLAY_header_S.set_header(HOME::__DISPLAY::S_connection::headers::line);
+						_DISPLAY_header_S_L.set_visible();
+						_DISPLAY_header_S_G.set_visible(false);
+						break;
+					}
+				case CONTROL::__S_connection::generator:
+					{
+						_DISPLAY_header_S.set_header_color(HOME::__DISPLAY::S_connection::colors::generator);
+						_DISPLAY_header_S.set_header(HOME::__DISPLAY::S_connection::headers::generator);
+						_DISPLAY_header_S_L.set_visible(false);
+						_DISPLAY_header_S_G.set_visible();
+						break;
+					}
+			}
 		}
 		if (ROBO_flags::restart.is_set_reset())
 		{
