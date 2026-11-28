@@ -17,7 +17,7 @@ void ROBO_SNTP::process_raw()
 {
 	if (ROBO_WIFI_device::connected())
 	{
-		const uint64_t current_millis = ROBO_timer::millis();
+		const ROBO_timer::__type current_millis = ROBO_timer::millis();
 		switch (_SNTP_protocol.get_state())
 		{
 			case ROBO_SNTP_protocol::__states::none:
@@ -26,7 +26,7 @@ void ROBO_SNTP::process_raw()
 					{
 						_next_request_interval_millis = 0;
 					}
-					if (_last_request_millis == 0 || (current_millis - _last_request_millis) > _next_request_interval_millis)
+					if (_last_request_millis == 0 || ROBO_timer::exceeded(current_millis, _last_request_millis, _next_request_interval_millis))
 					{
 						set_state(__states::processing);
 						_SNTP_protocol.request(_secondary ? _settings.NTP_secondary_host() : _settings.NTP_host());

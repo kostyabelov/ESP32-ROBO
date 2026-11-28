@@ -7,7 +7,7 @@ ROBO_DNS::ROBO_DNS()
 	_resolve_queue_handle = xQueueCreate(1, sizeof(__resolve_data));
 }
 
-void ROBO_DNS::callback(const char* name, const ip_addr_t* ip_addr, void* arg)
+void ROBO_DNS::callback(const char*, const ip_addr_t* ip_addr, void* arg)
 {
 	auto* const DNS = static_cast<ROBO_DNS*>(arg);
 	if (DNS->_resolve_queue_handle == nullptr)

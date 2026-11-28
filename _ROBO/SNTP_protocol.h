@@ -24,7 +24,7 @@ class ROBO_SNTP_protocol: public ROBO_thread
 		{
 			static constexpr auto size = 48;
 			static constexpr auto LI_VN_mode = 0;
-			static constexpr auto startum = 1;
+			static constexpr auto stratum = 1;
 			static constexpr auto poll = 2;
 			static constexpr auto precision = 3;
 			static constexpr auto root_delay_0 = 4;
@@ -77,7 +77,7 @@ class ROBO_SNTP_protocol: public ROBO_thread
 		}
 		esp_err_t initialize() override;
 		void process_raw() override;
-		void request(const std::string host_name);
+		void request(const std::string& host_name);
 		void start(const int port = __default_local_port);
 		void stop();
 		ROBO_SNTP_protocol(ROBO_settings& settings):

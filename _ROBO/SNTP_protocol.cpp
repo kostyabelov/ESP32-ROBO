@@ -47,7 +47,7 @@ void ROBO_SNTP_protocol::process_raw()
 	{
 		return;
 	}
-	if (ROBO_timer::millis() - _last_millis >= __response_timeout)
+	if (ROBO_timer::exceeded(ROBO_timer::millis(), _last_millis, __response_timeout))
 	{
 		_state = __states::timeout;
 		return;
@@ -78,7 +78,7 @@ void ROBO_SNTP_protocol::process_raw()
 		const uint8_t li = flags >> 6;
 		const uint8_t vn = (flags >> 3) & 0x07;
 		const uint8_t mode = flags & 0x07;
-		const uint8_t stratum = _packet[__packet::startum];
+		const uint8_t stratum = _packet[__packet::stratum];
 		if (li == 3 || (vn != 3 && vn != 4) || mode != 4 || stratum == 0 || stratum > 15 || (_packet[40] == 0 && _packet[41] == 0 && _packet[42] == 0 && _packet[43] == 0 && _packet[44] == 0 && _packet[45] == 0 && _packet[46] == 0 && _packet[47] == 0))
 		{
 			_state = __states::error;
@@ -109,12 +109,10 @@ void ROBO_SNTP_protocol::process_raw()
 			return;
 		}
 		_state = __states::success;
-		return;
 	}
-	return;
 }
 
-void ROBO_SNTP_protocol::request(const std::string host_name)
+void ROBO_SNTP_protocol::request(const std::string& host_name)
 {
 	clear();
 	if (!_UDP_started)
