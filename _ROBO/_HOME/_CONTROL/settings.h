@@ -27,7 +27,7 @@ class CONTROL_settings: public HOME_settings
 			uint16_t _V_calibration[__V::channels];
 			uint32_t _beeper_frequency;
 			bool _beeper_disabled;
-		} _data;
+		} _data{};
 	public:
 		uint16_t V_calibration(const int channel) const;
 		void set_V_calibration(const int channel, const uint16_t V_calibration);

@@ -88,7 +88,7 @@ class ROOM_settings: public HOME_settings
 			uint8_t _max_lights;
 			bool _light_state[__max_lights];
 			uint8_t _S_connection_change_delay;
-		} _data_3;
+		} _data_3{};
 		void correct_automatic_temperature();
 		void correct_power_relay_mode();
 		void correct_max_heaters();

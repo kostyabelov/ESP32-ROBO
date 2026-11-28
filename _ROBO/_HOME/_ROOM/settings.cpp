@@ -360,7 +360,7 @@ bool ROOM_settings::RS_state()
 
 void ROOM_settings::set_RS_state(const bool RS_state, const bool timer)
 {
-	if (!RS_timer_enabled() || (RS_timer_enabled() && timer))
+	if (!RS_timer_enabled() || timer)
 	{
 		const bool last = _data_3._RS_state;
 		_data_3._RS_state = RS_state;

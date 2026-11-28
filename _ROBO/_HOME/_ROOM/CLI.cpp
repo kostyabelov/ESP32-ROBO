@@ -19,13 +19,13 @@ void ROOM_CLI::sh_NVRAM()
 	print_parameter(__ROOM::titles::NVRAM::lights_34_mode, _settings.lights_34_mode(), true);
 	for (uint8_t i = 0; i < __max_lights; ++i)
 	{
-		print_parameter((std::string() + __ROOM::titles::NVRAM::button_mode_button + char(__char_1 + i) + __ROOM::titles::NVRAM::button_mode_mode).c_str(), _settings.button_mode(i), true);
+		print_parameter((std::string() + __ROOM::titles::NVRAM::button_mode_button + char(__char_1 + i) + __ROOM::titles::NVRAM::button_mode_mode), _settings.button_mode(i), true);
 	}
 	print_parameter(__ROOM::titles::NVRAM::lights_timeout, _settings.lights_timeout(), true);
 	print_parameter(__ROOM::titles::NVRAM::max_lights, _settings.max_lights(), true);
 	for (uint8_t i = 0; i < __max_lights; ++i)
 	{
-		print_parameter((std::string() + __ROOM::titles::NVRAM::light_state_light + char(__char_1 + i) + __ROOM::titles::NVRAM::light_state_state).c_str(), _settings.light_state(i), true);
+		print_parameter((std::string() + __ROOM::titles::NVRAM::light_state_light + char(__char_1 + i) + __ROOM::titles::NVRAM::light_state_state), _settings.light_state(i), true);
 	}
 	print_parameter(__ROOM::titles::NVRAM::S_connection_change_delay, _settings.S_connection_change_delay(), true);
 }
@@ -211,7 +211,7 @@ bool ROOM_CLI::set_heating_mode(const std::string& value)
 
 void ROOM_CLI::set_RS_name(const std::string& value)
 {
-	_settings.set_RS_name(value.c_str());
+	_settings.set_RS_name(value);
 	print_parameter(__ROOM::titles::NVRAM::RS_name, _settings.RS_name());
 }
 
@@ -331,7 +331,7 @@ bool ROOM_CLI::set_button_mode(const uint8_t button, const std::string& value)
 		return false;
 	}
 	_settings.set_button_mode(button, static_cast<uint8_t>(*mode));
-	print_parameter((std::string() + __ROOM::titles::NVRAM::button_mode_button + char(__char_1 + button) + __ROOM::titles::NVRAM::button_mode_mode).c_str(), _settings.button_mode(button));
+	print_parameter((std::string() + __ROOM::titles::NVRAM::button_mode_button + char(__char_1 + button) + __ROOM::titles::NVRAM::button_mode_mode), _settings.button_mode(button));
 	message_need_to_restart();
 	return true;
 }
@@ -344,7 +344,7 @@ bool ROOM_CLI::set_light_state(const uint8_t light, const std::string& value)
 		return false;
 	}
 	_settings.set_light_state(light, *state);
-	print_parameter((std::string() + __ROOM::titles::NVRAM::light_state_light + char(__char_1 + light) + __ROOM::titles::NVRAM::light_state_state).c_str(), _settings.light_state(light));
+	print_parameter((std::string() + __ROOM::titles::NVRAM::light_state_light + char(__char_1 + light) + __ROOM::titles::NVRAM::light_state_state), _settings.light_state(light));
 	return true;
 }
 

@@ -102,8 +102,8 @@ namespace __SYSTEM
 		static constexpr auto arrow_up = 24;
 		static constexpr auto arrow_left = 8;
 		static constexpr auto OK = 28;
-		static constexpr auto arow_right = 90;
-		static constexpr auto arow_down = 82;
+		static constexpr auto arrow_right = 90;
+		static constexpr auto arrow_down = 82;
 		static constexpr auto digit_1 = 69;
 		static constexpr auto digit_2 = 70;
 		static constexpr auto digit_3 = 71;
@@ -119,8 +119,7 @@ namespace __SYSTEM
 	};
 	static void process_RC()
 	{
-		ROBO_IR::__type_packet_optional packet;
-		if ((packet = _SYSTEM_IR_NEC.next_packet()) != std::nullopt)
+		if (const auto packet = _SYSTEM_IR_NEC.next_packet())
 		{
 			if (!packet->_repeat && __RC_address == packet->_address)
 			{
@@ -144,12 +143,12 @@ namespace __SYSTEM
 							_BASE_settings.toggle_display_mode();
 							break;
 						}
-					case __RC_commands::arow_right:
+					case __RC_commands::arrow_right:
 						{
 							_SYSTEM_room.set_S_connection_overriden(false);
 							break;
 						}
-					case __RC_commands::arow_down:
+					case __RC_commands::arrow_down:
 						{
 							if (_BASE_settings.heating_enabled())
 							{
@@ -223,7 +222,7 @@ namespace __SYSTEM
 	}
 	void process_RS_timer()
 	{
-		if (_BASE_settings.RS_timer_enabled())
+		if (_BASE_settings.RS_enabled() && _BASE_settings.RS_timer_enabled())
 		{
 			const int current_hour = ROBO_date_time::hour();
 			const uint8_t RS_timer_hour_on = _BASE_settings.RS_timer_hour_on();

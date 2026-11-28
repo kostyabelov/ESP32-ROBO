@@ -15,7 +15,7 @@ class WST_settings: public ROBO_settings
 		struct data
 		{
 			uint16_t _update_interval;
-		} _data;
+		} _data{};
 		void correct_update_interval();
 	public:
 		uint16_t update_interval() const;
