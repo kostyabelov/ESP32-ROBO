@@ -220,6 +220,12 @@ esp_err_t ROBO_MQTT_processor::initialize()
 	}
 	if (const esp_err_t err = esp_mqtt_client_register_event(_mqtt_client_handle, static_cast<esp_mqtt_event_id_t>(ESP_EVENT_ANY_ID), mqtt_event_handler, nullptr); err != ESP_OK)
 	{
+		esp_mqtt_client_destroy(_mqtt_client_handle);
+		_mqtt_client_handle = nullptr;
+		vQueueDelete(_state_queue_handle);
+		_state_queue_handle = nullptr;
+		vQueueDelete(_message_queue_handle);
+		_message_queue_handle = nullptr;
 		ESP_LOGE(__TAG, "MQTT event registration failed");
 		return err;
 	}
