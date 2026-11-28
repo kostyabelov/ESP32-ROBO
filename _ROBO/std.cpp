@@ -2,10 +2,8 @@
 #include <cstdio>
 #include <cctype>
 #include <algorithm>
-#include <cerrno>
 #include <charconv>
 #include <cmath>
-#include <cstdlib>
 
 namespace ROBO_std
 {
