@@ -1,4 +1,5 @@
 #include "log.h"
+#include <utility>
 
 namespace ROBO_log
 {
@@ -11,7 +12,8 @@ namespace ROBO_log
 		std::string lines;
 		for (int i = 0; i < _current_line; ++i)
 		{
-			lines += _lines[i] + __CRLF;
+			lines += _lines[i];
+			lines += __CRLF;
 		}
 		return lines;
 	}
@@ -22,7 +24,7 @@ namespace ROBO_log
 		{
 			for (int j = 1; j < __lines_quantity; ++j)
 			{
-				_lines[j - 1] = _lines[j];
+				_lines[j - 1] = std::move(_lines[j]);
 			}
 			_lines[__lines_quantity - 1] = line.substr(0, __line_max_length);
 		}

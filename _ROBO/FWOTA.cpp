@@ -10,6 +10,7 @@ namespace ROBO_FWOTA
 	static int _bytes_read{};
 	int HTTP_open(const std::string& host, const uint16_t port, const std::string& binary)
 	{
+		HTTP_close();
 		esp_http_client_config_t config{};
 		config.host = host.c_str();
 		config.port = port;
@@ -37,6 +38,11 @@ namespace ROBO_FWOTA
 	}
 	int HTTP_read()
 	{
+		if (_esp_http_client_handle == nullptr)
+		{
+			_bytes_read = 0;
+			return -1;
+		}
 		_bytes_read = esp_http_client_read(_esp_http_client_handle, _buffer, __buffer_size);
 		return _bytes_read;
 	}
@@ -47,6 +53,7 @@ namespace ROBO_FWOTA
 			esp_http_client_cleanup(_esp_http_client_handle);
 			_esp_http_client_handle = {};
 		}
+		_bytes_read = 0;
 	}
 	void OTA_abort()
 	{
@@ -66,8 +73,12 @@ namespace ROBO_FWOTA
 	{
 		return esp_ota_set_boot_partition(_update_partition);
 	}
-	esp_err_t OTA_start(int content_length)
+	esp_err_t OTA_start(const int content_length)
 	{
+		if (_esp_ota_handle)
+		{
+			return ESP_ERR_INVALID_STATE;
+		}
 		_update_partition = esp_ota_get_next_update_partition(nullptr);
 		if (_update_partition == nullptr)
 		{
@@ -87,6 +98,10 @@ namespace ROBO_FWOTA
 	}
 	esp_err_t OTA_write()
 	{
+		if (!_esp_ota_handle)
+		{
+			return ESP_ERR_INVALID_STATE;
+		}
 		if (_bytes_read <= 0)
 		{
 			return ESP_FAIL;
