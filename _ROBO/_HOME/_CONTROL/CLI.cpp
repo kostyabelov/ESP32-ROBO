@@ -14,6 +14,10 @@ void CONTROL_CLI::sh_NVRAM()
 	}
 	print_parameter(__CONTROL::titles::NVRAM::beeper_frequency, _settings.beeper_frequency(), true);
 	print_parameter(__CONTROL::titles::NVRAM::beeper_disabled, _settings.beeper_disabled(), true);
+	for (int index = 0; index < CONTROL_settings::__SMS::phones; ++index)
+	{
+		print_parameter(std::format("{} {}", __CONTROL::titles::NVRAM::SMS_phone, index), _settings.SMS_phone(index), true);
+	}
 }
 
 void CONTROL_CLI::sh_GSM()
@@ -69,6 +73,13 @@ bool CONTROL_CLI::set_parameter(const std::string& name, const std::string& valu
 	if (__CONTROL::variables::beeper_disabled == name)
 	{
 		return set_beeper_disabled(value);
+	}
+	for (int index = 0; index < CONTROL_settings::__SMS::phones; ++index)
+	{
+		if (std::format("{}{}", __CONTROL::variables::SMS_phone, index) == name)
+		{
+			return set_SMS_phone(index, value);
+		}
 	}
 	return false;
 }
@@ -155,6 +166,16 @@ bool CONTROL_CLI::set_beeper_disabled(const std::string& value)
 	}
 	_settings.set_beeper_disabled(*disabled == 1);
 	print_parameter(__CONTROL::titles::NVRAM::beeper_disabled, _settings.beeper_disabled());
+	return true;
+}
+
+bool CONTROL_CLI::set_SMS_phone(const int index, const std::string& value)
+{
+	if (!_settings.set_SMS_phone(index, value == "-" ? std::string{} : value))
+	{
+		return false;
+	}
+	print_parameter(std::format("{} {}", __CONTROL::titles::NVRAM::SMS_phone, index), _settings.SMS_phone(index));
 	return true;
 }
 

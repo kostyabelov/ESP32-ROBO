@@ -410,6 +410,7 @@ bool ROBO_CLI_device::process()
 						case __allowed_characters::dot:
 						case __allowed_characters::underline:
 						case __allowed_characters::minus_mark:
+						case __allowed_characters::plus_mark:
 						case __allowed_characters::colon:
 						case __allowed_characters::slash:
 							{

@@ -50,6 +50,7 @@ class ROBO_CLI_device
 			static constexpr auto dot = '.';
 			static constexpr auto underline = '_';
 			static constexpr auto minus_mark = '-';
+			static constexpr auto plus_mark = '+';
 			static constexpr auto colon = ':';
 			static constexpr auto slash = '/';
 			static constexpr auto max_character = 0x7f;

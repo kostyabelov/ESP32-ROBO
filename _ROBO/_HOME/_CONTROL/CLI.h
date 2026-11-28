@@ -37,6 +37,7 @@ class CONTROL_CLI: public HOME_CLI
 				static constexpr auto V_calibration = "VCALIBRATION";
 				static constexpr auto beeper_frequency = "BEEPERFREQUENCY";
 				static constexpr auto beeper_disabled = "BEEPERDISABLED";
+				static constexpr auto SMS_phone = "SMSPHONE";
 			};
 			struct titles
 			{
@@ -45,6 +46,7 @@ class CONTROL_CLI: public HOME_CLI
 					static constexpr auto V_calibration = "V calibration";
 					static constexpr auto beeper_frequency = "Beeper frequency";
 					static constexpr auto beeper_disabled = "Beeper disabled";
+					static constexpr auto SMS_phone = "SMS phone";
 				};
 				struct GSM
 				{
@@ -66,6 +68,7 @@ class CONTROL_CLI: public HOME_CLI
 		bool set_V_calibration(const int channel, const std::string& value);
 		bool set_beeper_frequency(const std::string& value);
 		bool set_beeper_disabled(const std::string& value);
+		bool set_SMS_phone(const int index, const std::string& value);
 		void welcome_2() override;
 	public:
 		CONTROL_CLI(CONTROL_settings& settings, CONTROL& control):
