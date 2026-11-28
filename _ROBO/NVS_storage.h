@@ -31,7 +31,5 @@ class ROBO_NVS_storage: public ROBO_base_thread
 		{
 			return ESP_OK;
 		}
-		ROBO_NVS_storage():
-			ROBO_base_thread()
-		{}
+		ROBO_NVS_storage() = default;
 };

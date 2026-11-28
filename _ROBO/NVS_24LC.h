@@ -1,15 +1,14 @@
 #pragma once
 
-#include "common.h"
 #include "I2C.h"
 #include "NVS_storage.h"
 
 class ROBO_NVS_24LC: public ROBO_NVS_storage
 {
 	private:
-		static constexpr const auto __TAG = "ROBO_NVS_24LC";
-		static constexpr const auto __page_size = 16;
-		static constexpr const auto __timeout = 100;
+		static constexpr auto __TAG = "ROBO_NVS_24LC";
+		static constexpr auto __page_size = 16;
+		static constexpr auto __timeout = 100;
 		ROBO_I2C::__type_device _device{};
 		uint16_t _address{};
 		const uint8_t* _data{};
@@ -32,7 +31,5 @@ class ROBO_NVS_24LC: public ROBO_NVS_storage
 		{
 			return _write_result;
 		}
-		ROBO_NVS_24LC():
-			ROBO_NVS_storage()
-		{}
+		ROBO_NVS_24LC() = default;
 };

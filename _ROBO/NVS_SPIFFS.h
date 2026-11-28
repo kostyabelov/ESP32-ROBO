@@ -15,7 +15,5 @@ class ROBO_NVS_SPIFFS: public ROBO_NVS_storage
 		void process_raw() override;
 		esp_err_t read(const off_t offset, const size_t size, uint8_t* data) override;
 		esp_err_t write(const off_t offset, const size_t size, const uint8_t* data) override;
-		ROBO_NVS_SPIFFS():
-			ROBO_NVS_storage()
-		{}
+		ROBO_NVS_SPIFFS() = default;
 };

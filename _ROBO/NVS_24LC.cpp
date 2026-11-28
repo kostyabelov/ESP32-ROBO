@@ -69,6 +69,10 @@ esp_err_t ROBO_NVS_24LC::read(off_t offset, size_t size, uint8_t* data)
 	{
 		return ESP_OK;
 	}
+	if (data == nullptr)
+	{
+		return ESP_ERR_INVALID_ARG;
+	}
 	return ROBO_I2C::address_read_data(_device, offset, data, size);
 }
 
@@ -86,6 +90,10 @@ esp_err_t ROBO_NVS_24LC::write(off_t offset, size_t size, const uint8_t* data)
 	if (size == 0)
 	{
 		return ESP_OK;
+	}
+	if (data == nullptr)
+	{
+		return ESP_ERR_INVALID_ARG;
 	}
 	_address = offset;
 	_data = data;

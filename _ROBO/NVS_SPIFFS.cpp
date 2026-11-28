@@ -4,7 +4,7 @@
 #include <cstring>
 #include <cerrno>
 #include <esp_attr.h>
-#include <esp_log.h>
+#include <sys/stat.h>
 #include "SPIFFS.h"
 
 bool ROBO_NVS_SPIFFS::detect() const
@@ -14,6 +14,7 @@ bool ROBO_NVS_SPIFFS::detect() const
 
 esp_err_t ROBO_NVS_SPIFFS::initialize()
 {
+	_initialized = false;
 	if (ROBO_SPIFFS::mounted())
 	{
 		DMA_ATTR static struct stat file_stat{};
@@ -36,7 +37,7 @@ esp_err_t ROBO_NVS_SPIFFS::initialize()
 		{
 			return ESP_FAIL;
 		}
-		int fd = open(__FILE, O_CREAT | O_APPEND | O_RDWR, 0666);
+		const int fd = open(__FILE, O_CREAT | O_TRUNC | O_WRONLY, 0666);
 		if (fd != -1)
 		{
 			DMA_ATTR static uint8_t buffer[__SIZE];
@@ -82,6 +83,10 @@ esp_err_t ROBO_NVS_SPIFFS::read(off_t offset, size_t size, uint8_t* data)
 	{
 		return ESP_OK;
 	}
+	if (data == nullptr)
+	{
+		return ESP_ERR_INVALID_ARG;
+	}
 	const int fd = open(__FILE, O_RDONLY);
 	if (fd < 0)
 	{
@@ -105,6 +110,10 @@ esp_err_t ROBO_NVS_SPIFFS::write(off_t offset, size_t size, const uint8_t* data)
 	if (size == 0)
 	{
 		return ESP_OK;
+	}
+	if (data == nullptr)
+	{
+		return ESP_ERR_INVALID_ARG;
 	}
 	const int fd = open(__FILE, O_WRONLY);
 	if (fd < 0)
