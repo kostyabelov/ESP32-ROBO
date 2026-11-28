@@ -2,6 +2,7 @@
 
 #include "std.h"
 #include "I2C.h"
+#include "thread.h"
 #include "settings.h"
 
 class ROBO_AHT21: public ROBO_thread
