@@ -36,7 +36,7 @@ void HOME_settings::correct_display_delay()
 	}
 }
 
-const std::string HOME_settings::MQTT_WST_unit()
+std::string HOME_settings::MQTT_WST_unit()
 {
 	return _data._MQTT_WST_unit;
 }

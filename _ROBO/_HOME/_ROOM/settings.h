@@ -131,7 +131,7 @@ class ROOM_settings: public HOME_settings
 		void set_max_lights(const uint8_t max_lights);
 		uint8_t heating_mode();
 		void set_heating_mode(const uint8_t heating_mode);
-		const std::string RS_name();
+		std::string RS_name();
 		void set_RS_name(const std::string& RS_name);
 		bool RS_enabled();
 		bool RS_state();

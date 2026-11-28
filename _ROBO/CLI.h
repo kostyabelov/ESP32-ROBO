@@ -198,7 +198,7 @@ class ROBO_CLI: public ROBO_thread
 		bool set_NTP_retry_interval(const std::string& value);
 		void set_TZ(const std::string& value);
 		bool set_tabulation(const std::string& value);
-		const std::string get_header_value(const std::string& line, const std::string& header) const;
+		std::string get_header_value(const std::string& line, const std::string& header) const;
 		void FWOTA();
 		void welcome();
 	public:

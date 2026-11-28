@@ -888,7 +888,7 @@ void ROBO_CLI::process_raw()
 	}
 }
 
-const std::string ROBO_CLI::get_header_value(const std::string& line, const std::string& header) const
+std::string ROBO_CLI::get_header_value(const std::string& line, const std::string& header) const
 {
 	return line.substr(strlen(header.c_str()));
 }

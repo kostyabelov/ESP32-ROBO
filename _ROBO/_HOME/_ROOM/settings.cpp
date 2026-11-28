@@ -334,7 +334,7 @@ void ROOM_settings::set_heating_mode(const uint8_t heating_mode)
 	set_changed(changed, __fields::heating_mode);
 }
 
-const std::string ROOM_settings::RS_name()
+std::string ROOM_settings::RS_name()
 {
 	return _data_3._RS_name;
 }

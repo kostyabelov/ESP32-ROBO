@@ -172,7 +172,7 @@ void ROBO_settings::correct_TZ()
 	}
 }
 
-const std::string ROBO_settings::device_name()
+std::string ROBO_settings::device_name()
 {
 	return _data._device_name;
 }
@@ -185,7 +185,7 @@ void ROBO_settings::set_device_name(const std::string& device_name)
 	set_changed(last != _data._device_name);
 }
 
-const std::string ROBO_settings::device_password()
+std::string ROBO_settings::device_password()
 {
 	return _data._device_password;
 }
@@ -197,7 +197,7 @@ void ROBO_settings::set_device_password(const std::string& device_password)
 	set_changed(last != _data._device_password);
 }
 
-const std::string ROBO_settings::WIFI_SSID()
+std::string ROBO_settings::WIFI_SSID()
 {
 	return _data._WIFI_SSID;
 }
@@ -210,7 +210,7 @@ void ROBO_settings::set_WIFI_SSID(const std::string& WIFI_SSID)
 	set_changed(last != _data._WIFI_SSID);
 }
 
-const std::string ROBO_settings::WIFI_password()
+std::string ROBO_settings::WIFI_password()
 {
 	return _data._WIFI_password;
 }
@@ -223,7 +223,7 @@ void ROBO_settings::set_WIFI_password(const std::string& WIFI_password)
 	set_changed(last != _data._WIFI_password);
 }
 
-const std::string ROBO_settings::update_host()
+std::string ROBO_settings::update_host()
 {
 	return _data._update_host;
 }
@@ -248,7 +248,7 @@ void ROBO_settings::set_update_port(const uint16_t update_port)
 	set_changed(last != _data._update_port);
 }
 
-const std::string ROBO_settings::update_binary()
+std::string ROBO_settings::update_binary()
 {
 	return _data._update_binary;
 }
@@ -322,7 +322,7 @@ void ROBO_settings::set_MQTT_ID(const std::string& MQTT_ID)
 	set_changed(last != _data._MQTT_ID);
 }
 
-const std::string ROBO_settings::MQTT_site()
+std::string ROBO_settings::MQTT_site()
 {
 	return _data._MQTT_site;
 }
@@ -334,7 +334,7 @@ void ROBO_settings::set_MQTT_site(const std::string& MQTT_site)
 	set_changed(last != _data._MQTT_site);
 }
 
-const std::string ROBO_settings::MQTT_unit()
+std::string ROBO_settings::MQTT_unit()
 {
 	return _data._MQTT_unit;
 }
@@ -346,7 +346,7 @@ void ROBO_settings::set_MQTT_unit(const std::string& MQTT_unit)
 	set_changed(last != _data._MQTT_unit);
 }
 
-const std::string ROBO_settings::NTP_host()
+std::string ROBO_settings::NTP_host()
 {
 	return _data._NTP_host;
 }
@@ -359,7 +359,7 @@ void ROBO_settings::set_NTP_host(const std::string& NTP_host)
 	set_changed(last != _data._NTP_host);
 }
 
-const std::string ROBO_settings::NTP_secondary_host()
+std::string ROBO_settings::NTP_secondary_host()
 {
 	return _data._NTP_secondary_host;
 }
@@ -398,7 +398,7 @@ void ROBO_settings::set_NTP_retry_interval(const uint8_t NTP_retry_interval)
 	set_changed(last != _data._NTP_retry_interval);
 }
 
-const std::string ROBO_settings::TZ()
+std::string ROBO_settings::TZ()
 {
 	return _data._TZ;
 }

@@ -41,7 +41,7 @@ class HOME_settings: public ROBO_settings
 	protected:
 		void correct_data() override;
 	public:
-		const std::string MQTT_WST_unit();
+		std::string MQTT_WST_unit();
 		void set_MQTT_WST_unit(const std::string& MQTT_WST_unit);
 		uint8_t display_mode();
 		void set_display_mode(const uint8_t display_mode);

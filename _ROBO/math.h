@@ -73,32 +73,32 @@ namespace ROBO_math
 				_z /= scalar;
 				return *this;
 			}
-			const vector operator+(const vector& v) const
+			vector operator+(const vector& v) const
 			{
 				return vector(_x + v._x, _y + v._y, _z + v._z);
 			}
-			const vector operator-(const vector& v) const
+			vector operator-(const vector& v) const
 			{
 				return vector(_x - v._x, _y - v._y, _z - v._z);
 			}
-			const vector operator-() const
+			vector operator-() const
 			{
 				return vector(-_x, -_y, -_z);
 			}
-			const vector normalized() const
+			vector normalized() const
 			{
 				float l = *this;
 				return 0 == l ? vector(0.0, 0.0, 0.0) : vector(_x / l, _y / l, _z / l);
 			}
-			const vector operator*(const float scalar) const
+			vector operator*(const float scalar) const
 			{
 				return vector(_x * scalar, _y * scalar, _z * scalar);
 			}
-			const vector operator*(const vector& v) const
+			vector operator*(const vector& v) const
 			{
 				return vector(_x * v._x, _y * v._y, _z * v._z);
 			}
-			const vector operator/(const float scalar) const
+			vector operator/(const float scalar) const
 			{
 				return vector(_x / scalar, _y / scalar, _z / scalar);
 			}
@@ -106,7 +106,7 @@ namespace ROBO_math
 			{
 				return _x * v._x + _y * v._y + _z * v._z;
 			}
-			const vector vector_product(const vector& v) const
+			vector vector_product(const vector& v) const
 			{
 				return vector(_y * v._z - _z * v._y, _z * v._x - _x * v._z, _x * v._y - _y * v._x);
 			}
@@ -160,7 +160,7 @@ namespace ROBO_math
 				_v = q._v;
 				return *this;
 			}
-			const quaternion operator*(const quaternion& q) const
+			quaternion operator*(const quaternion& q) const
 			{
 				return
 					quaternion(
@@ -172,11 +172,11 @@ namespace ROBO_math
 								)
 							);
 			}
-			const quaternion operator*(const vector& v) const
+			quaternion operator*(const vector& v) const
 			{
 				return *this * quaternion(0, v);
 			}
-			const quaternion operator-() const
+			quaternion operator-() const
 			{
 				return quaternion(_w, -_v);
 			}
