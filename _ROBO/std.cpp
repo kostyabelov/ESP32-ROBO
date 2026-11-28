@@ -1,6 +1,5 @@
 #include "std.h"
 #include <cctype>
-#include <cstdio>
 #include <algorithm>
 #include <cerrno>
 #include <charconv>
@@ -24,7 +23,7 @@ namespace ROBO_std
 	}
 	bool toggle(const bool b, const long l)
 	{
-		return 0 == l ? false : ( 1 == l ? true : !b);
+		return l == 0 ? false : l == 1 ? true : !b;
 	}
 	std::string to_string(const esp_ip4_addr_t esp_ip4_addr)
 	{
@@ -40,69 +39,15 @@ namespace ROBO_std
 	}
 	void trim(std::string& s)
 	{
-		size_t first_non_space = s.find_first_not_of(__white_spaces);
-		s.erase(0, first_non_space);
-		size_t last_non_space = s.find_last_not_of(__white_spaces);
-		s.erase(last_non_space + 1);
-	}
-}
-
-namespace ROBO_std
-{
-	float stof(const std::string& str) noexcept
-	{
-		try
+		const auto first = s.find_first_not_of(__white_spaces);
+		if (first == std::string::npos)
 		{
-			return std::stof(str);
+			s.clear();
+			return;
 		}
-		catch (...)
-		{
-			return 0;
-		}
-	}
-	double stod(const std::string& str) noexcept
-	{
-		try
-		{
-			return std::stod(str);
-		}
-		catch (...)
-		{
-			return 0;
-		}
-	}
-	int stoi(const std::string& str) noexcept
-	{
-		try
-		{
-			return std::stoi(str);
-		}
-		catch (...)
-		{
-			return 0;
-		}
-	}
-	long stol(const std::string& str) noexcept
-	{
-		try
-		{
-			return std::stol(str);
-		}
-		catch (...)
-		{
-			return 0;
-		}
-	}
-	long long stoll(const std::string& str) noexcept
-	{
-		try
-		{
-			return std::stoll(str);
-		}
-		catch (...)
-		{
-			return 0;
-		}
+		const auto last = s.find_last_not_of(__white_spaces);
+		s.erase(last + 1);
+		s.erase(0, first);
 	}
 	__type_int_optional stoi_optional(const std::string& str) noexcept
 	{
@@ -133,8 +78,7 @@ namespace ROBO_std
 		errno = 0;
 		const float value = std::strtof(begin, &end);
 
-		if (end == begin || end != begin + str.size() ||
-				errno == ERANGE || !std::isfinite(value))
+		if (end == begin || end != begin + str.size() || errno == ERANGE || !std::isfinite(value))
 		{
 			return std::nullopt;
 		}

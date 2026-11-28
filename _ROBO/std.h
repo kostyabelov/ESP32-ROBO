@@ -32,12 +32,6 @@ namespace ROBO_std
 	std::string to_string(const esp_ip4_addr_t esp_ip4_addr);
 	void to_upper(std::string& s);
 	void trim(std::string& s);
-	float stof(const std::string& str) noexcept;
-	double stod(const std::string& str) noexcept;
-	int stoi(const std::string& str) noexcept;
-	long stol(const std::string& str) noexcept;
-	long long stoll(const std::string& str) noexcept;
-
 	__type_int_optional stoi_optional(const std::string& str) noexcept;
 	__type_int_optional stoi_optional(const std::string& str, const int min_value, const int max_value) noexcept;
 	__type_float_optional stof_optional(const std::string& str) noexcept;
