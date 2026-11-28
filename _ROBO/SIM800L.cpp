@@ -65,16 +65,33 @@ void ROBO_SIM800L::reset()
 	}
 }
 
-void ROBO_SIM800L::push_SMS(__command& command, const std::string& phone, const std::string& message)
+bool ROBO_SIM800L::push_SMS(__command& command, const std::string& phone, const std::string& message)
 {
-	if (command.busy())
+	if (command.busy() || _state == __states::INITIALIZATION_FAILED)
 	{
-		return;
+		return false;
+	}
+	if (phone.size() < 2 || phone.size() > 16 || phone.front() != '+' || phone[1] == '0' || phone.find_first_not_of("0123456789", 1) != std::string::npos)
+	{
+		return false;
+	}
+	if (message.empty() || message.size() > 160)
+	{
+		return false;
+	}
+	for (const unsigned char c: message)
+	{
+		if ((c < 0x20 && c != '\r' && c != '\n') || c > 0x7e)
+		{
+			return false;
+		}
 	}
 	command.set(__command_AT_CMGS_ + '"' + phone + '"');
 	command.set_text(message);
+	command._SMS = true;
 	command._timeout_millis = __SMS_prompt_timeout_millis;
 	push_command(command);
+	return true;
 }
 
 esp_err_t ROBO_SIM800L::initialize()
@@ -276,11 +293,19 @@ void ROBO_SIM800L::process_raw()
 			}
 			if (received_line == __command::__response_OK)
 			{
+				if (_command_executing->_SMS && (_command_executing->_state != __command::__states::PROMPT || !_command_executing->_SMS_reference))
+				{
+					continue;
+				}
 				_command_executing->_state = __command::__states::OK;
 				_command_executing = nullptr;
 			}
 			else if (received_line == __command::__response_PROMPT)
 			{
+				if (!_command_executing->_SMS || _command_executing->_state != __command::__states::EXECUTING)
+				{
+					continue;
+				}
 				_command_executing->_state = __command::__states::PROMPT;
 				_command_executing->_start_millis = ROBO_timer::millis();
 				const std::string text_SUB = _command_executing->_text + __SUB;
@@ -294,11 +319,18 @@ void ROBO_SIM800L::process_raw()
 			}
 			else if (received_line == __command::__response_ERROR || received_line.starts_with(__command::__response_CME_ERROR) || received_line.starts_with(__command::__response_CMS_ERROR))
 			{
+				_command_executing->_response_queue.push(received_line);
 				_command_executing->_state = __command::__states::ERROR;
 				_command_executing = nullptr;
 			}
 			else
 			{
+				if (_command_executing->_SMS && _command_executing->_state == __command::__states::PROMPT && received_line.starts_with("+CMGS:"))
+				{
+					std::string reference = received_line.substr(6);
+					ROBO_std::trim(reference);
+					_command_executing->_SMS_reference = ROBO_std::stoi_optional(reference, 0, 255);
+				}
 				_command_executing->_response_queue.push(received_line);
 			}
 		}

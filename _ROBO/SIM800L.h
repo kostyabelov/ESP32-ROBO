@@ -59,6 +59,8 @@ class ROBO_SIM800L: public ROBO_thread
 					_start_millis = {};
 					_state = {__states::NONE};
 					for (; !_response_queue.empty(); _response_queue.pop());
+					_SMS = false;
+					_SMS_reference.reset();
 				}
 				void set(const std::string& command, const std::string& EOL = __EOL)
 				{
@@ -73,7 +75,7 @@ class ROBO_SIM800L: public ROBO_thread
 				}
 			private:
 				static constexpr auto __timeout_millis = 200;
-				static constexpr auto __prompt_timeout_millis = 30000;
+				static constexpr auto __prompt_timeout_millis = 65000;
 				static constexpr auto __response_OK = "OK";
 				static constexpr auto __response_PROMPT = "> ";
 				static constexpr auto __response_PROMPT_length = 2;
@@ -83,6 +85,8 @@ class ROBO_SIM800L: public ROBO_thread
 				std::string _command;
 				std::string _EOL;
 				std::string _text;
+				bool _SMS{false};
+				__type_int_optional _SMS_reference;
 				ROBO_timer::__type _start_millis{};
 				__states _state{__states::NONE};
 				std::queue<std::string> _response_queue;
@@ -198,7 +202,7 @@ class ROBO_SIM800L: public ROBO_thread
 			command->_state = __command::__states::QUEUED;
 			_commands_queue.push(command);
 		}
-		void push_SMS(__command& command, const std::string& phone, const std::string& message);
+		bool push_SMS(__command& command, const std::string& phone, const std::string& message);
 		esp_err_t initialize() override;
 		void process_event() override;
 		void process_raw() override;
