@@ -23,6 +23,11 @@ void ROBO_DISPLAY_parameter::clear()
 
 void ROBO_DISPLAY_parameter::display_header()
 {
+	if (_configuration._header._length == 0)
+	{
+		_header_changed = false;
+		return;
+	}
 	if (_header_changed || _update)
 	{
 		_IPS_240x240.set_font(_configuration._header._font, _configuration._disabled);
@@ -38,6 +43,11 @@ void ROBO_DISPLAY_parameter::display_header()
 
 void ROBO_DISPLAY_parameter::display_value()
 {
+	if (_configuration._value._length == 0)
+	{
+		_value_changed = false;
+		return;
+	}
 	if (_value_changed || _update)
 	{
 		_IPS_240x240.set_font(_configuration._value._font, _configuration._disabled);

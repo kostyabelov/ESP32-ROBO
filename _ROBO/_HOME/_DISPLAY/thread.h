@@ -21,9 +21,7 @@ class HOME_DISPLAY_thread: public HOME_thread
 			static constexpr auto dash = '\x9';
 		};
 		static constexpr auto __space = ' ';
-		static constexpr auto __text_size = 32;
 		ROBO_IPS_240x240& _IPS_240x240;
-		char _text[__text_size];
 	public:
 		HOME_DISPLAY_thread(HOME_settings& settings, ROBO_IPS_240x240& IPS_240x240):
 			HOME_thread(settings),

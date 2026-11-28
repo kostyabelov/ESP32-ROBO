@@ -304,7 +304,6 @@ namespace __SYSTEM
 // DISPLAY
 namespace __DISPLAY
 {
-	static constexpr auto font_special = ROBO_IPS_240x240::_font_6x8_special;
 	struct __characters
 	{
 		static constexpr auto cross = "\x2";
@@ -581,8 +580,12 @@ namespace __DISPLAY
 	}
 	static void set_RS_timer()
 	{
-		_DISPLAY_RS_timer.set_visible(_BASE_settings.RS_enabled() && _BASE_settings.RS_timer_enabled());
-		_DISPLAY_RS_timer.set_value(std::format("{:02d}:00-{:02d}:59", _BASE_settings.RS_timer_hour_on(), _BASE_settings.RS_timer_hour_off()));
+		const bool visible = _BASE_settings.RS_enabled() && _BASE_settings.RS_timer_enabled();
+		_DISPLAY_RS_timer.set_visible(visible);
+		if (visible)
+		{
+			_DISPLAY_RS_timer.set_value(std::format("{:02d}:00-{:02d}:59", _BASE_settings.RS_timer_hour_on(), _BASE_settings.RS_timer_hour_off()));
+		}
 	}
 	static void set_L1()
 	{

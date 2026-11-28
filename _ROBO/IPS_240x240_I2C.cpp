@@ -108,6 +108,12 @@ void ROBO_IPS_240x240_I2C::process_raw()
 
 void ROBO_IPS_240x240_I2C::draw_character(const char character)
 {
+	const auto x = position_X();
+	const auto y = position_Y();
+	if (x < 0 || y < 0 || x >= __screen_width || y >= __screen_height || font_width_scaled() > __screen_width - x || font_height_scaled() > __screen_height - y)
+	{
+		return;
+	}
 	write_command(__command_SET_PIXEL, position_X(), position_Y());
 	const uint8_t style = striked_out() ? __font_style_STRIKED_OUT : 0;
 	write_command(__command_DRAW_CHARACTER, character, style);
@@ -130,6 +136,7 @@ void ROBO_IPS_240x240_I2C::on()
 
 void ROBO_IPS_240x240_I2C::set_color(const __type_color color)
 {
+	ROBO_IPS_240x240::set_color(color);
 	write_command(__command_SET_COLOR, (color & 0xFF00) >> 8, color & 0xFF);
 }
 
