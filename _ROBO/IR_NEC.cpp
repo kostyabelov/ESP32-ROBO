@@ -42,7 +42,7 @@ void ROBO_IR_NEC::process_raw()
 		}
 		const auto clear = []()
 		{
-			_data._32 = 0;
+			_data = 0;
 			_shift = 0x1;
 			_received = false;
 		};
@@ -68,7 +68,7 @@ void ROBO_IR_NEC::process_raw()
 							{
 								if (_received)
 								{
-									queue_packet({true, _data._4x8._address, _data._4x8._command});
+									queue_packet({true, address(), command()});
 								}
 							}
 							else
@@ -83,7 +83,7 @@ void ROBO_IR_NEC::process_raw()
 							if (compare_pulse_width(ISR_event._pulse_width, __bit_start))
 							{
 								_received = true;
-								queue_packet({false, _data._4x8._address, _data._4x8._command});
+								queue_packet({false, address(), command()});
 							}
 							_state = __states::waiting_preamble;
 							break;
@@ -150,11 +150,11 @@ void ROBO_IR_NEC::process_raw()
 							_state = __states::waiting_preamble;
 							break;
 						}
-						_data._32 |= bit;
+						_data |= bit;
 						_shift <<= 1;
 						if (_shift == 0x0)
 						{
-							if (_data._4x8._address == static_cast<uint8_t>(~_data._4x8._address_inverse) && _data._4x8._command == static_cast<uint8_t>(~_data._4x8._command_inverse))
+							if (address() == static_cast<uint8_t>(~address_inverse()) && command() == static_cast<uint8_t>(~command_inverse()))
 							{
 								_state = __states::packet_end;
 							}
@@ -174,7 +174,7 @@ void ROBO_IR_NEC::process_raw()
 	}
 }
 
-ROBO_IR_NEC::__data ROBO_IR_NEC::_data{};
+uint32_t ROBO_IR_NEC::_data{};
 QueueHandle_t ROBO_IR_NEC::_QueueHandle{};
 ROBO_IR_NEC::__states ROBO_IR_NEC::_state{__states::waiting_preamble};
 ROBO_timer::__type ROBO_IR_NEC::_bit_micros{};

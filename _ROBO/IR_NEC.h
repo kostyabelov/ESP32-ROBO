@@ -15,17 +15,23 @@ class ROBO_IR_NEC: public ROBO_IR
 		static constexpr auto __bit_start = 560;
 		static constexpr auto __bit_0 = 1120;
 		static constexpr auto __bit_1 = 2250;
-		static union __data
+		static uint32_t _data;
+		static uint8_t address()
 		{
-			uint32_t _32{};
-			struct
-			{
-				uint8_t _address;
-				uint8_t _address_inverse;
-				uint8_t _command;
-				uint8_t _command_inverse;
-			} _4x8;
-		} _data;
+			return static_cast<uint8_t>(_data);
+		}
+		static uint8_t address_inverse()
+		{
+			return static_cast<uint8_t>(_data >> 8);
+		}
+		static uint8_t command()
+		{
+			return static_cast<uint8_t>(_data >> 16);
+		}
+		static uint8_t command_inverse()
+		{
+			return static_cast<uint8_t>(_data >> 24);
+		}
 		enum class __states
 		{
 			waiting_preamble,
