@@ -482,6 +482,11 @@ void ROBO_CLI::set_device_name(const std::string& value)
 
 void ROBO_CLI::set_device_password(const std::string& value)
 {
+	if (value.size() > ROBO_settings::__device_password_max_length)
+	{
+		_CLI_device.println(std::format("Device password is too long (maximum {} bytes).", ROBO_settings::__device_password_max_length));
+		return;
+	}
 	_settings.set_device_password(value);
 	print_parameter(__ROBO::titles::NVRAM::device_password, _settings.device_password());
 }
