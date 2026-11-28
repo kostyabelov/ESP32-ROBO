@@ -88,7 +88,13 @@ namespace ROBO_WIFI_device
 	{
 		static constexpr auto __DNS_no = 0;
 		const ip_addr_t* ip_addr = dns_getserver(__DNS_no);
-		return { .addr = ip_addr->u_addr.ip4.addr };
+
+		if (ip_addr != nullptr && IP_IS_V4(ip_addr))
+		{
+			return { .addr = ip_2_ip4(ip_addr)->addr };
+		}
+
+		return { .addr = 0 };
 	}
 	esp_ip4_addr_t gatewayIP()
 	{

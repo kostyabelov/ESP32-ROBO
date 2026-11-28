@@ -17,15 +17,9 @@ void ROBO_CLI::print_parameter(const std::string& name, const std::string& value
 	_CLI_device.print(name + ":");
 	if (tabulation && _settings.tabulation())
 	{
-		int spaces = __parameter_title_length - name.length() - 1;
-		if (spaces > 0)
+		if (name.length() < __parameter_title_length - 1)
 		{
-			std::string s;
-			for (int i = 0; i < spaces; ++i)
-			{
-				s += ' ';
-			}
-			_CLI_device.print(s);
+			_CLI_device.print(std::string(__parameter_title_length - name.length() - 1, ' '));
 		}
 	}
 	else

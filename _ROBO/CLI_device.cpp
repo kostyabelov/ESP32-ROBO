@@ -82,16 +82,16 @@ void ROBO_CLI_device::__command_line::parse()
 	if (length())
 	{
 		int i = 0;
-		int token_start = 0;
+		std::string::size_type token_start = 0;
 		while (true)
 		{
-			int space = _line.find(__char_space, token_start);
+			const auto space = _line.find(__char_space, token_start);
 			if (space == token_start)
 			{
 				clear();
 				break;
 			}
-			if (space == -1)
+			if (space == std::string::npos)
 			{
 				_tokens[i] = _line.substr(token_start);
 				_tokens_quantity = i + 1;
