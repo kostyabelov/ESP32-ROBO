@@ -52,6 +52,27 @@ void CONTROL_settings::set_beeper_disabled(const bool beeper_disabled)
 	set_changed(changed, __fields::beeper_disabled);
 }
 
+std::string CONTROL_settings::SMS_phone(const int index) const
+{
+	if (index < 0 || index >= __SMS::phones)
+	{
+		return {};
+	}
+	return _data._SMS_phones[index];
+}
+
+bool CONTROL_settings::set_SMS_phone(const int index, const std::string& phone)
+{
+	if (index < 0 || index >= __SMS::phones || !valid_SMS_phone(phone))
+	{
+		return false;
+	}
+	const std::string last = _data._SMS_phones[index];
+	zero_strncpy(phone, _data._SMS_phones[index], __SMS::phone_size);
+	set_changed(last != _data._SMS_phones[index]);
+	return true;
+}
+
 void CONTROL_settings::correct_V_calibration(const int channel)
 {
 	if (channel >= 0 && channel < __V::channels && _data._V_calibration[channel] > __V::max_value)
@@ -85,9 +106,41 @@ void CONTROL_settings::correct_beeper_frequency()
 	}
 }
 
+bool CONTROL_settings::valid_SMS_phone(const std::string& phone)
+{
+	if (phone.empty())
+	{
+		return true;
+	}
+	if (phone.size() < 2 || phone.size() >= __SMS::phone_size || phone.front() != '+' || phone[1] == '0')
+	{
+		return false;
+	}
+	for (size_t i = 1; i < phone.size(); ++i)
+	{
+		if (phone[i] < '0' || phone[i] > '9')
+		{
+			return false;
+		}
+	}
+	return true;
+}
+
+void CONTROL_settings::correct_SMS_phones()
+{
+	for (auto& phone: _data._SMS_phones)
+	{
+		if (phone[__SMS::phone_size - 1] != '\0' || !valid_SMS_phone(phone))
+		{
+			zero_strncpy("", phone, __SMS::phone_size);
+		}
+	}
+}
+
 void CONTROL_settings::correct_data()
 {
 	HOME_settings::correct_data();
 	correct_V_calibration();
 	correct_beeper_frequency();
+	correct_SMS_phones();
 }

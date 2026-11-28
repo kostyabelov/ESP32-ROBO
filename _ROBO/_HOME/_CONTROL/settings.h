@@ -21,12 +21,18 @@ class CONTROL_settings: public HOME_settings
 			static constexpr auto minimal = 1024;
 			static constexpr auto maximal = 4096;
 		};
+		struct __SMS
+		{
+			static constexpr auto phones = 4;
+			static constexpr auto phone_size = 17;
+		};
 	private:
 		struct __data
 		{
 			uint16_t _V_calibration[__V::channels];
 			uint32_t _beeper_frequency;
 			bool _beeper_disabled;
+			char _SMS_phones[__SMS::phones][__SMS::phone_size];
 		} _data{};
 	public:
 		uint16_t V_calibration(const int channel) const;
@@ -35,10 +41,14 @@ class CONTROL_settings: public HOME_settings
 		void set_beeper_frequency(const uint32_t beeper_frequency);
 		bool beeper_disabled() const;
 		void set_beeper_disabled(const bool beeper_disabled);
+		std::string SMS_phone(const int index) const;
+		bool set_SMS_phone(const int index, const std::string& phone);
 	private:
 		void correct_V_calibration(const int channel);
 		void correct_V_calibration();
 		void correct_beeper_frequency();
+		static bool valid_SMS_phone(const std::string& phone);
+		void correct_SMS_phones();
 		void correct_data() override;
 	public:
 		CONTROL_settings(ROBO_NVS_storage& NVS_storage):
