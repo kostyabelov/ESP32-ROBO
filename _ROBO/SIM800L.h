@@ -49,8 +49,13 @@ class ROBO_SIM800L: public ROBO_thread
 				{
 					return _state;
 				}
+				inline bool busy() const
+				{
+					return _state == __states::QUEUED || _state == __states::EXECUTING || _state == __states::PROMPT;
+				}
 				void reset()
 				{
+					_timeout_millis = __timeout_millis;
 					_start_millis = {};
 					_state = {__states::NONE};
 					for (; !_response_queue.empty(); _response_queue.pop());
@@ -75,12 +80,15 @@ class ROBO_SIM800L: public ROBO_thread
 				static constexpr auto __response_PROMPT = "> ";
 				static constexpr auto __response_PROMPT_length = 2;
 				static constexpr auto __response_ERROR = "ERROR";
+				static constexpr auto __response_CME_ERROR = "+CME ERROR:";
+				static constexpr auto __response_CMS_ERROR = "+CMS ERROR:";
 				std::string _command;
 				std::string _EOL;
 				std::string _text;
 				ROBO_timer::__type _start_millis{};
 				__states _state{__states::NONE};
 				std::queue<std::string> _response_queue;
+				ROBO_timer::__type _timeout_millis{__timeout_millis};
 			public:
 				__command()
 				{}
@@ -184,6 +192,10 @@ class ROBO_SIM800L: public ROBO_thread
 		}
 		void push_command(__command* command)
 		{
+			if (nullptr == command || command->busy())
+			{
+				return;
+			}
 			command->_state = __command::__states::QUEUED;
 			_commands_queue.push(command);
 		}

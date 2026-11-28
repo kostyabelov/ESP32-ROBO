@@ -13,7 +13,14 @@ void ROBO_SIM800L::execute_command(__command* command)
 	{
 		_command_executing = command;
 		const std::string command_EOL = _command_executing->_command + _command_executing->_EOL;
-		ROBO_UART::write(_uart_port, command_EOL.c_str(), command_EOL.length());
+		const int written = ROBO_UART::write(_uart_port, command_EOL.c_str(), command_EOL.length());
+		if (written < 0 || static_cast<size_t>(written) != command_EOL.length())
+		{
+			ESP_LOGE(__TAG, "UART write failed");
+			_command_executing->_state = __command::__states::ERROR;
+			_command_executing = nullptr;
+			return;
+		}
 		_command_executing->_start_millis = ROBO_timer::millis();
 		_command_executing->_state = __command::__states::EXECUTING;
 	}
@@ -60,6 +67,10 @@ void ROBO_SIM800L::reset()
 
 void ROBO_SIM800L::push_SMS(__command& command, const std::string& phone, const std::string& message)
 {
+	if (command.busy())
+	{
+		return;
+	}
 	command.set(__command_AT_CMGS_ + '"' + phone + '"');
 	command.set_text(message);
 	push_command(command);
@@ -272,9 +283,15 @@ void ROBO_SIM800L::process_raw()
 				_command_executing->_state = __command::__states::PROMPT;
 				_command_executing->_start_millis = ROBO_timer::millis();
 				const std::string text_SUB = _command_executing->_text + __SUB;
-				ROBO_UART::write(_uart_port, text_SUB.c_str(), text_SUB.length());
+				const int written = ROBO_UART::write(_uart_port, text_SUB.c_str(), text_SUB.length());
+				if (written < 0 || static_cast<size_t>(written) != text_SUB.length())
+				{
+					ESP_LOGE(__TAG, "UART write failed");
+					_command_executing->_state = __command::__states::ERROR;
+					_command_executing = nullptr;
+				}
 			}
-			else if (received_line == __command::__response_ERROR)
+			else if (received_line == __command::__response_ERROR || received_line.starts_with(__command::__response_CME_ERROR) || received_line.starts_with(__command::__response_CMS_ERROR))
 			{
 				_command_executing->_state = __command::__states::ERROR;
 				_command_executing = nullptr;
