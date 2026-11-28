@@ -122,8 +122,7 @@ namespace ROBO_WIFI_device
 	}
 	esp_ip4_addr_t netmask()
 	{
-		esp_netif_ip_info_t esp_netif_ip_info;
-		memset(&esp_netif_ip_info, 0, sizeof(esp_netif_ip_info));
+		esp_netif_ip_info_t esp_netif_ip_info{};
 		if (esp_netif_get_ip_info(_esp_netif, &esp_netif_ip_info) == ESP_OK)
 		{
 			return esp_netif_ip_info.netmask;
