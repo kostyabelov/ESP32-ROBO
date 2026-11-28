@@ -111,7 +111,7 @@ void ROBO_SIM800L::process_event()
 	{
 		case __command::__states::OK:
 			{
-				__type_string_optional COPS = _command_AT_COPS_.get_response();
+				const auto COPS = _command_AT_COPS_.get_response([](const std::string &response) { return response.starts_with("+COPS:"); });
 				if (std::nullopt == COPS)
 				{
 					ESP_LOGE(__TAG, "COPS: bad response");
@@ -153,7 +153,7 @@ void ROBO_SIM800L::process_event()
 			{
 				_RSSI.reset();
 				_RSSI_dBm.reset();
-				__type_string_optional CSQ = _command_AT_CSQ.get_response();
+				const auto CSQ = _command_AT_CSQ.get_response([](const std::string &response) { return response.starts_with("+CSQ:"); });
 				if (std::nullopt == CSQ)
 				{
 					ESP_LOGE(__TAG, "CSQ: bad response");
