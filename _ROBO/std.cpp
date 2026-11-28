@@ -1,4 +1,5 @@
 #include "std.h"
+#include <cstdio>
 #include <cctype>
 #include <algorithm>
 #include <cerrno>
@@ -72,13 +73,10 @@ namespace ROBO_std
 	}
 	__type_float_optional stof_optional(const std::string& str) noexcept
 	{
-		const char* begin = str.c_str();
-		char* end = nullptr;
-
-		errno = 0;
-		const float value = std::strtof(begin, &end);
-
-		if (end == begin || end != begin + str.size() || errno == ERANGE || !std::isfinite(value))
+		float value = 0.0f;
+		const char* end = str.data() + str.size();
+		const auto [ptr, ec] = std::from_chars(str.data(), end, value);
+		if (ec != std::errc{} || ptr != end || !std::isfinite(value))
 		{
 			return std::nullopt;
 		}
