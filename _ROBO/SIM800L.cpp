@@ -73,6 +73,7 @@ void ROBO_SIM800L::push_SMS(__command& command, const std::string& phone, const 
 	}
 	command.set(__command_AT_CMGS_ + '"' + phone + '"');
 	command.set_text(message);
+	command._timeout_millis = __SMS_prompt_timeout_millis;
 	push_command(command);
 }
 
@@ -304,7 +305,7 @@ void ROBO_SIM800L::process_raw()
 	}
 	if (_command_executing)
 	{
-		if ((__command::__states::EXECUTING == _command_executing->_state && ROBO_timer::exceeded(ROBO_timer::millis(), _command_executing->_start_millis, __command::__timeout_millis)) || (__command::__states::PROMPT == _command_executing->_state && ROBO_timer::exceeded(ROBO_timer::millis(), _command_executing->_start_millis, __command::__prompt_timeout_millis)))
+		if ((__command::__states::EXECUTING == _command_executing->_state && ROBO_timer::exceeded(ROBO_timer::millis(), _command_executing->_start_millis, _command_executing->_timeout_millis)) || (__command::__states::PROMPT == _command_executing->_state && ROBO_timer::exceeded(ROBO_timer::millis(), _command_executing->_start_millis, __command::__prompt_timeout_millis)))
 		{
 			_command_executing->_state = __command::__states::TIMEOUT;
 			_command_executing = nullptr;

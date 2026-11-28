@@ -65,9 +65,7 @@ class ROBO_SIM800L: public ROBO_thread
 					_command = command;
 					_EOL = EOL;
 					_text.clear();
-					_start_millis = {};
-					_state = {__states::NONE};
-					for (; !_response_queue.empty(); _response_queue.pop());
+					reset();
 				}
 				void set_text(const std::string& text)
 				{
@@ -122,6 +120,7 @@ class ROBO_SIM800L: public ROBO_thread
 		std::queue<std::string> _receive_queue;
 		static constexpr auto __reset_delay_millis = 5000;
 		static constexpr auto __SMS_ready_timeout_millis = 60000;
+		static constexpr auto __SMS_prompt_timeout_millis = 5000;
 		ROBO_timer::__type _delay_millis{};
 		static constexpr auto __command_AT = "AT";
 		static constexpr auto __command_ATE0 = "ATE0";
