@@ -34,6 +34,17 @@ class ROBO_SIM800L: public ROBO_thread
 					_response_queue.pop();
 					return response;
 				}
+				template<typename Predicate> __type_string_optional get_response(Predicate predicate)
+				{
+					while (auto response = get_response())
+					{
+						if (predicate(*response))
+						{
+							return response;
+						}
+					}
+					return std::nullopt;
+				}
 				inline __states get_state() const
 				{
 					return _state;

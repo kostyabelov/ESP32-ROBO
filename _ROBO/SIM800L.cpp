@@ -82,7 +82,7 @@ void ROBO_SIM800L::process_event()
 	{
 		case __command::__states::OK:
 			{
-				__type_string_optional GSN = _command_AT_GSN.get_response();
+				const auto GSN = _command_AT_GSN.get_response([](const std::string &response) { return response.size() == 15 && response.find_first_not_of("0123456789") == std::string::npos; });
 				if (std::nullopt == GSN)
 				{
 					ESP_LOGE(__TAG, "GSN: bad response");
