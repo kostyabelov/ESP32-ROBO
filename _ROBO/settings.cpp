@@ -33,6 +33,10 @@ bool ROBO_settings::toggle(const int state, const bool current)
 
 void ROBO_settings::zero_strncpy(const std::string& source, char* destination, const uint32_t size)
 {
+	if (destination == nullptr || size == 0)
+	{
+		return;
+	}
 	memset(destination, 0, size);
 	strncpy(destination, source.c_str(), size - 1);
 }
@@ -176,7 +180,7 @@ const std::string ROBO_settings::device_name()
 void ROBO_settings::set_device_name(const std::string& device_name)
 {
 	const std::string last = _data._device_name;
-	zero_strncpy(device_name.c_str(), _data._device_name, __data::sizes::device_name);
+	zero_strncpy(device_name, _data._device_name, __data::sizes::device_name);
 	correct_device_name();
 	set_changed(last != _data._device_name);
 }
@@ -189,7 +193,7 @@ const std::string ROBO_settings::device_password()
 void ROBO_settings::set_device_password(const std::string& device_password)
 {
 	const std::string last = _data._device_password;
-	zero_strncpy(device_password.c_str(), _data._device_password, __data::sizes::device_password);
+	zero_strncpy(device_password, _data._device_password, __data::sizes::device_password);
 	set_changed(last != _data._device_password);
 }
 
@@ -201,7 +205,8 @@ const std::string ROBO_settings::WIFI_SSID()
 void ROBO_settings::set_WIFI_SSID(const std::string& WIFI_SSID)
 {
 	const std::string last = _data._WIFI_SSID;
-	zero_strncpy(WIFI_SSID.c_str(), _data._WIFI_SSID, __data::sizes::WIFI_SSID);
+	zero_strncpy(WIFI_SSID, _data._WIFI_SSID, __data::sizes::WIFI_SSID);
+	correct_WIFI_SSID();
 	set_changed(last != _data._WIFI_SSID);
 }
 
@@ -213,7 +218,8 @@ const std::string ROBO_settings::WIFI_password()
 void ROBO_settings::set_WIFI_password(const std::string& WIFI_password)
 {
 	const std::string last = _data._WIFI_password;
-	zero_strncpy(WIFI_password.c_str(), _data._WIFI_password, __data::sizes::WIFI_password);
+	zero_strncpy(WIFI_password, _data._WIFI_password, __data::sizes::WIFI_password);
+	correct_WIFI_password();
 	set_changed(last != _data._WIFI_password);
 }
 
@@ -225,7 +231,7 @@ const std::string ROBO_settings::update_host()
 void ROBO_settings::set_update_host(const std::string& update_host)
 {
 	const std::string last = _data._update_host;
-	zero_strncpy(update_host.c_str(), _data._update_host, __data::sizes::update_host);
+	zero_strncpy(update_host, _data._update_host, __data::sizes::update_host);
 	set_changed(last != _data._update_host);
 }
 
@@ -250,7 +256,7 @@ const std::string ROBO_settings::update_binary()
 void ROBO_settings::set_update_binary(const std::string& update_binary)
 {
 	const std::string last = _data._update_binary;
-	zero_strncpy(update_binary.c_str(), _data._update_binary, __data::sizes::update_binary);
+	zero_strncpy(update_binary, _data._update_binary, __data::sizes::update_binary);
 	set_changed(last != _data._update_binary);
 }
 
@@ -433,18 +439,18 @@ ROBO_settings::__type_checksum ROBO_settings::calculate_checksum(const uint8_t* 
 
 void ROBO_settings::clear()
 {
-	for (int i = 0; i < _data_items.size(); ++i)
+	for (const auto& item: _data_items)
 	{
-		memset(_data_items.at(i)._data, 0, _data_items.at(i)._size);
+		memset(item._data, 0, item._size);
 	}
 }
 
 esp_err_t ROBO_settings::initialize()
 {
 	_bank_size = 0;
-	for (int i = 0; i < _data_items.size(); ++i)
+	for (const auto& item: _data_items)
 	{
-		_bank_size += _data_items.at(i)._size;
+		_bank_size += item._size;
 	}
 	_bank_size += sizeof(__type_checksum);
 	const esp_err_t err = read();
@@ -551,10 +557,10 @@ void ROBO_settings::write()
 		_bank = new uint8_t[_bank_size];
 	}
 	uint8_t* bank = _bank;
-	for (int i = 0; i < _data_items.size(); ++i)
+	for (const auto& item: _data_items)
 	{
-		memcpy(bank, _data_items.at(i)._data, _data_items.at(i)._size);
-		bank += _data_items.at(i)._size;
+		memcpy(bank, item._data, item._size);
+		bank += item._size;
 	}
 	const __type_checksum checksum = calculate_checksum(_bank);
 	std::memcpy(bank, &checksum, sizeof(checksum));

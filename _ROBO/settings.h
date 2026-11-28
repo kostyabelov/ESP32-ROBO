@@ -108,7 +108,7 @@ class ROBO_settings: public ROBO_base_thread
 			uint16_t _NTP_request_interval;
 			uint8_t _NTP_retry_interval;
 			bool _tabulation;
-		} _data;
+		} _data{};
 		void correct_device_name();
 		void correct_WIFI_SSID();
 		void correct_WIFI_password();
