@@ -40,7 +40,7 @@ class ROBO_base_thread: public ROBO_base
 		}
 		inline void set_interval_micros(const ROBO_timer::__type interval_micros)
 		{
-			_interval_micros = interval_micros;
+			_interval_micros = interval_micros > 0 ? interval_micros : 0;
 			_last_micros = 0;
 		}
 		inline void set_interval_millis(const ROBO_timer::__type interval_millis)
