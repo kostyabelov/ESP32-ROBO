@@ -1,6 +1,5 @@
 #pragma once
 
-#include "_ROBO/IPS_240x240.h"
 #include "_ROBO/_HOME/_DISPLAY/thread.h"
 #include "_ROBO/_HOME/_CONTROL/settings.h"
 
