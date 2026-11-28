@@ -67,7 +67,7 @@ void ROBO_SIM800L::reset()
 
 bool ROBO_SIM800L::push_SMS(__command& command, const std::string& phone, const std::string& message)
 {
-	if (command.busy() || _state == __states::INITIALIZATION_FAILED)
+	if (command.busy() || _state != __states::IDLE)
 	{
 		return false;
 	}
