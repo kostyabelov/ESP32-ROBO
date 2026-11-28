@@ -1,5 +1,6 @@
 #include "socket.h"
 #include "lwip/sockets.h"
+#include <cerrno>
 
 ssize_t ROBO_socket::read(char* buffer, const size_t size)
 {
@@ -46,7 +47,7 @@ ssize_t ROBO_socket::write(const char* buffer, const size_t size)
 	return -1;
 }
 
-bool ROBO_socket::buffer_write_empty()
+bool ROBO_socket::buffer_write_empty() const
 {
 	return _buffer_write.length() == 0;
 }
@@ -88,7 +89,7 @@ void ROBO_socket::process()
 		const ssize_t bytes_written = write(_buffer_write.c_str(), _buffer_write.length());
 		if (bytes_written > 0)
 		{
-			if (bytes_written < _buffer_write.length())
+			if (static_cast<size_t>(bytes_written) < _buffer_write.length())
 			{
 				_buffer_write.erase(0, bytes_written);
 			}
@@ -123,7 +124,10 @@ void ROBO_socket::set_socket_fd(int socket_fd)
 
 void ROBO_socket::write(const std::string& buffer)
 {
-	_buffer_write += buffer;
+	if (connected())
+	{
+		_buffer_write += buffer;
+	}
 }
 
 ROBO_socket::~ROBO_socket()
