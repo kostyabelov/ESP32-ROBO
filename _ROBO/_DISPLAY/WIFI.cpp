@@ -14,7 +14,7 @@ void ROBO_DISPLAY_WIFI::process_event()
 	{
 		set_value_color(__scale::colors::connected);
 		int scale_level = 0;
-		int RSSI = ROBO_WIFI_device::RSSI();
+		const int RSSI = ROBO_WIFI_device::RSSI();
 		scale_level += RSSI >= __scale::RSSI::level_1;
 		scale_level += RSSI >= __scale::RSSI::level_2;
 		scale_level += RSSI >= __scale::RSSI::level_3;

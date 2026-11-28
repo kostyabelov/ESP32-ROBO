@@ -13,6 +13,7 @@ void ROBO_DISPLAY_date_time::set_values()
 esp_err_t ROBO_DISPLAY_date_time::initialize()
 {
 	set_interval_millis(__interval_millis);
+	_last_second = ROBO_date_time::seconds();
 	set_values();
 	_hour.initialize();
 	_colon.initialize();
