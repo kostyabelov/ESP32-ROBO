@@ -742,7 +742,7 @@ esp_err_t ROBO_DS3231::update()
 	{
 		return ESP_ERR_INVALID_ARG;
 	}
-	iset_year(timeinfo.tm_year - __DS3231_year_tm);
+	set_year(timeinfo.tm_year - __DS3231_year_tm);
 	set_century_flag(false);
 	set_month(timeinfo.tm_mon + __DS3231_month_tm);
 	set_date(timeinfo.tm_mday);

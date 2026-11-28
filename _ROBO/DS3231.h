@@ -174,7 +174,6 @@ class ROBO_DS3231: public ROBO_thread
 		esp_err_t write_control_status();
 		esp_err_t write_aging_offset();
 		ROBO_DS3231(ROBO_settings& settings):
-			ROBO_thread(settings),
-			_address(address)
+			ROBO_thread(settings)
 		{}
 };
