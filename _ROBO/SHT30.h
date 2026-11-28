@@ -16,8 +16,7 @@ class ROBO_SHT30: public ROBO_thread
 		enum class __states
 		{
 			idle,
-			delay,
-			read
+			delay
 		};
 		ROBO_I2C::__type_device _device{};
 		__type_float_optional _humidity{std::nullopt};
