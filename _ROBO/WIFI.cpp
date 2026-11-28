@@ -5,14 +5,15 @@
 #include "lwip/dns.h"
 #include <mdns.h>
 #include <esp_log.h>
+#include <cstdio>
 
 namespace ROBO_WIFI_device
 {
 	static esp_event_handler_instance_t _instance_any_id{};
-	static esp_event_handler_instance_t _instance_got_ip{};
+	static esp_event_handler_instance_t _instance_any_ip{};
 	static esp_netif_t* _esp_netif{};
 	static EventGroupHandle_t _event_group{};
-	static void event_handler(void* arg, esp_event_base_t event_base, int32_t event_id, void* event_data)
+	static void event_handler(void*, esp_event_base_t event_base, int32_t event_id, void*)
 	{
 		if (WIFI_EVENT == event_base)
 		{
@@ -22,10 +23,6 @@ namespace ROBO_WIFI_device
 				{
 					ESP_LOGW(__TAG, "Connect failed: %s", esp_err_to_name(err));
 				}
-				return;
-			}
-			if (WIFI_EVENT_STA_CONNECTED == event_id)
-			{
 				return;
 			}
 			if (WIFI_EVENT_STA_DISCONNECTED == event_id)
@@ -44,6 +41,11 @@ namespace ROBO_WIFI_device
 			if (IP_EVENT_STA_GOT_IP == event_id)
 			{
 				xEventGroupSetBits(_event_group, __BIT_connected);
+				return;
+			}
+			if (IP_EVENT_STA_LOST_IP == event_id)
+			{
+				xEventGroupClearBits(_event_group, __BIT_connected);
 				return;
 			}
 			return;
@@ -65,12 +67,10 @@ namespace ROBO_WIFI_device
 		ESP_ERROR_CHECK(esp_wifi_set_mode(WIFI_MODE_STA));
 		ESP_ERROR_CHECK(esp_wifi_set_ps(WIFI_PS_NONE));
 		ESP_ERROR_CHECK(esp_event_handler_instance_register(WIFI_EVENT, ESP_EVENT_ANY_ID, &event_handler, nullptr, &_instance_any_id));
-		ESP_ERROR_CHECK(esp_event_handler_instance_register(IP_EVENT, IP_EVENT_STA_GOT_IP, &event_handler, nullptr, &_instance_got_ip));
+		ESP_ERROR_CHECK(esp_event_handler_instance_register(IP_EVENT, IP_EVENT_ANY_ID, &event_handler, nullptr, &_instance_any_ip));
 		wifi_config_t wifi_config{};
-		std::memcpy(wifi_config.sta.ssid, SSID.data(),
-			std::min(SSID.size(), sizeof(wifi_config.sta.ssid) - 1));
-		std::memcpy(wifi_config.sta.password, password.data(),
-			std::min(password.size(), sizeof(wifi_config.sta.password) - 1));
+		std::memcpy(wifi_config.sta.ssid, SSID.data(), std::min(SSID.size(), sizeof(wifi_config.sta.ssid)));
+		std::memcpy(wifi_config.sta.password, password.data(), std::min(password.size(), sizeof(wifi_config.sta.password) - 1));
 		wifi_config.sta.threshold.authmode = WIFI_AUTH_WPA_WPA2_PSK;
 		ESP_ERROR_CHECK(esp_wifi_set_config(WIFI_IF_STA, &wifi_config));
 		ESP_ERROR_CHECK(esp_wifi_start());
@@ -82,7 +82,7 @@ namespace ROBO_WIFI_device
 	}
 	bool connected()
 	{
-		return (xEventGroupGetBits(_event_group) & __BIT_connected) != 0;
+		return _event_group != nullptr && (xEventGroupGetBits(_event_group) & __BIT_connected) != 0;
 	}
 	esp_ip4_addr_t DNSIP()
 	{
@@ -92,8 +92,7 @@ namespace ROBO_WIFI_device
 	}
 	esp_ip4_addr_t gatewayIP()
 	{
-		esp_netif_ip_info_t esp_netif_ip_info;
-		memset(&esp_netif_ip_info, 0, sizeof(esp_netif_ip_info));
+		esp_netif_ip_info_t esp_netif_ip_info{};
 		if (esp_netif_get_ip_info(_esp_netif, &esp_netif_ip_info) == ESP_OK)
 		{
 			return esp_netif_ip_info.gw;
@@ -102,8 +101,7 @@ namespace ROBO_WIFI_device
 	}
 	esp_ip4_addr_t IP()
 	{
-		esp_netif_ip_info_t esp_netif_ip_info;
-		memset(&esp_netif_ip_info, 0, sizeof(esp_netif_ip_info));
+		esp_netif_ip_info_t esp_netif_ip_info{};
 		if (esp_netif_get_ip_info(_esp_netif, &esp_netif_ip_info) == ESP_OK)
 		{
 			return esp_netif_ip_info.ip;
@@ -134,7 +132,7 @@ namespace ROBO_WIFI_device
 	}
 	std::string SSID()
 	{
-		wifi_ap_record_t wifi_ap_record;
+		wifi_ap_record_t wifi_ap_record{};
 		if (esp_wifi_sta_get_ap_info(&wifi_ap_record) == ESP_OK)
 		{
 			return reinterpret_cast<const char*>(wifi_ap_record.ssid);
@@ -143,7 +141,7 @@ namespace ROBO_WIFI_device
 	}
 	int RSSI()
 	{
-		wifi_ap_record_t wifi_ap_record;
+		wifi_ap_record_t wifi_ap_record{};
 		if (esp_wifi_sta_get_ap_info(&wifi_ap_record) == ESP_OK)
 		{
 			return wifi_ap_record.rssi;
