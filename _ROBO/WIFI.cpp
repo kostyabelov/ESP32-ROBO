@@ -67,7 +67,7 @@ namespace ROBO_WIFI_device
 		ESP_ERROR_CHECK(esp_wifi_set_mode(WIFI_MODE_STA));
 		ESP_ERROR_CHECK(esp_wifi_set_ps(WIFI_PS_NONE));
 		ESP_ERROR_CHECK(esp_event_handler_instance_register(WIFI_EVENT, ESP_EVENT_ANY_ID, &event_handler, nullptr, &_instance_any_id));
-		ESP_ERROR_CHECK(esp_event_handler_instance_register(IP_EVENT, IP_EVENT_ANY_ID, &event_handler, nullptr, &_instance_any_ip));
+		ESP_ERROR_CHECK(esp_event_handler_instance_register(IP_EVENT, ESP_EVENT_ANY_ID, &event_handler, nullptr, &_instance_any_ip));
 		wifi_config_t wifi_config{};
 		std::memcpy(wifi_config.sta.ssid, SSID.data(), std::min(SSID.size(), sizeof(wifi_config.sta.ssid)));
 		std::memcpy(wifi_config.sta.password, password.data(), std::min(password.size(), sizeof(wifi_config.sta.password) - 1));

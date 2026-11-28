@@ -36,7 +36,7 @@
 #include "_ROBO/_HOME/_ROOM/_MQTT/processor.h"
 #include "_ROBO/_HOME/_ROOM/_DISPLAY/WST.h"
 
-const char* __firmware_version = "4.4.0.3";
+const char* __firmware_version = "5.0.1";
 
 static constexpr auto __TAG = "ROOM";
 static constexpr auto __app_main_delay_millis = 5;
