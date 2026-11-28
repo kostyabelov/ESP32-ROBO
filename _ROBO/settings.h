@@ -146,6 +146,7 @@ class ROBO_settings: public ROBO_base_thread
 		static constexpr auto __MQTT_site_max_length = __data::sizes::MQTT_site - 1;
 		static constexpr auto __MQTT_unit_max_length = __data::sizes::MQTT_unit - 1;
 		static constexpr auto __MQTT_password_max_length = __data::sizes::MQTT_password - 1;
+		static constexpr auto __MQTT_login_max_length = __data::sizes::MQTT_login - 1;
 		const char* MQTT_host();
 		void set_MQTT_host(const std::string& MQTT_host);
 		uint16_t MQTT_port();

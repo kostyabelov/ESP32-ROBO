@@ -565,6 +565,11 @@ bool ROBO_CLI::set_MQTT_port(const std::string& value)
 
 void ROBO_CLI::set_MQTT_login(const std::string& value)
 {
+	if (value.size() > ROBO_settings::__MQTT_login_max_length)
+	{
+		_CLI_device.println(std::format("MQTT login is too long (maximum {} bytes).", ROBO_settings::__MQTT_login_max_length));
+		return;
+	}
 	_settings.set_MQTT_login(value);
 	print_parameter(__ROBO::titles::NVRAM::MQTT_login, _settings.MQTT_login());
 	message_need_to_restart();
