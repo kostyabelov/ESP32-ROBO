@@ -22,10 +22,12 @@ esp_err_t ROBO_BMP280::read_calibration()
 		{
 			return err;
 		}
+		/*
 		if (chip_id != __chip_id)
 		{
 			return ESP_ERR_INVALID_RESPONSE;
 		}
+		*/
 		uint8_t ctrl_meas = 0;
 		err = ROBO_I2C::register_read_byte(_device, __REGISTERS::CTRL_MEAS, ctrl_meas);
 		if (err != ESP_OK)
