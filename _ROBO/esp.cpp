@@ -1,4 +1,5 @@
 #include "esp.h"
+#include <cstring>
 #include <soc/soc_memory_layout.h>
 #include <esp_system.h>
 #include <esp_log.h>
@@ -68,10 +69,10 @@ namespace ROBO_esp
 	}
 	size_t DRAM_heap_size()
 	{
-		return heap_caps_get_free_size(MALLOC_CAP_INTERNAL);
+		return heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
 	}
 	size_t PSRAM_heap_size()
 	{
-		return heap_caps_get_free_size(MALLOC_CAP_SPIRAM);
+		return heap_caps_get_free_size(MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
 	}
 }

@@ -4,10 +4,14 @@
 
 namespace ROBO_SPIFFS
 {
-	static esp_vfs_spiffs_conf_t _esp_vfs_spiffs_conf{};
 	static bool _mounted{false};
 	void mount()
 	{
+		if (_mounted)
+		{
+			return;
+		}
+		esp_vfs_spiffs_conf_t _esp_vfs_spiffs_conf{};
 		_esp_vfs_spiffs_conf.base_path = __base_path;
 		_esp_vfs_spiffs_conf.partition_label = nullptr;
 		_esp_vfs_spiffs_conf.max_files = __max_files;

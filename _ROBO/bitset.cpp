@@ -2,14 +2,12 @@
 
 bool ROBO_bitset::is_set(const std::size_t bit) const
 {
-	const bool result = _bitset.test(bit);
-	return result;
+	return _bitset.test(bit);
 }
 
 bool ROBO_bitset::is_set() const
 {
-	const bool result = _bitset.any();
-	return result;
+	return _bitset.any();
 }
 
 bool ROBO_bitset::is_set_reset(const std::size_t bit)
