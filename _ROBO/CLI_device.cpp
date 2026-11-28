@@ -371,6 +371,10 @@ bool ROBO_CLI_device::process()
 						break;
 					case __escape_states::character:
 						character_type = __character_types::escape;
+						if (character >= 0x20 && character <= 0x3F)
+						{
+							break;
+						}
 						_escape_state = __escape_states::none;
 						if (character == __escape_characters::cursor_up)
 						{
