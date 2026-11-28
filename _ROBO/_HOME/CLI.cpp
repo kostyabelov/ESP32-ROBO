@@ -40,7 +40,7 @@ bool HOME_CLI::set_parameter(const std::string& name, const std::string& value)
 
 void HOME_CLI::set_MQTT_WST_unit(const std::string& value)
 {
-	_settings.set_MQTT_WST_unit(value.c_str());
+	_settings.set_MQTT_WST_unit(value);
 	print_parameter(__HOME::titles::NVRAM::MQTT_WST_unit, _settings.MQTT_WST_unit());
 	message_need_to_restart();
 }

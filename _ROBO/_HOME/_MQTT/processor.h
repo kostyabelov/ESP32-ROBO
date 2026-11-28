@@ -37,11 +37,11 @@ class HOME_MQTT_processor: public ROBO_MQTT_processor
 		__type_ROBO_timer_optional _WST_humidity_timestamp{std::nullopt};
 		inline bool WST_temperature_expired() const
 		{
-			return _WST_temperature_timestamp == std::nullopt ? true : ROBO_timer::exceeded(ROBO_timer::seconds(), *_WST_temperature_timestamp, __WST_expiration_seconds);
+			return !_WST_temperature_timestamp || ROBO_timer::exceeded(ROBO_timer::seconds(), *_WST_temperature_timestamp, __WST_expiration_seconds);
 		}
 		inline bool WST_humidity_expired() const
 		{
-			return _WST_humidity_timestamp == std::nullopt ? true : ROBO_timer::exceeded(ROBO_timer::seconds(), *_WST_humidity_timestamp, __WST_expiration_seconds);
+			return !_WST_humidity_timestamp || ROBO_timer::exceeded(ROBO_timer::seconds(), *_WST_humidity_timestamp, __WST_expiration_seconds);
 		}
 	protected:
 		void subscribe() override;
@@ -50,7 +50,7 @@ class HOME_MQTT_processor: public ROBO_MQTT_processor
 	public:
 		esp_err_t initialize() override
 		{
-			esp_err_t err = ROBO_MQTT_processor::initialize();
+			const esp_err_t err = ROBO_MQTT_processor::initialize();
 			if (err != ESP_OK)
 			{
 				return err;

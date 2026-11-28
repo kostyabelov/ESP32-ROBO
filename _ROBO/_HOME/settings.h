@@ -34,7 +34,7 @@ class HOME_settings: public ROBO_settings
 			uint8_t _display_mode;
 			uint16_t _display_detect_range;
 			uint8_t _display_delay;
-		} _data;
+		} _data{};
 		void correct_display_mode();
 		void correct_display_detect_range();
 		void correct_display_delay();

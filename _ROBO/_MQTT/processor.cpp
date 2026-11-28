@@ -35,6 +35,7 @@ void ROBO_MQTT_processor::mqtt_event_handler(void*, esp_event_base_t, int32_t ev
 			{
 				ESP_LOGI(__TAG, "MQTT_EVENT_DISCONNECTED");
 				_message_assembly.reset();
+				xQueueReset(_message_queue_handle);
 				bool state = false;
 				xQueueOverwrite(_state_queue_handle, &state);
 				break;
@@ -44,9 +45,6 @@ void ROBO_MQTT_processor::mqtt_event_handler(void*, esp_event_base_t, int32_t ev
 				if (event->current_data_offset == 0)
 				{
 					_message_assembly.reset();
-				}
-				if (event->current_data_offset == 0)
-				{
 					if (event->topic == nullptr || event->topic_len <= 0 || event->topic_len >= sizeof(_message_assembly.message_queue_item.topic) || event->total_data_len < 0 || event->total_data_len >= sizeof(_message_assembly.message_queue_item.data))
 					{
 						return;
@@ -174,7 +172,7 @@ void ROBO_MQTT_processor::publish_topic(const bool on_connected, const bool flag
 
 void ROBO_MQTT_processor::publish(const bool on_connected)
 {
-	publish_topic(on_connected, false, _ROBO_topics->SITE_UNIT_ONL(), __last_will_online, true);
+	publish_topic(on_connected, false, _ROBO_topics->SITE_UNIT_ONL(), std::string(__last_will_online), true);
 }
 
 void ROBO_MQTT_processor::on_CONNECTED()

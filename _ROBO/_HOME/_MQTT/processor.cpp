@@ -11,8 +11,11 @@ ROBO_flag HOME_MQTT_processor::__received::WST_humidity;
 void HOME_MQTT_processor::subscribe()
 {
 	subscribe_topic(_HOME_topics.SITE_UNIT_DSM_CTL());
-	subscribe_topic(_WST_topics.SITE_UNIT_HMD());
-	subscribe_topic(_WST_topics.SITE_UNIT_TMP());
+	if (!_settings.MQTT_WST_unit().empty())
+	{
+		subscribe_topic(_WST_topics.SITE_UNIT_HMD());
+		subscribe_topic(_WST_topics.SITE_UNIT_TMP());
+	}
 }
 
 void HOME_MQTT_processor::publish(const bool on_connected)
