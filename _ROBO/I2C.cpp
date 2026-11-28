@@ -97,6 +97,10 @@ esp_err_t ROBO_I2C::register_write_byte(__type_device device, const uint8_t requ
 
 esp_err_t ROBO_I2C::register_write_data(__type_device device, const uint8_t request, const uint8_t* data, const size_t size)
 {
+	if (data == nullptr || size == 0)
+	{
+		return ESP_ERR_INVALID_ARG;
+	}
 	const size_t __TX_size = size + 1;
 	uint8_t buffer[__TX_size];
 	buffer[0] = request;
@@ -116,7 +120,7 @@ esp_err_t ROBO_I2C::register_read_LSB_MSB(__type_device device, const uint8_t re
 	return ESP_OK;
 }
 
-esp_err_t ROBO_I2C::register_read_LSB_MSB(__type_device& device, const uint8_t request, int16_t& word)
+esp_err_t ROBO_I2C::register_read_LSB_MSB(__type_device device, const uint8_t request, int16_t& word)
 {
 	uint16_t raw;
 	const esp_err_t err = register_read_LSB_MSB(device, request, raw);
