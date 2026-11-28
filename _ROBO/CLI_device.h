@@ -84,12 +84,16 @@ class ROBO_CLI_device
 			static constexpr auto WONT = 0xfc;
 			static constexpr auto DO = 0xfd;
 			static constexpr auto DONT = 0xfe;
+			static constexpr auto SB = 0xfa;
+			static constexpr auto SE = 0xf0;
 		};
 		enum class __command_states
 		{
 			none,
 			IAC,
 			option,
+			subnegotiation,
+			subnegotiation_IAC,
 			complete
 		};
 		struct __options

@@ -308,6 +308,11 @@ bool ROBO_CLI_device::process()
 								_command_state = __command_states::option;
 								break;
 							}
+						case __commands::SB:
+							{
+								_command_state = __command_states::subnegotiation;
+								break;
+							}
 						default:
 							{
 								_command_state = __command_states::none;
@@ -319,6 +324,19 @@ bool ROBO_CLI_device::process()
 				{
 					_option = character;
 					_command_state = __command_states::complete;
+					break;
+				}
+			case __command_states::subnegotiation:
+				{
+					if (__commands::IAC == character)
+					{
+						_command_state = __command_states::subnegotiation_IAC;
+					}
+					break;
+				}
+			case __command_states::subnegotiation_IAC:
+				{
+					_command_state = character == __commands::SE ? __command_states::complete : __command_states::subnegotiation;
 					break;
 				}
 			case __command_states::complete:
