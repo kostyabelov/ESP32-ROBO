@@ -658,7 +658,7 @@ esp_err_t ROBO_DS3231::write_A2()
 // Detect
 bool ROBO_DS3231::detect() const
 {
-	return ROBO_I2C::detect(_address);
+	return ROBO_I2C::detect(__address);
 }
 
 // Initialization
@@ -667,7 +667,7 @@ esp_err_t ROBO_DS3231::initialize()
 	esp_err_t err{};
 	if (_device == nullptr)
 	{
-		err = ROBO_I2C::device(_address, _device);
+		err = ROBO_I2C::device(__address, _device);
 		if (err != ESP_OK)
 		{
 			return err;
@@ -695,8 +695,8 @@ esp_err_t ROBO_DS3231::initialize()
 		}
 		timeinfo.tm_hour = hour;
 		timeinfo.tm_mday = get_date();
-		timeinfo.tm_mon = get_month() - 1;
-		timeinfo.tm_year = get_year() + 100;
+		timeinfo.tm_mon = get_month() - __DS3231_month_tm;
+		timeinfo.tm_year = get_year() + __DS3231_year_tm;
 		timeinfo.tm_isdst = -1;
 		const struct tm original = timeinfo;
 		const time_t timestamp = mktime(&timeinfo);
@@ -727,19 +727,24 @@ esp_err_t ROBO_DS3231::update()
 {
 	if (_device == nullptr)
 	{
-		if (const esp_err_t err = ROBO_I2C::device(_address, _device); err != ESP_OK)
+		if (const esp_err_t err = ROBO_I2C::device(__address, _device); err != ESP_OK)
 		{
 			return err;
 		}
 	}
-	time_t timestamp = time(nullptr);
+	const time_t timestamp = time(nullptr);
 	struct tm timeinfo;
 	if (localtime_r(&timestamp, &timeinfo) == nullptr)
 	{
 		return ESP_FAIL;
 	}
-	set_year(timeinfo.tm_year % 100);
-	set_month(timeinfo.tm_mon + 1);
+	if (timeinfo.tm_year < 100 || timeinfo.tm_year > 199)
+	{
+		return ESP_ERR_INVALID_ARG;
+	}
+	iset_year(timeinfo.tm_year - __DS3231_year_tm);
+	set_century_flag(false);
+	set_month(timeinfo.tm_mon + __DS3231_month_tm);
 	set_date(timeinfo.tm_mday);
 	set_day(static_cast<uint8_t>(timeinfo.tm_wday + 1));
 	set_AM_PM_flag(false);

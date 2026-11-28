@@ -1,7 +1,6 @@
 #pragma once
 
 #include "std.h"
-#include <cmath>
 #include "settings.h"
 #include "thread.h"
 #include "I2C.h"

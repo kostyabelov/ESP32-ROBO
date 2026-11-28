@@ -7,6 +7,7 @@ class ROBO_DS3231: public ROBO_thread
 {
 	private:
 		static constexpr auto __TAG = "ROBO_DS3231";
+		static constexpr ROBO_I2C::__type_address __address = ROBO_I2C::__address::DS3231;
 		static constexpr auto __register_date_time = 0x00;
 		static constexpr auto __size_date_time = 7;
 		static constexpr auto __register_seconds = 0x00;
@@ -38,7 +39,7 @@ class ROBO_DS3231: public ROBO_thread
 		static constexpr auto __register_temperature_MSB = 0x11;
 		static constexpr auto __register_temperature_LSB = 0x12;
 		static constexpr auto __data_size = 19;
-		uint8_t _data[__data_size];
+		uint8_t _data[__data_size]{};
 		struct
 		{
 			uint8_t year{0};
@@ -82,7 +83,6 @@ class ROBO_DS3231: public ROBO_thread
 		uint8_t _control_status{0};
 		int8_t _aging_offset{0};
 		float _temperature{0};
-		ROBO_I2C::__type_address _address{ROBO_I2C::__address::DS3231};
 		ROBO_I2C::__type_device _device{};
 		bool _valid{false};
 		esp_err_t read_data();
@@ -97,7 +97,7 @@ class ROBO_DS3231: public ROBO_thread
 		static constexpr auto __DS3231_year_tm = 100;
 		static constexpr auto __DS3231_month_tm = 1;
 		bool detect() const;
-		esp_err_t initialize();
+		esp_err_t initialize() override;
 		esp_err_t update();
 		bool get_A1_DY_DT_flag() const;
 		bool get_A1_M4_flag() const;
@@ -173,7 +173,7 @@ class ROBO_DS3231: public ROBO_thread
 		esp_err_t write_control();
 		esp_err_t write_control_status();
 		esp_err_t write_aging_offset();
-		ROBO_DS3231(ROBO_settings& settings, const ROBO_I2C::__type_address address = ROBO_I2C::__address::DS3231):
+		ROBO_DS3231(ROBO_settings& settings):
 			ROBO_thread(settings),
 			_address(address)
 		{}
