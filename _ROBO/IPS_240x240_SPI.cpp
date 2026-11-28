@@ -100,6 +100,19 @@ esp_err_t ROBO_IPS_240x240_SPI::initialize()
 
 void ROBO_IPS_240x240_SPI::draw_character(const char character)
 {
+	const __type_position x = position_X();
+	const __type_position y = position_Y();
+	const __type_position width = font_width_scaled();
+	const __type_position height = font_height_scaled();
+	if (x < 0 || y < 0 || width <= 0 || height <= 0 || x >= __screen_width || y >= __screen_height || width > __screen_width - x || height > __screen_height - y)
+	{
+		return;
+	}
+	if (character == '\0')
+	{
+		fill_rectangle(position_X(), position_Y(), font_width_scaled(), font_height_scaled(), __color_BLACK);
+		return;
+	}
 	const uint8_t* character_offset = font_character_offset(character);
 	if (nullptr == character_offset)
 	{
@@ -107,8 +120,8 @@ void ROBO_IPS_240x240_SPI::draw_character(const char character)
 	}
 	start_window(position_X(), position_Y(), position_X() + font_width_scaled() - 1, position_Y() + font_height_scaled() - 1);
 	const __type_position disabled_y = 4 * font_height_bytes() - 1;
-	const int pixels = font_height_bytes() * 8 * font_scale() * font_width_scaled();
-	__type_color buffer[pixels];
+	const int pixels = width * height;
+	uint8_t buffer[pixels];
 	int buffer_offset = 0;
 	for (int byte_y = 0; byte_y < font_height_bytes(); ++byte_y)
 	{
