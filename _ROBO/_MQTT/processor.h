@@ -12,7 +12,7 @@ class ROBO_MQTT_processor: public ROBO_thread
 		static constexpr auto __session_keep_alive = 15;
 		static constexpr auto __last_will_online = "1";
 		static constexpr auto __last_will_offline = "0";
-		static constexpr std::string __nan = "nan";
+		static constexpr auto __nan = "nan";
 		static constexpr auto __message_queue_size = 8;
 		static constexpr auto __state_queue_size = 1;
 		static ROBO_MQTT_topics* _ROBO_topics;
@@ -29,7 +29,6 @@ class ROBO_MQTT_processor: public ROBO_thread
 		struct __message_assembly
 		{
 			__message_queue_item message_queue_item{};
-			size_t topic_len{0};
 			size_t total_data_len{0};
 			size_t received_data_len{0};
 			bool active{false};
@@ -37,7 +36,6 @@ class ROBO_MQTT_processor: public ROBO_thread
 			{
 				message_queue_item.topic[0] = '\0';
 				message_queue_item.data[0] = '\0';
-				topic_len = 0;
 				total_data_len = 0;
 				received_data_len = 0;
 				active = false;

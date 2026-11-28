@@ -18,7 +18,7 @@ class ROBO_MQTT_topics
 		std::string _SITE_UNIT_ONL;
 	protected:
 		static constexpr auto __DIV = '/';
-		std::string concatenate(std::initializer_list<std::string> list) const;
+		static std::string concatenate(std::initializer_list<std::string> list);
 		const std::string& SITE() const
 		{
 			return _SITE;
@@ -42,4 +42,5 @@ class ROBO_MQTT_topics
 			return _SITE_UNIT_ONL;
 		}
 		void set_SITE_UNIT(const std::string& SITE, const std::string& UNIT);
+		virtual ~ROBO_MQTT_topics() = default;
 };

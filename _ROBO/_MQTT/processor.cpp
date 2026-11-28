@@ -19,7 +19,7 @@ void ROBO_MQTT_processor::log_error_if_nonzero(const char* message, int error_co
 	}
 }
 
-void ROBO_MQTT_processor::mqtt_event_handler(void* handler_args, esp_event_base_t base, int32_t event_id, void* event_data)
+void ROBO_MQTT_processor::mqtt_event_handler(void*, esp_event_base_t, int32_t event_id, void* event_data)
 {
 	const auto event = static_cast<esp_mqtt_event_handle_t>(event_data);
 	switch (event_id)
@@ -45,48 +45,44 @@ void ROBO_MQTT_processor::mqtt_event_handler(void* handler_args, esp_event_base_
 				{
 					_message_assembly.reset();
 				}
-				if (event->topic_len < __message_queue_item::sizes::topic && event->data_len < __message_queue_item::sizes::data)
+				if (event->current_data_offset == 0)
 				{
-					if (event->current_data_offset == 0)
-					{
-						if (event->topic == nullptr || event->topic_len <= 0 || event->topic_len >= sizeof(_message_assembly.message_queue_item.topic) || event->total_data_len < 0 || event->total_data_len >= sizeof(_message_assembly.message_queue_item.data))
-						{
-							return;
-						}
-						_message_assembly.topic_len = event->topic_len;
-						_message_assembly.total_data_len = event->total_data_len;
-						strncpy(_message_assembly.message_queue_item.topic, event->topic, event->topic_len);
-						_message_assembly.message_queue_item.topic[event->topic_len] = '\0';
-						_message_assembly.active = true;
-					}
-					if (!_message_assembly.active)
+					if (event->topic == nullptr || event->topic_len <= 0 || event->topic_len >= sizeof(_message_assembly.message_queue_item.topic) || event->total_data_len < 0 || event->total_data_len >= sizeof(_message_assembly.message_queue_item.data))
 					{
 						return;
 					}
-					if (event->total_data_len != _message_assembly.total_data_len || event->current_data_offset != _message_assembly.received_data_len || event->data_len < 0 || event->data_len > _message_assembly.total_data_len - _message_assembly.received_data_len || (event->data_len > 0 && event->data == nullptr))
+					_message_assembly.total_data_len = event->total_data_len;
+					memcpy(_message_assembly.message_queue_item.topic, event->topic, event->topic_len);
+					_message_assembly.message_queue_item.topic[event->topic_len] = '\0';
+					_message_assembly.active = true;
+				}
+				if (!_message_assembly.active)
+				{
+					return;
+				}
+				if (event->total_data_len != _message_assembly.total_data_len || event->current_data_offset != _message_assembly.received_data_len || event->data_len < 0 || event->data_len > _message_assembly.total_data_len - _message_assembly.received_data_len || (event->data_len > 0 && event->data == nullptr))
+				{
+					_message_assembly.reset();
+					return;
+				}
+				if (event->data_len > 0)
+				{
+					if (memchr(event->data, '\0', event->data_len) != nullptr)
 					{
 						_message_assembly.reset();
 						return;
 					}
-					if (event->data_len > 0)
+					memcpy(_message_assembly.message_queue_item.data + _message_assembly.received_data_len, event->data, event->data_len);
+				}
+				_message_assembly.received_data_len += event->data_len;
+				if (_message_assembly.received_data_len == _message_assembly.total_data_len)
+				{
+					_message_assembly.message_queue_item.data[_message_assembly.total_data_len] = '\0';
+					if (pdPASS != xQueueSend(_message_queue_handle, &_message_assembly.message_queue_item, 0))
 					{
-						if (memchr(event->data, '\0', event->data_len) != nullptr)
-						{
-							_message_assembly.reset();
-							return;
-						}
-						memcpy(_message_assembly.message_queue_item.data + _message_assembly.received_data_len, event->data, event->data_len);
+						ESP_LOGW(__TAG, "MQTT message queue full: %s", _message_assembly.message_queue_item.topic);
 					}
-					_message_assembly.received_data_len += event->data_len;
-					if (_message_assembly.received_data_len == _message_assembly.total_data_len)
-					{
-						_message_assembly.message_queue_item.data[_message_assembly.total_data_len] = '\0';
-						if (pdPASS != xQueueSend(_message_queue_handle, &_message_assembly.message_queue_item, 0))
-						{
-							ESP_LOGW(__TAG, "MQTT message queue full: %s", _message_assembly.message_queue_item.topic);
-						}
-						_message_assembly.reset();
-					}
+					_message_assembly.reset();
 				}
 				break;
 			}
@@ -196,6 +192,8 @@ esp_err_t ROBO_MQTT_processor::initialize()
 	}
 	if (_state_queue_handle = xQueueCreate(__state_queue_size, sizeof(bool)); _state_queue_handle == nullptr)
 	{
+		vQueueDelete(_message_queue_handle);
+		_message_queue_handle = nullptr;
 		ESP_LOGE(__TAG, "Failed to create state Queue");
 		return ESP_FAIL;
 	}
@@ -213,6 +211,10 @@ esp_err_t ROBO_MQTT_processor::initialize()
 	_mqtt_client_config.session.last_will.retain = true;
 	if (_mqtt_client_handle = esp_mqtt_client_init(&_mqtt_client_config); _mqtt_client_handle == nullptr)
 	{
+		vQueueDelete(_state_queue_handle);
+		_state_queue_handle = nullptr;
+		vQueueDelete(_message_queue_handle);
+		_message_queue_handle = nullptr;
 		ESP_LOGE(__TAG, "MQTT client initialization failed");
 		return ESP_FAIL;
 	}
