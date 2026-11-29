@@ -158,7 +158,6 @@ namespace CONTROL_voltage_measure
 		{
 			const __channel_data& channel_data = _channels_data[channel];
 			__states state = __states::minimal_deviation;
-			uint64_t sum_squared = 0;
 			int count_maximum = 0;
 			int count_minimum = 0;
 			int phase = -1;
