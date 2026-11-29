@@ -170,7 +170,6 @@ namespace CONTROL_voltage_measure
 			for (int i = 0; i < __samples_per_measure; ++i)
 			{
 				const int deviation = static_cast<int>(channel_data._D_samples[i]) - static_cast<int>(channel_data._D_average);
-				sum_squared += deviation * deviation;
 				const bool sign = deviation >= 0;
 				if (sign && !previous_sign)
 				{
@@ -229,11 +228,19 @@ namespace CONTROL_voltage_measure
 					}
 				}
 			}
-			if (count_minimum >= __minimal_cycles && count_maximum >= __minimal_cycles && count_minimum <= __maximal_cycles && count_maximum <= __maximal_cycles)
+			if (period_count > 0 && period_sum > 0 && phase >= period_sum && count_minimum >= __minimal_cycles && count_maximum >= __minimal_cycles && count_minimum <= __maximal_cycles && count_maximum <= __maximal_cycles)
 			{
 				_measure_results[channel]._valid = true;
 				_measure_results[channel]._phase = phase;
-				_measure_results[channel]._amplitude = static_cast<int>(std::sqrt(8.0f * static_cast<float>(sum_squared) / __samples_per_measure));
+				uint64_t sum = 0;
+				uint64_t sum_squared = 0;
+				for (int i = phase - period_sum; i < phase; ++i)
+				{
+					const uint32_t D = channel_data._D_samples[i];
+					sum += D;
+					sum_squared += D * D;
+				}
+				_measure_results[channel]._amplitude = static_cast<int>(std::sqrt(8.0f * static_cast<float>(sum_squared * period_sum - sum * sum) / (period_sum * period_sum)));
 				_measure_results[channel]._period = period_count ? static_cast<float>(period_sum) / period_count : -1.0f;
 			}
 			else
