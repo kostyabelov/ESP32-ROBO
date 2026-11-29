@@ -31,6 +31,7 @@ class CONTROL_CLI: public HOME_CLI
 				static constexpr auto GSM_reset = "GSMRESET";
 				static constexpr auto V_calibrate = "VCALIBRATE";
 				static constexpr auto beeper_test = "BEEPERTEST";
+				static constexpr auto SMS_test = "SMSTEST";
 			};
 			struct variables
 			{
@@ -69,7 +70,10 @@ class CONTROL_CLI: public HOME_CLI
 		bool set_beeper_frequency(const std::string& value);
 		bool set_beeper_disabled(const std::string& value);
 		bool set_SMS_phone(const int index, const std::string& value);
+		void sh_SMS_test();
+		bool SMS_test(const std::string& value);
 		void welcome_2() override;
+		ROBO_SIM800L::__command _command_SMS_test;
 	public:
 		CONTROL_CLI(CONTROL_settings& settings, CONTROL& control):
 			HOME_CLI(settings, control),

@@ -130,6 +130,19 @@ bool CONTROL_CLI::handler_commands(const std::string& command, const std::string
 			return true;
 		}
 	}
+	else if (__CONTROL::commands::SMS_test == command)
+	{
+		const auto quantity = _CLI_device._command_line.tokens_quantity();
+		if (quantity == 1)
+		{
+			sh_SMS_test();
+			return true;
+		}
+		if (quantity == 2)
+		{
+			return SMS_test(token_1);
+		}
+	}
 	return false;
 }
 
@@ -177,6 +190,71 @@ bool CONTROL_CLI::set_SMS_phone(const int index, const std::string& value)
 	}
 	print_parameter(std::format("{} {}", __CONTROL::titles::NVRAM::SMS_phone, index), _settings.SMS_phone(index));
 	return true;
+}
+
+bool CONTROL_CLI::SMS_test(const std::string& value)
+{
+	const auto index = ROBO_std::stoi_optional(value, 0, CONTROL_settings::__SMS::phones - 1);
+	if (!index)
+	{
+		return false;
+	}
+	if (_command_SMS_test.busy())
+	{
+		message("SMS test busy");
+		return true;
+	}
+	const std::string phone = _settings.SMS_phone(*index);
+	if (phone.empty())
+	{
+		message("SMS phone not set");
+		return true;
+	}
+	if (_control.SIM800L().push_SMS(_command_SMS_test, phone, "TEST"))
+	{
+		message("SMS queued");
+	}
+	else
+	{
+		message("SMS rejected");
+	}
+	return true;
+}
+
+void CONTROL_CLI::sh_SMS_test()
+{
+	using states = ROBO_SIM800L::__command::__states;
+	switch (_command_SMS_test.get_state())
+	{
+		case states::NONE:
+			message("SMS: NONE");
+			break;
+		case states::QUEUED:
+			message("SMS: QUEUED");
+			break;
+		case states::EXECUTING:
+			message("SMS: EXECUTING");
+			break;
+		case states::PROMPT:
+			message("SMS: PROMPT");
+			break;
+		case states::OK:
+			message("SMS: OK");
+			break;
+		case states::ERROR:
+			message("SMS: ERROR");
+			break;
+		case states::TIMEOUT:
+			message("SMS: TIMEOUT");
+			break;
+	}
+	if (!_command_SMS_test.busy())
+	{
+		while (auto response = _command_SMS_test.get_response())
+		{
+			message(*response);
+		}
+	}
 }
 
 void CONTROL_CLI::welcome_2()
