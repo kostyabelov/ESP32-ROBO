@@ -3,14 +3,98 @@
 
 void CONTROL_SMS::notify(const CONTROL::__L_states L_state)
 {
-	if (CONTROL::__L_states::up_1_2_3 == L_state)
+	const char* message = nullptr;
+	switch (L_state)
 	{
-		ESP_LOGI(__TAG, "Line restored");
+		case CONTROL::__L_states::power_on:
+			return;
+		case CONTROL::__L_states::up_1:
+			message = "LINE FAILURE: L2 L3";
+			break;
+		case CONTROL::__L_states::up_2:
+			message = "LINE FAILURE: L1 L3";
+			break;
+		case CONTROL::__L_states::up_3:
+			message = "LINE FAILURE: L1 L2";
+			break;
+		case CONTROL::__L_states::up_1_2:
+			message = "LINE FAILURE: L3";
+			break;
+		case CONTROL::__L_states::up_1_3:
+			message = "LINE FAILURE: L2";
+			break;
+		case CONTROL::__L_states::up_2_3:
+			message = "LINE FAILURE: L1";
+			break;
+		case CONTROL::__L_states::up_1_2_3:
+			message = "LINE RESTORED";
+			break;
+		case CONTROL::__L_states::down:
+			message = "LINE FAILURE: ALL PHASES";
+			break;
 	}
-	else
+	if (nullptr == message)
 	{
-		ESP_LOGI(__TAG, "Line failure, L_state=%d", static_cast<int>(L_state));
+		return;
 	}
+	ESP_LOGI(__TAG, "%s", message);
+	__notification notification;
+	notification.message = message;
+	bool has_phones = false;
+	for (int index = 0; index < CONTROL_settings::__SMS::phones; ++index)
+	{
+		notification.phones[index] = _settings.SMS_phone(index);
+		has_phones |= !notification.phones[index].empty();
+	}
+	if (!has_phones)
+	{
+		return;
+	}
+	if (_SMS_queue.size() >= __SMS_queue_max_size)
+	{
+		ESP_LOGE(__TAG, "SMS queue overflow");
+		return;
+	}
+	_SMS_queue.push(notification);
+}
+
+void CONTROL_SMS::process_SMS()
+{
+	if (_SMS_queue.empty() || _command_SMS.busy())
+	{
+		return;
+	}
+	auto& notification = _SMS_queue.front();
+	if (_SMS_active)
+	{
+		using states = ROBO_SIM800L::__command::__states;
+		const auto state = _command_SMS.get_state();
+		if (states::OK == state)
+		{
+			ESP_LOGI(__TAG, "SMS phone %d: OK", notification.index);
+		}
+		else
+		{
+			ESP_LOGW(__TAG, "SMS phone %d: failed, state=%d", notification.index, static_cast<int>(state));
+		}
+		while (auto response = _command_SMS.get_response())
+		{
+			ESP_LOGI(__TAG, "SMS: %s", response->c_str());
+		}
+		_command_SMS.reset();
+		_SMS_active = false;
+		++notification.index;
+	}
+	while (notification.index < CONTROL_settings::__SMS::phones && notification.phones[notification.index].empty())
+	{
+		++notification.index;
+	}
+	if (notification.index == CONTROL_settings::__SMS::phones)
+	{
+		_SMS_queue.pop();
+		return;
+	}
+	_SMS_active = _control.SIM800L().push_SMS(_command_SMS, notification.phones[notification.index], notification.message);
 }
 
 void CONTROL_SMS::process_raw()
@@ -51,4 +135,5 @@ void CONTROL_SMS::process_raw()
 			}
 			break;
 	}
+	process_SMS();
 }
