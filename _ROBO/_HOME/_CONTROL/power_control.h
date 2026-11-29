@@ -29,7 +29,7 @@ namespace CONTROL_voltage_measure
 #else
 	static constexpr auto __calibration_default_amplitude = 1970;
 #endif
-	static constexpr auto __calibration_amplitude_per_volt = __calibration_default_amplitude / __calibration_voltage;
+	static constexpr auto __calibration_amplitude_per_volt = static_cast<float>(__calibration_default_amplitude) / __calibration_voltage;
 	static constexpr auto __minimal_V_deviation = 80;
 	static constexpr auto __minimal_D_deviation = __minimal_V_deviation * __calibration_amplitude_per_volt / 2;
 	static constexpr auto __queue_size = 10;
