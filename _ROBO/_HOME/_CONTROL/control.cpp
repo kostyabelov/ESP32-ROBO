@@ -1,5 +1,6 @@
 #include "control.h"
 #include <cstdlib>
+#include <cmath>
 
 static_assert(CONTROL_voltage_measure::__channels == CONTROL_settings::__V::channels);
 
@@ -24,26 +25,31 @@ int CONTROL::voltage(const int channel)
 
 void CONTROL::set_power_states()
 {
-	static constexpr auto __maximal_phase_deviation = CONTROL_voltage_measure::__samples_per_cycle / 18;
-	static constexpr auto __phase_shift_120 = CONTROL_voltage_measure::__samples_per_cycle / 3;
-	static constexpr auto __phase_shift_240 = CONTROL_voltage_measure::__samples_per_cycle * 2 / 3;
-	static constexpr auto __phase_shift_360 = CONTROL_voltage_measure::__samples_per_cycle;
-	const auto samples_to_phase_shift = [](const int samples)
+	static constexpr auto __maximal_phase_deviation = 20.0f;
+	static constexpr auto __maximal_period_deviation = 0.02f;
+	const auto get_phase_shift = [](const auto& A, const auto& B)
 	{
-		if (samples < 0)
+		if (!A._valid || !B._valid || A._phase < 0 || B._phase < 0 || A._period <= 0.0f || B._period <= 0.0f)
 		{
 			return __phase_shifts::unknown;
 		}
-		const int phase = samples % CONTROL_voltage_measure::__samples_per_cycle;
-		if (phase <= __maximal_phase_deviation ||
-				phase >= __phase_shift_360 - __maximal_phase_deviation)
+
+		const float period = (A._period + B._period) / 2.0f;
+		if (std::abs(A._period - B._period) > period * __maximal_period_deviation)
+		{
+			return __phase_shifts::unknown;
+		}
+		const float samples = std::abs(A._phase - B._phase);
+		float phase = std::fmod(samples, period) * 360.0f / period;
+		if (phase > 180.0f)
+		{
+			phase = 360.0f - phase;
+		}
+		if (phase <= __maximal_phase_deviation)
 		{
 			return __phase_shifts::_0;
 		}
-		if ((__phase_shift_120 - __maximal_phase_deviation <= phase &&
-					phase <= __phase_shift_120 + __maximal_phase_deviation) ||
-				(__phase_shift_240 - __maximal_phase_deviation <= phase &&
-				 phase <= __phase_shift_240 + __maximal_phase_deviation))
+		if (std::abs(phase - 120.0f) <= __maximal_phase_deviation)
 		{
 			return __phase_shifts::_120;
 		}
@@ -103,9 +109,6 @@ void CONTROL::set_power_states()
 	const auto &S_A = _measure_results[CONTROL::__ADC_channels::S1];
 	const auto &S_B = _measure_results[CONTROL::__ADC_channels::S2];
 	const auto &S_C = _measure_results[CONTROL::__ADC_channels::S3];
-	const int S_AB = -1 == S_A._phase || -1 == S_B._phase ? -1 : std::abs(S_A._phase - S_B._phase);
-	const int S_AC = -1 == S_A._phase || -1 == S_C._phase ? -1 : std::abs(S_A._phase - S_C._phase);
-	const int S_BC = -1 == S_B._phase || -1 == S_C._phase ? -1 : std::abs(S_B._phase - S_C._phase);
 	const bool S_A_up = amplitude(CONTROL::__ADC_channels::S1) != 0;
 	const bool S_B_up = amplitude(CONTROL::__ADC_channels::S2) != 0;
 	const bool S_C_up = amplitude(CONTROL::__ADC_channels::S3) != 0;
@@ -135,26 +138,26 @@ void CONTROL::set_power_states()
 				if (S_A_up && S_B_up)
 				{
 					S_state = __L_states::up_1_2;
-					S_phase_shift = samples_to_phase_shift(S_AB);
+					S_phase_shift = get_phase_shift(S_A, S_B);
 				}
 				if (S_A_up && S_C_up)
 				{
 					S_state = __L_states::up_1_3;
-					S_phase_shift = samples_to_phase_shift(S_AC);
+					S_phase_shift = get_phase_shift(S_A, S_C);
 				}
 				if (S_B_up && S_C_up)
 				{
 					S_state = __L_states::up_2_3;
-					S_phase_shift = samples_to_phase_shift(S_BC);
+					S_phase_shift = get_phase_shift(S_B, S_C);
 				}
 				break;
 			}
 		case 3:
 			{
 				S_state = __L_states::up_1_2_3;
-				const __phase_shifts phase_shift_AB = samples_to_phase_shift(S_AB);
-				const __phase_shifts phase_shift_AC = samples_to_phase_shift(S_AC);
-				const __phase_shifts phase_shift_BC = samples_to_phase_shift(S_BC);
+				const __phase_shifts phase_shift_AB = get_phase_shift(S_A, S_B);
+				const __phase_shifts phase_shift_AC = get_phase_shift(S_A, S_C);
+				const __phase_shifts phase_shift_BC = get_phase_shift(S_B, S_C);
 				if (__phase_shifts::_0 == phase_shift_AB && __phase_shifts::_0 == phase_shift_AC && __phase_shifts::_0 == phase_shift_BC)
 				{
 					S_phase_shift = __phase_shifts::_0;
