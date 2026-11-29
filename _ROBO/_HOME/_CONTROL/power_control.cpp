@@ -150,10 +150,17 @@ namespace CONTROL_voltage_measure
 			int count_minimum = 0;
 			int phase = -1;
 			bool current_sign = false;
+			bool previous_sign = true;
+			int positive_zero_cross = -1;
 			for (int i = 0; i < __samples_per_measure; ++i)
 			{
 				const int deviation = static_cast<int>(channel_data._D_samples[i]) - static_cast<int>(channel_data._D_average);
 				const bool sign = deviation >= 0;
+				if (sign && !previous_sign)
+				{
+					positive_zero_cross = i;
+				}
+				previous_sign = sign;
 				if (std::abs(deviation) >= __minimal_D_deviation)
 				{
 					switch (state)
@@ -173,7 +180,7 @@ namespace CONTROL_voltage_measure
 								current_sign = sign;
 								if (current_sign)
 								{
-									phase = i;
+									phase = positive_zero_cross;
 								}
 								extremum = channel_data._D_samples[i];
 								state = __states::evaluation;
@@ -185,7 +192,7 @@ namespace CONTROL_voltage_measure
 								{
 									if (sign)
 									{
-										phase = i;
+										phase = positive_zero_cross;
 									}
 									if (current_sign)
 									{
