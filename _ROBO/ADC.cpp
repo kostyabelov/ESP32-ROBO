@@ -7,6 +7,7 @@ namespace ROBO_ADC
 	static uint32_t _max_store_buf_size{};
 	static uint32_t _conv_frame_size{};
 	static uint32_t _sample_freq_hz{};
+	static float _actual_sample_freq_hz{};
 	static adc_atten_t _atten{};
 	static adc_continuous_callback_t _adc_continuous_callback{};
 	static adc_continuous_handle_t _adc_continuous_handle{};
@@ -17,6 +18,7 @@ namespace ROBO_ADC
 		{
 			stop();
 			ESP_ERROR_CHECK(adc_continuous_deinit(_adc_continuous_handle));
+			_actual_sample_freq_hz = 0.0f;
 			_adc_continuous_handle = nullptr;
 		}
 	}

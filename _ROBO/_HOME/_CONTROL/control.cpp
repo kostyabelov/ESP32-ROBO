@@ -28,9 +28,10 @@ __type_float_optional CONTROL::frequency(const int channel) const
 	if (channel >= 0 && channel < CONTROL_voltage_measure::__channels)
 	{
 		const auto& result = _measure_results[channel];
-		if (result._valid && result._period > 0.0f)
+		const float sample_freq_hz = ROBO_ADC::sample_freq_hz();
+		if (result._valid && result._period > 0.0f && sample_freq_hz > 0.0f)
 		{
-			return CONTROL_voltage_measure::__sample_freq_hz_per_channel / result._period;
+			return sample_freq_hz / CONTROL_voltage_measure::__channels / result._period;
 		}
 	}
 	return {};
