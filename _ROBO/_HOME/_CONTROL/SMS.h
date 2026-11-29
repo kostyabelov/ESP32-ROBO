@@ -28,6 +28,12 @@ class CONTROL_SMS: public CONTROL_thread
 		std::queue<__notification> _SMS_queue;
 		ROBO_SIM800L::__command _command_SMS;
 		bool _SMS_active{false};
+		static constexpr auto __SMS_max_retries = 2;
+		static constexpr auto __SMS_retry_interval_millis = 30000;
+		static constexpr auto __SMS_push_interval_millis = 1000;
+		uint8_t _SMS_retries{0};
+		ROBO_timer::__type _SMS_wait_started_millis{};
+		ROBO_timer::__type _SMS_wait_interval_millis{};
 		void process_SMS();
 	public:
 		void process_raw() override;

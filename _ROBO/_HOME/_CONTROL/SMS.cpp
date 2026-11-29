@@ -69,6 +69,17 @@ void CONTROL_SMS::process_SMS()
 	{
 		using states = ROBO_SIM800L::__command::__states;
 		const auto state = _command_SMS.get_state();
+		bool modem_error = false;
+		bool SMS_reference = false;
+
+		while (auto response = _command_SMS.get_response())
+		{
+			ESP_LOGI(__TAG, "SMS: %s", response->c_str());
+			modem_error |= *response == "ERROR" || response->starts_with("+CMS ERROR:") || response->starts_with("+CME ERROR:");
+			SMS_reference |= response->starts_with("+CMGS:");
+		}
+		_command_SMS.reset();
+		_SMS_active = false;
 		if (states::OK == state)
 		{
 			ESP_LOGI(__TAG, "SMS phone %d: OK", notification.index);
@@ -76,14 +87,25 @@ void CONTROL_SMS::process_SMS()
 		else
 		{
 			ESP_LOGW(__TAG, "SMS phone %d: failed, state=%d", notification.index, static_cast<int>(state));
+			if (states::ERROR == state && modem_error && !SMS_reference && _SMS_retries < __SMS_max_retries)
+			{
+				++_SMS_retries;
+				ESP_LOGW(__TAG, "SMS phone %d: retry %d/%d", notification.index, static_cast<int>(_SMS_retries), __SMS_max_retries);
+				_SMS_wait_started_millis = ROBO_timer::millis();
+				_SMS_wait_interval_millis = __SMS_retry_interval_millis;
+				return;
+			}
 		}
-		while (auto response = _command_SMS.get_response())
-		{
-			ESP_LOGI(__TAG, "SMS: %s", response->c_str());
-		}
-		_command_SMS.reset();
-		_SMS_active = false;
+		_SMS_retries = 0;
 		++notification.index;
+	}
+	if (_SMS_wait_interval_millis != 0)
+	{
+		if (!ROBO_timer::exceeded(ROBO_timer::millis(), _SMS_wait_started_millis, _SMS_wait_interval_millis))
+		{
+			return;
+		}
+		_SMS_wait_interval_millis = 0;
 	}
 	while (notification.index < CONTROL_settings::__SMS::phones && notification.phones[notification.index].empty())
 	{
@@ -95,6 +117,11 @@ void CONTROL_SMS::process_SMS()
 		return;
 	}
 	_SMS_active = _control.SIM800L().push_SMS(_command_SMS, notification.phones[notification.index], notification.message);
+	if (!_SMS_active)
+	{
+		_SMS_wait_started_millis = ROBO_timer::millis();
+		_SMS_wait_interval_millis = __SMS_push_interval_millis;
+	}
 }
 
 void CONTROL_SMS::process_raw()
