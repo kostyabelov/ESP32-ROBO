@@ -70,6 +70,8 @@ namespace CONTROL_voltage_measure
 		ROBO_ADC::stop();
 		ROBO_ADC::flush();
 		_reset = true;
+		std::fill_n(_measure_results, __channels, __measure_result{});
+		xQueueSend(_queue_handle, _measure_results, 0);
 		return false;
 	}
 	void process()
