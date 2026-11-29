@@ -6,7 +6,6 @@
 #include <esp_heap_caps.h>
 #include <freertos/FreeRTOS.h>
 #include <freertos/task.h>
-#include <esp_timer.h>
 
 namespace CONTROL_voltage_measure
 {
@@ -15,7 +14,7 @@ namespace CONTROL_voltage_measure
 	static constexpr auto __result_timeout_micros = 1000000;
 	struct __measure_snapshot
 	{
-		int64_t _timestamp_micros{};
+		ROBO_timer::__type _timestamp_micros{};
 		__measure_result _results[__channels]{};
 	};
 	struct __channel_data
@@ -58,9 +57,16 @@ namespace CONTROL_voltage_measure
 		ROBO_ADC::initialize();
 		return ESP_OK;
 	}
-	static bool read_ADC(const int64_t start_micros)
+	static void publish_results()
 	{
-		while (esp_timer_get_time() - start_micros < __measure_timeout_micros)
+		__measure_snapshot snapshot{};
+		std::memcpy(snapshot._results, _measure_results, sizeof(_measure_results));
+		snapshot._timestamp_micros = ROBO_timer::micros();
+		xQueueOverwrite(_queue_handle, &snapshot);
+	}
+	static bool read_ADC(const ROBO_timer::__type start_micros)
+	{
+		while (!ROBO_timer::exceeded(ROBO_timer::micros(), start_micros, __measure_timeout_micros))
 		{
 			const esp_err_t err = ROBO_ADC::read(buffer, __buffer_size, _results);
 			if (ESP_OK == err)
@@ -77,12 +83,12 @@ namespace CONTROL_voltage_measure
 		ROBO_ADC::flush();
 		_reset = true;
 		std::fill_n(_measure_results, __channels, __measure_result{});
-		xQueueSend(_queue_handle, _measure_results, 0);
+		publish_results();
 		return false;
 	}
 	void process()
 	{
-		const int64_t start_micros = esp_timer_get_time();
+		const auto start_micros = ROBO_timer::micros()
 		if (_reset)
 		{
 			_completed_channels_counter = 0;
@@ -247,7 +253,7 @@ namespace CONTROL_voltage_measure
 				_measure_results[channel]._period = -1.0f;
 			}
 		}
-		xQueueSend(_queue_handle, _measure_results, 0);
+		publish_results();
 		_reset = true;
 	}
 }
@@ -264,10 +270,25 @@ const CONTROL_voltage_measure::__measure_result& CONTROL_power_control::measure_
 
 void CONTROL_power_control::process_raw()
 {
-	CONTROL_voltage_measure::__measure_result measure_results[CONTROL_voltage_measure::__channels];
-	while (xQueueReceive(CONTROL_voltage_measure::_queue_handle, &measure_results, 0) == pdTRUE)
-	{
-		std::memcpy(_measure_results, measure_results, sizeof(_measure_results));
-		set_ready();
-	}
+    namespace measure = CONTROL_voltage_measure;
+    measure::__measure_snapshot snapshot{};
+    const bool received = xQueueReceive(measure::_queue_handle, &snapshot, 0) == pdTRUE;
+    const auto now = ROBO_timer::micros();
+    if (received && !ROBO_timer::exceeded(now, snapshot._timestamp_micros, measure::__result_timeout_micros))
+    {
+        std::memcpy(_measure_results, snapshot._results, sizeof(_measure_results));
+        _next_measure_deadline_micros = snapshot._timestamp_micros + measure::__result_timeout_micros;
+        set_ready();
+        return;
+    }
+    if (_next_measure_deadline_micros == 0)
+    {
+        _next_measure_deadline_micros = now + measure::__result_timeout_micros;
+    }
+    if (now >= _next_measure_deadline_micros)
+    {
+        std::fill_n(_measure_results, measure::__channels, measure::__measure_result{});
+        _next_measure_deadline_micros = now + measure::__measure_timeout_micros;
+        set_ready();
+    }
 }
