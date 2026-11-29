@@ -2,6 +2,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <algorithm>
+#include <cmath>
 #include <esp_attr.h>
 #include <esp_heap_caps.h>
 #include <freertos/FreeRTOS.h>
@@ -157,10 +158,8 @@ namespace CONTROL_voltage_measure
 		{
 			const __channel_data& channel_data = _channels_data[channel];
 			__states state = __states::minimal_deviation;
-			int extremum = 0;
-			int sum_maximum = 0;
+			uint64_t sum_squared = 0;
 			int count_maximum = 0;
-			int sum_minimum = 0;
 			int count_minimum = 0;
 			int phase = -1;
 			bool current_sign = false;
@@ -171,6 +170,7 @@ namespace CONTROL_voltage_measure
 			for (int i = 0; i < __samples_per_measure; ++i)
 			{
 				const int deviation = static_cast<int>(channel_data._D_samples[i]) - static_cast<int>(channel_data._D_average);
+				sum_squared += deviation * deviation;
 				const bool sign = deviation >= 0;
 				if (sign && !previous_sign)
 				{
@@ -198,7 +198,6 @@ namespace CONTROL_voltage_measure
 								{
 									phase = positive_zero_cross;
 								}
-								extremum = channel_data._D_samples[i];
 								state = __states::evaluation;
 								break;
 							}
@@ -217,21 +216,13 @@ namespace CONTROL_voltage_measure
 									}
 									if (current_sign)
 									{
-										sum_maximum += extremum;
 										++count_maximum;
 									}
 									else
 									{
-										sum_minimum += extremum;
 										++count_minimum;
 									}
-									extremum = channel_data._D_samples[i];
 									current_sign = sign;
-								}
-								else
-								{
-									const int D_current = channel_data._D_samples[i];
-									extremum = current_sign ? std::max(extremum, D_current) : std::min(extremum, D_current);
 								}
 								break;
 							}
@@ -242,7 +233,7 @@ namespace CONTROL_voltage_measure
 			{
 				_measure_results[channel]._valid = true;
 				_measure_results[channel]._phase = phase;
-				_measure_results[channel]._amplitude = static_cast<float>(sum_maximum) / static_cast<float>(count_maximum) - static_cast<float>(sum_minimum) / static_cast<float>(count_minimum);
+				_measure_results[channel]._amplitude = static_cast<int>(std::sqrt(8.0f * static_cast<float>(sum_squared) / __samples_per_measure));
 				_measure_results[channel]._period = period_count ? static_cast<float>(period_sum) / period_count : -1.0f;
 			}
 			else
