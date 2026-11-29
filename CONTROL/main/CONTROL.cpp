@@ -35,6 +35,7 @@
 #include "_ROBO/_HOME/_CONTROL/CLI.h"
 #include "_ROBO/_HOME/_CONTROL/power_control.h"
 #include "_ROBO/_HOME/_CONTROL/_MQTT/processor.h"
+#include "_ROBO/_HOME/_CONTROL/SMS.h"
 
 const char* __firmware_version = "3.0.1";
 
@@ -94,6 +95,7 @@ static ROBO_SNTP_protocol _SYSTEM_SNTP_protocol(_BASE_settings);
 static ROBO_SNTP _SYSTEM_SNTP(_BASE_settings, _SYSTEM_SNTP_protocol);
 static CONTROL_power_control _SYSTEM_power_control(_BASE_settings);
 static CONTROL _SYSTEM_control(_SYSTEM_AHT21, _SYSTEM_BMP280, _SYSTEM_SIM800L, _BASE_settings, _SYSTEM_power_control);
+static CONTROL_SMS _SYSTEM_SMS(_BASE_settings, _SYSTEM_control);
 static CONTROL_MQTT_topics _SYSTEM_MQTT_topics;
 static CONTROL_MQTT_processor _SYSTEM_MQTT_processor(_BASE_settings, _SYSTEM_MQTT_topics, _SYSTEM_control);
 static CONTROL_CLI _SYSTEM_CLI(_BASE_settings, _SYSTEM_control);
@@ -626,6 +628,7 @@ extern "C" void app_main()
 				_SYSTEM_control.set_measure_results();
 			}
 		}
+		_SYSTEM_SMS.process();
 		if (_SYSTEM_control.L_state_changed())
 		{
 			const int repeats = CONTROL::__L_states::power_on == _SYSTEM_control.L_state_previous() ? __beeper_repeats_short : __beeper_repeats_long;

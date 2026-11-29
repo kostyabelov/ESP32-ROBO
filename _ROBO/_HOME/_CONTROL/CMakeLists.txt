@@ -4,6 +4,7 @@ idf_component_register(
 		"control.cpp"
 		"settings.cpp"
 		"power_control.cpp"
+		"SMS.cpp"
 		"_MQTT/processor.cpp"
 	INCLUDE_DIRS
 		${CMAKE_CURRENT_LIST_DIR}/../../..
