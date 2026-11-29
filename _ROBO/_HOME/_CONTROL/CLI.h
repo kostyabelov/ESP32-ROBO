@@ -25,6 +25,7 @@ class CONTROL_CLI: public HOME_CLI
 			struct sections
 			{
 				static constexpr auto GSM = "GSM";
+				static constexpr auto frequency = "FREQUENCY";
 			};
 			struct commands
 			{
@@ -58,12 +59,24 @@ class CONTROL_CLI: public HOME_CLI
 					static constexpr auto operator_ = "Operator";
 					static constexpr auto IMEI = "IMEI";
 				};
+				struct frequency
+				{
+					static constexpr auto L1 = "L1 (Hz)";
+					static constexpr auto L2 = "L2 (Hz)";
+					static constexpr auto L3 = "L3 (Hz)";
+					static constexpr auto S1 = "S1 (Hz)";
+					static constexpr auto S2 = "S2 (Hz)";
+					static constexpr auto S3 = "S3 (Hz)";
+					static constexpr auto G = "G (Hz)";
+					static constexpr auto A = "A (Hz)";
+				};
 			};
 		};
 		CONTROL_settings& _settings;
 		CONTROL& _control;
 		void sh_NVRAM() override;
 		void sh_GSM();
+		void sh_frequency();
 		void sh_sections_override() override;
 		bool sh_section(const std::string& section) override;
 		bool set_parameter(const std::string& name, const std::string& value) override;

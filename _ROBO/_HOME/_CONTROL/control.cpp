@@ -23,6 +23,19 @@ int CONTROL::voltage(const int channel)
 	return 0;
 }
 
+__type_float_optional CONTROL::frequency(const int channel) const
+{
+	if (channel >= 0 && channel < CONTROL_voltage_measure::__channels)
+	{
+		const auto& result = _measure_results[channel];
+		if (result._valid && result._period > 0.0f)
+		{
+			return CONTROL_voltage_measure::__sample_freq_hz_per_channel / result._period;
+		}
+	}
+	return {};
+}
+
 void CONTROL::set_power_states()
 {
 	static constexpr auto __maximal_phase_deviation = 20.0f;

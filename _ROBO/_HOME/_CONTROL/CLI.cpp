@@ -34,10 +34,26 @@ void CONTROL_CLI::sh_GSM()
 	}
 }
 
+void CONTROL_CLI::sh_frequency()
+{
+	using channels = CONTROL::__ADC_channels;
+	using titles = __CONTROL::titles::frequency;
+	print_section(__CONTROL::sections::frequency);
+	print_parameter(titles::L1, _control.frequency(channels::L1), true);
+	print_parameter(titles::L2, _control.frequency(channels::L2), true);
+	print_parameter(titles::L3, _control.frequency(channels::L3), true);
+	print_parameter(titles::S1, _control.frequency(channels::S1), true);
+	print_parameter(titles::S2, _control.frequency(channels::S2), true);
+	print_parameter(titles::S3, _control.frequency(channels::S3), true);
+	print_parameter(titles::G, _control.frequency(channels::G), true);
+	print_parameter(titles::A, _control.frequency(channels::A), true);
+}
+
 void CONTROL_CLI::sh_sections_override()
 {
 	HOME_CLI::sh_sections_override();
 	sh_GSM();
+	sh_frequency();
 }
 
 bool CONTROL_CLI::sh_section(const std::string& section)
@@ -49,6 +65,11 @@ bool CONTROL_CLI::sh_section(const std::string& section)
 	if (section == __CONTROL::sections::GSM)
 	{
 		sh_GSM();
+		return true;
+	}
+	if (section == __CONTROL::sections::frequency)
+	{
+		sh_frequency();
 		return true;
 	}
 	return false;
