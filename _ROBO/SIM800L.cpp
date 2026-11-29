@@ -17,6 +17,10 @@ void ROBO_SIM800L::execute_command(__command* command)
 		if (written < 0 || static_cast<size_t>(written) != command_EOL.length())
 		{
 			ESP_LOGE(__TAG, "UART write failed");
+			if (_command_executing->_SMS)
+			{
+				begin_SMS_recovery();
+			}
 			_command_executing->_state = __command::__states::ERROR;
 			_command_executing = nullptr;
 			return;
@@ -44,6 +48,7 @@ void ROBO_SIM800L::reset()
 	_state = __states::RESET_DELAY;
 	_initialization_state = __initialization_states::NONE;
 	_SMS_Ready = false;
+	_SMS_recovery_CMGF = false;
 	_GSN.clear();
 	_COPS.clear();
 	_operator.clear();
@@ -199,6 +204,10 @@ esp_err_t ROBO_SIM800L::initialize()
 
 void ROBO_SIM800L::process_event()
 {
+	if (_state != __states::IDLE)
+	{
+		return;
+	}
 	switch (_command_AT_GSN.get_state())
 	{
 		case __command::__states::OK:
@@ -362,6 +371,11 @@ void ROBO_SIM800L::process_raw()
 		_receive_queue.push(__command::__response_PROMPT);
 		_receive_buffer = _receive_buffer.substr(__command::__response_PROMPT_length);
 	}
+	if (_state == __states::SMS_RECOVERY || _state == __states::SMS_RECOVERY_PROBE)
+	{
+		process_SMS_recovery();
+		return;
+	}
 	if (!_command_executing)
 	{
 		while (!_receive_queue.empty())
@@ -405,6 +419,10 @@ void ROBO_SIM800L::process_raw()
 				if (written < 0 || static_cast<size_t>(written) != text_SUB.length())
 				{
 					ESP_LOGE(__TAG, "UART write failed");
+					if (_command_executing->_SMS)
+					{
+						begin_SMS_recovery();
+					}
 					_command_executing->_state = __command::__states::ERROR;
 					_command_executing = nullptr;
 				}
@@ -431,6 +449,10 @@ void ROBO_SIM800L::process_raw()
 	{
 		if ((__command::__states::EXECUTING == _command_executing->_state && ROBO_timer::exceeded(ROBO_timer::millis(), _command_executing->_start_millis, _command_executing->_timeout_millis)) || (__command::__states::PROMPT == _command_executing->_state && ROBO_timer::exceeded(ROBO_timer::millis(), _command_executing->_start_millis, __command::__prompt_timeout_millis)))
 		{
+			if (_command_executing->_SMS)
+			{
+				begin_SMS_recovery();
+			}
 			_command_executing->_state = __command::__states::TIMEOUT;
 			_command_executing = nullptr;
 		}
@@ -571,6 +593,12 @@ void ROBO_SIM800L::process_raw()
 					execute_command(_commands_queue.front());
 					_commands_queue.pop();
 				}
+				break;
+			}
+		case __states::SMS_RECOVERY:
+		case __states::SMS_RECOVERY_PROBE:
+		case __states::SMS_RECOVERY_FAILED:
+			{
 				break;
 			}
 	}

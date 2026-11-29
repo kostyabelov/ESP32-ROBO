@@ -110,7 +110,6 @@ class ROBO_SIM800L: public ROBO_thread
 		static constexpr auto __EOL_length = 2;
 		static constexpr auto __SUB = "\x1a";
 		static constexpr auto __ESC = "\x1b";
-		static constexpr auto __ESC = "\x1b";
 		static constexpr auto __space = ' ';
 		static constexpr auto __double_quotes = '"';
 		static constexpr auto __comma = ',';
@@ -202,14 +201,11 @@ class ROBO_SIM800L: public ROBO_thread
 		}
 		void push_command(__command& command)
 		{
-			if (nullptr == command || command->busy() || _state != __states::IDLE)
-			{
-				push_command(&command);
-			}
+			push_command(&command);
 		}
 		void push_command(__command* command)
 		{
-			if (nullptr == command || command->busy())
+			if (nullptr == command || command->busy() || _state != __states::IDLE)
 			{
 				return;
 			}
