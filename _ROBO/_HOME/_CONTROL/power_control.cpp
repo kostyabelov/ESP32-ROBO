@@ -12,6 +12,12 @@ namespace CONTROL_voltage_measure
 {
 	static constexpr auto __buffer_size = 2048;
 	static constexpr auto __measure_timeout_micros = 500000;
+	static constexpr auto __result_timeout_micros = 1000000;
+	struct __measure_snapshot
+	{
+		int64_t _timestamp_micros{};
+		__measure_result _results[__channels]{};
+	};
 	struct __channel_data
 	{
 		int _samples;
@@ -41,7 +47,7 @@ namespace CONTROL_voltage_measure
 		{
 			return ESP_FAIL;
 		}
-		_queue_handle = xQueueCreate(__queue_size, sizeof(_measure_results));
+		_queue_handle = xQueueCreate(__queue_size, sizeof(__measure_snapshot));
 		if (nullptr == _queue_handle)
 		{
 			heap_caps_free(_channels_data);

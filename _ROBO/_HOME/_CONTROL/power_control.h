@@ -32,7 +32,7 @@ namespace CONTROL_voltage_measure
 	static constexpr auto __calibration_amplitude_per_volt = static_cast<float>(__calibration_default_amplitude) / __calibration_voltage;
 	static constexpr auto __minimal_V_deviation = 80;
 	static constexpr auto __minimal_D_deviation = __minimal_V_deviation * __calibration_amplitude_per_volt / 2;
-	static constexpr auto __queue_size = 10;
+	static constexpr auto __queue_size = 1;
 	struct __measure_result
 	{
 		bool _valid{false};
@@ -49,6 +49,7 @@ class CONTROL_power_control: public CONTROL_thread
 	private:
 		static constexpr auto __TAG = "CONTROL_power_control";
 		CONTROL_voltage_measure::__measure_result _measure_results[CONTROL_voltage_measure::__channels]{};
+		int64_t _next_measure_deadline_micros{};
 	public:
 		const CONTROL_voltage_measure::__measure_result& measure_result(const int channel);
 		void process_raw() override;
