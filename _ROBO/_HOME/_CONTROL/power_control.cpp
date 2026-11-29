@@ -152,6 +152,8 @@ namespace CONTROL_voltage_measure
 			bool current_sign = false;
 			bool previous_sign = true;
 			int positive_zero_cross = -1;
+			int period_sum = 0;
+			int period_count = 0;
 			for (int i = 0; i < __samples_per_measure; ++i)
 			{
 				const int deviation = static_cast<int>(channel_data._D_samples[i]) - static_cast<int>(channel_data._D_average);
@@ -192,6 +194,11 @@ namespace CONTROL_voltage_measure
 								{
 									if (sign)
 									{
+										if (phase >= 0)
+										{
+											period_sum += positive_zero_cross - phase;
+											++period_count;
+										}
 										phase = positive_zero_cross;
 									}
 									if (current_sign)
@@ -222,12 +229,14 @@ namespace CONTROL_voltage_measure
 				_measure_results[channel]._valid = true;
 				_measure_results[channel]._phase = phase;
 				_measure_results[channel]._amplitude = static_cast<float>(sum_maximum) / static_cast<float>(count_maximum) - static_cast<float>(sum_minimum) / static_cast<float>(count_minimum);
+				_measure_results[channel]._period = period_count ? static_cast<float>(period_sum) / period_count : -1.0f;
 			}
 			else
 			{
 				_measure_results[channel]._valid = false;
 				_measure_results[channel]._phase = -1;
 				_measure_results[channel]._amplitude = -1;
+				_measure_results[channel]._period = -1.0f;
 			}
 		}
 		xQueueSend(_queue_handle, _measure_results, 0);

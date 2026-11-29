@@ -38,6 +38,7 @@ namespace CONTROL_voltage_measure
 		bool _valid{false};
 		int _phase{-1};
 		int _amplitude{-1};
+		float _period{-1.0f};
 	};
 	esp_err_t initialize();
 	void process();
