@@ -18,6 +18,7 @@ void CONTROL_CLI::sh_NVRAM()
 	{
 		print_parameter(std::format("{} {}", __CONTROL::titles::NVRAM::SMS_phone, index), _settings.SMS_phone(index), true);
 	}
+	print_parameter(__CONTROL::titles::NVRAM::SMS_delay, _settings.SMS_delay(), true);
 }
 
 void CONTROL_CLI::sh_GSM()
@@ -80,6 +81,10 @@ bool CONTROL_CLI::set_parameter(const std::string& name, const std::string& valu
 		{
 			return set_SMS_phone(index, value);
 		}
+	}
+	if (__CONTROL::variables::SMS_delay == name)
+	{
+		return set_SMS_delay(value);
 	}
 	return false;
 }
@@ -189,6 +194,18 @@ bool CONTROL_CLI::set_SMS_phone(const int index, const std::string& value)
 		return false;
 	}
 	print_parameter(std::format("{} {}", __CONTROL::titles::NVRAM::SMS_phone, index), _settings.SMS_phone(index));
+	return true;
+}
+
+bool CONTROL_CLI::set_SMS_delay(const std::string& value)
+{
+	const auto delay = ROBO_std::stoi_optional(value, 0, CONTROL_settings::__SMS::delay_maximal);
+	if (!delay)
+	{
+		return false;
+	}
+	_settings.set_SMS_delay(static_cast<uint16_t>(*delay));
+	print_parameter(__CONTROL::titles::NVRAM::SMS_delay, _settings.SMS_delay());
 	return true;
 }
 

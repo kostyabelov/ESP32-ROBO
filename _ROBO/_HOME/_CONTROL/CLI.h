@@ -39,6 +39,7 @@ class CONTROL_CLI: public HOME_CLI
 				static constexpr auto beeper_frequency = "BEEPERFREQUENCY";
 				static constexpr auto beeper_disabled = "BEEPERDISABLED";
 				static constexpr auto SMS_phone = "SMSPHONE";
+				static constexpr auto SMS_delay = "SMSDELAY";
 			};
 			struct titles
 			{
@@ -48,6 +49,7 @@ class CONTROL_CLI: public HOME_CLI
 					static constexpr auto beeper_frequency = "Beeper frequency";
 					static constexpr auto beeper_disabled = "Beeper disabled";
 					static constexpr auto SMS_phone = "SMS phone";
+					static constexpr auto SMS_delay = "SMS delay (sec)";
 				};
 				struct GSM
 				{
@@ -70,6 +72,7 @@ class CONTROL_CLI: public HOME_CLI
 		bool set_beeper_frequency(const std::string& value);
 		bool set_beeper_disabled(const std::string& value);
 		bool set_SMS_phone(const int index, const std::string& value);
+		bool set_SMS_delay(const std::string& value);
 		void sh_SMS_test();
 		bool SMS_test(const std::string& value);
 		void welcome_2() override;
