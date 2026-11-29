@@ -73,6 +73,19 @@ bool CONTROL_settings::set_SMS_phone(const int index, const std::string& phone)
 	return true;
 }
 
+uint16_t CONTROL_settings::SMS_delay() const
+{
+	return _data._SMS_delay;
+}
+
+void CONTROL_settings::set_SMS_delay(const uint16_t delay)
+{
+	const uint16_t last = _data._SMS_delay;
+	_data._SMS_delay = delay;
+	correct_SMS_delay();
+	set_changed(last != _data._SMS_delay);
+}
+
 void CONTROL_settings::correct_V_calibration(const int channel)
 {
 	if (channel >= 0 && channel < __V::channels && _data._V_calibration[channel] > __V::max_value)
@@ -137,10 +150,23 @@ void CONTROL_settings::correct_SMS_phones()
 	}
 }
 
+void CONTROL_settings::correct_SMS_delay()
+{
+	if (0 == _data._SMS_delay)
+	{
+		_data._SMS_delay = __SMS::delay_factory;
+	}
+	else if (_data._SMS_delay > __SMS::delay_maximal)
+	{
+		_data._SMS_delay = __SMS::delay_maximal;
+	}
+}
+
 void CONTROL_settings::correct_data()
 {
 	HOME_settings::correct_data();
 	correct_V_calibration();
 	correct_beeper_frequency();
 	correct_SMS_phones();
+	correct_SMS_delay();
 }
