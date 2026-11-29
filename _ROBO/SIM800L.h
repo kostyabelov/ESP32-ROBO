@@ -109,6 +109,7 @@ class ROBO_SIM800L: public ROBO_thread
 		static constexpr auto __EOL = "\x0d\x0a";
 		static constexpr auto __EOL_length = 2;
 		static constexpr auto __SUB = "\x1a";
+		static constexpr auto __ESC = "\x1b";
 		static constexpr auto __space = ' ';
 		static constexpr auto __double_quotes = '"';
 		static constexpr auto __comma = ',';
