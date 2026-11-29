@@ -88,7 +88,7 @@ namespace CONTROL_voltage_measure
 	}
 	void process()
 	{
-		const auto start_micros = ROBO_timer::micros()
+		const auto start_micros = ROBO_timer::micros();
 		if (_reset)
 		{
 			_completed_channels_counter = 0;
