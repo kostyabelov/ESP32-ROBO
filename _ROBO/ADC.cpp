@@ -1,4 +1,5 @@
 #include "ADC.h"
+#include <esp_clk_tree.h>
 
 namespace ROBO_ADC
 {
@@ -62,6 +63,13 @@ namespace ROBO_ADC
 		}
 		adc_continuous_config.adc_pattern = adc_digi_pattern_config;
 		ESP_ERROR_CHECK(::adc_continuous_config(_adc_continuous_handle, &adc_continuous_config));
+		static constexpr auto __controller_clock_divider = 16;
+		uint32_t clock_freq_hz{};
+		ESP_ERROR_CHECK(esp_clk_tree_src_get_freq_hz(SOC_MOD_CLK_APB, ESP_CLK_TREE_SRC_FREQ_PRECISION_CACHED, &clock_freq_hz));
+		const uint32_t controller_freq_hz = clock_freq_hz / __controller_clock_divider;
+		const uint32_t interval = controller_freq_hz / 2 / _sample_freq_hz;
+		ESP_ERROR_CHECK(interval == 0 ? ESP_ERR_INVALID_ARG : ESP_OK);
+		_actual_sample_freq_hz = static_cast<float>(controller_freq_hz) / (2 * interval);
 		adc_continuous_evt_cbs_t adc_continuous_evt_cbs{};
 		adc_continuous_evt_cbs.on_conv_done = _adc_continuous_callback;
 		ESP_ERROR_CHECK(adc_continuous_register_event_callbacks(_adc_continuous_handle, &adc_continuous_evt_cbs, nullptr));
@@ -83,6 +91,10 @@ namespace ROBO_ADC
 		_sample_freq_hz = sample_freq_hz;
 		_atten = atten;
 		_adc_continuous_callback = adc_continuous_callback;
+	}
+	float sample_freq_hz()
+	{
+		return _actual_sample_freq_hz;
 	}
 	void start()
 	{
