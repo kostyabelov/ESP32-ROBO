@@ -65,6 +65,98 @@ void ROBO_SIM800L::reset()
 	}
 }
 
+void ROBO_SIM800L::begin_SMS_recovery()
+{
+	ESP_LOGW(__TAG, "SMS recovery");
+	_SMS_recovery_CMGF = false;
+	_delay_millis = ROBO_timer::millis();
+	_state = __states::SMS_RECOVERY;
+}
+
+void ROBO_SIM800L::fail_SMS_recovery()
+{
+	ESP_LOGE(__TAG, "SMS recovery failed");
+	_state = __states::SMS_RECOVERY_FAILED;
+	while (!_commands_queue.empty())
+	{
+		_commands_queue.front()->_state = __command::__states::ERROR;
+		_commands_queue.pop();
+	}
+	_RSSI.reset();
+	_RSSI_dBm.reset();
+}
+
+void ROBO_SIM800L::process_SMS_recovery()
+{
+	bool completed = false;
+	while (!_receive_queue.empty())
+	{
+		const std::string response = _receive_queue.front();
+		_receive_queue.pop();
+		if (response == __USM_SMS_Ready)
+		{
+			_SMS_Ready = true;
+			continue;
+		}
+		if (response == __command::__response_PROMPT)
+		{
+			if (ROBO_UART::write(_uart_port, __ESC, 1) != 1)
+			{
+				fail_SMS_recovery();
+				return;
+			}
+			_SMS_recovery_CMGF = false;
+			completed = false;
+			continue;
+		}
+		if (_state == __states::SMS_RECOVERY)
+		{
+			if (response == __command::__response_OK || response == __command::__response_ERROR || response.starts_with(__command::__response_CME_ERROR) || response.starts_with(__command::__response_CMS_ERROR))
+			{
+				completed = true;
+			}
+		}
+		else
+		{
+			if (response == "+CMGF: 1")
+			{
+				_SMS_recovery_CMGF = true;
+			}
+			else if (response == __command::__response_OK &&
+					_SMS_recovery_CMGF)
+			{
+				completed = true;
+			}
+		}
+	}
+	const auto now = ROBO_timer::millis();
+	if (_state == __states::SMS_RECOVERY)
+	{
+		if (completed || ROBO_timer::exceeded(now, _delay_millis, __SMS_recovery_timeout_millis))
+		{
+			const std::string command = completed ? "AT+CMGF?\r\n" : "\x1b\rAT+CMGF?\r\n";
+			const int written = ROBO_UART::write(_uart_port, command.c_str(), command.size());
+			if (written < 0 || static_cast<size_t>(written) != command.size())
+			{
+				fail_SMS_recovery();
+				return;
+			}
+			_SMS_recovery_CMGF = false;
+			_delay_millis = ROBO_timer::millis();
+			_state = __states::SMS_RECOVERY_PROBE;
+		}
+	}
+	else if (completed)
+	{
+		ESP_LOGI(__TAG, "SMS recovery completed");
+		_state = __states::IDLE;
+	}
+	else if (ROBO_timer::exceeded(now, _delay_millis, __SMS_recovery_probe_timeout_millis))
+	{
+		fail_SMS_recovery();
+	}
+}
+
 bool ROBO_SIM800L::push_SMS(__command& command, const std::string& phone, const std::string& message)
 {
 	if (command.busy() || _state != __states::IDLE)

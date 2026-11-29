@@ -110,6 +110,7 @@ class ROBO_SIM800L: public ROBO_thread
 		static constexpr auto __EOL_length = 2;
 		static constexpr auto __SUB = "\x1a";
 		static constexpr auto __ESC = "\x1b";
+		static constexpr auto __ESC = "\x1b";
 		static constexpr auto __space = ' ';
 		static constexpr auto __double_quotes = '"';
 		static constexpr auto __comma = ',';
@@ -126,6 +127,8 @@ class ROBO_SIM800L: public ROBO_thread
 		static constexpr auto __reset_delay_millis = 5000;
 		static constexpr auto __SMS_ready_timeout_millis = 60000;
 		static constexpr auto __SMS_prompt_timeout_millis = 5000;
+		static constexpr auto __SMS_recovery_timeout_millis = 10000;
+		static constexpr auto __SMS_recovery_probe_timeout_millis = 2000;
 		ROBO_timer::__type _delay_millis{};
 		static constexpr auto __command_AT = "AT";
 		static constexpr auto __command_ATE0 = "ATE0";
@@ -142,12 +145,19 @@ class ROBO_SIM800L: public ROBO_thread
 		std::queue<__command*> _commands_queue;
 		void execute_command(__command& command);
 		void execute_command(__command* command);
+		void begin_SMS_recovery();
+		void process_SMS_recovery();
+		void fail_SMS_recovery();
+		bool _SMS_recovery_CMGF{false};
 		enum class __states
 		{
 			RESET_DELAY,
 			INITIALIZATION,
 			INITIALIZATION_FAILED,
-			IDLE
+			IDLE,
+			SMS_RECOVERY,
+			SMS_RECOVERY_PROBE,
+			SMS_RECOVERY_FAILED
 		};
 		__states _state{__states::RESET_DELAY};
 		enum class __initialization_states
@@ -192,7 +202,10 @@ class ROBO_SIM800L: public ROBO_thread
 		}
 		void push_command(__command& command)
 		{
-			push_command(&command);
+			if (nullptr == command || command->busy() || _state != __states::IDLE)
+			{
+				push_command(&command);
+			}
 		}
 		void push_command(__command* command)
 		{
