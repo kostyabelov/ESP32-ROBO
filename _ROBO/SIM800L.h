@@ -170,9 +170,19 @@ class ROBO_SIM800L: public ROBO_thread
 		{
 			std::string _memory;
 			int _index;
+			bool _scan{false};
 		};
 		std::deque<__SMS_location> _SMS_locations;
 		void process_CMTI(const std::string& response);
+		static constexpr auto __SMS_scan_memories_count = 2;
+		static constexpr const char* __SMS_scan_memories[] = { "SM", "ME" };
+		static constexpr auto __SMS_scan_max_slots = 1024;
+		bool _SMS_scan_requested{true};
+		int _SMS_scan_memory{__SMS_scan_memories_count};
+		int _SMS_scan_index{0};
+		int _SMS_scan_total{0};
+		void process_SMS_scan();
+		__type_int_optional read_SMS_scan_capacity();
 		static constexpr auto __SMS_read_timeout_millis = 10000;
 		enum class __SMS_read_states
 		{
@@ -183,7 +193,8 @@ class ROBO_SIM800L: public ROBO_thread
 			AT_CMGF_1,
 			VERIFY_TEXT,
 			AT_DELETE_CPMS,
-			AT_CMGD
+			AT_CMGD,
+			AT_SCAN_CPMS
 		};
 		__SMS_read_states _SMS_read_state{__SMS_read_states::AT_CPMS};
 		__command _command_SMS_read;

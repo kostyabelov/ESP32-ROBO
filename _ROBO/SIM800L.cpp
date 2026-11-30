@@ -70,6 +70,10 @@ void ROBO_SIM800L::reset()
 	_SMS_PDU_state = __SMS_PDU_states::READY;
 	_command_SMS_read.reset();
 	_SMS_read_state = __SMS_read_states::AT_CPMS;
+	_SMS_scan_requested = true;
+	_SMS_scan_memory = __SMS_scan_memories_count;
+	_SMS_scan_index = 0;
+	_SMS_scan_total = 0;
 	_receive_buffer.clear();
 	while (!_receive_queue.empty())
 	{
@@ -199,6 +203,7 @@ void ROBO_SIM800L::process_CMTI(const std::string& response)
 	if (_SMS_locations.size() >= __SMS_locations_max_size)
 	{
 		ESP_LOGW(__TAG, "SMS locations queue overflow");
+		_SMS_scan_requested = true;
 		return;
 	}
 	_SMS_locations.push_back({memory, *index});
@@ -248,6 +253,77 @@ __type_string_optional ROBO_SIM800L::read_SMS_PDU()
 		return {};
 	}
 	return PDU;
+}
+
+__type_int_optional ROBO_SIM800L::read_SMS_scan_capacity()
+{
+	const auto response = _command_SMS_read.get_response([](const std::string& response) { return response.starts_with("+CPMS:"); });
+	if (!response)
+	{
+		return {};
+	}
+	const auto first = response->find(__comma);
+	if (first == std::string::npos)
+	{
+		return {};
+	}
+	const auto second = response->find(__comma, first + 1);
+	if (second == std::string::npos)
+	{
+		return {};
+	}
+	std::string used_string = response->substr(6, first - 6);
+	std::string total_string = response->substr(first + 1, second - first - 1);
+	ROBO_std::trim(used_string);
+	ROBO_std::trim(total_string);
+	const auto total = ROBO_std::stoi_optional(total_string, 0, __SMS_scan_max_slots);
+	if (!total)
+	{
+		return {};
+	}
+	const auto used = ROBO_std::stoi_optional(used_string, 0, *total);
+	if (!used)
+	{
+		return {};
+	}
+	ESP_LOGI(__TAG, "SMS memory %s: %d/%d", __SMS_scan_memories[_SMS_scan_memory], *used, *total);
+	return *used ? *total : 0;
+}
+
+void ROBO_SIM800L::process_SMS_scan()
+{
+	if (_SMS_scan_memory == __SMS_scan_memories_count)
+	{
+		if (!_SMS_scan_requested)
+		{
+			return;
+		}
+		_SMS_scan_requested = false;
+		_SMS_scan_memory = 0;
+		_SMS_scan_index = 0;
+		_SMS_scan_total = 0;
+		ESP_LOGI(__TAG, "SMS scan started");
+	}
+	const char* memory = __SMS_scan_memories[_SMS_scan_memory];
+	if (_SMS_scan_index == 0)
+	{
+		_state = __states::SMS_READ;
+		execute_SMS_read_command(__SMS_read_states::AT_SCAN_CPMS, __command_AT_CPMS_ + '"' + memory + '"');
+		return;
+	}
+	if (_SMS_scan_index <= _SMS_scan_total)
+	{
+		_SMS_locations.push_back({memory, _SMS_scan_index, true});
+		++_SMS_scan_index;
+		return;
+	}
+	++_SMS_scan_memory;
+	_SMS_scan_index = 0;
+	_SMS_scan_total = 0;
+	if (_SMS_scan_memory == __SMS_scan_memories_count)
+	{
+		ESP_LOGI(__TAG, "SMS scan completed");
+	}
 }
 
 void ROBO_SIM800L::finish_SMS_delete(const bool success)
@@ -369,7 +445,14 @@ void ROBO_SIM800L::process_SMS_read()
 				}
 				else
 				{
-					ESP_LOGW(__TAG, "SMS read failed");
+					if (_SMS_locations.front()._scan)
+					{
+						ESP_LOGD(__TAG, "SMS scan miss: %s,%d", _SMS_locations.front()._memory.c_str(), _SMS_locations.front()._index);
+					}
+					else
+					{
+						ESP_LOGW(__TAG, "SMS read failed");
+					}
 					_SMS_locations.pop_front();
 				}
 				_command_SMS_read.reset();
@@ -394,6 +477,28 @@ void ROBO_SIM800L::process_SMS_read()
 		case states::AT_CMGD:
 			{
 				finish_SMS_delete(OK);
+				break;
+			}
+		case states::AT_SCAN_CPMS:
+			{
+				if (OK)
+				{
+					const auto capacity = read_SMS_scan_capacity();
+					if (!capacity)
+					{
+						fail();
+						break;
+					}
+					_SMS_scan_total = *capacity;
+				}
+				else
+				{
+					ESP_LOGW(__TAG, "SMS scan memory unavailable: %s", __SMS_scan_memories[_SMS_scan_memory]);
+					_SMS_scan_total = 0;
+				}
+				_SMS_scan_index = 1;
+				_command_SMS_read.reset();
+				_state = __states::IDLE;
 				break;
 			}
 	}
@@ -1090,6 +1195,10 @@ void ROBO_SIM800L::process_raw()
 				{
 					_state = __states::SMS_READ;
 					execute_SMS_read_command(__SMS_read_states::AT_CPMS, __command_AT_CPMS_ + '"' + _SMS_locations.front()._memory + '"');
+				}
+				else if (!_SMS_PDU)
+				{
+					process_SMS_scan();
 				}
 				break;
 			}
