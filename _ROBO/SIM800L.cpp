@@ -197,10 +197,7 @@ void ROBO_SIM800L::process_CMTI(const std::string& response)
 	{
 		if (location._memory == memory && location._index == *index)
 		{
-			if (location._scan)
-			{
-				_SMS_scan_requested = true;
-			}
+			_SMS_scan_requested = true;
 			return;
 		}
 	}
