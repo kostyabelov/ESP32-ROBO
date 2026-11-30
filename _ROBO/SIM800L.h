@@ -136,7 +136,7 @@ class ROBO_SIM800L: public ROBO_thread
 		static constexpr auto __command_AT_COPS_ = "AT+COPS?";
 		static constexpr auto __command_AT_CSQ = "AT+CSQ";
 		static constexpr auto __command_AT_CNMI = "AT+CNMI=2,1,0,0,0";
-		static constexpr auto __command_AT_CMGS_ = "AT+CMGS=";
+		static constexpr std::string __command_AT_CMGS_ = "AT+CMGS=";
 		static constexpr auto __USM_SMS_Ready = "SMS Ready";
 		static constexpr auto __USM_CMTI = "+CMTI:";
 		__command* _command_executing{};

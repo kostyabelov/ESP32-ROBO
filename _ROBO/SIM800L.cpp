@@ -594,6 +594,7 @@ void ROBO_SIM800L::process_raw()
 									}
 							}
 							break;
+						}
 					case __initialization_states::SUCCESS:
 						{
 							ESP_LOGI(__TAG, "successfully initialized");
