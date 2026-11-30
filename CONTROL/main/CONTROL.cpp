@@ -95,9 +95,9 @@ static ROBO_SNTP_protocol _SYSTEM_SNTP_protocol(_BASE_settings);
 static ROBO_SNTP _SYSTEM_SNTP(_BASE_settings, _SYSTEM_SNTP_protocol);
 static CONTROL_power_control _SYSTEM_power_control(_BASE_settings);
 static CONTROL _SYSTEM_control(_SYSTEM_AHT21, _SYSTEM_BMP280, _SYSTEM_SIM800L, _BASE_settings, _SYSTEM_power_control);
-static CONTROL_SMS _SYSTEM_SMS(_BASE_settings, _SYSTEM_control);
 static CONTROL_MQTT_topics _SYSTEM_MQTT_topics;
 static CONTROL_MQTT_processor _SYSTEM_MQTT_processor(_BASE_settings, _SYSTEM_MQTT_topics, _SYSTEM_control);
+static CONTROL_SMS _SYSTEM_SMS(_BASE_settings, _SYSTEM_control, _SYSTEM_MQTT_processor);
 static CONTROL_CLI _SYSTEM_CLI(_BASE_settings, _SYSTEM_control);
 static ROBO_base_thread _SYSTEM_timer_1_second;
 

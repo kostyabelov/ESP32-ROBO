@@ -1,6 +1,7 @@
 #include "SMS.h"
 #include <esp_log.h>
 #include <format>
+#include <cmath>
 
 void CONTROL_SMS::notify(const CONTROL::__L_states L_state)
 {
@@ -178,6 +179,45 @@ std::string CONTROL_SMS::SMS_status()
 			source);
 }
 
+std::string CONTROL_SMS::SMS_float(const __type_float_optional value)
+{
+	return value && std::isfinite(*value) ? std::format("{:.1f}", *value) : "-";
+}
+
+std::string CONTROL_SMS::SMS_frequency()
+{
+	if (_control.L_state() == CONTROL::__L_states::power_on)
+	{
+		return "POWER ON";
+	}
+	using channels = CONTROL::__ADC_channels;
+	return std::format(
+			"L1={} L2={} L3={}\n"
+			"S1={} S2={} S3={}\n"
+			"G={} A={}",
+			SMS_float(_control.frequency(channels::L1)),
+			SMS_float(_control.frequency(channels::L2)),
+			SMS_float(_control.frequency(channels::L3)),
+			SMS_float(_control.frequency(channels::S1)),
+			SMS_float(_control.frequency(channels::S2)),
+			SMS_float(_control.frequency(channels::S3)),
+			SMS_float(_control.frequency(channels::G)),
+			SMS_float(_control.frequency(channels::A)));
+}
+
+std::string CONTROL_SMS::SMS_climate()
+{
+	return std::format(
+			"OUT: {} C {} %\n"
+			"IN: {} C {} %\n"
+			"P: {} mmHg",
+			SMS_float(_MQTT_processor.WST_temperature()),
+			SMS_float(_MQTT_processor.WST_humidity()),
+			SMS_float(_control.AHT21().temperature()),
+			SMS_float(_control.AHT21().humidity()),
+			SMS_float(_control.BMP280().pressure_mmHg()));
+}
+
 void CONTROL_SMS::process_SMS_command(const ROBO_SIM800L::__SMS_message& SMS)
 {
 	if (!SMS_authorized(SMS._phone))
@@ -188,7 +228,24 @@ void CONTROL_SMS::process_SMS_command(const ROBO_SIM800L::__SMS_message& SMS)
 	std::string command = SMS._text;
 	ROBO_std::trim(command);
 	ROBO_std::to_upper(command);
-	if (command != "PING" && command != "STATUS")
+	__notification notification;
+	if (command == "PING")
+	{
+		notification.message = "PONG";
+	}
+	else if (command == "STATUS")
+	{
+		notification.message = SMS_status();
+	}
+	else if (command == "FREQUENCY")
+	{
+		notification.message = SMS_frequency();
+	}
+	else if (command == "CLIMATE")
+	{
+		notification.message = SMS_climate();
+	}
+	else
 	{
 		return;
 	}
@@ -197,8 +254,11 @@ void CONTROL_SMS::process_SMS_command(const ROBO_SIM800L::__SMS_message& SMS)
 		ESP_LOGW(__TAG, "SMS reply queue overflow");
 		return;
 	}
-	__notification notification;
-	notification.message = command == "PING" ? "PONG" : SMS_status();
+	if (notification.message.empty() || notification.message.size() > 160)
+	{
+		ESP_LOGE(__TAG, "Invalid SMS reply length");
+		return;
+	}
 	notification.phones[0] = SMS._phone;
 	_SMS_queue.push(notification);
 }
