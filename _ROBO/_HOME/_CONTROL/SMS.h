@@ -38,6 +38,7 @@ class CONTROL_SMS: public CONTROL_thread
 		void process_SMS_receive();
 		void process_SMS_command(const ROBO_SIM800L::__SMS_message& SMS);
 		bool SMS_authorized(const std::string& phone) const;
+		std::string SMS_status();
 	public:
 		void process_raw() override;
 		CONTROL_SMS(CONTROL_settings& settings, CONTROL& control):

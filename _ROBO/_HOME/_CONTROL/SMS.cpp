@@ -1,5 +1,6 @@
 #include "SMS.h"
 #include <esp_log.h>
+#include <format>
 
 void CONTROL_SMS::notify(const CONTROL::__L_states L_state)
 {
@@ -140,6 +141,43 @@ bool CONTROL_SMS::SMS_authorized(const std::string& phone) const
 	return false;
 }
 
+std::string CONTROL_SMS::SMS_status()
+{
+	if (_control.L_state() == CONTROL::__L_states::power_on)
+	{
+		return "POWER ON";
+	}
+	using channels = CONTROL::__ADC_channels;
+	const char* source = "UNKNOWN";
+	switch (_control.S_connection())
+	{
+		case CONTROL::__S_connection::line:
+			source = "LINE";
+			break;
+
+		case CONTROL::__S_connection::generator:
+			source = "GENERATOR";
+			break;
+
+		case CONTROL::__S_connection::unknown:
+			break;
+	}
+	return std::format(
+			"L1={} L2={} L3={}\n"
+			"S1={} S2={} S3={}\n"
+			"G={} A={}\n"
+			"SRC={}",
+			_control.voltage(channels::L1),
+			_control.voltage(channels::L2),
+			_control.voltage(channels::L3),
+			_control.voltage(channels::S1),
+			_control.voltage(channels::S2),
+			_control.voltage(channels::S3),
+			_control.voltage(channels::G),
+			_control.voltage(channels::A),
+			source);
+}
+
 void CONTROL_SMS::process_SMS_command(const ROBO_SIM800L::__SMS_message& SMS)
 {
 	if (!SMS_authorized(SMS._phone))
@@ -150,7 +188,7 @@ void CONTROL_SMS::process_SMS_command(const ROBO_SIM800L::__SMS_message& SMS)
 	std::string command = SMS._text;
 	ROBO_std::trim(command);
 	ROBO_std::to_upper(command);
-	if (command != "PING")
+	if (command != "PING" && command != "STATUS")
 	{
 		return;
 	}
@@ -160,7 +198,7 @@ void CONTROL_SMS::process_SMS_command(const ROBO_SIM800L::__SMS_message& SMS)
 		return;
 	}
 	__notification notification;
-	notification.message = "PONG";
+	notification.message = command == "PING" ? "PONG" : SMS_status();
 	notification.phones[0] = SMS._phone;
 	_SMS_queue.push(notification);
 }
