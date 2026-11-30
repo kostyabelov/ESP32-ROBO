@@ -35,6 +35,7 @@ class CONTROL_SMS: public CONTROL_thread
 		ROBO_timer::__type _SMS_wait_started_millis{};
 		ROBO_timer::__type _SMS_wait_interval_millis{};
 		void process_SMS();
+		void process_SMS_receive();
 	public:
 		void process_raw() override;
 		CONTROL_SMS(CONTROL_settings& settings, CONTROL& control):

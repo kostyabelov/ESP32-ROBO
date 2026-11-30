@@ -124,8 +124,40 @@ void CONTROL_SMS::process_SMS()
 	}
 }
 
+void CONTROL_SMS::process_SMS_receive()
+{
+	auto& SIM800L = _control.SIM800L();
+	const auto PDU = SIM800L.get_SMS_PDU();
+	if (!PDU)
+	{
+		return;
+	}
+	const auto SMS = ROBO_SIM800L::decode_SMS_PDU(*PDU);
+	if (SMS)
+	{
+		std::string text = SMS->_text;
+		for (auto& c: text)
+		{
+			if (static_cast<unsigned char>(c) < 0x20 || c == 0x7f)
+			{
+				c = ' ';
+			}
+		}
+		ESP_LOGI(__TAG, "SMS received: %s,%d, %s: %s", SMS->_memory.c_str(), SMS->_index, SMS->_phone.c_str(), text.c_str());
+	}
+	else
+	{
+		ESP_LOGW(__TAG, "SMS decode failed: %s,%d", PDU->_memory.c_str(), PDU->_index);
+	}
+	if (!SIM800L.acknowledge_SMS_PDU())
+	{
+		ESP_LOGE(__TAG, "SMS acknowledge failed");
+	}
+}
+
 void CONTROL_SMS::process_raw()
 {
+	process_SMS_receive();
 	const auto L_state = _control.L_state();
 	if (CONTROL::__L_states::power_on == L_state)
 	{
