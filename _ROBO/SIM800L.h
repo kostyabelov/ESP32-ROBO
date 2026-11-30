@@ -11,6 +11,12 @@ class ROBO_SIM800L: public ROBO_thread
 {
 	public:
 		static constexpr auto __command_AT_CMGF_1 = "AT+CMGF=1";
+		struct __SMS_PDU
+		{
+			std::string _memory;
+			int _index;
+			std::string _PDU;
+		};
 		class __command
 		{
 			friend ROBO_SIM800L;
@@ -104,6 +110,7 @@ class ROBO_SIM800L: public ROBO_thread
 		static constexpr auto __TAG = "ROBO_SIM800L";
 		static constexpr auto __UART_baud_rate = 115200;
 		static constexpr auto __UART_buffer_size = 256;
+		static constexpr auto __UART_driver_buffer_size = 1024;
 		static constexpr auto __receive_buffer_max_size = 1024;
 		static constexpr auto __system_update_interval_millis = 1000;
 		static constexpr auto __LF = '\x0a';
@@ -138,6 +145,10 @@ class ROBO_SIM800L: public ROBO_thread
 		static constexpr auto __command_AT_CSQ = "AT+CSQ";
 		static constexpr auto __command_AT_CNMI = "AT+CNMI=2,1,0,0,0";
 		static constexpr std::string __command_AT_CMGS_ = "AT+CMGS=";
+		static constexpr std::string __command_AT_CPMS_ = "AT+CPMS=";
+		static constexpr std::string __command_AT_CMGR_ = "AT+CMGR=";
+		static constexpr auto __command_AT_CMGF_0 = "AT+CMGF=0";
+		static constexpr auto __command_AT_CMGF_ = "AT+CMGF?";
 		static constexpr auto __USM_SMS_Ready = "SMS Ready";
 		static constexpr auto __USM_CMTI = "+CMTI:";
 		__command* _command_executing{};
@@ -154,6 +165,25 @@ class ROBO_SIM800L: public ROBO_thread
 		};
 		std::deque<__SMS_location> _SMS_locations;
 		void process_CMTI(const std::string& response);
+		static constexpr auto __SMS_read_timeout_millis = 10000;
+		enum class __SMS_read_states
+		{
+			AT_CPMS,
+			AT_CMGF_0,
+			VERIFY_PDU,
+			AT_CMGR,
+			AT_CMGF_1,
+			VERIFY_TEXT
+		};
+		__SMS_read_states _SMS_read_state{__SMS_read_states::AT_CPMS};
+		__command _command_SMS_read;
+		__type_string_optional _SMS_PDU;
+		void execute_SMS_read_command(
+				const __SMS_read_states state,
+				const std::string& command);
+
+		void process_SMS_read();
+		__type_string_optional read_SMS_PDU();
 		void execute_command(__command& command);
 		void execute_command(__command* command);
 		void begin_SMS_recovery();
@@ -166,6 +196,7 @@ class ROBO_SIM800L: public ROBO_thread
 			INITIALIZATION,
 			INITIALIZATION_FAILED,
 			IDLE,
+			SMS_READ,
 			SMS_RECOVERY,
 			SMS_RECOVERY_PROBE,
 			SMS_RECOVERY_FAILED
@@ -226,6 +257,7 @@ class ROBO_SIM800L: public ROBO_thread
 			_commands_queue.push(command);
 		}
 		bool push_SMS(__command& command, const std::string& phone, const std::string& message);
+		std::optional<__SMS_PDU> get_SMS_PDU();
 		esp_err_t initialize() override;
 		void process_event() override;
 		void process_raw() override;
