@@ -128,14 +128,17 @@ class ROBO_SIM800L: public ROBO_thread
 		static constexpr auto __SMS_prompt_timeout_millis = 5000;
 		static constexpr auto __SMS_recovery_timeout_millis = 10000;
 		static constexpr auto __SMS_recovery_probe_timeout_millis = 2000;
+		static constexpr auto __SMS_CNMI_timeout_millis = 2000;
 		ROBO_timer::__type _delay_millis{};
 		static constexpr auto __command_AT = "AT";
 		static constexpr auto __command_ATE0 = "ATE0";
 		static constexpr auto __command_AT_GSN = "AT+GSN";
 		static constexpr auto __command_AT_COPS_ = "AT+COPS?";
 		static constexpr auto __command_AT_CSQ = "AT+CSQ";
-		static constexpr std::string __command_AT_CMGS_ = "AT+CMGS=";
+		static constexpr auto __command_AT_CNMI = "AT+CNMI=2,1,0,0,0";
+		static constexpr auto __command_AT_CMGS_ = "AT+CMGS=";
 		static constexpr auto __USM_SMS_Ready = "SMS Ready";
+		static constexpr auto __USM_CMTI = "+CMTI:";
 		__command* _command_executing{};
 		__command _command_AT_GSN;
 		__command _command_AT_COPS_;
@@ -166,6 +169,7 @@ class ROBO_SIM800L: public ROBO_thread
 			ATE0,
 			WAITING_SMS_READY,
 			AT_CMGF_1,
+			AT_CNMI,
 			SUCCESS,
 			FAILED
 		};

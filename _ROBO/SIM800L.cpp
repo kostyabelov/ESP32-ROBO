@@ -98,11 +98,6 @@ void ROBO_SIM800L::process_SMS_recovery()
 	{
 		const std::string response = _receive_queue.front();
 		_receive_queue.pop();
-		if (response == __USM_SMS_Ready)
-		{
-			_SMS_Ready = true;
-			continue;
-		}
 		if (response == __command::__response_PROMPT)
 		{
 			if (ROBO_UART::write(_uart_port, __ESC, 1) != 1)
@@ -360,7 +355,15 @@ void ROBO_SIM800L::process_raw()
 	for (size_t EOL = std::string::npos; (EOL = _receive_buffer.find(__LF)) != std::string::npos;)
 	{
 		std::string received_line = _receive_buffer.substr(0, EOL);
-		if (received_line.length())
+		if (received_line == __USM_SMS_Ready)
+		{
+			_SMS_Ready = true;
+		}
+		else if (received_line.starts_with(__USM_CMTI))
+		{
+			ESP_LOGI(__TAG, "SMS received: %s", received_line.c_str());
+		}
+		else if (!received_line.empty())
 		{
 			_receive_queue.push(received_line);
 		}
@@ -383,7 +386,6 @@ void ROBO_SIM800L::process_raw()
 			std::string received_line = _receive_queue.front();
 			_receive_queue.pop();
 			ESP_LOGW(__TAG, "USM: %s", received_line.c_str());
-			_SMS_Ready |= __USM_SMS_Ready == received_line;
 		}
 	}
 	if (_command_executing)
@@ -392,11 +394,6 @@ void ROBO_SIM800L::process_raw()
 		{
 			std::string received_line = _receive_queue.front();
 			_receive_queue.pop();
-			if (__USM_SMS_Ready == received_line)
-			{
-				_SMS_Ready = true;
-				continue;
-			}
 			if (received_line == __command::__response_OK)
 			{
 				if (_command_executing->_SMS && (_command_executing->_state != __command::__states::PROMPT || !_command_executing->_SMS_reference))
@@ -550,7 +547,10 @@ void ROBO_SIM800L::process_raw()
 							{
 								case __command::__states::OK:
 									{
-										_initialization_state = __initialization_states::SUCCESS;
+										_command.set(__command_AT_CNMI);
+										_command._timeout_millis = __SMS_CNMI_timeout_millis;
+										execute_command(_command);
+										_initialization_state = __initialization_states::AT_CNMI;
 										break;
 									}
 								case __command::__states::PROMPT:
@@ -567,6 +567,33 @@ void ROBO_SIM800L::process_raw()
 							}
 							break;
 						}
+					case __initialization_states::AT_CNMI:
+						{
+							switch (_command.get_state())
+							{
+								case __command::__states::OK:
+									{
+										_initialization_state = __initialization_states::SUCCESS;
+										break;
+									}
+								case __command::__states::ERROR:
+									{
+										ESP_LOGE(__TAG, "CNMI configuration failed");
+										_initialization_state = __initialization_states::SUCCESS;
+										break;
+									}
+								case __command::__states::PROMPT:
+								case __command::__states::TIMEOUT:
+									{
+										_initialization_state = __initialization_states::FAILED;
+										break;
+									}
+								default:
+									{
+										break;
+									}
+							}
+							break;
 					case __initialization_states::SUCCESS:
 						{
 							ESP_LOGI(__TAG, "successfully initialized");
