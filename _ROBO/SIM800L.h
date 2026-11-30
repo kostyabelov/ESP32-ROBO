@@ -154,6 +154,7 @@ class ROBO_SIM800L: public ROBO_thread
 		static constexpr std::string __command_AT_CMGS_ = "AT+CMGS=";
 		static constexpr std::string __command_AT_CPMS_ = "AT+CPMS=";
 		static constexpr std::string __command_AT_CMGR_ = "AT+CMGR=";
+		static constexpr std::string __command_AT_CMGD_ = "AT+CMGD=";
 		static constexpr auto __command_AT_CMGF_0 = "AT+CMGF=0";
 		static constexpr auto __command_AT_CMGF_ = "AT+CMGF?";
 		static constexpr auto __USM_SMS_Ready = "SMS Ready";
@@ -180,15 +181,23 @@ class ROBO_SIM800L: public ROBO_thread
 			VERIFY_PDU,
 			AT_CMGR,
 			AT_CMGF_1,
-			VERIFY_TEXT
+			VERIFY_TEXT,
+			AT_DELETE_CPMS,
+			AT_CMGD
 		};
 		__SMS_read_states _SMS_read_state{__SMS_read_states::AT_CPMS};
 		__command _command_SMS_read;
 		__type_string_optional _SMS_PDU;
-		void execute_SMS_read_command(
-				const __SMS_read_states state,
-				const std::string& command);
-
+		enum class __SMS_PDU_states
+		{
+			READY,
+			DELIVERED,
+			DELETE_PENDING,
+			DELETE_FAILED
+		};
+		__SMS_PDU_states _SMS_PDU_state{__SMS_PDU_states::READY};
+		void finish_SMS_delete(const bool success);
+		void execute_SMS_read_command(const __SMS_read_states state, const std::string& command);
 		void process_SMS_read();
 		__type_string_optional read_SMS_PDU();
 		void execute_command(__command& command);
@@ -265,6 +274,7 @@ class ROBO_SIM800L: public ROBO_thread
 		}
 		bool push_SMS(__command& command, const std::string& phone, const std::string& message);
 		std::optional<__SMS_PDU> get_SMS_PDU();
+		bool acknowledge_SMS_PDU();
 		static std::optional<__SMS_message> decode_SMS_PDU(const __SMS_PDU& PDU);
 		esp_err_t initialize() override;
 		void process_event() override;

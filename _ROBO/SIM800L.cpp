@@ -67,6 +67,7 @@ void ROBO_SIM800L::reset()
 	}
 	_SMS_locations.clear();
 	_SMS_PDU.reset();
+	_SMS_PDU_state = __SMS_PDU_states::READY;
 	_command_SMS_read.reset();
 	_SMS_read_state = __SMS_read_states::AT_CPMS;
 	_receive_buffer.clear();
@@ -249,6 +250,26 @@ __type_string_optional ROBO_SIM800L::read_SMS_PDU()
 	return PDU;
 }
 
+void ROBO_SIM800L::finish_SMS_delete(const bool success)
+{
+	const auto& location = _SMS_locations.front();
+
+	if (success)
+	{
+		ESP_LOGI(__TAG, "SMS deleted: %s,%d", location._memory.c_str(), location._index);
+		_SMS_PDU.reset();
+		_SMS_locations.pop_front();
+		_SMS_PDU_state = __SMS_PDU_states::READY;
+	}
+	else
+	{
+		ESP_LOGE(__TAG, "SMS delete failed: %s,%d", location._memory.c_str(), location._index);
+		_SMS_PDU_state = __SMS_PDU_states::DELETE_FAILED;
+	}
+	_command_SMS_read.reset();
+	_state = __states::IDLE;
+}
+
 void ROBO_SIM800L::process_SMS_read()
 {
 	if (_command_SMS_read.busy() || !_receive_queue.empty())
@@ -343,6 +364,7 @@ void ROBO_SIM800L::process_SMS_read()
 				}
 				if (_SMS_PDU)
 				{
+					_SMS_PDU_state = __SMS_PDU_states::READY;
 					ESP_LOGI(__TAG, "SMS PDU ready: %s,%d", _SMS_locations.front()._memory.c_str(), _SMS_locations.front()._index);
 				}
 				else
@@ -354,22 +376,48 @@ void ROBO_SIM800L::process_SMS_read()
 				_state = __states::IDLE;
 				break;
 			}
+		case states::AT_DELETE_CPMS:
+			{
+				if (!OK)
+				{
+					finish_SMS_delete(false);
+					break;
+				}
+				if (!_command_SMS_read.get_response([](const std::string& response) { return response.starts_with("+CPMS:"); }))
+				{
+					fail();
+					break;
+				}
+				execute_SMS_read_command(states::AT_CMGD, __command_AT_CMGD_ + std::to_string(_SMS_locations.front()._index) + ",0");
+				break;
+			}
+		case states::AT_CMGD:
+			{
+				finish_SMS_delete(OK);
+				break;
+			}
 	}
 }
 
 std::optional<ROBO_SIM800L::__SMS_PDU> ROBO_SIM800L::get_SMS_PDU()
 {
-	if (_state != __states::IDLE || !_SMS_PDU || _SMS_locations.empty())
+	if (_state != __states::IDLE || !_SMS_PDU || _SMS_locations.empty() || _SMS_PDU_state != __SMS_PDU_states::READY)
 	{
 		return {};
 	}
-	__SMS_PDU result
-	{
-		_SMS_locations.front()._memory, _SMS_locations.front()._index, *_SMS_PDU
-	};
-	_SMS_PDU.reset();
-	_SMS_locations.pop_front();
+	__SMS_PDU result {_SMS_locations.front()._memory, _SMS_locations.front()._index, *_SMS_PDU };
+	_SMS_PDU_state = __SMS_PDU_states::DELIVERED;
 	return result;
+}
+
+bool ROBO_SIM800L::acknowledge_SMS_PDU()
+{
+	if (!_SMS_PDU || _SMS_locations.empty() || _SMS_PDU_state != __SMS_PDU_states::DELIVERED)
+	{
+		return false;
+	}
+	_SMS_PDU_state = __SMS_PDU_states::DELETE_PENDING;
+	return true;
 }
 
 std::optional<ROBO_SIM800L::__SMS_message> ROBO_SIM800L::decode_SMS_PDU(const __SMS_PDU& PDU)
@@ -1032,6 +1080,11 @@ void ROBO_SIM800L::process_raw()
 				{
 					execute_command(_commands_queue.front());
 					_commands_queue.pop();
+				}
+				else if (_SMS_PDU && _SMS_PDU_state == __SMS_PDU_states::DELETE_PENDING)
+				{
+					_state = __states::SMS_READ;
+					execute_SMS_read_command(__SMS_read_states::AT_DELETE_CPMS, __command_AT_CPMS_ + '"' + _SMS_locations.front()._memory + '"');
 				}
 				else if (!_SMS_locations.empty() && !_SMS_PDU)
 				{
