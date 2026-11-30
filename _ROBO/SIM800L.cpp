@@ -1,4 +1,5 @@
 #include "SIM800L.h"
+#include <array>
 #include <charconv>
 #include <cctype>
 #include <esp_log.h>
@@ -368,6 +369,199 @@ std::optional<ROBO_SIM800L::__SMS_PDU> ROBO_SIM800L::get_SMS_PDU()
 	};
 	_SMS_PDU.reset();
 	_SMS_locations.pop_front();
+	return result;
+}
+
+std::optional<ROBO_SIM800L::__SMS_message> ROBO_SIM800L::decode_SMS_PDU(const __SMS_PDU& PDU)
+{
+	const auto& hex = PDU._PDU;
+	if (hex.size() < 2 || hex.size() > 512 || hex.size() % 2)
+	{
+		return {};
+	}
+	std::array<uint8_t, 256> bytes{};
+	const size_t size = hex.size() / 2;
+	for (size_t i = 0; i < size; ++i)
+	{
+		const char* begin = hex.data() + 2 * i;
+		unsigned int value{};
+		const auto [ptr, ec] =
+			std::from_chars(begin, begin + 2, value, 16);
+
+		if (ec != std::errc{} || ptr != begin + 2)
+		{
+			return {};
+		}
+		bytes[i] = static_cast<uint8_t>(value);
+	}
+	// SMSC
+	size_t pos = 1 + bytes[0];
+	if (pos > size || size - pos < 3)
+	{
+		return {};
+	}
+	// TP-MTI, TP-UDHI
+	const uint8_t FO = bytes[pos++];
+	if (FO & 0x43)
+	{
+		return {};
+	}
+	// TP-OA
+	const size_t digits = bytes[pos++];
+	if (digits == 0 || digits > 15 || bytes[pos++] != 0x91)
+	{
+		return {};
+	}
+	const size_t address_bytes = (digits + 1) / 2;
+	if (size - pos < address_bytes + 10)
+	{
+		return {};
+	}
+	__SMS_message result{PDU._memory, PDU._index, "+", {}};
+	for (size_t i = 0; i < digits; ++i)
+	{
+		const unsigned int digit = (bytes[pos + i / 2] >> (4 * (i % 2))) & 0x0f;
+		if (digit > 9 || (i == 0 && digit == 0))
+		{
+			return {};
+		}
+		result._phone += static_cast<char>('0' + digit);
+	}
+	if (digits % 2 && (bytes[pos + address_bytes - 1] >> 4) != 0x0f)
+	{
+		return {};
+	}
+	pos += address_bytes;
+	// TP-PID
+	if (bytes[pos++] != 0)
+	{
+		return {};
+	}
+	// TP-DCS
+	const uint8_t DCS = bytes[pos++];
+	const bool GSM7 = DCS == 0x00 || (DCS & 0xfc) == 0x10 || (DCS & 0xfc) == 0xf0;
+	const bool UCS2 = DCS == 0x08 || (DCS & 0xfc) == 0x18;
+	if (!GSM7 && !UCS2)
+	{
+		return {};
+	}
+	// TP-SCTS
+	pos += 7;
+	// TP-UDL
+	const size_t UDL = bytes[pos++];
+	const size_t octets = GSM7 ? (UDL * 7 + 7) / 8 : UDL;
+	if (octets > 140 || size - pos != octets || (UCS2 && UDL % 2))
+	{
+		return {};
+	}
+	// Unicode -> UTF-8
+	const auto append_UTF8 = [&result](const char32_t c)
+	{
+		if (c < 0x80)
+		{
+			result._text += static_cast<char>(c);
+		}
+		else if (c < 0x800)
+		{
+			result._text += static_cast<char>(0xc0 | (c >> 6));
+			result._text += static_cast<char>(0x80 | (c & 0x3f));
+		}
+		else
+		{
+			result._text += static_cast<char>(0xe0 | (c >> 12));
+			result._text += static_cast<char>(0x80 | ((c >> 6) & 0x3f));
+			result._text += static_cast<char>(0x80 | (c & 0x3f));
+		}
+	};
+	// UCS-2
+	if (UCS2)
+	{
+		for (size_t i = 0; i < UDL; i += 2)
+		{
+			const char32_t c = (bytes[pos + i] << 8) | bytes[pos + i + 1];
+			if (c == 0 || (c >= 0xd800 && c <= 0xdfff))
+			{
+				return {};
+			}
+			append_UTF8(c);
+		}
+		return result;
+	}
+	// GSM 7-bit default alphabet
+	static constexpr char32_t alphabet[] =
+		U"@£$¥èéùìòÇ\nØø\rÅå"
+		U"Δ_ΦΓΛΩΠΨΣΘΞ\x1bÆæßÉ"
+		U" !\"#¤%&'()*+,-./"
+		U"0123456789:;<=>?"
+		U"¡ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÑÜ§"
+		U"¿abcdefghijklmnopqrstuvwxyzäöñüà";
+	static_assert(sizeof(alphabet) / sizeof(alphabet[0]) == 129);
+	bool escaped = false;
+	for (size_t i = 0; i < UDL; ++i)
+	{
+		const size_t bit = i * 7;
+		const size_t shift = bit % 8;
+		unsigned int value = bytes[pos + bit / 8] >> shift;
+		if (shift > 1)
+		{
+			value |= static_cast<unsigned int>(
+					bytes[pos + bit / 8 + 1]) << (8 - shift);
+		}
+		value &= 0x7f;
+		if (escaped)
+		{
+			char32_t c{};
+			switch (value)
+			{
+				case 0x0a:
+					c = U'\f';
+					break;
+				case 0x14:
+					c = U'^';
+					break;
+				case 0x28:
+					c = U'{';
+					break;
+				case 0x29:
+					c = U'}';
+					break;
+				case 0x2f:
+					c = U'\\';
+					break;
+				case 0x3c:
+					c = U'[';
+					break;
+				case 0x3d:
+					c = U'~';
+					break;
+				case 0x3e:
+					c = U']';
+					break;
+				case 0x40:
+					c = U'|';
+					break;
+				case 0x65:
+					c = U'€';
+					break;
+				default:
+					return {};
+			}
+			append_UTF8(c);
+			escaped = false;
+		}
+		else if (value == 0x1b)
+		{
+			escaped = true;
+		}
+		else
+		{
+			append_UTF8(alphabet[value]);
+		}
+	}
+	if (escaped)
+	{
+		return {};
+	}
 	return result;
 }
 

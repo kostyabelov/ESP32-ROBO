@@ -17,6 +17,13 @@ class ROBO_SIM800L: public ROBO_thread
 			int _index;
 			std::string _PDU;
 		};
+		struct __SMS_message
+		{
+			std::string _memory;
+			int _index;
+			std::string _phone;
+			std::string _text;
+		};
 		class __command
 		{
 			friend ROBO_SIM800L;
@@ -258,6 +265,7 @@ class ROBO_SIM800L: public ROBO_thread
 		}
 		bool push_SMS(__command& command, const std::string& phone, const std::string& message);
 		std::optional<__SMS_PDU> get_SMS_PDU();
+		static std::optional<__SMS_message> decode_SMS_PDU(const __SMS_PDU& PDU);
 		esp_err_t initialize() override;
 		void process_event() override;
 		void process_raw() override;
