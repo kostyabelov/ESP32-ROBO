@@ -124,6 +124,47 @@ void CONTROL_SMS::process_SMS()
 	}
 }
 
+bool CONTROL_SMS::SMS_authorized(const std::string& phone) const
+{
+	if (phone.empty())
+	{
+		return false;
+	}
+	for (int index = 0; index < CONTROL_settings::__SMS::phones; ++index)
+	{
+		if (_settings.SMS_phone(index) == phone)
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+void CONTROL_SMS::process_SMS_command(const ROBO_SIM800L::__SMS_message& SMS)
+{
+	if (!SMS_authorized(SMS._phone))
+	{
+		ESP_LOGW(__TAG, "Unauthorized SMS");
+		return;
+	}
+	std::string command = SMS._text;
+	ROBO_std::trim(command);
+	ROBO_std::to_upper(command);
+	if (command != "PING")
+	{
+		return;
+	}
+	if (_SMS_queue.size() >= __SMS_queue_max_size - 1)
+	{
+		ESP_LOGW(__TAG, "SMS reply queue overflow");
+		return;
+	}
+	__notification notification;
+	notification.message = "PONG";
+	notification.phones[0] = SMS._phone;
+	_SMS_queue.push(notification);
+}
+
 void CONTROL_SMS::process_SMS_receive()
 {
 	auto& SIM800L = _control.SIM800L();
@@ -135,15 +176,7 @@ void CONTROL_SMS::process_SMS_receive()
 	const auto SMS = ROBO_SIM800L::decode_SMS_PDU(*PDU);
 	if (SMS)
 	{
-		std::string text = SMS->_text;
-		for (auto& c: text)
-		{
-			if (static_cast<unsigned char>(c) < 0x20 || c == 0x7f)
-			{
-				c = ' ';
-			}
-		}
-		ESP_LOGI(__TAG, "SMS received: %s,%d, %s: %s", SMS->_memory.c_str(), SMS->_index, SMS->_phone.c_str(), text.c_str());
+		process_SMS_command(*SMS);
 	}
 	else
 	{
@@ -161,6 +194,7 @@ void CONTROL_SMS::process_raw()
 	const auto L_state = _control.L_state();
 	if (CONTROL::__L_states::power_on == L_state)
 	{
+		process_SMS();
 		return;
 	}
 	const bool L_up = CONTROL::__L_states::up_1_2_3 == L_state;

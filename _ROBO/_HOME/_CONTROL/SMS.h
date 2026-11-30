@@ -21,7 +21,7 @@ class CONTROL_SMS: public CONTROL_thread
 		static constexpr auto __SMS_queue_max_size = 8;
 		struct __notification
 		{
-			const char* message{};
+			std::string message;
 			std::string phones[CONTROL_settings::__SMS::phones];
 			int index{0};
 		};
@@ -36,6 +36,8 @@ class CONTROL_SMS: public CONTROL_thread
 		ROBO_timer::__type _SMS_wait_interval_millis{};
 		void process_SMS();
 		void process_SMS_receive();
+		void process_SMS_command(const ROBO_SIM800L::__SMS_message& SMS);
+		bool SMS_authorized(const std::string& phone) const;
 	public:
 		void process_raw() override;
 		CONTROL_SMS(CONTROL_settings& settings, CONTROL& control):
