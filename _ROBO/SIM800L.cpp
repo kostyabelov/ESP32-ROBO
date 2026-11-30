@@ -63,6 +63,7 @@ void ROBO_SIM800L::reset()
 		_commands_queue.front()->reset();
 		_commands_queue.pop();
 	}
+	_SMS_locations.clear();
 	_receive_buffer.clear();
 	while (!_receive_queue.empty())
 	{
@@ -155,6 +156,47 @@ void ROBO_SIM800L::process_SMS_recovery()
 	{
 		fail_SMS_recovery();
 	}
+}
+
+void ROBO_SIM800L::process_CMTI(const std::string& response)
+{
+	const std::string value = response.substr(6);
+	const auto comma = value.find(__comma);
+	if (comma == std::string::npos)
+	{
+		ESP_LOGW(__TAG, "Invalid CMTI");
+		return;
+	}
+	std::string memory = value.substr(0, comma);
+	std::string index_string = value.substr(comma + 1);
+	ROBO_std::trim(memory);
+	ROBO_std::trim(index_string);
+	if (memory != "\"SM\"" && memory != "\"ME\"")
+	{
+		ESP_LOGW(__TAG, "Unsupported SMS memory: %s", memory.c_str());
+		return;
+	}
+	const auto index = ROBO_std::stoi_optional(index_string);
+	if (!index || *index <= 0)
+	{
+		ESP_LOGW(__TAG, "Invalid SMS index");
+		return;
+	}
+	memory = memory.substr(1, 2);
+	for (const auto& location: _SMS_locations)
+	{
+		if (location._memory == memory && location._index == *index)
+		{
+			return;
+		}
+	}
+	if (_SMS_locations.size() >= __SMS_locations_max_size)
+	{
+		ESP_LOGW(__TAG, "SMS locations queue overflow");
+		return;
+	}
+	_SMS_locations.push_back({memory, *index});
+	ESP_LOGI(__TAG, "SMS queued: %s,%d", memory.c_str(), *index);
 }
 
 bool ROBO_SIM800L::push_SMS(__command& command, const std::string& phone, const std::string& message)
@@ -361,7 +403,7 @@ void ROBO_SIM800L::process_raw()
 		}
 		else if (received_line.starts_with(__USM_CMTI))
 		{
-			ESP_LOGI(__TAG, "SMS received: %s", received_line.c_str());
+			process_CMTI(received_line);
 		}
 		else if (!received_line.empty())
 		{

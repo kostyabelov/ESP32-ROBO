@@ -1,6 +1,7 @@
 #pragma once
 
 #include <queue>
+#include <deque>
 #include "std.h"
 #include "GPIO.h"
 #include "UART.h"
@@ -145,6 +146,14 @@ class ROBO_SIM800L: public ROBO_thread
 		__command _command_AT_CSQ;
 		__command _command;
 		std::queue<__command*> _commands_queue;
+		static constexpr auto __SMS_locations_max_size = 16;
+		struct __SMS_location
+		{
+			std::string _memory;
+			int _index;
+		};
+		std::deque<__SMS_location> _SMS_locations;
+		void process_CMTI(const std::string& response);
 		void execute_command(__command& command);
 		void execute_command(__command* command);
 		void begin_SMS_recovery();
