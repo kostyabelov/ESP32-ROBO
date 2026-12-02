@@ -553,7 +553,6 @@ void ROBO_settings::write()
 	{
 		return;
 	}
-	_bank.resize(_bank_size);
 	uint8_t* bank = _bank.data();
 	for (const auto& item: _data_items)
 	{
