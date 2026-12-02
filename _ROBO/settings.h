@@ -42,7 +42,7 @@ class ROBO_settings: public ROBO_base_thread
 		ROBO_NVS_storage& _NVS_storage;
 		std::vector<__data_item> _data_items;
 		size_t _bank_size{0};
-		uint8_t* _bank{nullptr};
+		std::vector<uint8_t> _bank;
 		bool _write_started{false};
 		ROBO_timer::__type _write_retry_at{};
 		enum class __tasks

@@ -11,15 +11,16 @@ class COPTER_MQTT_processor: public ROBO_MQTT_processor
 		static constexpr auto __TAG = "COPTER_MQTT_processor";
 		COPTER_settings& _settings;
 		COPTER& _copter;
-		COPTER_MQTT_topics _topics;
+		COPTER_MQTT_topics& _MQTT_topics;
 	protected:
 		void on_DATA(const std::string& topic, const std::string& payload) override;
 		void publish(const bool on_connected = false) override;
 		void subscribe() override;
 	public:
-		COPTER_MQTT_processor(COPTER_settings& settings, COPTER& copter):
-			ROBO_MQTT_processor(settings),
+		COPTER_MQTT_processor(COPTER_settings& settings, COPTER_MQTT_topics& MQTT_topics, COPTER& copter):
+			ROBO_MQTT_processor(settings, MQTT_topics),
 			_settings(settings),
-			_copter(copter)
+			_copter(copter),
+			_MQTT_topics(MQTT_topics)
 		{}
 };

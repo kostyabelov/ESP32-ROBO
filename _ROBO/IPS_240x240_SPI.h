@@ -54,6 +54,7 @@ class ROBO_IPS_240x240_SPI: public ROBO_IPS_240x240
 		void set_BLK(const ROBO_GPIO::__level level);
 	protected:
 		void draw_character(const char character) override;
+		std::vector<__type_color> _buffer;
 	public:
 		void clear() override;
 		void display_initialize(const uint8_t* commands);

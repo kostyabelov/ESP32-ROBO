@@ -1,4 +1,5 @@
 #include "IPS_240x240_SPI.h"
+#include <vector>
 
 void ROBO_IPS_240x240_SPI::set_DC_command() const
 {
@@ -120,8 +121,7 @@ void ROBO_IPS_240x240_SPI::draw_character(const char character)
 	}
 	start_window(position_X(), position_Y(), position_X() + font_width_scaled() - 1, position_Y() + font_height_scaled() - 1);
 	const __type_position disabled_y = 4 * font_height_bytes() - 1;
-	const int pixels = width * height;
-	__type_color buffer[pixels];
+	_buffer.resize(width * height);
 	int buffer_offset = 0;
 	for (int byte_y = 0; byte_y < font_height_bytes(); ++byte_y)
 	{
@@ -139,14 +139,14 @@ void ROBO_IPS_240x240_SPI::draw_character(const char character)
 					}
 					for (int scale_x = 0; scale_x < font_scale(); ++scale_x)
 					{
-						buffer[buffer_offset++] = swap_color(pixel_color);
+						_buffer[buffer_offset++] = swap_color(pixel_color);
 					}
 				}
 			}
 		}
 	}
 	set_DC_data();
-	SPI_transmit(reinterpret_cast<const uint8_t*>(buffer), sizeof(buffer));
+	SPI_transmit(reinterpret_cast<const uint8_t*>(_buffer.data()), _buffer.size() * sizeof(__type_color));
 }
 
 void ROBO_IPS_240x240_SPI::fill_rectangle(const __type_position x, const __type_position y, const __type_position width, const __type_position height, const __type_color color) 
@@ -156,16 +156,15 @@ void ROBO_IPS_240x240_SPI::fill_rectangle(const __type_position x, const __type_
 		return;
 	}
 	const int buffer_size = width * height;
-	__type_color* buffer = new __type_color[buffer_size];
+	_buffer.resize(buffer_size);
 	const __type_color swapped_color = swap_color(color);
 	for (int i = 0; i < buffer_size; ++i)
 	{
-		buffer[i] = swapped_color;
+		_buffer[i] = swapped_color;
 	}
 	start_window(x, y, x + width - 1, y + height - 1);
 	set_DC_data();
-	SPI_transmit(reinterpret_cast<const uint8_t*>(buffer), buffer_size * sizeof(__type_color));
-	delete[] buffer;
+	SPI_transmit(reinterpret_cast<const uint8_t*>(_buffer.data()), _buffer.size() * sizeof(__type_color));
 }
 
 void ROBO_IPS_240x240_SPI::fill_screen(const __type_color color) 
