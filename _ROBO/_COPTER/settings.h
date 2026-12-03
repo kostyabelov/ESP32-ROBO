@@ -6,7 +6,7 @@
 class COPTER_settings: public ROBO_settings
 {
 	private:
-		struct __ICM20948
+		struct ICM20948
 		{
 			static constexpr const auto MINIMAL_GYRO_FS = 0;
 			static constexpr const auto MAXIMAL_GYRO_FS = 3;
@@ -19,7 +19,7 @@ class COPTER_settings: public ROBO_settings
 			static constexpr const auto MINIMAL_ACCEL_DLPFCFG = 0;
 			static constexpr const auto MAXIMAL_ACCEL_DLPFCFG = 7;
 		};
-		struct __IMU
+		struct IMU
 		{
 			static constexpr const auto DEFAULT_SOR_DEVIATION_G = 30;
 			static constexpr const auto MAXIMAL_SOR_DEVIATION_G = 1000;
@@ -28,7 +28,7 @@ class COPTER_settings: public ROBO_settings
 			static constexpr const auto DEFAULT_K_GYROSCOPE = 995;
 			static constexpr const auto MAXIMAL_K_GYROSCOPE = 1000;
 		};
-		struct __calmag
+		struct CALMAG
 		{
 			static constexpr const auto DEFAULT_DEGREES_1 = 5;
 			static constexpr const auto DEFAULT_DEGREES_2 = 10;

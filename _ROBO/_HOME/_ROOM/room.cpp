@@ -8,10 +8,10 @@ void ROOM::update_heating_state()
 	if (_settings.heating_enabled())
 	{
 		const float_optional_t T = _AHT21.temperature();
-		if (T && (_settings.heating_mode() == ROOM_settings::__heating_modes::AUTOMATIC))
+		if (T && (_settings.heating_mode() == ROOM_settings::HEATING_MODES::AUTOMATIC))
 		{
 			const float d_T = _settings.automatic_temperature() - *T;
-			if (std::abs(d_T) >= ROOM_settings::__automatic_temperature::HYSTERESIS)
+			if (std::abs(d_T) >= ROOM_settings::AUTOMATIC_TEMPERATURE::HYSTERESIS)
 			{
 				_heating_state = d_T > 0;
 			}

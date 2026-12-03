@@ -7,7 +7,7 @@ class ROBO_DS3231: public ROBO_thread
 {
 	private:
 		static constexpr auto TAG = "ROBO_DS3231";
-		static constexpr ROBO_I2C::address_t ADDRESS = ROBO_I2C::__address::DS3231;
+		static constexpr ROBO_I2C::address_t ADDRESS = ROBO_I2C::ADDRESS::DS3231;
 		static constexpr auto REGISTER_DATE_TIME = 0x00;
 		static constexpr auto SIZE_DATE_TIME = 7;
 		static constexpr auto REGISTER_SECONDS = 0x00;

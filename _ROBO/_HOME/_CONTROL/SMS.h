@@ -24,7 +24,7 @@ class CONTROL_SMS: public CONTROL_thread
 		struct __notification
 		{
 			std::string message;
-			std::string phones[CONTROL_settings::__SMS::PHONES];
+			std::string phones[CONTROL_settings::SMS::PHONES];
 			int index{0};
 		};
 		std::queue<__notification> _SMS_queue;

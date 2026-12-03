@@ -20,7 +20,7 @@ void ROOM_MQTT_processor::publish(const bool on_connected)
 	if (on_connected_request || heating_state_changed)
 	{
 		std::string heating_state = std::to_string(_settings.heating_mode());
-		if (ROOM_settings::__heating_modes::AUTOMATIC == _settings.heating_mode())
+		if (ROOM_settings::HEATING_MODES::AUTOMATIC == _settings.heating_mode())
 		{
 			heating_state += std::to_string(_room.heating_state());
 		}
@@ -86,7 +86,7 @@ void ROOM_MQTT_processor::on_DATA(const std::string& topic, const std::string& p
 	{
 		if (_ROOM_topics.SITE_HTN_MOD_CTL() == topic || _ROOM_topics.SITE_UNIT_HTN_MOD_CTL() == topic)
 		{
-			if (const auto value = ROBO_std::stoi_optional(payload, ROOM_settings::__heating_modes::OFF, ROOM_settings::__heating_modes::AUTOMATIC))
+			if (const auto value = ROBO_std::stoi_optional(payload, ROOM_settings::HEATING_MODES::OFF, ROOM_settings::HEATING_MODES::AUTOMATIC))
 			{
 				_settings.set_heating_mode(static_cast<uint8_t>(*value));
 			}

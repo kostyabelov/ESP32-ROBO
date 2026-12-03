@@ -2,7 +2,7 @@
 
 void ROBO_OLED_128x64::clear_area(const uint8_t start_column, const uint8_t start_page, const uint8_t end_column, const uint8_t end_page, const uint8_t mask)
 {
-	if (_driver == __driver::SH1106)
+	if (_driver == DRIVER::SH1106)
 	{
 		uint8_t column = start_column;
 		for (uint8_t page = start_page; page <= end_page; ++page)
@@ -141,7 +141,7 @@ void ROBO_OLED_128x64::on()
 
 void ROBO_OLED_128x64::clear()
 {
-	clear_area(0, 0, _driver == __driver::SH1106 ? SH1106_MAX_COLUMN: _max_column, _max_page);
+	clear_area(0, 0, _driver == DRIVER::SH1106 ? SH1106_MAX_COLUMN: _max_column, _max_page);
 }
 
 void ROBO_OLED_128x64::set_position(const uint16_t position_X, const uint16_t position_Y)
@@ -156,7 +156,7 @@ void ROBO_OLED_128x64::draw_character(const char character)
 	{
 		return;
 	}
-	if (__driver::SH1106 == _driver)
+	if (DRIVER::SH1106 == _driver)
 	{
 		uint8_t column = position_X() + 2;
 		for (uint8_t page = 0; page < font_height_bytes(); ++page)

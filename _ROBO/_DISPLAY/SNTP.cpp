@@ -14,20 +14,20 @@ void ROBO_DISPLAY_SNTP::process_event()
 	{
 		case ROBO_SNTP::__states::PROCESSING:
 			{
-				set_value_color(__status::colors::PROCESSING);
-				text.assign(2, __status::characters::PROCESSING);
+				set_value_color(STATUS::colors::PROCESSING);
+				text.assign(2, STATUS::characters::PROCESSING);
 				break;
 			}
 		case ROBO_SNTP::__states::FAILED:
 			{
-				set_value_color(__status::colors::FAILED);
-				text.assign(2, __status::characters::FAILED);
+				set_value_color(STATUS::colors::FAILED);
+				text.assign(2, STATUS::characters::FAILED);
 				break;
 			}
 		case ROBO_SNTP::__states::NONE:
 			{
-				set_value_color(__status::colors::NONE);
-				text.assign(2, __status::characters::NONE);
+				set_value_color(STATUS::colors::NONE);
+				text.assign(2, STATUS::characters::NONE);
 				break;
 			}
 	}

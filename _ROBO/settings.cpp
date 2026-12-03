@@ -142,25 +142,25 @@ void ROBO_settings::correct_NTP_request_interval()
 {
 	if (0 == _data._NTP_request_interval)
 	{
-		_data._NTP_request_interval = __NTP::DEFAULT_REQUEST_INTERVAL;
+		_data._NTP_request_interval = NTP::DEFAULT_REQUEST_INTERVAL;
 		return;
 	}
-	if (_data._NTP_request_interval > __NTP::MAXIMAL_REQUEST_INTERVAL)
+	if (_data._NTP_request_interval > NTP::MAXIMAL_REQUEST_INTERVAL)
 	{
-		_data._NTP_request_interval = __NTP::MAXIMAL_REQUEST_INTERVAL;
+		_data._NTP_request_interval = NTP::MAXIMAL_REQUEST_INTERVAL;
 	}
 }
 
 void ROBO_settings::correct_NTP_retry_interval()
 {
-	if (_data._NTP_retry_interval < __NTP::MINIMAL_RETRY_INTERVAL)
+	if (_data._NTP_retry_interval < NTP::MINIMAL_RETRY_INTERVAL)
 	{
-		_data._NTP_retry_interval = __NTP::MINIMAL_RETRY_INTERVAL;
+		_data._NTP_retry_interval = NTP::MINIMAL_RETRY_INTERVAL;
 		return;
 	}
-	if (_data._NTP_retry_interval > __NTP::MAXIMAL_RETRY_INTERVAL)
+	if (_data._NTP_retry_interval > NTP::MAXIMAL_RETRY_INTERVAL)
 	{
-		_data._NTP_retry_interval = __NTP::MAXIMAL_RETRY_INTERVAL;
+		_data._NTP_retry_interval = NTP::MAXIMAL_RETRY_INTERVAL;
 	}
 }
 

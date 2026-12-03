@@ -10,18 +10,18 @@ class CONTROL_settings: public HOME_settings
 			static ROBO_flag beeper_frequency;
 			static ROBO_flag beeper_disabled;
 		};
-		struct __V
+		struct V
 		{
 			static constexpr auto CHANNELS = 8;
 			static constexpr auto MAX_VALUE = 4095;
 		};
-		struct __beeper_frequency
+		struct BEEPER_FREQUENCY
 		{
 			static constexpr auto FACTORY = 1953;
 			static constexpr auto MINIMAL = 1024;
 			static constexpr auto MAXIMAL = 4096;
 		};
-		struct __SMS
+		struct SMS
 		{
 			static constexpr auto PHONES = 4;
 			static constexpr auto PHONE_SIZE = 17;
@@ -32,10 +32,10 @@ class CONTROL_settings: public HOME_settings
 	private:
 		struct __data
 		{
-			uint16_t _V_calibration[__V::CHANNELS];
+			uint16_t _V_calibration[V::CHANNELS];
 			uint32_t _beeper_frequency;
 			bool _beeper_disabled;
-			char _SMS_phones[__SMS::PHONES][__SMS::PHONE_SIZE];
+			char _SMS_phones[SMS::PHONES][SMS::PHONE_SIZE];
 			uint16_t _SMS_delay;
 		} _data{};
 	public:

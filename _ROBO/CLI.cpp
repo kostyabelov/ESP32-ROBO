@@ -36,22 +36,22 @@ void ROBO_CLI::print_parameter(const std::string& name, const char* value, const
 
 void ROBO_CLI::print_parameter(const std::string& name, const int_optional_t value, const bool tabulation)
 {
-	print_parameter(name, value ? std::to_string(*value) : __values::NO_DATA, tabulation);
+	print_parameter(name, value ? std::to_string(*value) : VALUES::NO_DATA, tabulation);
 }
 
 void ROBO_CLI::print_parameter(const std::string& name, const float_optional_t value, const bool tabulation)
 {
-	print_parameter(name, value ? std::format("{:.1f}", *value) : __values::NO_DATA, tabulation);
+	print_parameter(name, value ? std::format("{:.1f}", *value) : VALUES::NO_DATA, tabulation);
 }
 
 void ROBO_CLI::print_parameter(const std::string& name, const float value, const bool tabulation)
 {
-	print_parameter(name, std::isnan(value) ? __values::NO_DATA : std::format("{:.1f}", value), tabulation);
+	print_parameter(name, std::isnan(value) ? VALUES::NO_DATA : std::format("{:.1f}", value), tabulation);
 }
 
 void ROBO_CLI::print_parameter_precision_5(const std::string& name, const float value, const bool tabulation)
 {
-	print_parameter(name, std::isnan(value) ? __values::NO_DATA : std::format("{:.5f}", value), tabulation);
+	print_parameter(name, std::isnan(value) ? VALUES::NO_DATA : std::format("{:.5f}", value), tabulation);
 }
 
 void ROBO_CLI::print_parameter(const std::string& name, const int value, const bool tabulation)
@@ -86,7 +86,7 @@ void ROBO_CLI::print_parameter(const std::string& name, const unsigned long long
 
 void ROBO_CLI::print_parameter(const std::string& name, const bool value, const bool tabulation)
 {
-	print_parameter(name, value ? __values::BOOL_TRUE : __values::BOOL_FALSE, tabulation);
+	print_parameter(name, value ? VALUES::BOOL_TRUE : VALUES::BOOL_FALSE, tabulation);
 }
 
 void ROBO_CLI::message(const std::string& message)
@@ -96,12 +96,12 @@ void ROBO_CLI::message(const std::string& message)
 
 void ROBO_CLI::message_need_to_restart()
 {
-	message(__ROBO::messages::NEED_TO_RESTART);
+	message(ROBO::messages::NEED_TO_RESTART);
 }
 
 void ROBO_CLI::message_NTP_synchronization_forced()
 {
-	message(__ROBO::messages::NTP_SYNCHRONIZATION_FORCED);
+	message(ROBO::messages::NTP_SYNCHRONIZATION_FORCED);
 }
 
 void ROBO_CLI::print_section(const std::string& name)
@@ -111,27 +111,27 @@ void ROBO_CLI::print_section(const std::string& name)
 
 void ROBO_CLI::sh_NVRAM()
 {
-	print_section(__ROBO::sections::NVRAM);
-	print_parameter(__ROBO::titles::NVRAM::DEVICE_NAME, _settings.device_name(), true);
-	print_parameter(__ROBO::titles::NVRAM::DEVICE_PASSWORD, _settings.device_password(), true);
-	print_parameter(__ROBO::titles::NVRAM::WIFI_SSID, _settings.WIFI_SSID(), true);
-	print_parameter(__ROBO::titles::NVRAM::WIFI_PASSWORD, _settings.WIFI_password(), true);
-	print_parameter(__ROBO::titles::NVRAM::UPDATE_HOST, _settings.update_host(), true);
-	print_parameter(__ROBO::titles::NVRAM::UPDATE_PORT, _settings.update_port(), true);
-	print_parameter(__ROBO::titles::NVRAM::UPDATE_BINARY, _settings.update_binary(), true);
-	print_parameter(__ROBO::titles::NVRAM::MQTT_HOST, _settings.MQTT_host(), true);
-	print_parameter(__ROBO::titles::NVRAM::MQTT_PORT, _settings.MQTT_port(), true);
-	print_parameter(__ROBO::titles::NVRAM::MQTT_LOGIN, _settings.MQTT_login(), true);
-	print_parameter(__ROBO::titles::NVRAM::MQTT_PASSWORD, _settings.MQTT_password(), true);
-	print_parameter(__ROBO::titles::NVRAM::MQTT_ID, _settings.MQTT_ID(), true);
-	print_parameter(__ROBO::titles::NVRAM::MQTT_SITE, _settings.MQTT_site(), true);
-	print_parameter(__ROBO::titles::NVRAM::MQTT_UNIT, _settings.MQTT_unit(), true);
-	print_parameter(__ROBO::titles::NVRAM::NTP_HOST, _settings.NTP_host(), true);
-	print_parameter(__ROBO::titles::NVRAM::NTP_SECONDARY_HOST, _settings.NTP_secondary_host(), true);
-	print_parameter(__ROBO::titles::NVRAM::NTP_REQUEST_INTERVAL, _settings.NTP_request_interval(), true);
-	print_parameter(__ROBO::titles::NVRAM::NTP_RETRY_INTERVAL, _settings.NTP_retry_interval(), true);
-	print_parameter(__ROBO::titles::NVRAM::TZ, _settings.TZ(), true);
-	print_parameter(__ROBO::titles::NVRAM::TABULATION, _settings.tabulation(), true);
+	print_section(ROBO::sections::NVRAM);
+	print_parameter(ROBO::titles::NVRAM::DEVICE_NAME, _settings.device_name(), true);
+	print_parameter(ROBO::titles::NVRAM::DEVICE_PASSWORD, _settings.device_password(), true);
+	print_parameter(ROBO::titles::NVRAM::WIFI_SSID, _settings.WIFI_SSID(), true);
+	print_parameter(ROBO::titles::NVRAM::WIFI_PASSWORD, _settings.WIFI_password(), true);
+	print_parameter(ROBO::titles::NVRAM::UPDATE_HOST, _settings.update_host(), true);
+	print_parameter(ROBO::titles::NVRAM::UPDATE_PORT, _settings.update_port(), true);
+	print_parameter(ROBO::titles::NVRAM::UPDATE_BINARY, _settings.update_binary(), true);
+	print_parameter(ROBO::titles::NVRAM::MQTT_HOST, _settings.MQTT_host(), true);
+	print_parameter(ROBO::titles::NVRAM::MQTT_PORT, _settings.MQTT_port(), true);
+	print_parameter(ROBO::titles::NVRAM::MQTT_LOGIN, _settings.MQTT_login(), true);
+	print_parameter(ROBO::titles::NVRAM::MQTT_PASSWORD, _settings.MQTT_password(), true);
+	print_parameter(ROBO::titles::NVRAM::MQTT_ID, _settings.MQTT_ID(), true);
+	print_parameter(ROBO::titles::NVRAM::MQTT_SITE, _settings.MQTT_site(), true);
+	print_parameter(ROBO::titles::NVRAM::MQTT_UNIT, _settings.MQTT_unit(), true);
+	print_parameter(ROBO::titles::NVRAM::NTP_HOST, _settings.NTP_host(), true);
+	print_parameter(ROBO::titles::NVRAM::NTP_SECONDARY_HOST, _settings.NTP_secondary_host(), true);
+	print_parameter(ROBO::titles::NVRAM::NTP_REQUEST_INTERVAL, _settings.NTP_request_interval(), true);
+	print_parameter(ROBO::titles::NVRAM::NTP_RETRY_INTERVAL, _settings.NTP_retry_interval(), true);
+	print_parameter(ROBO::titles::NVRAM::TZ, _settings.TZ(), true);
+	print_parameter(ROBO::titles::NVRAM::TABULATION, _settings.tabulation(), true);
 }
 
 bool ROBO_CLI::handler_commands(const std::string& command, const std::string& token_1, const std::string& token_2)
@@ -141,7 +141,7 @@ bool ROBO_CLI::handler_commands(const std::string& command, const std::string& t
 
 void ROBO_CLI::sh_system()
 {
-	print_section(__ROBO::sections::SYSTEM);
+	print_section(ROBO::sections::SYSTEM);
     esp_chip_info_t chip_info;
     esp_chip_info(&chip_info);
 	std::string model = "UNKNOWN";
@@ -213,15 +213,15 @@ void ROBO_CLI::sh_system()
 				break;
 			}
 	}
-	print_parameter(__ROBO::titles::system::MODEL, model, true);
-	print_parameter(__ROBO::titles::system::REVISION, chip_info.revision, true);
-	print_parameter(__ROBO::titles::system::CORES, chip_info.cores, true);
-	print_parameter(__ROBO::titles::system::EMBEDDED_FLASH, (chip_info.features & CHIP_FEATURE_EMB_FLASH) != 0, true);
-	print_parameter(__ROBO::titles::system::EMBEDDED_PSRAM, (chip_info.features & CHIP_FEATURE_EMB_PSRAM) != 0, true);
-	print_parameter(__ROBO::titles::system::WI_FI_2_4_G_HZ, (chip_info.features & CHIP_FEATURE_WIFI_BGN) != 0, true);
-	print_parameter(__ROBO::titles::system::BT, (chip_info.features & CHIP_FEATURE_BT) != 0, true);
-	print_parameter(__ROBO::titles::system::BLE, (chip_info.features & CHIP_FEATURE_BLE) != 0, true);
-	print_parameter(__ROBO::titles::system::IEEE_802_15_4, (chip_info.features & CHIP_FEATURE_IEEE802154) != 0, true);
+	print_parameter(ROBO::titles::system::MODEL, model, true);
+	print_parameter(ROBO::titles::system::REVISION, chip_info.revision, true);
+	print_parameter(ROBO::titles::system::CORES, chip_info.cores, true);
+	print_parameter(ROBO::titles::system::EMBEDDED_FLASH, (chip_info.features & CHIP_FEATURE_EMB_FLASH) != 0, true);
+	print_parameter(ROBO::titles::system::EMBEDDED_PSRAM, (chip_info.features & CHIP_FEATURE_EMB_PSRAM) != 0, true);
+	print_parameter(ROBO::titles::system::WI_FI_2_4_G_HZ, (chip_info.features & CHIP_FEATURE_WIFI_BGN) != 0, true);
+	print_parameter(ROBO::titles::system::BT, (chip_info.features & CHIP_FEATURE_BT) != 0, true);
+	print_parameter(ROBO::titles::system::BLE, (chip_info.features & CHIP_FEATURE_BLE) != 0, true);
+	print_parameter(ROBO::titles::system::IEEE_802_15_4, (chip_info.features & CHIP_FEATURE_IEEE802154) != 0, true);
 	std::string reset_reason = "UNKNOWN";
 	switch (esp_reset_reason())
 	{
@@ -306,7 +306,7 @@ void ROBO_CLI::sh_system()
 				break;
 			}
 	}
-	print_parameter(__ROBO::titles::system::RESET_REASON, reset_reason, true);
+	print_parameter(ROBO::titles::system::RESET_REASON, reset_reason, true);
 #ifndef CONFIG_IDF_TARGET_ESP32C3
 	ROBO_esp::backtrace_optional_t backtrace = ROBO_esp::backtrace();
 	if (backtrace)
@@ -326,7 +326,7 @@ void ROBO_CLI::sh_system()
 		}
 		if (s.length())
 		{
-			print_parameter(__ROBO::titles::system::BACKTRACE, s, true);
+			print_parameter(ROBO::titles::system::BACKTRACE, s, true);
 		}
 	}
 #endif
@@ -334,72 +334,72 @@ void ROBO_CLI::sh_system()
 
 void ROBO_CLI::sh_memory()
 {
-	print_section(__ROBO::sections::MEMORY);
-	print_parameter(__ROBO::titles::memory::PSRAM_SIZE, int(ROBO_esp::PSRAM_size()), true);
-	print_parameter(__ROBO::titles::memory::PSRAM_HEAP_SIZE, int(ROBO_esp::PSRAM_heap_size()), true);
-	print_parameter(__ROBO::titles::memory::DRAM_HEAP_SIZE, int(ROBO_esp::DRAM_heap_size()), true);
-	print_parameter(__ROBO::titles::memory::STACK_HIGH_WATER_MARK, int(uxTaskGetStackHighWaterMark(nullptr)), true);
+	print_section(ROBO::sections::MEMORY);
+	print_parameter(ROBO::titles::memory::PSRAM_SIZE, int(ROBO_esp::PSRAM_size()), true);
+	print_parameter(ROBO::titles::memory::PSRAM_HEAP_SIZE, int(ROBO_esp::PSRAM_heap_size()), true);
+	print_parameter(ROBO::titles::memory::DRAM_HEAP_SIZE, int(ROBO_esp::DRAM_heap_size()), true);
+	print_parameter(ROBO::titles::memory::STACK_HIGH_WATER_MARK, int(uxTaskGetStackHighWaterMark(nullptr)), true);
 }
 
 void ROBO_CLI::sh_WIFI()
 {
-	print_section(__ROBO::sections::WIFI);
+	print_section(ROBO::sections::WIFI);
 	const bool connected = ROBO_WIFI_device::connected();
-	print_parameter(__ROBO::titles::WIFI::STATUS, connected ? __values::CONNECTED : __values::NOT_CONNECTED, true);
+	print_parameter(ROBO::titles::WIFI::STATUS, connected ? VALUES::CONNECTED : VALUES::NOT_CONNECTED, true);
 	if (connected)
 	{
-		print_parameter(__ROBO::titles::WIFI::SSID, ROBO_WIFI_device::SSID(), true);
-		print_parameter(__ROBO::titles::WIFI::RSSI, ROBO_WIFI_device::RSSI(), true);
-		print_parameter(__ROBO::titles::WIFI::MAC_ADDRESS, ROBO_WIFI_device::MAC_address(), true);
-		print_parameter(__ROBO::titles::WIFI::IP_ADDRESS, ROBO_std::to_string(ROBO_WIFI_device::IP()), true);
-		print_parameter(__ROBO::titles::WIFI::NETMASK, ROBO_std::to_string(ROBO_WIFI_device::netmask()), true);
-		print_parameter(__ROBO::titles::WIFI::GATEWAY, ROBO_std::to_string(ROBO_WIFI_device::gatewayIP()), true);
-		print_parameter(__ROBO::titles::WIFI::DNS, ROBO_std::to_string(ROBO_WIFI_device::DNSIP()), true);
+		print_parameter(ROBO::titles::WIFI::SSID, ROBO_WIFI_device::SSID(), true);
+		print_parameter(ROBO::titles::WIFI::RSSI, ROBO_WIFI_device::RSSI(), true);
+		print_parameter(ROBO::titles::WIFI::MAC_ADDRESS, ROBO_WIFI_device::MAC_address(), true);
+		print_parameter(ROBO::titles::WIFI::IP_ADDRESS, ROBO_std::to_string(ROBO_WIFI_device::IP()), true);
+		print_parameter(ROBO::titles::WIFI::NETMASK, ROBO_std::to_string(ROBO_WIFI_device::netmask()), true);
+		print_parameter(ROBO::titles::WIFI::GATEWAY, ROBO_std::to_string(ROBO_WIFI_device::gatewayIP()), true);
+		print_parameter(ROBO::titles::WIFI::DNS, ROBO_std::to_string(ROBO_WIFI_device::DNSIP()), true);
 	}
 }
 
 void ROBO_CLI::sh_date_time()
 {
-	print_section(__ROBO::sections::DATE_TIME);
+	print_section(ROBO::sections::DATE_TIME);
 	ROBO_date_time::set();
-	print_parameter(__ROBO::titles::date_time::DATE, std::format("{:02d}.{:02d}.{:02d}, {}", ROBO_date_time::mday(), ROBO_date_time::month(), ROBO_date_time::year(), ROBO_date_time::wday_cstr()), true);
-	print_parameter(__ROBO::titles::date_time::TIME, std::format("{:02d}:{:02d}.{:02d}", ROBO_date_time::hour(), ROBO_date_time::minutes(), ROBO_date_time::seconds()), true);
+	print_parameter(ROBO::titles::date_time::DATE, std::format("{:02d}.{:02d}.{:02d}, {}", ROBO_date_time::mday(), ROBO_date_time::month(), ROBO_date_time::year(), ROBO_date_time::wday_cstr()), true);
+	print_parameter(ROBO::titles::date_time::TIME, std::format("{:02d}:{:02d}.{:02d}", ROBO_date_time::hour(), ROBO_date_time::minutes(), ROBO_date_time::seconds()), true);
 }
 
 void ROBO_CLI::sh_runtime()
 {
-	print_section(__ROBO::sections::RUNTIME);
-	print_parameter(__ROBO::titles::runtime::UPTIME, ROBO_timer::seconds(), true);
-	print_parameter(__ROBO::titles::runtime::LOOP, ROBO_debug::get_loop_micros(), true);
+	print_section(ROBO::sections::RUNTIME);
+	print_parameter(ROBO::titles::runtime::UPTIME, ROBO_timer::seconds(), true);
+	print_parameter(ROBO::titles::runtime::LOOP, ROBO_debug::get_loop_micros(), true);
 	for (int i = 0; i < ROBO_debug::VALUES_QUANTITY; ++i)
 	{
-		print_parameter((std::string(__ROBO::titles::runtime::DEBUG_VALUE) + std::to_string(i)).c_str(), ROBO_debug::get(i), true);
+		print_parameter((std::string(ROBO::titles::runtime::DEBUG_VALUE) + std::to_string(i)).c_str(), ROBO_debug::get(i), true);
 	}
 }
 
 bool ROBO_CLI::sh_section(const std::string& section)
 {
-	if (__ROBO::sections::SYSTEM == section)
+	if (ROBO::sections::SYSTEM == section)
 	{
 		sh_system();
 	}
-	else if (__ROBO::sections::MEMORY == section)
+	else if (ROBO::sections::MEMORY == section)
 	{
 		sh_memory();
 	}
-	else if (__ROBO::sections::NVRAM == section)
+	else if (ROBO::sections::NVRAM == section)
 	{
 		sh_NVRAM();
 	}
-	else if (__ROBO::sections::WIFI == section)
+	else if (ROBO::sections::WIFI == section)
 	{
 		sh_WIFI();
 	}
-	else if (__ROBO::sections::DATE_TIME == section)
+	else if (ROBO::sections::DATE_TIME == section)
 	{
 		sh_date_time();
 	}
-	else if (__ROBO::sections::RUNTIME == section)
+	else if (ROBO::sections::RUNTIME == section)
 	{
 		sh_runtime();
 	}
@@ -476,7 +476,7 @@ void ROBO_CLI::handler_MSC()
 void ROBO_CLI::set_device_name(const std::string& value)
 {
 	_settings.set_device_name(value);
-	print_parameter(__ROBO::titles::NVRAM::DEVICE_NAME, _settings.device_name());
+	print_parameter(ROBO::titles::NVRAM::DEVICE_NAME, _settings.device_name());
 	_CLI_device.set_device_name(_settings.device_name());
 }
 
@@ -488,7 +488,7 @@ void ROBO_CLI::set_device_password(const std::string& value)
 		return;
 	}
 	_settings.set_device_password(value);
-	print_parameter(__ROBO::titles::NVRAM::DEVICE_PASSWORD, _settings.device_password());
+	print_parameter(ROBO::titles::NVRAM::DEVICE_PASSWORD, _settings.device_password());
 }
 
 void ROBO_CLI::set_WIFI_SSID(const std::string& value)
@@ -499,7 +499,7 @@ void ROBO_CLI::set_WIFI_SSID(const std::string& value)
 		return;
 	}
 	_settings.set_WIFI_SSID(value);
-	print_parameter(__ROBO::titles::NVRAM::WIFI_SSID, _settings.WIFI_SSID());
+	print_parameter(ROBO::titles::NVRAM::WIFI_SSID, _settings.WIFI_SSID());
 	message_need_to_restart();
 }
 
@@ -515,14 +515,14 @@ void ROBO_CLI::set_WIFI_password(const std::string& value)
 		return;
 	}
 	_settings.set_WIFI_password(value);
-	print_parameter(__ROBO::titles::NVRAM::WIFI_PASSWORD, _settings.WIFI_password());
+	print_parameter(ROBO::titles::NVRAM::WIFI_PASSWORD, _settings.WIFI_password());
 	message_need_to_restart();
 }
 
 void ROBO_CLI::set_update_host(const std::string& value)
 {
 	_settings.set_update_host(value);
-	print_parameter(__ROBO::titles::NVRAM::UPDATE_HOST, _settings.update_host());
+	print_parameter(ROBO::titles::NVRAM::UPDATE_HOST, _settings.update_host());
 }
 
 bool ROBO_CLI::set_update_port(const std::string& value)
@@ -533,20 +533,20 @@ bool ROBO_CLI::set_update_port(const std::string& value)
 		return false;
 	}
 	_settings.set_update_port(static_cast<uint16_t>(*port));
-	print_parameter(__ROBO::titles::NVRAM::UPDATE_PORT, _settings.update_port());
+	print_parameter(ROBO::titles::NVRAM::UPDATE_PORT, _settings.update_port());
 	return true;
 }
 
 void ROBO_CLI::set_update_binary(const std::string& value)
 {
 	_settings.set_update_binary(value);
-	print_parameter(__ROBO::titles::NVRAM::UPDATE_BINARY, _settings.update_binary());
+	print_parameter(ROBO::titles::NVRAM::UPDATE_BINARY, _settings.update_binary());
 }
 
 void ROBO_CLI::set_MQTT_host(const std::string& value)
 {
 	_settings.set_MQTT_host(value);
-	print_parameter(__ROBO::titles::NVRAM::MQTT_HOST, _settings.MQTT_host());
+	print_parameter(ROBO::titles::NVRAM::MQTT_HOST, _settings.MQTT_host());
 	message_need_to_restart();
 }
 
@@ -558,7 +558,7 @@ bool ROBO_CLI::set_MQTT_port(const std::string& value)
 		return false;
 	}
 	_settings.set_MQTT_port(static_cast<uint16_t>(*port));
-	print_parameter(__ROBO::titles::NVRAM::MQTT_PORT, _settings.MQTT_port());
+	print_parameter(ROBO::titles::NVRAM::MQTT_PORT, _settings.MQTT_port());
 	message_need_to_restart();
 	return true;
 }
@@ -571,7 +571,7 @@ void ROBO_CLI::set_MQTT_login(const std::string& value)
 		return;
 	}
 	_settings.set_MQTT_login(value);
-	print_parameter(__ROBO::titles::NVRAM::MQTT_LOGIN, _settings.MQTT_login());
+	print_parameter(ROBO::titles::NVRAM::MQTT_LOGIN, _settings.MQTT_login());
 	message_need_to_restart();
 }
 
@@ -583,7 +583,7 @@ void ROBO_CLI::set_MQTT_password(const std::string& value)
 		return;
 	}
 	_settings.set_MQTT_password(value);
-	print_parameter(__ROBO::titles::NVRAM::MQTT_PASSWORD, _settings.MQTT_password());
+	print_parameter(ROBO::titles::NVRAM::MQTT_PASSWORD, _settings.MQTT_password());
 	message_need_to_restart();
 }
 
@@ -595,7 +595,7 @@ void ROBO_CLI::set_MQTT_ID(const std::string& value)
 		return;
 	}
 	_settings.set_MQTT_ID(value);
-	print_parameter(__ROBO::titles::NVRAM::MQTT_ID, _settings.MQTT_ID());
+	print_parameter(ROBO::titles::NVRAM::MQTT_ID, _settings.MQTT_ID());
 	message_need_to_restart();
 }
 
@@ -607,7 +607,7 @@ void ROBO_CLI::set_MQTT_site(const std::string& value)
 		return;
 	}
 	_settings.set_MQTT_site(value);
-	print_parameter(__ROBO::titles::NVRAM::MQTT_SITE, _settings.MQTT_site());
+	print_parameter(ROBO::titles::NVRAM::MQTT_SITE, _settings.MQTT_site());
 	message_need_to_restart();
 }
 
@@ -619,31 +619,31 @@ void ROBO_CLI::set_MQTT_unit(const std::string& value)
 		return;
 	}
 	_settings.set_MQTT_unit(value);
-	print_parameter(__ROBO::titles::NVRAM::MQTT_UNIT, _settings.MQTT_unit());
+	print_parameter(ROBO::titles::NVRAM::MQTT_UNIT, _settings.MQTT_unit());
 	message_need_to_restart();
 }
 
 void ROBO_CLI::set_NTP_host(const std::string& value)
 {
 	_settings.set_NTP_host(value);
-	print_parameter(__ROBO::titles::NVRAM::NTP_HOST, _settings.NTP_host());
+	print_parameter(ROBO::titles::NVRAM::NTP_HOST, _settings.NTP_host());
 }
 
 void ROBO_CLI::set_NTP_secondary_host(const std::string& value)
 {
 	_settings.set_NTP_secondary_host(value);
-	print_parameter(__ROBO::titles::NVRAM::NTP_SECONDARY_HOST, _settings.NTP_secondary_host());
+	print_parameter(ROBO::titles::NVRAM::NTP_SECONDARY_HOST, _settings.NTP_secondary_host());
 }
 
 bool ROBO_CLI::set_NTP_request_interval(const std::string& value)
 {
-	const auto interval = ROBO_std::stoi_optional(value, 0, ROBO_settings::__NTP::MAXIMAL_REQUEST_INTERVAL);
+	const auto interval = ROBO_std::stoi_optional(value, 0, ROBO_settings::NTP::MAXIMAL_REQUEST_INTERVAL);
 	if (!interval)
 	{
 		return false;
 	}
 	_settings.set_NTP_request_interval(static_cast<uint16_t>(*interval));
-	print_parameter(__ROBO::titles::NVRAM::NTP_REQUEST_INTERVAL, _settings.NTP_request_interval());
+	print_parameter(ROBO::titles::NVRAM::NTP_REQUEST_INTERVAL, _settings.NTP_request_interval());
 	message_NTP_synchronization_forced();
 	ROBO_SNTP::__flags::time_request.set();
 	return true;
@@ -651,20 +651,20 @@ bool ROBO_CLI::set_NTP_request_interval(const std::string& value)
 
 bool ROBO_CLI::set_NTP_retry_interval(const std::string& value)
 {
-	const auto interval = ROBO_std::stoi_optional(value, ROBO_settings::__NTP::MINIMAL_RETRY_INTERVAL, ROBO_settings::__NTP::MAXIMAL_RETRY_INTERVAL);
+	const auto interval = ROBO_std::stoi_optional(value, ROBO_settings::NTP::MINIMAL_RETRY_INTERVAL, ROBO_settings::NTP::MAXIMAL_RETRY_INTERVAL);
 	if (!interval)
 	{
 		return false;
 	}
 	_settings.set_NTP_retry_interval(static_cast<uint8_t>(*interval));
-	print_parameter(__ROBO::titles::NVRAM::NTP_RETRY_INTERVAL, _settings.NTP_retry_interval());
+	print_parameter(ROBO::titles::NVRAM::NTP_RETRY_INTERVAL, _settings.NTP_retry_interval());
 	return true;
 }
 
 void ROBO_CLI::set_TZ(const std::string& value)
 {
 	_settings.set_TZ(value);
-	print_parameter(__ROBO::titles::NVRAM::TZ, _settings.TZ());
+	print_parameter(ROBO::titles::NVRAM::TZ, _settings.TZ());
 	ROBO_date_time::TZ_set(_settings.TZ());
 }
 
@@ -676,89 +676,89 @@ bool ROBO_CLI::set_tabulation(const std::string& value)
 		return false;
 	}
 	_settings.set_tabulation(tabulation == 1);
-	print_parameter(__ROBO::titles::NVRAM::TABULATION, _settings.tabulation());
+	print_parameter(ROBO::titles::NVRAM::TABULATION, _settings.tabulation());
 	return true;
 }
 
 bool ROBO_CLI::set_parameter(const std::string& name, const std::string& value)
 {
-	if (name == __ROBO::variables::DEVICE_NAME)
+	if (name == ROBO::variables::DEVICE_NAME)
 	{
 		set_device_name(value);
 	}
-	else if (name == __ROBO::variables::DEVICE_PASSWORD)
+	else if (name == ROBO::variables::DEVICE_PASSWORD)
 	{
 		set_device_password(value);
 	}
-	else if (name == __ROBO::variables::WIFI_SSID)
+	else if (name == ROBO::variables::WIFI_SSID)
 	{
 		set_WIFI_SSID(value);
 	}
-	else if (name == __ROBO::variables::WIFI_PASSWORD)
+	else if (name == ROBO::variables::WIFI_PASSWORD)
 	{
 		set_WIFI_password(value);
 	}
-	else if (name == __ROBO::variables::UPDATE_HOST)
+	else if (name == ROBO::variables::UPDATE_HOST)
 	{
 		set_update_host(value);
 	}
-	else if (name == __ROBO::variables::UPDATE_PORT)
+	else if (name == ROBO::variables::UPDATE_PORT)
 	{
 		return set_update_port(value);
 	}
-	else if (name == __ROBO::variables::UPDATE_BINARY)
+	else if (name == ROBO::variables::UPDATE_BINARY)
 	{
 		set_update_binary(value);
 	}
-	else if (name == __ROBO::variables::MQTT_HOST)
+	else if (name == ROBO::variables::MQTT_HOST)
 	{
 		set_MQTT_host(value);
 	}
-	else if (name == __ROBO::variables::MQTT_PORT)
+	else if (name == ROBO::variables::MQTT_PORT)
 	{
 		return set_MQTT_port(value);
 	}
-	else if (name == __ROBO::variables::MQTT_LOGIN)
+	else if (name == ROBO::variables::MQTT_LOGIN)
 	{
 		set_MQTT_login(value);
 	}
-	else if (name == __ROBO::variables::MQTT_PASSWORD)
+	else if (name == ROBO::variables::MQTT_PASSWORD)
 	{
 		set_MQTT_password(value);
 	}
-	else if (name == __ROBO::variables::MQTT_ID)
+	else if (name == ROBO::variables::MQTT_ID)
 	{
 		set_MQTT_ID(value);
 	}
-	else if (name == __ROBO::variables::MQTT_SITE)
+	else if (name == ROBO::variables::MQTT_SITE)
 	{
 		set_MQTT_site(value);
 	}
-	else if (name == __ROBO::variables::MQTT_UNIT)
+	else if (name == ROBO::variables::MQTT_UNIT)
 	{
 		set_MQTT_unit(value);
 	}
-	else if (name == __ROBO::variables::NTP_HOST)
+	else if (name == ROBO::variables::NTP_HOST)
 	{
 		set_NTP_host(value);
 	}
-	else if (name == __ROBO::variables::NTP_SECONDARY_HOST)
+	else if (name == ROBO::variables::NTP_SECONDARY_HOST)
 	{
 		set_NTP_secondary_host(value);
 	}
-	else if (name == __ROBO::variables::NTP_REQUEST_INTERVAL)
+	else if (name == ROBO::variables::NTP_REQUEST_INTERVAL)
 	{
 		return set_NTP_request_interval(value);
 	}
-	else if (name == __ROBO::variables::NTP_RETRY_INTERVAL)
+	else if (name == ROBO::variables::NTP_RETRY_INTERVAL)
 	{
 		return set_NTP_retry_interval(value);
 	}
-	else if (name == __ROBO::variables::TZ)
+	else if (name == ROBO::variables::TZ)
 	{
 		set_TZ(value);
 	}
-	else if (name == __ROBO::variables::TABULATION)
+	else if (name == ROBO::variables::TABULATION)
 	{
 		return set_tabulation(value);
 	}
@@ -846,38 +846,38 @@ void ROBO_CLI::process_raw()
 					std::string command = _CLI_device._command_line.token(ROBO_CLI_device::__command_line::TOKEN_0);
 					ROBO_std::to_upper(command);
 					const bool no_arguments_allowed =
-						command == __ROBO::commands::NTP ||
-						command == __ROBO::commands::RESTART ||
-						command == __ROBO::commands::UPDATE ||
-						command == __ROBO::commands::EXIT ||
-						command == __ROBO::commands::QUIT;
+						command == ROBO::commands::NTP ||
+						command == ROBO::commands::RESTART ||
+						command == ROBO::commands::UPDATE ||
+						command == ROBO::commands::EXIT ||
+						command == ROBO::commands::QUIT;
 					if (no_arguments_allowed && _CLI_device._command_line.tokens_quantity() != 1)
 					{
 						_CLI_device.error();
 					}
-					else if (command == __ROBO::commands::NTP)
+					else if (command == ROBO::commands::NTP)
 					{
 						ROBO_SNTP::__flags::time_request.set();
 						message_NTP_synchronization_forced();
 					}
-					else if (command == __ROBO::commands::RESTART)
+					else if (command == ROBO::commands::RESTART)
 					{
 						_CLI_device.quit();
 						ROBO_flags::restart.set();
 					}
-					else if (command == __ROBO::commands::SH)
+					else if (command == ROBO::commands::SH)
 					{
 						handler_sh();
 					}
-					else if (command == __ROBO::commands::SET)
+					else if (command == ROBO::commands::SET)
 					{
 						handler_set();
 					}
-					else if (command == __ROBO::commands::UPDATE)
+					else if (command == ROBO::commands::UPDATE)
 					{
 						FWOTA();
 					}
-					else if (command == __ROBO::commands::EXIT || command == __ROBO::commands::QUIT)
+					else if (command == ROBO::commands::EXIT || command == ROBO::commands::QUIT)
 					{
 						_CLI_device.quit();
 					}
@@ -935,7 +935,7 @@ void ROBO_CLI::FWOTA()
 				break;
 			}
 			total_read += bytes_read;
-			_CLI_device.print(ROBO_CLI_device::__special_characters::CR + std::to_string(total_read) + " bytes written");
+			_CLI_device.print(ROBO_CLI_device::SPECIAL_CHARACTERS::CR + std::to_string(total_read) + " bytes written");
 			_CLI_device.flush();
 			need_LN = true;
 		}

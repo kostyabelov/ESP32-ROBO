@@ -12,7 +12,7 @@ class ROBO_settings: public ROBO_base_thread
 		static constexpr auto TOGGLE = 2;
 		static constexpr auto MIN_PORT = 0;
 		static constexpr auto MAX_PORT = 65535;
-		struct __NTP
+		struct NTP
 		{
 			static constexpr auto DEFAULT_REQUEST_INTERVAL = 720;
 			static constexpr auto MAXIMAL_REQUEST_INTERVAL = 1440;

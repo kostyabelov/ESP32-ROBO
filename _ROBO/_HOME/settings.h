@@ -12,7 +12,7 @@ class HOME_settings: public ROBO_settings
 			static ROBO_flag display_detect_range;
 			static ROBO_flag display_delay;
 		};
-		struct __display_modes
+		struct DISPLAY_MODES
 		{
 			static constexpr auto OFF = 0;
 			static constexpr auto ON = 1;

@@ -17,7 +17,7 @@ void WST_settings::set_update_interval(const uint16_t update_interval)
 
 void WST_settings::correct_update_interval()
 {
-	_data._update_interval = std::clamp<uint16_t>(_data._update_interval, __update_interval::MINIMAL, __update_interval::MAXIMAL);
+	_data._update_interval = std::clamp<uint16_t>(_data._update_interval, UPDATE_INTERVAL::MINIMAL, UPDATE_INTERVAL::MAXIMAL);
 }
 
 void WST_settings::correct_data()

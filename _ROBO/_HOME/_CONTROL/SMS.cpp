@@ -43,7 +43,7 @@ void CONTROL_SMS::notify(const CONTROL::__L_states L_state)
 	__notification notification;
 	notification.message = message;
 	bool has_phones = false;
-	for (int index = 0; index < CONTROL_settings::__SMS::PHONES; ++index)
+	for (int index = 0; index < CONTROL_settings::SMS::PHONES; ++index)
 	{
 		notification.phones[index] = _settings.SMS_phone(index);
 		has_phones |= !notification.phones[index].empty();
@@ -109,11 +109,11 @@ void CONTROL_SMS::process_SMS()
 		}
 		_SMS_wait_interval_millis = 0;
 	}
-	while (notification.index < CONTROL_settings::__SMS::PHONES && notification.phones[notification.index].empty())
+	while (notification.index < CONTROL_settings::SMS::PHONES && notification.phones[notification.index].empty())
 	{
 		++notification.index;
 	}
-	if (notification.index == CONTROL_settings::__SMS::PHONES)
+	if (notification.index == CONTROL_settings::SMS::PHONES)
 	{
 		_SMS_queue.pop();
 		return;
@@ -132,7 +132,7 @@ bool CONTROL_SMS::SMS_authorized(const std::string& phone) const
 	{
 		return false;
 	}
-	for (int index = 0; index < CONTROL_settings::__SMS::PHONES; ++index)
+	for (int index = 0; index < CONTROL_settings::SMS::PHONES; ++index)
 	{
 		if (_settings.SMS_phone(index) == phone)
 		{
@@ -148,7 +148,7 @@ std::string CONTROL_SMS::SMS_status()
 	{
 		return "POWER ON";
 	}
-	using channels = CONTROL::__ADC_channels;
+	using channels = CONTROL::ADC_CHANNELS;
 	const char* source = "UNKNOWN";
 	switch (_control.S_connection())
 	{
@@ -190,7 +190,7 @@ std::string CONTROL_SMS::SMS_frequency()
 	{
 		return "POWER ON";
 	}
-	using channels = CONTROL::__ADC_channels;
+	using channels = CONTROL::ADC_CHANNELS;
 	return std::format(
 			"L1={} L2={} L3={}\n"
 			"S1={} S2={} S3={}\n"

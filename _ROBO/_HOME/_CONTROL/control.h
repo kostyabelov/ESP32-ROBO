@@ -10,7 +10,7 @@ class CONTROL: public HOME
 		// TODO (possibly)
 		static constexpr auto MAXIMAL_MEASURE_FAILS = 3;
 		static constexpr auto PHASE_SHIFT_COUNTER = 5;
-		struct __ADC_channels
+		struct ADC_CHANNELS
 		{
 #if CONFIG_IDF_TARGET_ESP32S2
 			static constexpr auto L1 = ADC_CHANNEL_1;

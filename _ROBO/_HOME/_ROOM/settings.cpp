@@ -17,16 +17,16 @@ void ROOM_settings::correct_automatic_temperature()
 	float& t = _data_3._automatic_temperature;
 	if (!std::isfinite(t))
 	{
-		t = __automatic_temperature::MINIMAL;
+		t = AUTOMATIC_TEMPERATURE::MINIMAL;
 		return;
 	}
-	t = std::clamp(t, float(__automatic_temperature::MINIMAL), float(__automatic_temperature::MAXIMAL));
+	t = std::clamp(t, float(AUTOMATIC_TEMPERATURE::MINIMAL), float(AUTOMATIC_TEMPERATURE::MAXIMAL));
 	t = std::round(t * 2.0f) / 2.0f;
 }
 
 void ROOM_settings::correct_power_relay_mode()
 {
-	if (_data_3._power_relay_mode > __power_relay::MAX_MODE)
+	if (_data_3._power_relay_mode > POWER_RELAY::MAX_MODE)
 	{
 		_data_3._power_relay_mode = 0;
 	}
@@ -39,7 +39,7 @@ void ROOM_settings::correct_max_heaters()
 	{
 		_data_3._max_heaters = MAX_HEATERS;
 	}
-	if (__power_relay::modes::HEATING == _data_3._power_relay_mode && 0 == _data_3._max_heaters)
+	if (POWER_RELAY::modes::HEATING == _data_3._power_relay_mode && 0 == _data_3._max_heaters)
 	{
 		_data_3._max_heaters = MAX_HEATERS;
 	}
@@ -50,18 +50,18 @@ void ROOM_settings::correct_heating_mode()
 {
 	if (_data_3._max_heaters)
 	{
-		if (_data_3._heating_mode != __heating_modes::OFF && _data_3._heating_mode != __heating_modes::AUTOMATIC && _data_3._heating_mode != __heating_modes::MANUAL)
+		if (_data_3._heating_mode != HEATING_MODES::OFF && _data_3._heating_mode != HEATING_MODES::AUTOMATIC && _data_3._heating_mode != HEATING_MODES::MANUAL)
 		{
-			_data_3._heating_mode = __heating_modes::OFF;
+			_data_3._heating_mode = HEATING_MODES::OFF;
 		}
-		if (__heating_modes::OFF == _data_3._heating_mode && _data_3._power_relay_mode != __power_relay::modes::HEATING)
+		if (HEATING_MODES::OFF == _data_3._heating_mode && _data_3._power_relay_mode != POWER_RELAY::modes::HEATING)
 		{
-			_data_3._heating_mode = __heating_modes::MANUAL;
+			_data_3._heating_mode = HEATING_MODES::MANUAL;
 		}
 	}
 	else
 	{
-		_data_3._heating_mode = __heating_modes::OFF;
+		_data_3._heating_mode = HEATING_MODES::OFF;
 	}
 }
 
@@ -75,7 +75,7 @@ void ROOM_settings::correct_RS_name()
 
 void ROOM_settings::correct_RS_state()
 {
-	_data_3._RS_state = _data_3._RS_state && (__power_relay::modes::RS == _data_3._power_relay_mode);
+	_data_3._RS_state = _data_3._RS_state && (POWER_RELAY::modes::RS == _data_3._power_relay_mode);
 }
 
 void ROOM_settings::correct_RS_timer_hour_on()
@@ -140,7 +140,7 @@ void ROOM_settings::correct_button_mode(const uint8_t button)
 	{
 		if (_data_3._button_mode[button] > MAX_BUTTON_MODE)
 		{
-			_data_3._button_mode[button] = __button_modes::LOW;
+			_data_3._button_mode[button] = BUTTON_MODES::LOW;
 		}
 	}
 }
@@ -189,12 +189,12 @@ void ROOM_settings::set_automatic_temperature(const float automatic_temperature)
 
 void ROOM_settings::step_down_automatic_temperature()
 {
-	set_automatic_temperature(automatic_temperature() - __automatic_temperature::STEP);
+	set_automatic_temperature(automatic_temperature() - AUTOMATIC_TEMPERATURE::STEP);
 }
 
 void ROOM_settings::step_up_automatic_temperature()
 {
-	set_automatic_temperature(automatic_temperature() + __automatic_temperature::STEP);
+	set_automatic_temperature(automatic_temperature() + AUTOMATIC_TEMPERATURE::STEP);
 }
 
 uint8_t ROOM_settings::power_relay_mode()
@@ -213,9 +213,9 @@ void ROOM_settings::set_power_relay_mode(const uint8_t power_relay_mode)
 	const bool RS_state_changed = last_RS_state != _data_3._RS_state;
 	set_changed(changed, __fields::power_relay_mode);
 	set_changed(RS_state_changed, __fields::RS_state);
-	if (changed && __power_relay::modes::HEATING == _data_3._power_relay_mode)
+	if (changed && POWER_RELAY::modes::HEATING == _data_3._power_relay_mode)
 	{
-		_data_3._heating_mode = __heating_modes::OFF;
+		_data_3._heating_mode = HEATING_MODES::OFF;
 		correct_heating_mode();
 	}
 }
@@ -350,7 +350,7 @@ void ROOM_settings::set_RS_name(const std::string& RS_name)
 
 bool ROOM_settings::RS_enabled()
 {
-	return __power_relay::modes::RS == _data_3._power_relay_mode;
+	return POWER_RELAY::modes::RS == _data_3._power_relay_mode;
 }
 
 bool ROOM_settings::RS_state()
@@ -473,7 +473,7 @@ uint8_t ROOM_settings::button_mode(const uint8_t button)
 {
 	if (!(button < MAX_LIGHTS))
 	{
-		return __button_modes::LOW;
+		return BUTTON_MODES::LOW;
 	}
 	return _data_3._button_mode[button];
 }

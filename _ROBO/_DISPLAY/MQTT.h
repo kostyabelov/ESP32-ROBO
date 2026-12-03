@@ -22,7 +22,7 @@ class ROBO_DISPLAY_MQTT: public ROBO_DISPLAY_parameter
 				._length = 1
 			}
 		};
-		struct __status
+		struct STATUS
 		{
 			struct colors
 			{
@@ -31,8 +31,8 @@ class ROBO_DISPLAY_MQTT: public ROBO_DISPLAY_parameter
 			};
 			struct characters
 			{
-				static constexpr auto CONNECTED = __special_characters::CONNECTED;
-				static constexpr auto NOT_CONNECTED = __special_characters::NOT_CONNECTED;
+				static constexpr auto CONNECTED = SPECIAL_CHARACTERS::CONNECTED;
+				static constexpr auto NOT_CONNECTED = SPECIAL_CHARACTERS::NOT_CONNECTED;
 			};
 		};
 		ROBO_MQTT_processor& _MQTT_processor;

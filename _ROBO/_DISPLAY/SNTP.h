@@ -20,7 +20,7 @@ class ROBO_DISPLAY_SNTP: public ROBO_DISPLAY_parameter
 				._length = 2
 			}
 		};
-		struct __status
+		struct STATUS
 		{
 			struct colors
 			{
@@ -30,9 +30,9 @@ class ROBO_DISPLAY_SNTP: public ROBO_DISPLAY_parameter
 			};
 			struct characters
 			{
-				static constexpr auto PROCESSING = __special_characters::CONNECTED;
-				static constexpr auto FAILED = __special_characters::NOT_CONNECTED;
-				static constexpr auto NONE = __special_characters::SPACE;
+				static constexpr auto PROCESSING = SPECIAL_CHARACTERS::CONNECTED;
+				static constexpr auto FAILED = SPECIAL_CHARACTERS::NOT_CONNECTED;
+				static constexpr auto NONE = SPECIAL_CHARACTERS::SPACE;
 			};
 		};
 		ROBO_SNTP& _SNTP;

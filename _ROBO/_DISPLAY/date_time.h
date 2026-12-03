@@ -72,7 +72,7 @@ class ROBO_DISPLAY_date_time: public ROBO_DISPLAY_thread
 				._length = 12
 			}
 		};
-		struct __characters
+		struct CHARACTERS
 		{
 			static constexpr auto SPACE = ' ';
 			static constexpr auto COLON = ':';

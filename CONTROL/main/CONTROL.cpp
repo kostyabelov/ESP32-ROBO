@@ -104,7 +104,7 @@ static ROBO_base_thread _SYSTEM_timer_1_second;
 // DISPLAY
 namespace __DISPLAY
 {
-	struct __V
+	struct V
 	{
 		static constexpr auto VERY_LOW = 180;
 		static constexpr auto LOW = 200;
@@ -242,9 +242,9 @@ static ROBO_DISPLAY_parameter _DISPLAY_header_S(_BASE_settings, _IPS_240x240,
 			._position_X = 93,
 			._position_Y = 120,
 			._font_scale = 3,
-			._color = HOME::__DISPLAY::S_connection::colors::UNKNOWN,
+			._color = HOME::DISPLAY::S_connection::colors::UNKNOWN,
 			._length = 3,
-			._text = HOME::__DISPLAY::S_connection::headers::UNKNOWN
+			._text = HOME::DISPLAY::S_connection::headers::UNKNOWN
 		}
 	}
 );
@@ -538,23 +538,23 @@ extern "C" void app_main()
 			}
 			const auto V_color = [](const int V)
 			{
-				if (V < __DISPLAY::__V::VERY_LOW)
+				if (V < __DISPLAY::V::VERY_LOW)
 				{
-					return __DISPLAY::__V::COLOR_VERY_LOW_VOLTAGE;
+					return __DISPLAY::V::COLOR_VERY_LOW_VOLTAGE;
 				}
-				if (V < __DISPLAY::__V::LOW)
+				if (V < __DISPLAY::V::LOW)
 				{
-					return __DISPLAY::__V::COLOR_LOW_VOLTAGE;
+					return __DISPLAY::V::COLOR_LOW_VOLTAGE;
 				}
-				if (V > __DISPLAY::__V::VERY_HIGH)
+				if (V > __DISPLAY::V::VERY_HIGH)
 				{
-					return __DISPLAY::__V::COLOR_VERY_HIGH_VOLTAGE;
+					return __DISPLAY::V::COLOR_VERY_HIGH_VOLTAGE;
 				}
-				if (V > __DISPLAY::__V::HIGH)
+				if (V > __DISPLAY::V::HIGH)
 				{
-					return __DISPLAY::__V::COLOR_HIGH_VOLTAGE;
+					return __DISPLAY::V::COLOR_HIGH_VOLTAGE;
 				}
-				return __DISPLAY::__V::COLOR_NORMAL_VOLTAGE;
+				return __DISPLAY::V::COLOR_NORMAL_VOLTAGE;
 			};
 			const auto V_text = [](const int V) -> string_optional_t
 			{
@@ -566,29 +566,29 @@ extern "C" void app_main()
 			};
 			int V{};
 			// L1
-			V = _SYSTEM_control.voltage(CONTROL::__ADC_channels::L1);
+			V = _SYSTEM_control.voltage(CONTROL::ADC_CHANNELS::L1);
 			_DISPLAY_L1.set_value_color(V_color(V));
 			_DISPLAY_L1.set_value(V_text(V));
 			// L2
-			V = _SYSTEM_control.voltage(CONTROL::__ADC_channels::L2);
+			V = _SYSTEM_control.voltage(CONTROL::ADC_CHANNELS::L2);
 			_DISPLAY_L2.set_value_color(V_color(V));
 			_DISPLAY_L2.set_value(V_text(V));
 			// L3
-			V = _SYSTEM_control.voltage(CONTROL::__ADC_channels::L3);
+			V = _SYSTEM_control.voltage(CONTROL::ADC_CHANNELS::L3);
 			_DISPLAY_L3.set_value_color(V_color(V));
 			_DISPLAY_L3.set_value(V_text(V));
 			// G
-			V = _SYSTEM_control.voltage(CONTROL::__ADC_channels::G);
+			V = _SYSTEM_control.voltage(CONTROL::ADC_CHANNELS::G);
 			_DISPLAY_G.set_value_color(V_color(V));
 			_DISPLAY_G.set_value(V_text(V));
 			// S1
-			V = _SYSTEM_control.voltage(CONTROL::__ADC_channels::S1);
+			V = _SYSTEM_control.voltage(CONTROL::ADC_CHANNELS::S1);
 			_DISPLAY_S1.set_value(V_text(V));
 			// S2
-			V = _SYSTEM_control.voltage(CONTROL::__ADC_channels::S2);
+			V = _SYSTEM_control.voltage(CONTROL::ADC_CHANNELS::S2);
 			_DISPLAY_S2.set_value(V_text(V));
 			// S3
-			V = _SYSTEM_control.voltage(CONTROL::__ADC_channels::S3);
+			V = _SYSTEM_control.voltage(CONTROL::ADC_CHANNELS::S3);
 			_DISPLAY_S3.set_value(V_text(V));
 			const float_optional_t To = _SYSTEM_MQTT_processor.WST_temperature();
 			_DISPLAY_To.set_value(To ? string_optional_t(std::string(To < 0.0f ? "-" : (0.0f == To) ? " " : "+") + std::format("{:4.1f}", std::abs(*To))) : std::nullopt);
@@ -707,24 +707,24 @@ extern "C" void app_main()
 			{
 				case CONTROL::__S_connection::UNKNOWN:
 					{
-						_DISPLAY_header_S.set_header_color(HOME::__DISPLAY::S_connection::colors::UNKNOWN);
-						_DISPLAY_header_S.set_header(HOME::__DISPLAY::S_connection::headers::UNKNOWN);
+						_DISPLAY_header_S.set_header_color(HOME::DISPLAY::S_connection::colors::UNKNOWN);
+						_DISPLAY_header_S.set_header(HOME::DISPLAY::S_connection::headers::UNKNOWN);
 						_DISPLAY_header_S_L.set_visible(false);
 						_DISPLAY_header_S_G.set_visible(false);
 						break;
 					}
 				case CONTROL::__S_connection::LINE:
 					{
-						_DISPLAY_header_S.set_header_color(HOME::__DISPLAY::S_connection::colors::LINE);
-						_DISPLAY_header_S.set_header(HOME::__DISPLAY::S_connection::headers::LINE);
+						_DISPLAY_header_S.set_header_color(HOME::DISPLAY::S_connection::colors::LINE);
+						_DISPLAY_header_S.set_header(HOME::DISPLAY::S_connection::headers::LINE);
 						_DISPLAY_header_S_L.set_visible();
 						_DISPLAY_header_S_G.set_visible(false);
 						break;
 					}
 				case CONTROL::__S_connection::GENERATOR:
 					{
-						_DISPLAY_header_S.set_header_color(HOME::__DISPLAY::S_connection::colors::GENERATOR);
-						_DISPLAY_header_S.set_header(HOME::__DISPLAY::S_connection::headers::GENERATOR);
+						_DISPLAY_header_S.set_header_color(HOME::DISPLAY::S_connection::colors::GENERATOR);
+						_DISPLAY_header_S.set_header(HOME::DISPLAY::S_connection::headers::GENERATOR);
 						_DISPLAY_header_S_L.set_visible(false);
 						_DISPLAY_header_S_G.set_visible();
 						break;

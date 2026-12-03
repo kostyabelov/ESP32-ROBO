@@ -15,63 +15,6 @@ class CONTROL_CLI: public HOME_CLI
 		};
 	private:
 		static constexpr auto TAG = "CONTROL_CLI";
-		struct __CONTROL
-		{
-			struct messages
-			{
-				static constexpr auto V_CALIBRATION_SAVED = "V calibration saved";
-				static constexpr auto V_CALIBRATION_FAILED = "V calibration failed";
-			};
-			struct sections
-			{
-				static constexpr auto GSM = "GSM";
-				static constexpr auto FREQUENCY = "FREQUENCY";
-			};
-			struct commands
-			{
-				static constexpr auto GSM_RESET = "GSMRESET";
-				static constexpr auto V_CALIBRATE = "VCALIBRATE";
-				static constexpr auto BEEPER_TEST = "BEEPERTEST";
-				static constexpr auto SMS_TEST = "SMSTEST";
-			};
-			struct variables
-			{
-				static constexpr auto V_CALIBRATION = "VCALIBRATION";
-				static constexpr auto BEEPER_FREQUENCY = "BEEPERFREQUENCY";
-				static constexpr auto BEEPER_DISABLED = "BEEPERDISABLED";
-				static constexpr auto SMS_PHONE = "SMSPHONE";
-				static constexpr auto SMS_DELAY = "SMSDELAY";
-			};
-			struct titles
-			{
-				struct NVRAM
-				{
-					static constexpr auto V_CALIBRATION = "V calibration";
-					static constexpr auto BEEPER_FREQUENCY = "Beeper frequency";
-					static constexpr auto BEEPER_DISABLED = "Beeper disabled";
-					static constexpr auto SMS_PHONE = "SMS phone";
-					static constexpr auto SMS_DELAY = "SMS delay (sec)";
-				};
-				struct GSM
-				{
-					static constexpr auto STATUS = "Status";
-					static constexpr auto RSSI = "RSSI (dBm)";
-					static constexpr auto OPERATOR_NAME = "Operator";
-					static constexpr auto IMEI = "IMEI";
-				};
-				struct frequency
-				{
-					static constexpr auto L1 = "L1 (Hz)";
-					static constexpr auto L2 = "L2 (Hz)";
-					static constexpr auto L3 = "L3 (Hz)";
-					static constexpr auto S1 = "S1 (Hz)";
-					static constexpr auto S2 = "S2 (Hz)";
-					static constexpr auto S3 = "S3 (Hz)";
-					static constexpr auto G = "G (Hz)";
-					static constexpr auto A = "A (Hz)";
-				};
-			};
-		};
 		CONTROL_settings& _settings;
 		CONTROL& _control;
 		void sh_NVRAM() override;

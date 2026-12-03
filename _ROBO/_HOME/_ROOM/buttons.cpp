@@ -15,10 +15,10 @@ esp_err_t ROOM_buttons::initialize()
 {
 	_EventGroupHandle = xEventGroupCreate();
 	ESP_RETURN_ON_FALSE(_EventGroupHandle != nullptr, ESP_FAIL, TAG, "Failed to create Event Group");
-	_L1.initialize(__GPIO::L1, _settings.button_mode(ROOM_settings::__lights::VALUE_1), _EventGroupHandle, __BITS::L1);
-	_L2.initialize(__GPIO::L2, _settings.button_mode(ROOM_settings::__lights::VALUE_2), _EventGroupHandle, __BITS::L2);
-	_L3.initialize(__GPIO::L3, _settings.button_mode(ROOM_settings::__lights::VALUE_3), _EventGroupHandle, __BITS::L3);
-	_L4.initialize(__GPIO::L4, _settings.button_mode(ROOM_settings::__lights::VALUE_4), _EventGroupHandle, __BITS::L4);
+	_L1.initialize(GPIO::L1, _settings.button_mode(ROOM_settings::LIGHTS::VALUE_1), _EventGroupHandle, BITS::L1);
+	_L2.initialize(GPIO::L2, _settings.button_mode(ROOM_settings::LIGHTS::VALUE_2), _EventGroupHandle, BITS::L2);
+	_L3.initialize(GPIO::L3, _settings.button_mode(ROOM_settings::LIGHTS::VALUE_3), _EventGroupHandle, BITS::L3);
+	_L4.initialize(GPIO::L4, _settings.button_mode(ROOM_settings::LIGHTS::VALUE_4), _EventGroupHandle, BITS::L4);
 	return ESP_OK;
 }
 
@@ -74,47 +74,47 @@ void ROOM_buttons::process_lights(const uint8_t mode, const ROBO_timer::tick_t c
 
 void ROOM_buttons::process_raw()
 {
-	const EventBits_t EventBits = xEventGroupClearBits(_EventGroupHandle, __BITS::L1 | __BITS::L2 | __BITS::L3 | __BITS::L4);
+	const EventBits_t EventBits = xEventGroupClearBits(_EventGroupHandle, BITS::L1 | BITS::L2 | BITS::L3 | BITS::L4);
 	const ROBO_timer::tick_t current_millis = ROBO_timer::millis();
-	if (EventBits & __BITS::L1)
+	if (EventBits & BITS::L1)
 	{
 		const uint8_t mode = _settings.lights_12_mode();
-		if (mode && _settings.light_exists(ROOM_settings::__lights::VALUE_2))
+		if (mode && _settings.light_exists(ROOM_settings::LIGHTS::VALUE_2))
 		{
-			process_lights(mode, current_millis, _lights_12_millis, ROOM_settings::__lights::VALUE_1);
+			process_lights(mode, current_millis, _lights_12_millis, ROOM_settings::LIGHTS::VALUE_1);
 		}
 		else
 		{
-			_settings.set_light_state(ROOM_settings::__lights::VALUE_1, ROBO_settings::TOGGLE);
+			_settings.set_light_state(ROOM_settings::LIGHTS::VALUE_1, ROBO_settings::TOGGLE);
 		}
 	}
-	if (EventBits & __BITS::L2)
+	if (EventBits & BITS::L2)
 	{
 		const uint8_t mode = _settings.lights_23_mode();
-		if (mode && _settings.light_exists(ROOM_settings::__lights::VALUE_3))
+		if (mode && _settings.light_exists(ROOM_settings::LIGHTS::VALUE_3))
 		{
-			process_lights(mode, current_millis, _lights_23_millis, ROOM_settings::__lights::VALUE_2);
+			process_lights(mode, current_millis, _lights_23_millis, ROOM_settings::LIGHTS::VALUE_2);
 		}
 		else
 		{
-			_settings.set_light_state(ROOM_settings::__lights::VALUE_2, ROBO_settings::TOGGLE);
+			_settings.set_light_state(ROOM_settings::LIGHTS::VALUE_2, ROBO_settings::TOGGLE);
 		}
 	}
-	if (EventBits & __BITS::L3)
+	if (EventBits & BITS::L3)
 	{
 		const uint8_t mode = _settings.lights_34_mode();
-		if (mode && _settings.light_exists(ROOM_settings::__lights::VALUE_4))
+		if (mode && _settings.light_exists(ROOM_settings::LIGHTS::VALUE_4))
 		{
-			process_lights(mode, current_millis, _lights_34_millis, ROOM_settings::__lights::VALUE_3);
+			process_lights(mode, current_millis, _lights_34_millis, ROOM_settings::LIGHTS::VALUE_3);
 		}
 		else
 		{
-			_settings.set_light_state(ROOM_settings::__lights::VALUE_3, ROBO_settings::TOGGLE);
+			_settings.set_light_state(ROOM_settings::LIGHTS::VALUE_3, ROBO_settings::TOGGLE);
 		}
 	}
-	if (EventBits & __BITS::L4)
+	if (EventBits & BITS::L4)
 	{
-		_settings.set_light_state(ROOM_settings::__lights::VALUE_4, ROBO_settings::TOGGLE);
+		_settings.set_light_state(ROOM_settings::LIGHTS::VALUE_4, ROBO_settings::TOGGLE);
 	}
 }
 

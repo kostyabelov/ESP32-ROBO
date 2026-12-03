@@ -4,7 +4,7 @@
 void ROBO_DISPLAY_date_time::set_values()
 {
 	_hour.set_value(std::format("{:02d}", ROBO_date_time::hour()));
-	_colon.set_value(std::string(1, ROBO_date_time::seconds() % 2 ? __characters::SPACE : __characters::COLON));
+	_colon.set_value(std::string(1, ROBO_date_time::seconds() % 2 ? CHARACTERS::SPACE : CHARACTERS::COLON));
 	_minutes.set_value(std::format("{:02d}", ROBO_date_time::minutes()));
 	_seconds.set_value(std::format("{:02d}", ROBO_date_time::seconds()));
 	_date.set_value(std::format("{:02d}.{:02d}.{:02d} {}", ROBO_date_time::mday(), ROBO_date_time::month(), ROBO_date_time::year(), ROBO_date_time::wday_cstr()));

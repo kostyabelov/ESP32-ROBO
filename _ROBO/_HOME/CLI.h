@@ -7,26 +7,6 @@
 class HOME_CLI: public ROBO_CLI
 {
 	private:
-		struct __HOME
-		{
-			struct variables
-			{
-				static constexpr auto MQTT_WST_UNIT = "MQTTWSTUNIT";
-				static constexpr auto DISPLAY_MODE = "DISPLAYMODE";
-				static constexpr auto DISPLAY_DETECT_RANGE = "DISPLAYDETECTRANGE";
-				static constexpr auto DISPLAY_DELAY = "DISPLAYDELAY";
-			};
-			struct titles
-			{
-				struct NVRAM
-				{
-					static constexpr auto MQTT_WST_UNIT = "MQTT WST unit";
-					static constexpr auto DISPLAY_MODE = "Display mode";
-					static constexpr auto DISPLAY_DETECT_RANGE = "Display detect range (cm)";
-					static constexpr auto DISPLAY_DELAY = "Display delay (sec)";
-				};
-			};
-		};
 		HOME_settings& _settings;
 		HOME& _home;
 		void set_MQTT_WST_unit(const std::string& value);

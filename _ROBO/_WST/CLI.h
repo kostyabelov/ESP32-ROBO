@@ -8,29 +8,6 @@
 class WST_CLI: public ROBO_CLI
 {
 	private:
-		struct __WST
-		{
-			struct sections
-			{
-				static constexpr auto SENSORS = "SENSORS";
-			};
-			struct variables
-			{
-				static constexpr auto UPDATE_INTERVAL = "UPDATEINTERVAL";
-			};
-			struct titles
-			{
-				struct NVRAM
-				{
-					static constexpr auto UPDATE_INTERVAL = "Update interval (s)";
-				};
-				struct sensors
-				{
-					static constexpr auto TEMPERATURE = "Temperature (C)";
-					static constexpr auto HUMIDITY = "Humidity (%)";
-				};
-			};
-		};
 		WST_settings& _settings;
 		WST& _WST;
 		void sh_NVRAM() override;

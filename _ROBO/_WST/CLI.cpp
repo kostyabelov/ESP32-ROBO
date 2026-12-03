@@ -1,17 +1,44 @@
 #include "CLI.h"
 #include "_ROBO/std.h"
 
+namespace CLI
+{
+	struct WST
+	{
+		struct sections
+		{
+			static constexpr auto SENSORS = "SENSORS";
+		};
+		struct variables
+		{
+			static constexpr auto UPDATE_INTERVAL = "UPDATEINTERVAL";
+		};
+		struct titles
+		{
+			struct NVRAM
+			{
+				static constexpr auto UPDATE_INTERVAL = "Update interval (s)";
+			};
+			struct sensors
+			{
+				static constexpr auto TEMPERATURE = "Temperature (C)";
+				static constexpr auto HUMIDITY = "Humidity (%)";
+			};
+		};
+	};
+}
+
 void WST_CLI::sh_NVRAM()
 {
 	ROBO_CLI::sh_NVRAM();
-	print_parameter(__WST::titles::NVRAM::UPDATE_INTERVAL, _settings.update_interval(), true);
+	print_parameter(CLI::WST::titles::NVRAM::UPDATE_INTERVAL, _settings.update_interval(), true);
 }
 
 void WST_CLI::sh_sensors()
 {
-	print_section(__WST::sections::SENSORS);
-	print_parameter(__WST::titles::sensors::TEMPERATURE, _WST.SHT30().temperature(), true);
-	print_parameter(__WST::titles::sensors::HUMIDITY, _WST.SHT30().humidity(), true);
+	print_section(CLI::WST::sections::SENSORS);
+	print_parameter(CLI::WST::titles::sensors::TEMPERATURE, _WST.SHT30().temperature(), true);
+	print_parameter(CLI::WST::titles::sensors::HUMIDITY, _WST.SHT30().humidity(), true);
 }
 
 bool WST_CLI::sh_section(const std::string& name)
@@ -20,7 +47,7 @@ bool WST_CLI::sh_section(const std::string& name)
 	{
 		return true;
 	}
-	if (__WST::sections::SENSORS == name)
+	if (CLI::WST::sections::SENSORS == name)
 	{
 		sh_sensors();
 		return true;
@@ -39,7 +66,7 @@ bool WST_CLI::set_parameter(const std::string& name, const std::string& value)
 	{
 		return true;
 	}
-	if (__WST::variables::UPDATE_INTERVAL == name)
+	if (CLI::WST::variables::UPDATE_INTERVAL == name)
 	{
 		return set_update_interval(value);
 	}
@@ -48,13 +75,13 @@ bool WST_CLI::set_parameter(const std::string& name, const std::string& value)
 
 bool WST_CLI::set_update_interval(const std::string& value)
 {
-	const auto seconds = ROBO_std::stoi_optional(value, WST_settings::__update_interval::MINIMAL, WST_settings::__update_interval::MAXIMAL);
+	const auto seconds = ROBO_std::stoi_optional(value, WST_settings::UPDATE_INTERVAL::MINIMAL, WST_settings::UPDATE_INTERVAL::MAXIMAL);
 	if (!seconds)
 	{
 		return false;
 	}
 	_settings.set_update_interval(static_cast<uint16_t>(*seconds));
-	print_parameter(__WST::titles::NVRAM::UPDATE_INTERVAL, _settings.update_interval());
+	print_parameter(CLI::WST::titles::NVRAM::UPDATE_INTERVAL, _settings.update_interval());
 	_WST.SHT30().set_interval_seconds(_settings.update_interval());
 	return true;
 }

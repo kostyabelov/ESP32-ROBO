@@ -6,9 +6,9 @@ ROBO_flag HOME_settings::__fields::display_delay;
 
 void HOME_settings::correct_display_mode()
 {
-	if (_data._display_mode != __display_modes::OFF && _data._display_mode != __display_modes::ON && _data._display_mode != __display_modes::AUTOMATIC)
+	if (_data._display_mode != DISPLAY_MODES::OFF && _data._display_mode != DISPLAY_MODES::ON && _data._display_mode != DISPLAY_MODES::AUTOMATIC)
 	{
-		_data._display_mode = __display_modes::OFF;
+		_data._display_mode = DISPLAY_MODES::OFF;
 	}
 }
 

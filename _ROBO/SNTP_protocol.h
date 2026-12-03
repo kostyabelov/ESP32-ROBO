@@ -20,7 +20,7 @@ class ROBO_SNTP_protocol: public ROBO_thread
 		static constexpr auto NTP_PORT = 123;
 		static constexpr auto DEFAULT_LOCAL_PORT = 1337;
 		static constexpr auto RESPONSE_TIMEOUT = 1000;
-		struct __packet
+		struct PACKET
 		{
 			static constexpr auto SIZE = 48;
 			static constexpr auto LI_VN_MODE = 0;
@@ -64,7 +64,7 @@ class ROBO_SNTP_protocol: public ROBO_thread
 		ROBO_DNS _ROBO_DNS;
 		ROBO_UDP _UDP;
 		__states _state{__states::NONE};
-		uint8_t _packet[__packet::SIZE + 1]{};
+		uint8_t _packet[PACKET::SIZE + 1]{};
 		uint8_t _request_stamp[8]{};
 		ROBO_timer::tick_t _last_millis{};
 		int _local_port = DEFAULT_LOCAL_PORT;

@@ -11,14 +11,14 @@ class ROBO_ICM20948: public ROBO_base
 {
 	private:
 		static constexpr bool GYROSCOPE_SWAP_XY = false;
-		struct __gyroscope_mirror
+		struct GYROSCOPE_MIRROR
 		{
 			static constexpr float X = -1;
 			static constexpr float Y = -1;
 			static constexpr float Z = -1;
 		};
 		static constexpr float ACCELEROMETER_SWAP_XY = false;
-		struct __accelerometer_mirror
+		struct ACCELEROMETER_MIRROR
 		{
 			static constexpr float X = -1;
 			static constexpr float Y = 1;
@@ -54,7 +54,7 @@ class ROBO_ICM20948: public ROBO_base
 		static constexpr auto MAG_WIA_ATTEMPTS = 10;
 		static constexpr auto MAG_DATA_LENGTH = 9;
 		static constexpr float MAG_U_T_RESOLUTION = 0.15;
-		struct __REGISTERS
+		struct REGISTERS
 		{
 			struct REG_BANK_SEL
 			{
@@ -285,7 +285,7 @@ class ROBO_ICM20948: public ROBO_base
 				};
 			};
 		};
-		struct __AK09916_REGISTERS 
+		struct AK09916_REGISTERS
 		{
 			struct WIA
 			{

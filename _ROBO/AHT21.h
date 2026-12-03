@@ -9,13 +9,13 @@ class ROBO_AHT21: public ROBO_thread
 {
 	private:
 		static constexpr auto TAG = "ROBO_AHT21";
-		static constexpr ROBO_I2C::address_t ADDRESS = ROBO_I2C::__address::AHT21;
-		struct __REGISTERS
+		static constexpr ROBO_I2C::address_t ADDRESS = ROBO_I2C::ADDRESS::AHT21;
+		struct REGISTERS
 		{
 			static constexpr auto STATUS = 0x71;
 			static constexpr auto TRIGGER = 0xac;
 		};
-		struct __TRIGGER
+		struct TRIGGER
 		{
 			static constexpr auto BYTE_1 = 0x33;
 			static constexpr auto BYTE_2 = 0x00;
