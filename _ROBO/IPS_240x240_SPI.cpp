@@ -1,5 +1,4 @@
 #include "IPS_240x240_SPI.h"
-#include <vector>
 
 void ROBO_IPS_240x240_SPI::set_DC_command() const
 {

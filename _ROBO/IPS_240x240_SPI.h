@@ -3,6 +3,7 @@
 #include "GPIO.h"
 #include "SPI.h"
 #include "IPS_240x240.h"
+#include <vector>
 
 class ROBO_IPS_240x240_SPI: public ROBO_IPS_240x240
 {
