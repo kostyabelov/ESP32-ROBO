@@ -32,7 +32,7 @@ namespace CLI
 			static constexpr auto POWER_OVERRIDEN = "POWEROVERRIDEN";
 			static constexpr auto S_CONNECTION_CHANGE_DELAY = "SCONNECTIONCHANGEDELAY";
 		};
-		struct titles
+		struct TITLES
 		{
 			struct NVRAM
 			{
@@ -76,46 +76,46 @@ namespace CLI
 void ROOM_CLI::sh_NVRAM()
 {
 	HOME_CLI::sh_NVRAM();
-	print_parameter(CLI::ROOM::titles::NVRAM::AUTOMATIC_TEMPERATURE, _settings.automatic_temperature(), true);
-	print_parameter(CLI::ROOM::titles::NVRAM::POWER_RELAY_MODE, _settings.power_relay_mode(), true);
-	print_parameter(CLI::ROOM::titles::NVRAM::MAX_HEATERS, _settings.max_heaters(), true);
-	print_parameter(CLI::ROOM::titles::NVRAM::HEATING_MODE, _settings.heating_mode(), true);
-	print_parameter(CLI::ROOM::titles::NVRAM::HEATING_STATE, _room.heating_state(), true);
-	print_parameter(CLI::ROOM::titles::NVRAM::RS_ENABLED, _settings.RS_enabled(), true);
-	print_parameter(CLI::ROOM::titles::NVRAM::RS_NAME, _settings.RS_name(), true);
-	print_parameter(CLI::ROOM::titles::NVRAM::RS_STATE, _settings.RS_state(), true);
-	print_parameter(CLI::ROOM::titles::NVRAM::RS_TIMER_ENABLED, _settings.RS_timer_enabled(), true);
-	print_parameter(CLI::ROOM::titles::NVRAM::RS_TIMER_HOUR_ON, _settings.RS_timer_hour_on(), true);
-	print_parameter(CLI::ROOM::titles::NVRAM::RS_TIMER_HOUR_OFF, _settings.RS_timer_hour_off(), true);
-	print_parameter(CLI::ROOM::titles::NVRAM::LIGHTS_12_MODE, _settings.lights_12_mode(), true);
-	print_parameter(CLI::ROOM::titles::NVRAM::LIGHTS_23_MODE, _settings.lights_23_mode(), true);
-	print_parameter(CLI::ROOM::titles::NVRAM::LIGHTS_34_MODE, _settings.lights_34_mode(), true);
+	print_parameter(CLI::ROOM::TITLES::NVRAM::AUTOMATIC_TEMPERATURE, _settings.automatic_temperature(), true);
+	print_parameter(CLI::ROOM::TITLES::NVRAM::POWER_RELAY_MODE, _settings.power_relay_mode(), true);
+	print_parameter(CLI::ROOM::TITLES::NVRAM::MAX_HEATERS, _settings.max_heaters(), true);
+	print_parameter(CLI::ROOM::TITLES::NVRAM::HEATING_MODE, _settings.heating_mode(), true);
+	print_parameter(CLI::ROOM::TITLES::NVRAM::HEATING_STATE, _room.heating_state(), true);
+	print_parameter(CLI::ROOM::TITLES::NVRAM::RS_ENABLED, _settings.RS_enabled(), true);
+	print_parameter(CLI::ROOM::TITLES::NVRAM::RS_NAME, _settings.RS_name(), true);
+	print_parameter(CLI::ROOM::TITLES::NVRAM::RS_STATE, _settings.RS_state(), true);
+	print_parameter(CLI::ROOM::TITLES::NVRAM::RS_TIMER_ENABLED, _settings.RS_timer_enabled(), true);
+	print_parameter(CLI::ROOM::TITLES::NVRAM::RS_TIMER_HOUR_ON, _settings.RS_timer_hour_on(), true);
+	print_parameter(CLI::ROOM::TITLES::NVRAM::RS_TIMER_HOUR_OFF, _settings.RS_timer_hour_off(), true);
+	print_parameter(CLI::ROOM::TITLES::NVRAM::LIGHTS_12_MODE, _settings.lights_12_mode(), true);
+	print_parameter(CLI::ROOM::TITLES::NVRAM::LIGHTS_23_MODE, _settings.lights_23_mode(), true);
+	print_parameter(CLI::ROOM::TITLES::NVRAM::LIGHTS_34_MODE, _settings.lights_34_mode(), true);
 	for (uint8_t i = 0; i < MAX_LIGHTS; ++i)
 	{
-		print_parameter((std::string() + CLI::ROOM::titles::NVRAM::BUTTON_MODE_BUTTON + char(CHAR_1 + i) + CLI::ROOM::titles::NVRAM::BUTTON_MODE_MODE), _settings.button_mode(i), true);
+		print_parameter((std::string() + CLI::ROOM::TITLES::NVRAM::BUTTON_MODE_BUTTON + char(CHAR_1 + i) + CLI::ROOM::TITLES::NVRAM::BUTTON_MODE_MODE), _settings.button_mode(i), true);
 	}
-	print_parameter(CLI::ROOM::titles::NVRAM::LIGHTS_TIMEOUT, _settings.lights_timeout(), true);
-	print_parameter(CLI::ROOM::titles::NVRAM::MAX_LIGHTS, _settings.max_lights(), true);
+	print_parameter(CLI::ROOM::TITLES::NVRAM::LIGHTS_TIMEOUT, _settings.lights_timeout(), true);
+	print_parameter(CLI::ROOM::TITLES::NVRAM::MAX_LIGHTS, _settings.max_lights(), true);
 	for (uint8_t i = 0; i < MAX_LIGHTS; ++i)
 	{
-		print_parameter((std::string() + CLI::ROOM::titles::NVRAM::LIGHT_STATE_LIGHT + char(CHAR_1 + i) + CLI::ROOM::titles::NVRAM::LIGHT_STATE_STATE), _settings.light_state(i), true);
+		print_parameter((std::string() + CLI::ROOM::TITLES::NVRAM::LIGHT_STATE_LIGHT + char(CHAR_1 + i) + CLI::ROOM::TITLES::NVRAM::LIGHT_STATE_STATE), _settings.light_state(i), true);
 	}
-	print_parameter(CLI::ROOM::titles::NVRAM::S_CONNECTION_CHANGE_DELAY, _settings.S_connection_change_delay(), true);
+	print_parameter(CLI::ROOM::TITLES::NVRAM::S_CONNECTION_CHANGE_DELAY, _settings.S_connection_change_delay(), true);
 }
 
 void ROOM_CLI::sh_power()
 {
 	print_section(CLI::ROOM::SECTIONS::POWER);
-	print_parameter(CLI::ROOM::titles::POWER::SOURCE, static_cast<int>(_room.S_connection()), true);
-	print_parameter(CLI::ROOM::titles::POWER::OVERRIDEN, _room.S_connection_overriden(), true);
+	print_parameter(CLI::ROOM::TITLES::POWER::SOURCE, static_cast<int>(_room.S_connection()), true);
+	print_parameter(CLI::ROOM::TITLES::POWER::OVERRIDEN, _room.S_connection_overriden(), true);
 }
 
 void ROOM_CLI::sh_sensors()
 {
 	print_section(CLI::ROOM::SECTIONS::SENSORS);
-	print_parameter(CLI::ROOM::titles::SENSORS::TEMPERATURE, _room.AHT21().temperature(), true);
-	print_parameter(CLI::ROOM::titles::SENSORS::HUMIDITY, _room.AHT21().humidity(), true);
-	print_parameter(CLI::ROOM::titles::SENSORS::PRESSURE, _room.BMP280().pressure_mmHg(), true);
+	print_parameter(CLI::ROOM::TITLES::SENSORS::TEMPERATURE, _room.AHT21().temperature(), true);
+	print_parameter(CLI::ROOM::TITLES::SENSORS::HUMIDITY, _room.AHT21().humidity(), true);
+	print_parameter(CLI::ROOM::TITLES::SENSORS::PRESSURE, _room.BMP280().pressure_mmHg(), true);
 }
 
 bool ROOM_CLI::sh_section(const std::string& section)
@@ -242,7 +242,7 @@ bool ROOM_CLI::set_automatic_temperature(const std::string& value)
 		return false;
 	}
 	_settings.set_automatic_temperature(*temperature);
-	print_parameter(CLI::ROOM::titles::NVRAM::AUTOMATIC_TEMPERATURE, _settings.automatic_temperature());
+	print_parameter(CLI::ROOM::TITLES::NVRAM::AUTOMATIC_TEMPERATURE, _settings.automatic_temperature());
 	return true;
 }
 
@@ -254,7 +254,7 @@ bool ROOM_CLI::set_power_relay_mode(const std::string& value)
 		return false;
 	}
 	_settings.set_power_relay_mode(static_cast<uint8_t>(*mode));
-	print_parameter(CLI::ROOM::titles::NVRAM::POWER_RELAY_MODE, _settings.power_relay_mode());
+	print_parameter(CLI::ROOM::TITLES::NVRAM::POWER_RELAY_MODE, _settings.power_relay_mode());
 	return true;
 }
 
@@ -266,7 +266,7 @@ bool ROOM_CLI::set_max_heaters(const std::string& value)
 		return false;
 	}
 	_settings.set_max_heaters(static_cast<uint8_t>(*heaters));
-	print_parameter(CLI::ROOM::titles::NVRAM::MAX_HEATERS, _settings.max_heaters());
+	print_parameter(CLI::ROOM::TITLES::NVRAM::MAX_HEATERS, _settings.max_heaters());
 	return true;
 }
 
@@ -278,14 +278,14 @@ bool ROOM_CLI::set_heating_mode(const std::string& value)
 		return false;
 	}
 	_settings.set_heating_mode(static_cast<uint8_t>(*mode));
-	print_parameter(CLI::ROOM::titles::NVRAM::HEATING_MODE, _settings.heating_mode());
+	print_parameter(CLI::ROOM::TITLES::NVRAM::HEATING_MODE, _settings.heating_mode());
 	return true;
 }
 
 void ROOM_CLI::set_RS_name(const std::string& value)
 {
 	_settings.set_RS_name(value);
-	print_parameter(CLI::ROOM::titles::NVRAM::RS_NAME, _settings.RS_name());
+	print_parameter(CLI::ROOM::TITLES::NVRAM::RS_NAME, _settings.RS_name());
 }
 
 bool ROOM_CLI::set_RS_state(const std::string& value)
@@ -296,7 +296,7 @@ bool ROOM_CLI::set_RS_state(const std::string& value)
 		return false;
 	}
 	_settings.set_RS_state(*state);
-	print_parameter(CLI::ROOM::titles::NVRAM::RS_STATE, _settings.RS_state());
+	print_parameter(CLI::ROOM::TITLES::NVRAM::RS_STATE, _settings.RS_state());
 	return true;
 }
 
@@ -308,7 +308,7 @@ bool ROOM_CLI::set_RS_timer_enabled(const std::string& value)
 		return false;
 	}
 	_settings.set_RS_timer_enabled(*state);
-	print_parameter(CLI::ROOM::titles::NVRAM::RS_TIMER_ENABLED, _settings.RS_timer_enabled());
+	print_parameter(CLI::ROOM::TITLES::NVRAM::RS_TIMER_ENABLED, _settings.RS_timer_enabled());
 	return true;
 }
 
@@ -320,7 +320,7 @@ bool ROOM_CLI::set_RS_timer_hour_on(const std::string& value)
 		return false;
 	}
 	_settings.set_RS_timer_hour_on(static_cast<uint8_t>(*hour));
-	print_parameter(CLI::ROOM::titles::NVRAM::RS_TIMER_HOUR_ON, _settings.RS_timer_hour_on());
+	print_parameter(CLI::ROOM::TITLES::NVRAM::RS_TIMER_HOUR_ON, _settings.RS_timer_hour_on());
 	return true;
 }
 
@@ -332,7 +332,7 @@ bool ROOM_CLI::set_RS_timer_hour_off(const std::string& value)
 		return false;
 	}
 	_settings.set_RS_timer_hour_off(static_cast<uint8_t>(*hour));
-	print_parameter(CLI::ROOM::titles::NVRAM::RS_TIMER_HOUR_OFF, _settings.RS_timer_hour_off());
+	print_parameter(CLI::ROOM::TITLES::NVRAM::RS_TIMER_HOUR_OFF, _settings.RS_timer_hour_off());
 	return true;
 }
 
@@ -344,7 +344,7 @@ bool ROOM_CLI::set_lights_12_mode(const std::string& value)
 		return false;
 	}
 	_settings.set_lights_12_mode(static_cast<uint8_t>(*mode));
-	print_parameter(CLI::ROOM::titles::NVRAM::LIGHTS_12_MODE, _settings.lights_12_mode());
+	print_parameter(CLI::ROOM::TITLES::NVRAM::LIGHTS_12_MODE, _settings.lights_12_mode());
 	return true;
 }
 
@@ -356,7 +356,7 @@ bool ROOM_CLI::set_lights_23_mode(const std::string& value)
 		return false;
 	}
 	_settings.set_lights_23_mode(static_cast<uint8_t>(*mode));
-	print_parameter(CLI::ROOM::titles::NVRAM::LIGHTS_23_MODE, _settings.lights_23_mode());
+	print_parameter(CLI::ROOM::TITLES::NVRAM::LIGHTS_23_MODE, _settings.lights_23_mode());
 	return true;
 }
 
@@ -368,7 +368,7 @@ bool ROOM_CLI::set_lights_34_mode(const std::string& value)
 		return false;
 	}
 	_settings.set_lights_34_mode(static_cast<uint8_t>(*mode));
-	print_parameter(CLI::ROOM::titles::NVRAM::LIGHTS_34_MODE, _settings.lights_34_mode());
+	print_parameter(CLI::ROOM::TITLES::NVRAM::LIGHTS_34_MODE, _settings.lights_34_mode());
 	return true;
 }
 
@@ -380,7 +380,7 @@ bool ROOM_CLI::set_lights_timeout(const std::string& value)
 		return false;
 	}
 	_settings.set_lights_timeout(*timeout);
-	print_parameter(CLI::ROOM::titles::NVRAM::LIGHTS_TIMEOUT, _settings.lights_timeout());
+	print_parameter(CLI::ROOM::TITLES::NVRAM::LIGHTS_TIMEOUT, _settings.lights_timeout());
 	return true;
 }
 
@@ -392,7 +392,7 @@ bool ROOM_CLI::set_max_lights(const std::string& value)
 		return false;
 	}
 	_settings.set_max_lights(static_cast<uint8_t>(*lights));
-	print_parameter(CLI::ROOM::titles::NVRAM::MAX_LIGHTS, _settings.max_lights());
+	print_parameter(CLI::ROOM::TITLES::NVRAM::MAX_LIGHTS, _settings.max_lights());
 	return true;
 }
 
@@ -404,7 +404,7 @@ bool ROOM_CLI::set_button_mode(const uint8_t button, const std::string& value)
 		return false;
 	}
 	_settings.set_button_mode(button, static_cast<uint8_t>(*mode));
-	print_parameter((std::string() + CLI::ROOM::titles::NVRAM::BUTTON_MODE_BUTTON + char(CHAR_1 + button) + CLI::ROOM::titles::NVRAM::BUTTON_MODE_MODE), _settings.button_mode(button));
+	print_parameter((std::string() + CLI::ROOM::TITLES::NVRAM::BUTTON_MODE_BUTTON + char(CHAR_1 + button) + CLI::ROOM::TITLES::NVRAM::BUTTON_MODE_MODE), _settings.button_mode(button));
 	message_need_to_restart();
 	return true;
 }
@@ -417,7 +417,7 @@ bool ROOM_CLI::set_light_state(const uint8_t light, const std::string& value)
 		return false;
 	}
 	_settings.set_light_state(light, *state);
-	print_parameter((std::string() + CLI::ROOM::titles::NVRAM::LIGHT_STATE_LIGHT + char(CHAR_1 + light) + CLI::ROOM::titles::NVRAM::LIGHT_STATE_STATE), _settings.light_state(light));
+	print_parameter((std::string() + CLI::ROOM::TITLES::NVRAM::LIGHT_STATE_LIGHT + char(CHAR_1 + light) + CLI::ROOM::TITLES::NVRAM::LIGHT_STATE_STATE), _settings.light_state(light));
 	return true;
 }
 
@@ -429,7 +429,7 @@ bool ROOM_CLI::set_power_overriden(const std::string& value)
 		return false;
 	}
 	_room.set_S_connection_overriden(*overriden == 1);
-	print_parameter(CLI::ROOM::titles::POWER::OVERRIDEN, _room.S_connection_overriden());
+	print_parameter(CLI::ROOM::TITLES::POWER::OVERRIDEN, _room.S_connection_overriden());
 	return true;
 }
 
@@ -441,7 +441,7 @@ bool ROOM_CLI::set_S_connection_change_delay(const std::string& value)
 		return false;
 	}
 	_settings.set_S_connection_change_delay(static_cast<uint8_t>(*delay));
-	print_parameter(CLI::ROOM::titles::NVRAM::S_CONNECTION_CHANGE_DELAY, _settings.S_connection_change_delay());
+	print_parameter(CLI::ROOM::TITLES::NVRAM::S_CONNECTION_CHANGE_DELAY, _settings.S_connection_change_delay());
 	return true;
 }
 

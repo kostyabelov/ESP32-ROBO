@@ -64,7 +64,7 @@ class ROBO_CLI: public ROBO_thread
 				static constexpr auto TZ = "TZ";
 				static constexpr auto TABULATION = "TABULATION";
 			};
-			struct titles
+			struct TITLES
 			{
 				struct SYSTEM
 				{

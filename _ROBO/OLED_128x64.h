@@ -27,7 +27,7 @@ class ROBO_OLED_128x64: public ROBO_display
 		static constexpr const auto HEIGHT = 64;
 		static constexpr const auto DISPLAY_BITS_PER_PAGE = 8;
 		static constexpr const auto STRIKED_MASK = 0x08;
-		struct _commands
+		struct COMMANDS
 		{
 			static constexpr const auto DISPLAY_ON = 0xAF;
 			static constexpr const auto DISPLAY_OFF = 0xAE;

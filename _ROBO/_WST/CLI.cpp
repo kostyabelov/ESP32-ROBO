@@ -13,7 +13,7 @@ namespace CLI
 		{
 			static constexpr auto UPDATE_INTERVAL = "UPDATEINTERVAL";
 		};
-		struct titles
+		struct TITLES
 		{
 			struct NVRAM
 			{
@@ -31,14 +31,14 @@ namespace CLI
 void WST_CLI::sh_NVRAM()
 {
 	ROBO_CLI::sh_NVRAM();
-	print_parameter(CLI::WST::titles::NVRAM::UPDATE_INTERVAL, _settings.update_interval(), true);
+	print_parameter(CLI::WST::TITLES::NVRAM::UPDATE_INTERVAL, _settings.update_interval(), true);
 }
 
 void WST_CLI::sh_sensors()
 {
 	print_section(CLI::WST::SECTIONS::SENSORS);
-	print_parameter(CLI::WST::titles::SENSORS::TEMPERATURE, _WST.SHT30().temperature(), true);
-	print_parameter(CLI::WST::titles::SENSORS::HUMIDITY, _WST.SHT30().humidity(), true);
+	print_parameter(CLI::WST::TITLES::SENSORS::TEMPERATURE, _WST.SHT30().temperature(), true);
+	print_parameter(CLI::WST::TITLES::SENSORS::HUMIDITY, _WST.SHT30().humidity(), true);
 }
 
 bool WST_CLI::sh_section(const std::string& name)
@@ -81,7 +81,7 @@ bool WST_CLI::set_update_interval(const std::string& value)
 		return false;
 	}
 	_settings.set_update_interval(static_cast<uint16_t>(*seconds));
-	print_parameter(CLI::WST::titles::NVRAM::UPDATE_INTERVAL, _settings.update_interval());
+	print_parameter(CLI::WST::TITLES::NVRAM::UPDATE_INTERVAL, _settings.update_interval());
 	_WST.SHT30().set_interval_seconds(_settings.update_interval());
 	return true;
 }

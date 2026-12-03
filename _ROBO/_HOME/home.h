@@ -16,7 +16,7 @@ class HOME
 		using S_connection_optional_t = std::optional<__S_connection>;
 		struct DISPLAY
 		{
-			struct S_connection
+			struct S_CONNECTION
 			{
 				struct COLORS
 				{

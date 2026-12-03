@@ -614,8 +614,8 @@ namespace __DISPLAY
 	{
 		if (_SYSTEM_room.S_connection_overriden())
 		{
-			_DISPLAY_PS.set_value_color(HOME::DISPLAY::S_connection::COLORS::OVERRIDEN);
-			_DISPLAY_PS.set_value(HOME::DISPLAY::S_connection::HEADERS::OVERRIDEN);
+			_DISPLAY_PS.set_value_color(HOME::DISPLAY::S_CONNECTION::COLORS::OVERRIDEN);
+			_DISPLAY_PS.set_value(HOME::DISPLAY::S_CONNECTION::HEADERS::OVERRIDEN);
 		}
 		else
 		{
@@ -623,20 +623,20 @@ namespace __DISPLAY
 			{
 				case HOME::__S_connection::UNKNOWN:
 					{
-						_DISPLAY_PS.set_value_color(HOME::DISPLAY::S_connection::COLORS::UNKNOWN);
-						_DISPLAY_PS.set_value(HOME::DISPLAY::S_connection::HEADERS::UNKNOWN);
+						_DISPLAY_PS.set_value_color(HOME::DISPLAY::S_CONNECTION::COLORS::UNKNOWN);
+						_DISPLAY_PS.set_value(HOME::DISPLAY::S_CONNECTION::HEADERS::UNKNOWN);
 						break;
 					}
 				case HOME::__S_connection::LINE:
 					{
-						_DISPLAY_PS.set_value_color(HOME::DISPLAY::S_connection::COLORS::LINE);
-						_DISPLAY_PS.set_value(HOME::DISPLAY::S_connection::HEADERS::LINE);
+						_DISPLAY_PS.set_value_color(HOME::DISPLAY::S_CONNECTION::COLORS::LINE);
+						_DISPLAY_PS.set_value(HOME::DISPLAY::S_CONNECTION::HEADERS::LINE);
 						break;
 					}
 				case HOME::__S_connection::GENERATOR:
 					{
-						_DISPLAY_PS.set_value_color(HOME::DISPLAY::S_connection::COLORS::GENERATOR);
-						_DISPLAY_PS.set_value(HOME::DISPLAY::S_connection::HEADERS::GENERATOR);
+						_DISPLAY_PS.set_value_color(HOME::DISPLAY::S_CONNECTION::COLORS::GENERATOR);
+						_DISPLAY_PS.set_value(HOME::DISPLAY::S_CONNECTION::HEADERS::GENERATOR);
 						break;
 					}
 			}
