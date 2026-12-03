@@ -4,7 +4,7 @@
 #include "_ROBO/_HOME/_MQTT/processor.h"
 #include "_ROBO/_HOME/_CONTROL/control.h"
 
-class CONTROL_MQTT_processor: public HOME_MQTT_processor
+class CONTROL_MQTT_processor final: public HOME_MQTT_processor
 {
 	public:
 		struct __publish
@@ -27,6 +27,12 @@ class CONTROL_MQTT_processor: public HOME_MQTT_processor
 		{
 			return HOME_MQTT_processor::initialize();
 		}
+		static CONTROL_MQTT_processor& instance(CONTROL_settings& settings, CONTROL_MQTT_topics& MQTT_topics, CONTROL& control)
+		{
+			static CONTROL_MQTT_processor processor(settings, MQTT_topics, control);
+			return processor;
+		}
+	private:
 		CONTROL_MQTT_processor(CONTROL_settings& settings, CONTROL_MQTT_topics& MQTT_topics, CONTROL& control):
 			HOME_MQTT_processor(settings, MQTT_topics, control),
 			_settings(settings),

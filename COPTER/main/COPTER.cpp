@@ -49,10 +49,10 @@ extern "C" void app_main()
 {
 	// SYSTEM
 	ROBO_WIFI _SYSTEM_WIFI(_BASE_settings);
-	COPTER _SYSTEM_copter;
+	static COPTER _SYSTEM_copter;
 	COPTER_CLI _SYSTEM_CLI(_BASE_settings);
-	COPTER_MQTT_topics _SYSTEM_MQTT_topics;
-	COPTER_MQTT_processor _SYSTEM_MQTT_processor(_BASE_settings, _SYSTEM_MQTT_topics, _SYSTEM_copter);
+	static COPTER_MQTT_topics _SYSTEM_MQTT_topics;
+	auto& _SYSTEM_MQTT_processor = COPTER_MQTT_processor::instance(_BASE_settings, _SYSTEM_MQTT_topics, _SYSTEM_copter);
 	ROBO_BMP280 _SYSTEM_BMP280(_BASE_settings);
 	ROBO_FC _SYSTEM_FC;
 

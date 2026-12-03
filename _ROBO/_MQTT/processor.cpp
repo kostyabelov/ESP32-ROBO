@@ -4,13 +4,6 @@
 #include <esp_log.h>
 #include "_ROBO/WIFI.h"
 
-ROBO_MQTT_topics* ROBO_MQTT_processor::_ROBO_topics{nullptr};
-esp_mqtt_client_config_t ROBO_MQTT_processor::_mqtt_client_config{};
-esp_mqtt_client_handle_t ROBO_MQTT_processor::_mqtt_client_handle{};
-QueueHandle_t ROBO_MQTT_processor::_state_queue_handle{};
-QueueHandle_t ROBO_MQTT_processor::_message_queue_handle{};
-ROBO_MQTT_processor::__message_assembly ROBO_MQTT_processor::_message_assembly{};
-
 void ROBO_MQTT_processor::log_error_if_nonzero(const char* message, int error_code)
 {
 	if (error_code != 0)
@@ -19,9 +12,14 @@ void ROBO_MQTT_processor::log_error_if_nonzero(const char* message, int error_co
 	}
 }
 
-void ROBO_MQTT_processor::mqtt_event_handler(void*, esp_event_base_t, int32_t event_id, void* event_data)
+void ROBO_MQTT_processor::mqtt_event_handler(void* handler_args, esp_event_base_t, int32_t event_id, void* event_data)
 {
-	const auto event = static_cast<esp_mqtt_event_handle_t>(event_data);
+	auto& processor = *static_cast<ROBO_MQTT_processor*>(handler_args);
+	processor.handle_mqtt_event(event_id, static_cast<esp_mqtt_event_handle_t>(event_data));
+}
+
+void ROBO_MQTT_processor::handle_mqtt_event(int32_t event_id, esp_mqtt_event_handle_t event)
+{
 	switch (event_id)
 	{
 		case MQTT_EVENT_CONNECTED:
@@ -172,7 +170,7 @@ void ROBO_MQTT_processor::publish_topic(const bool on_connected, const bool flag
 
 void ROBO_MQTT_processor::publish(const bool on_connected)
 {
-	publish_topic(on_connected, false, _ROBO_topics->SITE_UNIT_ONL(), std::string(__last_will_online), true);
+	publish_topic(on_connected, false, _ROBO_topics.SITE_UNIT_ONL(), std::string(__last_will_online), true);
 }
 
 void ROBO_MQTT_processor::on_CONNECTED()
@@ -183,6 +181,10 @@ void ROBO_MQTT_processor::on_CONNECTED()
 
 esp_err_t ROBO_MQTT_processor::initialize()
 {
+	if (_mqtt_client_handle != nullptr)
+	{
+		return ESP_ERR_INVALID_STATE;
+	}
 	if (_message_queue_handle = xQueueCreate(__message_queue_size, sizeof(__message_queue_item)); _message_queue_handle == nullptr)
 	{
 		ESP_LOGE(__TAG, "Failed to create message Queue");
@@ -202,7 +204,7 @@ esp_err_t ROBO_MQTT_processor::initialize()
 	_mqtt_client_config.credentials.username = _settings.MQTT_login();
 	_mqtt_client_config.credentials.authentication.password = _settings.MQTT_password();
 	_mqtt_client_config.session.keepalive = __session_keep_alive;
-	_mqtt_client_config.session.last_will.topic = _ROBO_topics->SITE_UNIT_ONL().c_str();
+	_mqtt_client_config.session.last_will.topic = _ROBO_topics.SITE_UNIT_ONL().c_str();
 	_mqtt_client_config.session.last_will.msg = __last_will_offline;
 	_mqtt_client_config.session.last_will.msg_len = strlen(__last_will_offline);
 	_mqtt_client_config.session.last_will.qos = 1;
@@ -216,7 +218,7 @@ esp_err_t ROBO_MQTT_processor::initialize()
 		ESP_LOGE(__TAG, "MQTT client initialization failed");
 		return ESP_FAIL;
 	}
-	if (const esp_err_t err = esp_mqtt_client_register_event(_mqtt_client_handle, static_cast<esp_mqtt_event_id_t>(ESP_EVENT_ANY_ID), mqtt_event_handler, nullptr); err != ESP_OK)
+	if (const esp_err_t err = esp_mqtt_client_register_event(_mqtt_client_handle, static_cast<esp_mqtt_event_id_t>(ESP_EVENT_ANY_ID), mqtt_event_handler, this); err != ESP_OK)
 	{
 		esp_mqtt_client_destroy(_mqtt_client_handle);
 		_mqtt_client_handle = nullptr;

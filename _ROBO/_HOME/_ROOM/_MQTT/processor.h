@@ -4,7 +4,7 @@
 #include "_ROBO/_HOME/_ROOM/_MQTT/topics.h"
 #include "_ROBO/_HOME/_ROOM/room.h"
 
-class ROOM_MQTT_processor: public HOME_MQTT_processor
+class ROOM_MQTT_processor final: public HOME_MQTT_processor
 {
 	public:
 		struct __publish
@@ -30,6 +30,12 @@ class ROOM_MQTT_processor: public HOME_MQTT_processor
 		{
 			return HOME_MQTT_processor::initialize();
 		}
+		static ROOM_MQTT_processor& instance(ROOM_settings& settings, ROOM_MQTT_topics& MQTT_topics, ROOM& room)
+		{
+			static ROOM_MQTT_processor processor(settings, MQTT_topics, room);
+			return processor;
+		}
+	private:
 		ROOM_MQTT_processor(ROOM_settings& settings, ROOM_MQTT_topics& MQTT_topics, ROOM& room):
 			HOME_MQTT_processor(settings, MQTT_topics, room),
 			_settings(settings),

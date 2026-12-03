@@ -5,7 +5,7 @@
 #include "_ROBO/_WST/WST.h"
 #include "_ROBO/_WST/settings.h"
 
-class WST_MQTT_processor: public ROBO_MQTT_processor
+class WST_MQTT_processor final: public ROBO_MQTT_processor
 {
 	public:
 		static ROBO_flag _publish;
@@ -22,6 +22,12 @@ class WST_MQTT_processor: public ROBO_MQTT_processor
 		{
 			return ROBO_MQTT_processor::initialize();
 		}
+		static WST_MQTT_processor& instance(WST_settings& settings, WST_MQTT_topics& WST_topics, WST& WST)
+		{
+			static WST_MQTT_processor processor(settings, WST_topics, WST);
+			return processor;
+		}
+	private:
 		WST_MQTT_processor(WST_settings& settings, WST_MQTT_topics& WST_topics, WST& WST):
 			ROBO_MQTT_processor(settings, WST_topics),
 			_settings(settings),

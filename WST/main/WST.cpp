@@ -40,7 +40,7 @@ static ROBO_SHT30 _SYSTEM_SHT30(_BASE_settings);
 static WST _SYSTEM_WST(_SYSTEM_SHT30);
 static WST_CLI _SYSTEM_CLI(_BASE_settings, _SYSTEM_WST);
 static WST_MQTT_topics _SYSTEM_MQTT_topics;
-static WST_MQTT_processor _SYSTEM_MQTT_processor(_BASE_settings, _SYSTEM_MQTT_topics, _SYSTEM_WST);
+static auto& _SYSTEM_MQTT_processor = WST_MQTT_processor::instance(_BASE_settings, _SYSTEM_MQTT_topics, _SYSTEM_WST);
 
 extern "C" void app_main()
 {

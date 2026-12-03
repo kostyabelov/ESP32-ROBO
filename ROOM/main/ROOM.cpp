@@ -92,7 +92,7 @@ static ROOM_buttons _SYSTEM_buttons(_BASE_settings);
 static ROOM _SYSTEM_room(_BASE_settings, _SYSTEM_AHT21, _SYSTEM_BMP280);
 static ROOM_CLI _SYSTEM_CLI(_BASE_settings, _SYSTEM_room);
 static ROOM_MQTT_topics _SYSTEM_MQTT_topics;
-static ROOM_MQTT_processor _SYSTEM_MQTT_processor(_BASE_settings, _SYSTEM_MQTT_topics, _SYSTEM_room);
+static auto& _SYSTEM_MQTT_processor = ROOM_MQTT_processor::instance(_BASE_settings, _SYSTEM_MQTT_topics, _SYSTEM_room);
 
 namespace __SYSTEM
 {

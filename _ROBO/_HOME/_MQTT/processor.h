@@ -66,6 +66,7 @@ class HOME_MQTT_processor: public ROBO_MQTT_processor
 		{
 			return WST_humidity_expired() ? std::nullopt : _WST_humidity;
 		}
+	protected:
 		HOME_MQTT_processor(HOME_settings& settings, HOME_MQTT_topics& MQTT_topics, HOME& home):
 			ROBO_MQTT_processor(settings, MQTT_topics),
 			_settings(settings),
