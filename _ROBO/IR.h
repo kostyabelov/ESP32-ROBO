@@ -10,18 +10,18 @@ class ROBO_IR: public ROBO_thread
 	private:
 		static constexpr auto TAG = "ROBO_IR";
 	public:
-		struct __packet
+		struct packet_t
 		{
 			bool _repeat{};
 			uint8_t _address{};
 			uint8_t _command{};
 		};
-		using packet_optional_t = std::optional<__packet>;
+		using packet_optional_t = std::optional<packet_t>;
 	private:
 		static constexpr auto QUEUE_SIZE = 5;
 		static QueueHandle_t _QueueHandle;
 	protected:
-		static void queue_packet(const __packet& packet);
+		static void queue_packet(const packet_t& packet);
 	public:
 		esp_err_t initialize() override;
 		packet_optional_t next_packet();

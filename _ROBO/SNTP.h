@@ -7,7 +7,7 @@
 class ROBO_SNTP: public ROBO_thread
 {
 	public:
-		struct __flags
+		struct flags_t
 		{
 			static ROBO_flag time_request;
 			static ROBO_flag time_updated;

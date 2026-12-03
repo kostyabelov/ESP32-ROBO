@@ -7,7 +7,7 @@
 class HOME_CLI: public ROBO_CLI
 {
 	private:
-		struct __HOME
+		struct home_t
 		{
 			struct variables
 			{

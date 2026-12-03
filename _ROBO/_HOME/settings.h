@@ -6,13 +6,13 @@
 class HOME_settings: public ROBO_settings
 {
 	public:
-		struct __fields
+		struct fields_t
 		{
 			static ROBO_flag display_mode;
 			static ROBO_flag display_detect_range;
 			static ROBO_flag display_delay;
 		};
-		struct __display_modes
+		struct display_modes_t
 		{
 			static constexpr auto OFF = 0;
 			static constexpr auto ON = 1;
@@ -24,7 +24,7 @@ class HOME_settings: public ROBO_settings
 		static constexpr auto MAXIMAL_DISPLAY_DELAY = 60;
 	private:
 		static constexpr auto TAG = "HOME_settings";
-		struct __data
+		struct data_t
 		{
 			struct sizes
 			{

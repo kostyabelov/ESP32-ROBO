@@ -9,7 +9,7 @@ class ROBO_OLED_128x64: public ROBO_display
 	private:
 		static constexpr const auto TAG = "ROBO_OLED_128x64";
 	public:
-		struct __driver
+		struct driver_t
 		{
 			static constexpr const __type_enum OLED_128X64 = 0;
 			static constexpr const __type_enum SH1106 = 1;
@@ -71,10 +71,10 @@ class ROBO_OLED_128x64: public ROBO_display
 			};
 		};
 		ROBO_I2C::device_t _device{};
-		ROBO_I2C::address_t _address{ROBO_I2C::__address::OLED_128X64};
+		ROBO_I2C::address_t _address{ROBO_I2C::addresses_t::OLED_128X64};
 		uint8_t _max_column{MAX_COLUMN};
 		uint8_t _max_page{MAX_PAGE};
-		uint8_t _driver{__driver::OLED_128X64};
+		uint8_t _driver{driver_t::OLED_128X64};
 		bool _detected{false};
 		void clear_area(const uint8_t start_column, const uint8_t start_page, const uint8_t end_column, const uint8_t end_page, const uint8_t mask = 0b00000000);
 		void set_next_position_X() override;
@@ -84,7 +84,7 @@ class ROBO_OLED_128x64: public ROBO_display
 		void write_data(const uint8_t data);
 		void write_data(const uint8_t* data, const uint8_t size);
 	public:
-		void initialize(const ROBO_I2C::address_t address = ROBO_I2C::__address::OLED_128X64, const uint8_t driver = __driver::OLED_128X64);
+		void initialize(const ROBO_I2C::address_t address = ROBO_I2C::addresses_t::OLED_128X64, const uint8_t driver = driver_t::OLED_128X64);
 		uint16_t width() const override;
 		uint16_t height() const override;
 		void on() override;

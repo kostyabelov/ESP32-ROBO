@@ -5,7 +5,7 @@
 namespace ROBO_I2C
 {
 	using address_t = uint8_t;
-	struct __address
+	struct addresses_t
 	{
 		static constexpr address_t IPS_240X240	= 0x30;
 		static constexpr address_t AHT21		= 0x38;

@@ -8,7 +8,7 @@
 class ROBO_BMP280: public ROBO_thread
 {
 	public:
-		struct __CTRL_MEAS
+		struct ctrl_meas_t
 		{
 			static constexpr auto OSRS_P_0		= 0b00000000;
 			static constexpr auto OSRS_P_1		= 0b00000100;
@@ -26,7 +26,7 @@ class ROBO_BMP280: public ROBO_thread
 			static constexpr auto MODE_FORCED	= 0b00000001;
 			static constexpr auto MODE_NORMAL	= 0b00000011;
 		};
-		struct __CONFIG
+		struct config_t
 		{
 			static constexpr auto T_SB_0_5		= 0b00000000;
 			static constexpr auto T_SB_62_5		= 0b00100000;
@@ -45,7 +45,7 @@ class ROBO_BMP280: public ROBO_thread
 		};
 	private:
 		static constexpr auto TAG = "ROBO_BMP280";
-		static constexpr ROBO_I2C::address_t ADDRESS = ROBO_I2C::__address::BMP280;
+		static constexpr ROBO_I2C::address_t ADDRESS = ROBO_I2C::addresses_t::BMP280;
 		static constexpr auto MM_HG_PER_PA = 0.0075;
 		static constexpr int32_t SKIPPED_MEASUREMENT = 0x80000;
 		static constexpr uint8_t MODE_MASK = 0x03;
@@ -54,7 +54,7 @@ class ROBO_BMP280: public ROBO_thread
 		/* PA
 		static constexpr const float PRESSURE_ALTITUDE_DLPF_K = 0.99;
 		*/
-		struct __REGISTERS
+		struct registers_t
 		{
 			static constexpr auto CHIP_ID		= 0xD0;
 			static constexpr auto STATUS		= 0xF3;
@@ -82,7 +82,7 @@ class ROBO_BMP280: public ROBO_thread
 		};
 		struct
 		{
-			uint8_t _CTRL_MEAS{__CTRL_MEAS::OSRS_T_16 | __CTRL_MEAS::OSRS_P_16 | __CTRL_MEAS::MODE_NORMAL};
+			uint8_t _CTRL_MEAS{ctrl_meas_t::OSRS_T_16 | ctrl_meas_t::OSRS_P_16 | ctrl_meas_t::MODE_NORMAL};
 			uint8_t _CONFIG{0x0};
 		} _defaults;
 		ROBO_I2C::device_t _device{};

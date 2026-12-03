@@ -8,7 +8,7 @@
 class WST_CLI: public ROBO_CLI
 {
 	private:
-		struct __WST
+		struct wst_t
 		{
 			struct sections
 			{

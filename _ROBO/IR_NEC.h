@@ -40,7 +40,7 @@ class ROBO_IR_NEC: public ROBO_IR
 			PACKET,
 			PACKET_END
 		};
-		struct __ISR_event
+		struct isr_event_t
 		{
 			ROBO_timer::tick_t _micros;
 			ROBO_timer::tick_t _pulse_width;

@@ -505,13 +505,13 @@ void ROBO_SIM800L::process_SMS_read()
 	}
 }
 
-std::optional<ROBO_SIM800L::__SMS_PDU> ROBO_SIM800L::get_SMS_PDU()
+std::optional<ROBO_SIM800L::sms_pdu_t> ROBO_SIM800L::get_SMS_PDU()
 {
 	if (_state != __states::IDLE || !_SMS_PDU || _SMS_locations.empty() || _SMS_PDU_state != __SMS_PDU_states::READY)
 	{
 		return {};
 	}
-	__SMS_PDU result {_SMS_locations.front()._memory, _SMS_locations.front()._index, *_SMS_PDU };
+	sms_pdu_t result {_SMS_locations.front()._memory, _SMS_locations.front()._index, *_SMS_PDU };
 	_SMS_PDU_state = __SMS_PDU_states::DELIVERED;
 	return result;
 }
@@ -526,7 +526,7 @@ bool ROBO_SIM800L::acknowledge_SMS_PDU()
 	return true;
 }
 
-std::optional<ROBO_SIM800L::__SMS_message> ROBO_SIM800L::decode_SMS_PDU(const __SMS_PDU& PDU)
+std::optional<ROBO_SIM800L::sms_message_t> ROBO_SIM800L::decode_SMS_PDU(const sms_pdu_t& PDU)
 {
 	const auto& hex = PDU._PDU;
 	if (hex.size() < 2 || hex.size() > 512 || hex.size() % 2)
@@ -571,7 +571,7 @@ std::optional<ROBO_SIM800L::__SMS_message> ROBO_SIM800L::decode_SMS_PDU(const __
 	{
 		return {};
 	}
-	__SMS_message result{PDU._memory, PDU._index, "+", {}};
+	sms_message_t result{PDU._memory, PDU._index, "+", {}};
 	for (size_t i = 0; i < digits; ++i)
 	{
 		const unsigned int digit = (bytes[pos + i / 2] >> (4 * (i % 2))) & 0x0f;

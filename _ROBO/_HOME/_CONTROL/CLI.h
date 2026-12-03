@@ -9,13 +9,13 @@
 class CONTROL_CLI: public HOME_CLI
 {
 	public:
-		struct __actions
+		struct actions_t
 		{
 			static ROBO_flag beeper_test;
 		};
 	private:
 		static constexpr auto TAG = "CONTROL_CLI";
-		struct __CONTROL
+		struct control_t
 		{
 			struct messages
 			{

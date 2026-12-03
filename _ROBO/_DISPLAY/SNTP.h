@@ -8,7 +8,7 @@ class ROBO_DISPLAY_SNTP: public ROBO_DISPLAY_parameter
 	private:
 		static constexpr auto TAG = "ROBO_DISPLAY_SNTP";
 		static constexpr auto INTERVAL_MILLIS = 100;
-		static constexpr ROBO_DISPLAY_parameter::__configuration CONFIGURATION{
+		static constexpr ROBO_DISPLAY_parameter::configuration_t CONFIGURATION{
 			._header
 			{
 				._position_X = 120,
@@ -20,7 +20,7 @@ class ROBO_DISPLAY_SNTP: public ROBO_DISPLAY_parameter
 				._length = 2
 			}
 		};
-		struct __status
+		struct status_t
 		{
 			struct colors
 			{
@@ -30,9 +30,9 @@ class ROBO_DISPLAY_SNTP: public ROBO_DISPLAY_parameter
 			};
 			struct characters
 			{
-				static constexpr auto PROCESSING = __special_characters::CONNECTED;
-				static constexpr auto FAILED = __special_characters::NOT_CONNECTED;
-				static constexpr auto NONE = __special_characters::SPACE;
+				static constexpr auto PROCESSING = special_characters_t::CONNECTED;
+				static constexpr auto FAILED = special_characters_t::NOT_CONNECTED;
+				static constexpr auto NONE = special_characters_t::SPACE;
 			};
 		};
 		ROBO_SNTP& _SNTP;

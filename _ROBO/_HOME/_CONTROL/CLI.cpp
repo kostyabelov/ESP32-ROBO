@@ -3,42 +3,42 @@
 #include <format>
 #include "globals.h"
 
-ROBO_flag CONTROL_CLI::__actions::beeper_test;
+ROBO_flag CONTROL_CLI::actions_t::beeper_test;
 
 void CONTROL_CLI::sh_NVRAM()
 {
 	HOME_CLI::sh_NVRAM();
-	for (int channel = 0; channel < CONTROL_settings::__V::CHANNELS; ++channel)
+	for (int channel = 0; channel < CONTROL_settings::v_t::CHANNELS; ++channel)
 	{
-		print_parameter(std::format("{} {}", __CONTROL::titles::NVRAM::V_CALIBRATION, channel), _settings.V_calibration(channel), true);
+		print_parameter(std::format("{} {}", control_t::titles::NVRAM::V_CALIBRATION, channel), _settings.V_calibration(channel), true);
 	}
-	print_parameter(__CONTROL::titles::NVRAM::BEEPER_FREQUENCY, _settings.beeper_frequency(), true);
-	print_parameter(__CONTROL::titles::NVRAM::BEEPER_DISABLED, _settings.beeper_disabled(), true);
-	for (int index = 0; index < CONTROL_settings::__SMS::PHONES; ++index)
+	print_parameter(control_t::titles::NVRAM::BEEPER_FREQUENCY, _settings.beeper_frequency(), true);
+	print_parameter(control_t::titles::NVRAM::BEEPER_DISABLED, _settings.beeper_disabled(), true);
+	for (int index = 0; index < CONTROL_settings::sms_t::PHONES; ++index)
 	{
-		print_parameter(std::format("{} {}", __CONTROL::titles::NVRAM::SMS_PHONE, index), _settings.SMS_phone(index), true);
+		print_parameter(std::format("{} {}", control_t::titles::NVRAM::SMS_PHONE, index), _settings.SMS_phone(index), true);
 	}
-	print_parameter(__CONTROL::titles::NVRAM::SMS_DELAY, _settings.SMS_delay(), true);
+	print_parameter(control_t::titles::NVRAM::SMS_DELAY, _settings.SMS_delay(), true);
 }
 
 void CONTROL_CLI::sh_GSM()
 {
-	print_section(__CONTROL::sections::GSM);
+	print_section(control_t::sections::GSM);
 	const bool connected = _control.SIM800L().connected();
-	print_parameter(__CONTROL::titles::GSM::STATUS, connected ? __values::CONNECTED : __values::NOT_CONNECTED, true);
+	print_parameter(control_t::titles::GSM::STATUS, connected ? values_t::CONNECTED : values_t::NOT_CONNECTED, true);
 	if (connected)
 	{
-		print_parameter(__CONTROL::titles::GSM::RSSI, _control.SIM800L().get_RSSI_dBm(), true);
-		print_parameter(__CONTROL::titles::GSM::OPERATOR_NAME, _control.SIM800L().get_operator().empty() ? __values::NO_DATA : _control.SIM800L().get_operator(), true);
-		print_parameter(__CONTROL::titles::GSM::IMEI, _control.SIM800L().get_IMEI().empty() ? __values::NO_DATA : _control.SIM800L().get_IMEI(), true);
+		print_parameter(control_t::titles::GSM::RSSI, _control.SIM800L().get_RSSI_dBm(), true);
+		print_parameter(control_t::titles::GSM::OPERATOR_NAME, _control.SIM800L().get_operator().empty() ? values_t::NO_DATA : _control.SIM800L().get_operator(), true);
+		print_parameter(control_t::titles::GSM::IMEI, _control.SIM800L().get_IMEI().empty() ? values_t::NO_DATA : _control.SIM800L().get_IMEI(), true);
 	}
 }
 
 void CONTROL_CLI::sh_frequency()
 {
-	using channels = CONTROL::__ADC_channels;
-	using titles = __CONTROL::titles::frequency;
-	print_section(__CONTROL::sections::FREQUENCY);
+	using channels = CONTROL::adc_channels_t;
+	using titles = control_t::titles::frequency;
+	print_section(control_t::sections::FREQUENCY);
 	print_parameter(titles::L1, _control.frequency(channels::L1), true);
 	print_parameter(titles::L2, _control.frequency(channels::L2), true);
 	print_parameter(titles::L3, _control.frequency(channels::L3), true);
@@ -62,12 +62,12 @@ bool CONTROL_CLI::sh_section(const std::string& section)
 	{
 		return true;
 	}
-	if (section == __CONTROL::sections::GSM)
+	if (section == control_t::sections::GSM)
 	{
 		sh_GSM();
 		return true;
 	}
-	if (section == __CONTROL::sections::FREQUENCY)
+	if (section == control_t::sections::FREQUENCY)
 	{
 		sh_frequency();
 		return true;
@@ -81,29 +81,29 @@ bool CONTROL_CLI::set_parameter(const std::string& name, const std::string& valu
 	{
 		return true;
 	}
-	for (int channel = 0; channel < CONTROL_settings::__V::CHANNELS; ++channel)
+	for (int channel = 0; channel < CONTROL_settings::v_t::CHANNELS; ++channel)
 	{
-		if (std::format("{}{}", __CONTROL::variables::V_CALIBRATION, channel) == name)
+		if (std::format("{}{}", control_t::variables::V_CALIBRATION, channel) == name)
 		{
 			return set_V_calibration(channel, value);
 		}
 	}
-	if (__CONTROL::variables::BEEPER_FREQUENCY == name)
+	if (control_t::variables::BEEPER_FREQUENCY == name)
 	{
 		return set_beeper_frequency(value);
 	}
-	if (__CONTROL::variables::BEEPER_DISABLED == name)
+	if (control_t::variables::BEEPER_DISABLED == name)
 	{
 		return set_beeper_disabled(value);
 	}
-	for (int index = 0; index < CONTROL_settings::__SMS::PHONES; ++index)
+	for (int index = 0; index < CONTROL_settings::sms_t::PHONES; ++index)
 	{
-		if (std::format("{}{}", __CONTROL::variables::SMS_PHONE, index) == name)
+		if (std::format("{}{}", control_t::variables::SMS_PHONE, index) == name)
 		{
 			return set_SMS_phone(index, value);
 		}
 	}
-	if (__CONTROL::variables::SMS_DELAY == name)
+	if (control_t::variables::SMS_DELAY == name)
 	{
 		return set_SMS_delay(value);
 	}
@@ -112,7 +112,7 @@ bool CONTROL_CLI::set_parameter(const std::string& name, const std::string& valu
 
 bool CONTROL_CLI::handler_commands(const std::string& command, const std::string& token_1, const std::string& token_2)
 {
-	if (__CONTROL::commands::GSM_RESET == command)
+	if (control_t::commands::GSM_RESET == command)
 	{
 		if (token_1.empty() && token_2.empty())
 		{
@@ -120,7 +120,7 @@ bool CONTROL_CLI::handler_commands(const std::string& command, const std::string
 			return true;
 		}
 	}
-	else if (__CONTROL::commands::V_CALIBRATE == command)
+	else if (control_t::commands::V_CALIBRATE == command)
 	{
 		if (token_1.empty() && token_2.empty())
 		{
@@ -139,24 +139,24 @@ bool CONTROL_CLI::handler_commands(const std::string& command, const std::string
 				{
 					_settings.set_V_calibration(channel, _control.amplitude(channel));
 				}
-				message(__CONTROL::messages::V_CALIBRATION_SAVED);
+				message(control_t::messages::V_CALIBRATION_SAVED);
 			}
 			else
 			{
-				message(__CONTROL::messages::V_CALIBRATION_FAILED);
+				message(control_t::messages::V_CALIBRATION_FAILED);
 			}
 			return true;
 		}
 	}
-	else if (__CONTROL::commands::BEEPER_TEST == command)
+	else if (control_t::commands::BEEPER_TEST == command)
 	{
 		if (token_1.empty() && token_2.empty())
 		{
-			__actions::beeper_test.set();
+			actions_t::beeper_test.set();
 			return true;
 		}
 	}
-	else if (__CONTROL::commands::SMS_TEST == command)
+	else if (control_t::commands::SMS_TEST == command)
 	{
 		const auto quantity = _CLI_device._command_line.tokens_quantity();
 		if (quantity == 1)
@@ -174,25 +174,25 @@ bool CONTROL_CLI::handler_commands(const std::string& command, const std::string
 
 bool CONTROL_CLI::set_V_calibration(const int channel, const std::string& value)
 {
-	const auto calibration = ROBO_std::stoi_optional(value, 0, CONTROL_settings::__V::MAX_VALUE);
+	const auto calibration = ROBO_std::stoi_optional(value, 0, CONTROL_settings::v_t::MAX_VALUE);
 	if (!calibration)
 	{
 		return false;
 	}
 	_settings.set_V_calibration(channel, static_cast<uint16_t>(*calibration));
-	print_parameter(std::format("{} {}", __CONTROL::titles::NVRAM::V_CALIBRATION, channel), _settings.V_calibration(channel));
+	print_parameter(std::format("{} {}", control_t::titles::NVRAM::V_CALIBRATION, channel), _settings.V_calibration(channel));
 	return true;
 }
 
 bool CONTROL_CLI::set_beeper_frequency(const std::string& value)
 {
-	const auto frequency = ROBO_std::stoi_optional(value, 0, CONTROL_settings::__beeper_frequency::MAXIMAL);
-	if (!frequency || (*frequency != 0 && *frequency < CONTROL_settings::__beeper_frequency::MINIMAL))
+	const auto frequency = ROBO_std::stoi_optional(value, 0, CONTROL_settings::beeper_frequency_t::MAXIMAL);
+	if (!frequency || (*frequency != 0 && *frequency < CONTROL_settings::beeper_frequency_t::MINIMAL))
 	{
 		return false;
 	}
 	_settings.set_beeper_frequency(static_cast<uint32_t>(*frequency));
-	print_parameter(__CONTROL::titles::NVRAM::BEEPER_FREQUENCY, _settings.beeper_frequency());
+	print_parameter(control_t::titles::NVRAM::BEEPER_FREQUENCY, _settings.beeper_frequency());
 	return true;
 }
 
@@ -204,7 +204,7 @@ bool CONTROL_CLI::set_beeper_disabled(const std::string& value)
 		return false;
 	}
 	_settings.set_beeper_disabled(*disabled == 1);
-	print_parameter(__CONTROL::titles::NVRAM::BEEPER_DISABLED, _settings.beeper_disabled());
+	print_parameter(control_t::titles::NVRAM::BEEPER_DISABLED, _settings.beeper_disabled());
 	return true;
 }
 
@@ -214,25 +214,25 @@ bool CONTROL_CLI::set_SMS_phone(const int index, const std::string& value)
 	{
 		return false;
 	}
-	print_parameter(std::format("{} {}", __CONTROL::titles::NVRAM::SMS_PHONE, index), _settings.SMS_phone(index));
+	print_parameter(std::format("{} {}", control_t::titles::NVRAM::SMS_PHONE, index), _settings.SMS_phone(index));
 	return true;
 }
 
 bool CONTROL_CLI::set_SMS_delay(const std::string& value)
 {
-	const auto delay = ROBO_std::stoi_optional(value, 0, CONTROL_settings::__SMS::DELAY_MAXIMAL);
+	const auto delay = ROBO_std::stoi_optional(value, 0, CONTROL_settings::sms_t::DELAY_MAXIMAL);
 	if (!delay)
 	{
 		return false;
 	}
 	_settings.set_SMS_delay(static_cast<uint16_t>(*delay));
-	print_parameter(__CONTROL::titles::NVRAM::SMS_DELAY, _settings.SMS_delay());
+	print_parameter(control_t::titles::NVRAM::SMS_DELAY, _settings.SMS_delay());
 	return true;
 }
 
 bool CONTROL_CLI::SMS_test(const std::string& value)
 {
-	const auto index = ROBO_std::stoi_optional(value, 0, CONTROL_settings::__SMS::PHONES - 1);
+	const auto index = ROBO_std::stoi_optional(value, 0, CONTROL_settings::sms_t::PHONES - 1);
 	if (!index)
 	{
 		return false;

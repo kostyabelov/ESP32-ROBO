@@ -31,7 +31,7 @@ void IRAM_ATTR ROOM_button::ISR(const ROBO_timer::tick_t current_millis)
 				};
 				switch (_mode)
 				{
-					case ROOM_settings::__button_modes::LOW:
+					case ROOM_settings::button_modes_t::LOW:
 						{
 							if (ROBO_GPIO::__level::LOW == _level)
 							{
@@ -39,7 +39,7 @@ void IRAM_ATTR ROOM_button::ISR(const ROBO_timer::tick_t current_millis)
 							}
 							break;
 						}
-					case ROOM_settings::__button_modes::HIGH:
+					case ROOM_settings::button_modes_t::HIGH:
 						{
 							if (ROBO_GPIO::__level::HIGH == _level)
 							{
@@ -47,7 +47,7 @@ void IRAM_ATTR ROOM_button::ISR(const ROBO_timer::tick_t current_millis)
 							}
 							break;
 						}
-					case ROOM_settings::__button_modes::CHANGE:
+					case ROOM_settings::button_modes_t::CHANGE:
 						{
 							set_event_bit();
 							break;

@@ -17,7 +17,7 @@ esp_err_t ROBO_BMP280::read_calibration()
 	if (!_calibration_read)
 	{
 		uint8_t chip_id = 0;
-		esp_err_t err = ROBO_I2C::register_read_byte(_device, __REGISTERS::CHIP_ID, chip_id);
+		esp_err_t err = ROBO_I2C::register_read_byte(_device, registers_t::CHIP_ID, chip_id);
 		if (err != ESP_OK)
 		{
 			return err;
@@ -29,19 +29,19 @@ esp_err_t ROBO_BMP280::read_calibration()
 		}
 		*/
 		uint8_t ctrl_meas = 0;
-		err = ROBO_I2C::register_read_byte(_device, __REGISTERS::CTRL_MEAS, ctrl_meas);
+		err = ROBO_I2C::register_read_byte(_device, registers_t::CTRL_MEAS, ctrl_meas);
 		if (err != ESP_OK)
 		{
 			return err;
 		}
-		if ((ctrl_meas & MODE_MASK) != __CTRL_MEAS::MODE_SLEEP)
+		if ((ctrl_meas & MODE_MASK) != ctrl_meas_t::MODE_SLEEP)
 		{
 			const auto sleep_ctrl = static_cast<uint8_t>(ctrl_meas & ~MODE_MASK);
-			err = ROBO_I2C::register_write_byte(_device, __REGISTERS::CTRL_MEAS, sleep_ctrl);
+			err = ROBO_I2C::register_write_byte(_device, registers_t::CTRL_MEAS, sleep_ctrl);
 			return err == ESP_OK ? ESP_ERR_INVALID_STATE : err;
 		}
 		uint8_t status = 0;
-		err = ROBO_I2C::register_read_byte(_device, __REGISTERS::STATUS, status);
+		err = ROBO_I2C::register_read_byte(_device, registers_t::STATUS, status);
 		if (err != ESP_OK)
 		{
 			return err;
@@ -50,60 +50,60 @@ esp_err_t ROBO_BMP280::read_calibration()
 		{
 			return ESP_ERR_INVALID_STATE;
 		}
-		err = ROBO_I2C::register_write_byte(_device, __REGISTERS::CONFIG, _defaults._CONFIG);
+		err = ROBO_I2C::register_write_byte(_device, registers_t::CONFIG, _defaults._CONFIG);
 		if (err != ESP_OK)
 		{
 			return err;
 		}
-		if (ROBO_I2C::register_read_LSB_MSB(_device, __REGISTERS::DIG_T1, _calibration._DIG_T1) != ESP_OK)
+		if (ROBO_I2C::register_read_LSB_MSB(_device, registers_t::DIG_T1, _calibration._DIG_T1) != ESP_OK)
 		{
 			return ESP_FAIL;
 		}
-		if (ROBO_I2C::register_read_LSB_MSB(_device, __REGISTERS::DIG_T2, _calibration._DIG_T2) != ESP_OK)
+		if (ROBO_I2C::register_read_LSB_MSB(_device, registers_t::DIG_T2, _calibration._DIG_T2) != ESP_OK)
 		{
 			return ESP_FAIL;
 		}
-		if (ROBO_I2C::register_read_LSB_MSB(_device, __REGISTERS::DIG_T3, _calibration._DIG_T3) != ESP_OK)
+		if (ROBO_I2C::register_read_LSB_MSB(_device, registers_t::DIG_T3, _calibration._DIG_T3) != ESP_OK)
 		{
 			return ESP_FAIL;
 		}
-		if (ROBO_I2C::register_read_LSB_MSB(_device, __REGISTERS::DIG_P1, _calibration._DIG_P1) != ESP_OK)
+		if (ROBO_I2C::register_read_LSB_MSB(_device, registers_t::DIG_P1, _calibration._DIG_P1) != ESP_OK)
 		{
 			return ESP_FAIL;
 		}
-		if (ROBO_I2C::register_read_LSB_MSB(_device, __REGISTERS::DIG_P2, _calibration._DIG_P2) != ESP_OK)
+		if (ROBO_I2C::register_read_LSB_MSB(_device, registers_t::DIG_P2, _calibration._DIG_P2) != ESP_OK)
 		{
 			return ESP_FAIL;
 		}
-		if (ROBO_I2C::register_read_LSB_MSB(_device, __REGISTERS::DIG_P3, _calibration._DIG_P3) != ESP_OK)
+		if (ROBO_I2C::register_read_LSB_MSB(_device, registers_t::DIG_P3, _calibration._DIG_P3) != ESP_OK)
 		{
 			return ESP_FAIL;
 		}
-		if (ROBO_I2C::register_read_LSB_MSB(_device, __REGISTERS::DIG_P4, _calibration._DIG_P4) != ESP_OK)
+		if (ROBO_I2C::register_read_LSB_MSB(_device, registers_t::DIG_P4, _calibration._DIG_P4) != ESP_OK)
 		{
 			return ESP_FAIL;
 		}
-		if (ROBO_I2C::register_read_LSB_MSB(_device, __REGISTERS::DIG_P5, _calibration._DIG_P5) != ESP_OK)
+		if (ROBO_I2C::register_read_LSB_MSB(_device, registers_t::DIG_P5, _calibration._DIG_P5) != ESP_OK)
 		{
 			return ESP_FAIL;
 		}
-		if (ROBO_I2C::register_read_LSB_MSB(_device, __REGISTERS::DIG_P6, _calibration._DIG_P6) != ESP_OK)
+		if (ROBO_I2C::register_read_LSB_MSB(_device, registers_t::DIG_P6, _calibration._DIG_P6) != ESP_OK)
 		{
 			return ESP_FAIL;
 		}
-		if (ROBO_I2C::register_read_LSB_MSB(_device, __REGISTERS::DIG_P7, _calibration._DIG_P7) != ESP_OK)
+		if (ROBO_I2C::register_read_LSB_MSB(_device, registers_t::DIG_P7, _calibration._DIG_P7) != ESP_OK)
 		{
 			return ESP_FAIL;
 		}
-		if (ROBO_I2C::register_read_LSB_MSB(_device, __REGISTERS::DIG_P8, _calibration._DIG_P8) != ESP_OK)
+		if (ROBO_I2C::register_read_LSB_MSB(_device, registers_t::DIG_P8, _calibration._DIG_P8) != ESP_OK)
 		{
 			return ESP_FAIL;
 		}
-		if (ROBO_I2C::register_read_LSB_MSB(_device, __REGISTERS::DIG_P9, _calibration._DIG_P9) != ESP_OK)
+		if (ROBO_I2C::register_read_LSB_MSB(_device, registers_t::DIG_P9, _calibration._DIG_P9) != ESP_OK)
 		{
 			return ESP_FAIL;
 		}
-		err = ROBO_I2C::register_write_byte(_device, __REGISTERS::CTRL_MEAS, _defaults._CTRL_MEAS);
+		err = ROBO_I2C::register_write_byte(_device, registers_t::CTRL_MEAS, _defaults._CTRL_MEAS);
 		if (err != ESP_OK)
 		{
 			return err;
@@ -139,7 +139,7 @@ void ROBO_BMP280::process_event()
 		return;
 	}
 	uint8_t data[6];
-	if (ROBO_I2C::register_read_data(_device, __REGISTERS::PRESS_MSB, data, sizeof(data)) != ESP_OK)
+	if (ROBO_I2C::register_read_data(_device, registers_t::PRESS_MSB, data, sizeof(data)) != ESP_OK)
 	{
 		_calibration_read = false;
 		reset();
@@ -150,11 +150,11 @@ void ROBO_BMP280::process_event()
 		(static_cast<int32_t>(data[4]) << 4) | (static_cast<int32_t>(data[5]) >> 4);
 	if (raw_pressure == SKIPPED_MEASUREMENT || raw_temperature == SKIPPED_MEASUREMENT)
 	{
-		if ((_defaults._CTRL_MEAS & MODE_MASK) == __CTRL_MEAS::MODE_NORMAL)
+		if ((_defaults._CTRL_MEAS & MODE_MASK) == ctrl_meas_t::MODE_NORMAL)
 		{
 			uint8_t ctrl_meas = 0;
-			const esp_err_t err = ROBO_I2C::register_read_byte(_device, __REGISTERS::CTRL_MEAS, ctrl_meas);
-			if (err == ESP_OK && (ctrl_meas & MODE_MASK) == __CTRL_MEAS::MODE_SLEEP)
+			const esp_err_t err = ROBO_I2C::register_read_byte(_device, registers_t::CTRL_MEAS, ctrl_meas);
+			if (err == ESP_OK && (ctrl_meas & MODE_MASK) == ctrl_meas_t::MODE_SLEEP)
 			{
 				_calibration_read = false;
 			}

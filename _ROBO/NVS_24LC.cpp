@@ -13,7 +13,7 @@ void ROBO_NVS_24LC::reset()
 
 esp_err_t ROBO_NVS_24LC::initialize()
 {
-	const esp_err_t err = ROBO_I2C::device(ROBO_I2C::__address::NVS24LC, _device);
+	const esp_err_t err = ROBO_I2C::device(ROBO_I2C::addresses_t::NVS24LC, _device);
 	if (err != ESP_OK)
 	{
 		return err;

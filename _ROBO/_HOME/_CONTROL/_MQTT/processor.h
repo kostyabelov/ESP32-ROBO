@@ -7,7 +7,7 @@
 class CONTROL_MQTT_processor final: public HOME_MQTT_processor
 {
 	public:
-		struct __publish
+		struct publish_t
 		{
 			static ROBO_flag request;
 			static ROBO_flag voltage;

@@ -96,8 +96,8 @@ extern "C" void app_main()
 	_SYSTEM_MQTT_processor.initialize();
 	/*
 	_SYSTEM_BMP280.set_interval_millis(__BMP280_update_interval_millis);
-	_SYSTEM_BMP280.set_CONFIG(ROBO_BMP280::__CONFIG::T_SB_0_5 | ROBO_BMP280::__CONFIG::FILTER_x4);
-	_SYSTEM_BMP280.set_CTRL_MEAS(ROBO_BMP280::__CTRL_MEAS::OSRS_T_16 | ROBO_BMP280::__CTRL_MEAS::OSRS_P_16 | ROBO_BMP280::__CTRL_MEAS::MODE_NORMAL);
+	_SYSTEM_BMP280.set_CONFIG(ROBO_BMP280::config_t::T_SB_0_5 | ROBO_BMP280::config_t::FILTER_x4);
+	_SYSTEM_BMP280.set_CTRL_MEAS(ROBO_BMP280::ctrl_meas_t::OSRS_T_16 | ROBO_BMP280::ctrl_meas_t::OSRS_P_16 | ROBO_BMP280::ctrl_meas_t::MODE_NORMAL);
 	_SYSTEM_BMP280.initialize();
 	*/
 
@@ -163,7 +163,7 @@ extern "C" void app_main()
 		{
 			ESP_LOGI(TAG, "FC: idle");
 		}
-		if (COPTER_CLI::__commands::calmag.is_set_reset())
+		if (COPTER_CLI::commands_t::calmag.is_set_reset())
 		{
 			_SYSTEM_FC.calmag();
 		}
@@ -185,7 +185,7 @@ extern "C" void app_main()
 			_BASE_settings.set_calmag_gain_z(_SYSTEM_FC._settings._calmag._gain_z);
 			ESP_LOGI(TAG, "Magnetometer calibration done");
 		}
-		ROBO_FC::__vectors _FC_vectors;
+		ROBO_FC::vectors_t _FC_vectors;
 		if (_SYSTEM_FC.vectors(_FC_vectors))
 		{
 			static constexpr const bool G_ENABLED = false;

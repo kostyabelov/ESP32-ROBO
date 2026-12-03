@@ -24,7 +24,7 @@ esp_err_t ROBO_AHT21::initialize()
 		return ESP_FAIL;
 	}
 	uint8_t status;
-	if (ROBO_I2C::register_read_byte(_device, __REGISTERS::STATUS, status) != ESP_OK)
+	if (ROBO_I2C::register_read_byte(_device, registers_t::STATUS, status) != ESP_OK)
 	{
 		return ESP_FAIL;
 	}
@@ -62,8 +62,8 @@ void ROBO_AHT21::process_event()
 			return;
 		}
 		static constexpr auto BUFFER_SIZE = 2;
-		uint8_t buffer[BUFFER_SIZE]{__TRIGGER::BYTE_1, __TRIGGER::BYTE_2};
-		if (ROBO_I2C::register_write_data(_device, __REGISTERS::TRIGGER, buffer, BUFFER_SIZE) != ESP_OK)
+		uint8_t buffer[BUFFER_SIZE]{trigger_t::BYTE_1, trigger_t::BYTE_2};
+		if (ROBO_I2C::register_write_data(_device, registers_t::TRIGGER, buffer, BUFFER_SIZE) != ESP_OK)
 		{
 			reset();
 			reset_event();

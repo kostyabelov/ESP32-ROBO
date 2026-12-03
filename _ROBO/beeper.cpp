@@ -22,7 +22,7 @@ void ROBO_beeper::set_disabled(const bool disabled)
 	}
 }
 
-void ROBO_beeper::set_sequence(const __sequence* sequence, const int repeats)
+void ROBO_beeper::set_sequence(const sequence_t* sequence, const int repeats)
 {
 	std::lock_guard lock(_mutex);
 	if (!_disabled)

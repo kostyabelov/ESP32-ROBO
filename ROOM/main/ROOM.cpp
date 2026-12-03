@@ -55,7 +55,7 @@ static ROOM_settings _BASE_settings(_BASE_NVS);
 // SYSTEM
 namespace __SYSTEM
 {
-	struct __GPIO_NUM
+	struct gpio_pins_t
 	{
 		static constexpr gpio_num_t K1 = GPIO_NUM_32;
 		static constexpr gpio_num_t K2 = GPIO_NUM_27;
@@ -97,7 +97,7 @@ static auto& _SYSTEM_MQTT_processor = ROOM_MQTT_processor::instance(_BASE_settin
 namespace __SYSTEM
 {
 	static constexpr auto RC_ADDRESS = 0;
-	struct __RC_commands
+	struct rc_commands_t
 	{
 		static constexpr auto ARROW_UP = 24;
 		static constexpr auto ARROW_LEFT = 8;
@@ -125,7 +125,7 @@ namespace __SYSTEM
 			{
 				switch (packet->_command)
 				{
-					case __RC_commands::ARROW_UP:
+					case rc_commands_t::ARROW_UP:
 						{
 							if (_BASE_settings.heating_enabled())
 							{
@@ -133,22 +133,22 @@ namespace __SYSTEM
 							}
 							break;
 						}
-					case __RC_commands::ARROW_LEFT:
+					case rc_commands_t::ARROW_LEFT:
 						{
 							_SYSTEM_room.set_S_connection_overriden(true);
 							break;
 						}
-					case __RC_commands::OK:
+					case rc_commands_t::OK:
 						{
 							_BASE_settings.toggle_display_mode();
 							break;
 						}
-					case __RC_commands::ARROW_RIGHT:
+					case rc_commands_t::ARROW_RIGHT:
 						{
 							_SYSTEM_room.set_S_connection_overriden(false);
 							break;
 						}
-					case __RC_commands::ARROW_DOWN:
+					case rc_commands_t::ARROW_DOWN:
 						{
 							if (_BASE_settings.heating_enabled())
 							{
@@ -156,64 +156,64 @@ namespace __SYSTEM
 							}
 							break;
 						}
-					case __RC_commands::DIGIT_1:
+					case rc_commands_t::DIGIT_1:
 						{
-							_BASE_settings.set_light_state(ROOM_settings::__lights::VALUE_1, ROBO_settings::TOGGLE);
+							_BASE_settings.set_light_state(ROOM_settings::lights_t::VALUE_1, ROBO_settings::TOGGLE);
 							break;
 						}
-					case __RC_commands::DIGIT_2:
+					case rc_commands_t::DIGIT_2:
 						{
-							_BASE_settings.set_light_state(ROOM_settings::__lights::VALUE_2, ROBO_settings::TOGGLE);
+							_BASE_settings.set_light_state(ROOM_settings::lights_t::VALUE_2, ROBO_settings::TOGGLE);
 							break;
 						}
-					case __RC_commands::DIGIT_3:
+					case rc_commands_t::DIGIT_3:
 						{
-							_BASE_settings.set_light_state(ROOM_settings::__lights::VALUE_3, ROBO_settings::TOGGLE);
+							_BASE_settings.set_light_state(ROOM_settings::lights_t::VALUE_3, ROBO_settings::TOGGLE);
 							break;
 						}
-					case __RC_commands::DIGIT_4:
+					case rc_commands_t::DIGIT_4:
 						{
-							_BASE_settings.set_light_state(ROOM_settings::__lights::VALUE_4, ROBO_settings::TOGGLE);
+							_BASE_settings.set_light_state(ROOM_settings::lights_t::VALUE_4, ROBO_settings::TOGGLE);
 							break;
 						}
-					case __RC_commands::DIGIT_5:
-						{
-							// Not defined
-							break;
-						}
-					case __RC_commands::DIGIT_6:
+					case rc_commands_t::DIGIT_5:
 						{
 							// Not defined
 							break;
 						}
-					case __RC_commands::DIGIT_7:
+					case rc_commands_t::DIGIT_6:
+						{
+							// Not defined
+							break;
+						}
+					case rc_commands_t::DIGIT_7:
 						{
 							_BASE_settings.set_RS_state(ROBO_settings::TOGGLE);
 							break;
 						}
-					case __RC_commands::DIGIT_8:
+					case rc_commands_t::DIGIT_8:
 						{
 							_BASE_settings.set_RS_state(true);
 							break;
 						}
-					case __RC_commands::DIGIT_9:
+					case rc_commands_t::DIGIT_9:
 						{
 							_BASE_settings.set_RS_state(false);
 							break;
 						}
-					case __RC_commands::ASTERISK:
+					case rc_commands_t::ASTERISK:
 						{
-							_BASE_settings.set_heating_mode(ROOM_settings::__heating_modes::AUTOMATIC);
+							_BASE_settings.set_heating_mode(ROOM_settings::heating_modes_t::AUTOMATIC);
 							break;
 						}
-					case __RC_commands::DIGIT_0:
+					case rc_commands_t::DIGIT_0:
 						{
-							_BASE_settings.set_heating_mode(ROOM_settings::__heating_modes::MANUAL);
+							_BASE_settings.set_heating_mode(ROOM_settings::heating_modes_t::MANUAL);
 							break;
 						}
-					case __RC_commands::NUMBER:
+					case rc_commands_t::NUMBER:
 						{
-							_BASE_settings.set_heating_mode(ROOM_settings::__heating_modes::OFF);
+							_BASE_settings.set_heating_mode(ROOM_settings::heating_modes_t::OFF);
 							break;
 						}
 				}
@@ -238,12 +238,12 @@ namespace __SYSTEM
 		bool K1_state = false;
 		switch (_BASE_settings.power_relay_mode())
 		{
-			case ROOM_settings::__power_relay::modes::HEATING:
+			case ROOM_settings::power_relay_t::modes::HEATING:
 				{
-					K1_state = (_BASE_settings.heating_mode() != ROOM_settings::__heating_modes::OFF) && power_status;
+					K1_state = (_BASE_settings.heating_mode() != ROOM_settings::heating_modes_t::OFF) && power_status;
 					break;
 				}
-			case ROOM_settings::__power_relay::modes::RS:
+			case ROOM_settings::power_relay_t::modes::RS:
 				{
 					K1_state = _BASE_settings.RS_state() && power_status;
 					break;
@@ -252,12 +252,12 @@ namespace __SYSTEM
 		if (_K1_state != K1_state)
 		{
 			_K1_state = K1_state;
-			ROBO_GPIO::set_level(__SYSTEM::__GPIO_NUM::K1, ROBO_GPIO::to_level(_K1_state));
+			ROBO_GPIO::set_level(__SYSTEM::gpio_pins_t::K1, ROBO_GPIO::to_level(_K1_state));
 		}
 		// K2, K3 (heaters)
 		bool K2_state = false;
 		bool K3_state = false;
-		if (_BASE_settings.heating_enabled() && _BASE_settings.heating_mode() == ROOM_settings::__heating_modes::AUTOMATIC)
+		if (_BASE_settings.heating_enabled() && _BASE_settings.heating_mode() == ROOM_settings::heating_modes_t::AUTOMATIC)
 		{
 			K2_state = _SYSTEM_room.heating_state() && power_status;
 			K3_state = K2_state && _BASE_settings.max_heaters() == MAX_HEATERS;
@@ -265,37 +265,37 @@ namespace __SYSTEM
 		if (_K2_state != K2_state)
 		{
 			_K2_state = K2_state;
-			ROBO_GPIO::set_level(__SYSTEM::__GPIO_NUM::K2, ROBO_GPIO::to_level(_K2_state));
+			ROBO_GPIO::set_level(__SYSTEM::gpio_pins_t::K2, ROBO_GPIO::to_level(_K2_state));
 		}
 		if (_K3_state != K3_state)
 		{
 			_K3_state = K3_state;
-			ROBO_GPIO::set_level(__SYSTEM::__GPIO_NUM::K3, ROBO_GPIO::to_level(_K3_state));
+			ROBO_GPIO::set_level(__SYSTEM::gpio_pins_t::K3, ROBO_GPIO::to_level(_K3_state));
 		}
 		// L1, L2, L3, L4 (lights)
-		const bool L1_state = _BASE_settings.light_state(ROOM_settings::__lights::VALUE_1);
+		const bool L1_state = _BASE_settings.light_state(ROOM_settings::lights_t::VALUE_1);
 		if (_L1_state != L1_state)
 		{
 			_L1_state = L1_state;
-			ROBO_GPIO::set_level(__SYSTEM::__GPIO_NUM::L1, ROBO_GPIO::to_level(_L1_state));
+			ROBO_GPIO::set_level(__SYSTEM::gpio_pins_t::L1, ROBO_GPIO::to_level(_L1_state));
 		}
-		const bool L2_state = _BASE_settings.light_state(ROOM_settings::__lights::VALUE_2);
+		const bool L2_state = _BASE_settings.light_state(ROOM_settings::lights_t::VALUE_2);
 		if (_L2_state != L2_state)
 		{
 			_L2_state = L2_state;
-			ROBO_GPIO::set_level(__SYSTEM::__GPIO_NUM::L2, ROBO_GPIO::to_level(_L2_state));
+			ROBO_GPIO::set_level(__SYSTEM::gpio_pins_t::L2, ROBO_GPIO::to_level(_L2_state));
 		}
-		const bool L3_state = _BASE_settings.light_state(ROOM_settings::__lights::VALUE_3);
+		const bool L3_state = _BASE_settings.light_state(ROOM_settings::lights_t::VALUE_3);
 		if (_L3_state != L3_state)
 		{
 			_L3_state = L3_state;
-			ROBO_GPIO::set_level(__SYSTEM::__GPIO_NUM::L3, ROBO_GPIO::to_level(_L3_state));
+			ROBO_GPIO::set_level(__SYSTEM::gpio_pins_t::L3, ROBO_GPIO::to_level(_L3_state));
 		}
-		const bool L4_state = _BASE_settings.light_state(ROOM_settings::__lights::VALUE_4);
+		const bool L4_state = _BASE_settings.light_state(ROOM_settings::lights_t::VALUE_4);
 		if (_L4_state != L4_state)
 		{
 			_L4_state = L4_state;
-			ROBO_GPIO::set_level(__SYSTEM::__GPIO_NUM::L4, ROBO_GPIO::to_level(_L4_state));
+			ROBO_GPIO::set_level(__SYSTEM::gpio_pins_t::L4, ROBO_GPIO::to_level(_L4_state));
 		}
 	}
 }
@@ -303,7 +303,7 @@ namespace __SYSTEM
 // DISPLAY
 namespace __DISPLAY
 {
-	struct __characters
+	struct characters_t
 	{
 		static constexpr auto CROSS = "\x2";
 		static constexpr auto PLAY = "\x3";
@@ -312,7 +312,7 @@ namespace __DISPLAY
 		static constexpr auto OFF = "\x7";
 		static constexpr auto ON_OFF = "\x8";
 	};
-	struct __L
+	struct l_t
 	{
 		static constexpr auto ID_1 = 0;
 		static constexpr auto ID_2 = 1;
@@ -537,34 +537,34 @@ namespace __DISPLAY
 	static void set_HMS()
 	{
 		_DISPLAY_HM.set_visible(_BASE_settings.heating_enabled());
-		const bool disabled = !_SYSTEM_room.power_status() && (_BASE_settings.heating_mode() != ROOM_settings::__heating_modes::OFF);
+		const bool disabled = !_SYSTEM_room.power_status() && (_BASE_settings.heating_mode() != ROOM_settings::heating_modes_t::OFF);
 		_DISPLAY_HM.set_disabled(disabled);
 		_DISPLAY_S.set_visible(_BASE_settings.heating_enabled());
 		_DISPLAY_S.set_disabled(disabled);
 		switch (_BASE_settings.heating_mode())
 		{
-			case ROOM_settings::__heating_modes::OFF:
+			case ROOM_settings::heating_modes_t::OFF:
 				{
 					_DISPLAY_HM.set_value_color(ROBO_IPS_240x240::COLOR_RED);
-					_DISPLAY_HM.set_value(__characters::CROSS);
+					_DISPLAY_HM.set_value(characters_t::CROSS);
 					_DISPLAY_S.set_value_color(ROBO_IPS_240x240::COLOR_RED);
-					_DISPLAY_S.set_value(__characters::CROSS);
+					_DISPLAY_S.set_value(characters_t::CROSS);
 					break;
 				}
-			case ROOM_settings::__heating_modes::MANUAL:
+			case ROOM_settings::heating_modes_t::MANUAL:
 				{
 					_DISPLAY_HM.set_value_color(ROBO_IPS_240x240::COLOR_YELLOW);
-					_DISPLAY_HM.set_value(__characters::STOP);
+					_DISPLAY_HM.set_value(characters_t::STOP);
 					_DISPLAY_S.set_value_color(ROBO_IPS_240x240::COLOR_YELLOW);
-					_DISPLAY_S.set_value(__characters::PLAY);
+					_DISPLAY_S.set_value(characters_t::PLAY);
 					break;
 				}
-			case ROOM_settings::__heating_modes::AUTOMATIC:
+			case ROOM_settings::heating_modes_t::AUTOMATIC:
 				{
 					_DISPLAY_HM.set_value_color(ROBO_IPS_240x240::COLOR_GREEN);
-					_DISPLAY_HM.set_value(__characters::ON_OFF);
+					_DISPLAY_HM.set_value(characters_t::ON_OFF);
 					_DISPLAY_S.set_value_color(_SYSTEM_room.heating_state() ? ROBO_IPS_240x240::COLOR_RED : ROBO_IPS_240x240::COLOR_OFF);
-					_DISPLAY_S.set_value(_SYSTEM_room.heating_state() ? __characters::ON : __characters::OFF);
+					_DISPLAY_S.set_value(_SYSTEM_room.heating_state() ? characters_t::ON : characters_t::OFF);
 					break;
 				}
 		}
@@ -575,7 +575,7 @@ namespace __DISPLAY
 		_DISPLAY_RS.set_disabled(!_SYSTEM_room.power_status());
 		_DISPLAY_RS.set_header(std::format("{:2}", _BASE_settings.RS_name()));
 		_DISPLAY_RS.set_value_color(_BASE_settings.RS_state() ? ROBO_IPS_240x240::COLOR_GREEN : ROBO_IPS_240x240::COLOR_OFF);
-		_DISPLAY_RS.set_value(_BASE_settings.RS_state() ? __characters::ON : __characters::OFF);
+		_DISPLAY_RS.set_value(_BASE_settings.RS_state() ? characters_t::ON : characters_t::OFF);
 	}
 	static void set_RS_timer()
 	{
@@ -588,34 +588,34 @@ namespace __DISPLAY
 	}
 	static void set_L1()
 	{
-		_DISPLAY_L1.set_visible(_BASE_settings.light_exists(__DISPLAY::__L::ID_1));
-		_DISPLAY_L1.set_value_color(_BASE_settings.light_state(__DISPLAY::__L::ID_1) ? ROBO_IPS_240x240::COLOR_GREEN : ROBO_IPS_240x240::COLOR_OFF);
-		_DISPLAY_L1.set_value(_BASE_settings.light_state(__DISPLAY::__L::ID_1) ? __characters::ON : __characters::OFF);
+		_DISPLAY_L1.set_visible(_BASE_settings.light_exists(__DISPLAY::l_t::ID_1));
+		_DISPLAY_L1.set_value_color(_BASE_settings.light_state(__DISPLAY::l_t::ID_1) ? ROBO_IPS_240x240::COLOR_GREEN : ROBO_IPS_240x240::COLOR_OFF);
+		_DISPLAY_L1.set_value(_BASE_settings.light_state(__DISPLAY::l_t::ID_1) ? characters_t::ON : characters_t::OFF);
 	}
 	static void set_L2()
 	{
-		_DISPLAY_L2.set_visible(_BASE_settings.light_exists(__DISPLAY::__L::ID_2));
-		_DISPLAY_L2.set_value_color(_BASE_settings.light_state(__DISPLAY::__L::ID_2) ? ROBO_IPS_240x240::COLOR_GREEN : ROBO_IPS_240x240::COLOR_OFF);
-		_DISPLAY_L2.set_value(_BASE_settings.light_state(__DISPLAY::__L::ID_2) ? __characters::ON : __characters::OFF);
+		_DISPLAY_L2.set_visible(_BASE_settings.light_exists(__DISPLAY::l_t::ID_2));
+		_DISPLAY_L2.set_value_color(_BASE_settings.light_state(__DISPLAY::l_t::ID_2) ? ROBO_IPS_240x240::COLOR_GREEN : ROBO_IPS_240x240::COLOR_OFF);
+		_DISPLAY_L2.set_value(_BASE_settings.light_state(__DISPLAY::l_t::ID_2) ? characters_t::ON : characters_t::OFF);
 	}
 	static void set_L3()
 	{
-		_DISPLAY_L3.set_visible(_BASE_settings.light_exists(__DISPLAY::__L::ID_3));
-		_DISPLAY_L3.set_value_color(_BASE_settings.light_state(__DISPLAY::__L::ID_3) ? ROBO_IPS_240x240::COLOR_GREEN : ROBO_IPS_240x240::COLOR_OFF);
-		_DISPLAY_L3.set_value(_BASE_settings.light_state(__DISPLAY::__L::ID_3) ? __characters::ON : __characters::OFF);
+		_DISPLAY_L3.set_visible(_BASE_settings.light_exists(__DISPLAY::l_t::ID_3));
+		_DISPLAY_L3.set_value_color(_BASE_settings.light_state(__DISPLAY::l_t::ID_3) ? ROBO_IPS_240x240::COLOR_GREEN : ROBO_IPS_240x240::COLOR_OFF);
+		_DISPLAY_L3.set_value(_BASE_settings.light_state(__DISPLAY::l_t::ID_3) ? characters_t::ON : characters_t::OFF);
 	}
 	static void set_L4()
 	{
-		_DISPLAY_L4.set_visible(_BASE_settings.light_exists(__DISPLAY::__L::ID_4));
-		_DISPLAY_L4.set_value_color(_BASE_settings.light_state(__DISPLAY::__L::ID_4) ? ROBO_IPS_240x240::COLOR_GREEN : ROBO_IPS_240x240::COLOR_OFF);
-		_DISPLAY_L4.set_value(_BASE_settings.light_state(__DISPLAY::__L::ID_4) ? __characters::ON : __characters::OFF);
+		_DISPLAY_L4.set_visible(_BASE_settings.light_exists(__DISPLAY::l_t::ID_4));
+		_DISPLAY_L4.set_value_color(_BASE_settings.light_state(__DISPLAY::l_t::ID_4) ? ROBO_IPS_240x240::COLOR_GREEN : ROBO_IPS_240x240::COLOR_OFF);
+		_DISPLAY_L4.set_value(_BASE_settings.light_state(__DISPLAY::l_t::ID_4) ? characters_t::ON : characters_t::OFF);
 	}
 	static void set_PS()
 	{
 		if (_SYSTEM_room.S_connection_overriden())
 		{
-			_DISPLAY_PS.set_value_color(HOME::__DISPLAY::S_connection::colors::OVERRIDEN);
-			_DISPLAY_PS.set_value(HOME::__DISPLAY::S_connection::headers::OVERRIDEN);
+			_DISPLAY_PS.set_value_color(HOME::display_t::S_connection::colors::OVERRIDEN);
+			_DISPLAY_PS.set_value(HOME::display_t::S_connection::headers::OVERRIDEN);
 		}
 		else
 		{
@@ -623,20 +623,20 @@ namespace __DISPLAY
 			{
 				case HOME::__S_connection::UNKNOWN:
 					{
-						_DISPLAY_PS.set_value_color(HOME::__DISPLAY::S_connection::colors::UNKNOWN);
-						_DISPLAY_PS.set_value(HOME::__DISPLAY::S_connection::headers::UNKNOWN);
+						_DISPLAY_PS.set_value_color(HOME::display_t::S_connection::colors::UNKNOWN);
+						_DISPLAY_PS.set_value(HOME::display_t::S_connection::headers::UNKNOWN);
 						break;
 					}
 				case HOME::__S_connection::LINE:
 					{
-						_DISPLAY_PS.set_value_color(HOME::__DISPLAY::S_connection::colors::LINE);
-						_DISPLAY_PS.set_value(HOME::__DISPLAY::S_connection::headers::LINE);
+						_DISPLAY_PS.set_value_color(HOME::display_t::S_connection::colors::LINE);
+						_DISPLAY_PS.set_value(HOME::display_t::S_connection::headers::LINE);
 						break;
 					}
 				case HOME::__S_connection::GENERATOR:
 					{
-						_DISPLAY_PS.set_value_color(HOME::__DISPLAY::S_connection::colors::GENERATOR);
-						_DISPLAY_PS.set_value(HOME::__DISPLAY::S_connection::headers::GENERATOR);
+						_DISPLAY_PS.set_value_color(HOME::display_t::S_connection::colors::GENERATOR);
+						_DISPLAY_PS.set_value(HOME::display_t::S_connection::headers::GENERATOR);
 						break;
 					}
 			}
@@ -652,13 +652,13 @@ extern "C" void app_main()
 	ROBO_esp::reset_backtrace();
 	ROBO_GPIO::initialize();
 	ROBO_GPIO::set_input_pullup(RESET_GPIO_NUM);
-	ROBO_GPIO::set_output(__SYSTEM::__GPIO_NUM::K1);
-	ROBO_GPIO::set_output(__SYSTEM::__GPIO_NUM::K2);
-	ROBO_GPIO::set_output(__SYSTEM::__GPIO_NUM::K3);
-	ROBO_GPIO::set_output(__SYSTEM::__GPIO_NUM::L1);
-	ROBO_GPIO::set_output(__SYSTEM::__GPIO_NUM::L2);
-	ROBO_GPIO::set_output(__SYSTEM::__GPIO_NUM::L3);
-	ROBO_GPIO::set_output(__SYSTEM::__GPIO_NUM::L4);
+	ROBO_GPIO::set_output(__SYSTEM::gpio_pins_t::K1);
+	ROBO_GPIO::set_output(__SYSTEM::gpio_pins_t::K2);
+	ROBO_GPIO::set_output(__SYSTEM::gpio_pins_t::K3);
+	ROBO_GPIO::set_output(__SYSTEM::gpio_pins_t::L1);
+	ROBO_GPIO::set_output(__SYSTEM::gpio_pins_t::L2);
+	ROBO_GPIO::set_output(__SYSTEM::gpio_pins_t::L3);
+	ROBO_GPIO::set_output(__SYSTEM::gpio_pins_t::L4);
 	ROBO_NVS::initialize();
 	ROBO_SPIFFS::mount();
 	ESP_ERROR_CHECK(ROBO_I2C::initialize(I2C_SDA_GPIO_NUM, I2C_SCL_GPIO_NUM));
@@ -739,35 +739,35 @@ extern "C" void app_main()
 		__SYSTEM::set_pins();
 
 		// FIELDS
-		if (HOME_settings::__fields::display_mode.is_set_reset())
+		if (HOME_settings::fields_t::display_mode.is_set_reset())
 		{
 			_IPS_240x240.set_mode(_BASE_settings.display_mode());
-			HOME_MQTT_processor::__publish::display_mode.set();
+			HOME_MQTT_processor::publish_t::display_mode.set();
 		}
-		if (HOME_settings::__fields::display_detect_range.is_set_reset())
+		if (HOME_settings::fields_t::display_detect_range.is_set_reset())
 		{
 			_IPS_240x240.set_detect_range(_BASE_settings.display_detect_range());
 		}
-		if (HOME_settings::__fields::display_delay.is_set_reset())
+		if (HOME_settings::fields_t::display_delay.is_set_reset())
 		{
 			_IPS_240x240.set_delay(_BASE_settings.display_delay());
 		}
-		if (ROOM_settings::__fields::heating_mode.is_set_reset())
+		if (ROOM_settings::fields_t::heating_mode.is_set_reset())
 		{
-			ROOM_MQTT_processor::__publish::heating_state.set();
+			ROOM_MQTT_processor::publish_t::heating_state.set();
 		}
-		if (ROOM_settings::__fields::power_relay_mode.is_set_reset())
+		if (ROOM_settings::fields_t::power_relay_mode.is_set_reset())
 		{
-			ROOM_MQTT_processor::__publish::heating_state.set();
-			ROOM_MQTT_processor::__publish::RS_state.set();
+			ROOM_MQTT_processor::publish_t::heating_state.set();
+			ROOM_MQTT_processor::publish_t::RS_state.set();
 		}
-		if (ROOM_settings::__fields::RS_state.is_set_reset())
+		if (ROOM_settings::fields_t::RS_state.is_set_reset())
 		{
-			ROOM_MQTT_processor::__publish::RS_state.set();
+			ROOM_MQTT_processor::publish_t::RS_state.set();
 		}
 
 		// EVENTS
-		if (ROBO_SNTP::__flags::time_updated.is_set_reset())
+		if (ROBO_SNTP::flags_t::time_updated.is_set_reset())
 		{
 			const esp_err_t err = _SYSTEM_DS3231.update();
 			if (err != ESP_OK)
@@ -781,14 +781,14 @@ extern "C" void app_main()
 			_DISPLAY_T.set_value(T ? string_optional_t(std::string(T < 0.0 ? "-" : (0.0 == T) ? " " : "+") + std::format("{:4.1f}", std::abs(*T))) : std::nullopt);
 			const float_optional_t H = _SYSTEM_AHT21.humidity();
 			_DISPLAY_H.set_value(H ? string_optional_t(std::format("{:5.1f}", std::abs(*H))) : std::nullopt);
-			HOME_MQTT_processor::__publish::temperature.set();
-			HOME_MQTT_processor::__publish::humidity.set();
+			HOME_MQTT_processor::publish_t::temperature.set();
+			HOME_MQTT_processor::publish_t::humidity.set();
 		}
 		if (_SYSTEM_BMP280.ready())
 		{
 			const float_optional_t P = _SYSTEM_BMP280.pressure_mmHg();
 			_DISPLAY_P.set_value(P ? string_optional_t(std::format("{:5.1f}", std::abs(*P))) : std::nullopt);
-			HOME_MQTT_processor::__publish::pressure.set();
+			HOME_MQTT_processor::publish_t::pressure.set();
 		}
 		if (ROBO_flags::restart.is_set_reset())
 		{

@@ -8,7 +8,7 @@ class ROBO_DISPLAY_WIFI: public ROBO_DISPLAY_parameter
 	private:
 		static constexpr auto TAG = "ROBO_DISPLAY_WIFI";
 		static constexpr auto INTERVAL_MILLIS = 1000;
-		static constexpr ROBO_DISPLAY_parameter::__configuration CONFIGURATION{
+		static constexpr ROBO_DISPLAY_parameter::configuration_t CONFIGURATION{
 			._header
 			{
 				._position_X = 0,
@@ -22,7 +22,7 @@ class ROBO_DISPLAY_WIFI: public ROBO_DISPLAY_parameter
 				._length = 6
 			}
 		};
-		struct __scale
+		struct scale_t
 		{
 			static constexpr auto SIZE = 6;
 			struct RSSI

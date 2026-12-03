@@ -14,7 +14,7 @@ class ROBO_CLI: public ROBO_thread
 		static constexpr auto TAG = "ROBO_CLI";
 		static constexpr auto TELNET_TIMEOUT = 0;
 		static constexpr auto PARAMETER_TITLE_LENGTH = 30;
-		struct __ROBO
+		struct robo_t
 		{
 			struct messages
 			{
@@ -136,7 +136,7 @@ class ROBO_CLI: public ROBO_thread
 		};
 		bool _restart_required = false;
 	protected:
-		struct __values
+		struct values_t
 		{
 			static constexpr std::string CONNECTED = "connected";
 			static constexpr std::string NOT_CONNECTED = "not connected";

@@ -12,13 +12,13 @@ void ROBO_DISPLAY_MQTT::process_event()
 	std::string text;
 	if (_MQTT_processor.connected())
 	{
-		set_value_color(__status::colors::CONNECTED);
-		text = __status::characters::CONNECTED;
+		set_value_color(status_t::colors::CONNECTED);
+		text = status_t::characters::CONNECTED;
 	}
 	else
 	{
-		set_value_color(__status::colors::NOT_CONNECTED);
-		text = __status::characters::NOT_CONNECTED;
+		set_value_color(status_t::colors::NOT_CONNECTED);
+		text = status_t::characters::NOT_CONNECTED;
 	}
 	set_value(text);
 }
