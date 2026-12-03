@@ -24,7 +24,6 @@ namespace ROBO_I2C
 	bool detect(const __type_address address);
 	esp_err_t device(const __type_address address, __type_device& i2c_master_dev_handle, const uint32_t frequency = 400000);
 	esp_err_t initialize(const gpio_num_t SDA_gpio_num, const gpio_num_t SCL_gpio_num);
-	esp_err_t reset();
 
 	esp_err_t address_read_data(__type_device device, const uint16_t address, uint8_t* data, const size_t size);
 	esp_err_t address_write_data(__type_device device, const uint16_t address, const uint8_t* data, const size_t size);
