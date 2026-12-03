@@ -66,7 +66,7 @@ class ROBO_SNTP_protocol: public ROBO_thread
 		__states _state{__states::none};
 		uint8_t _packet[__packet::size + 1]{};
 		uint8_t _request_stamp[8]{};
-		ROBO_timer::__type _last_millis{};
+		ROBO_timer::tick_t _last_millis{};
 		int _local_port = __default_local_port;
 		bool _UDP_started = false;
 	public:

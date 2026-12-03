@@ -16,7 +16,7 @@ class ROBO_IR: public ROBO_thread
 			uint8_t _address{};
 			uint8_t _command{};
 		};
-		using __type_packet_optional = std::optional<__packet>;
+		using packet_optional_t = std::optional<__packet>;
 	private:
 		static constexpr auto __queue_size = 5;
 		static QueueHandle_t _QueueHandle;
@@ -24,7 +24,7 @@ class ROBO_IR: public ROBO_thread
 		static void queue_packet(const __packet& packet);
 	public:
 		esp_err_t initialize() override;
-		__type_packet_optional next_packet();
+		packet_optional_t next_packet();
 		ROBO_IR(ROBO_settings& settings):
 			ROBO_thread(settings)
 		{}

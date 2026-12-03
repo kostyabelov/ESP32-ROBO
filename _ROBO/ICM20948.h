@@ -346,7 +346,7 @@ class ROBO_ICM20948: public ROBO_base
 		static void register_set(const uint8_t REG_BANK_SEL, const uint8_t ID, const uint8_t bits);
 		static void register_unset(const uint8_t REG_BANK_SEL, const uint8_t ID);
 		static void register_unset(const uint8_t REG_BANK_SEL, const uint8_t ID, const uint8_t bits);
-		static __type_byte_optional SLV4_register_read(const uint8_t address, const uint8_t ID);
+		static byte_optional_t SLV4_register_read(const uint8_t address, const uint8_t ID);
 		static bool SLV4_register_write(const uint8_t address, const uint8_t ID, const uint8_t value);
 	public:
 		float output_rate() const

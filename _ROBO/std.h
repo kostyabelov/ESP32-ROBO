@@ -18,11 +18,11 @@ static constexpr auto __unconditionally = true;
 static constexpr auto __char_0 = '0';
 static constexpr auto __char_1 = '1';
 
-using __type_byte_optional = std::optional<uint8_t>;
-using __type_int_optional = std::optional<int>;
-using __type_float_optional = std::optional<float>;
-using __type_string_optional = std::optional<std::string>;
-using __type_ROBO_timer_optional = std::optional<ROBO_timer::__type>;
+using byte_optional_t = std::optional<uint8_t>;
+using int_optional_t = std::optional<int>;
+using float_optional_t = std::optional<float>;
+using string_optional_t = std::optional<std::string>;
+using ROBO_timer_optional_t = std::optional<ROBO_timer::tick_t>;
 
 namespace ROBO_std
 {
@@ -32,8 +32,8 @@ namespace ROBO_std
 	std::string to_string(const esp_ip4_addr_t esp_ip4_addr);
 	void to_upper(std::string& s);
 	void trim(std::string& s);
-	__type_int_optional stoi_optional(const std::string& str) noexcept;
-	__type_int_optional stoi_optional(const std::string& str, const int min_value, const int max_value) noexcept;
-	__type_float_optional stof_optional(const std::string& str) noexcept;
-	__type_float_optional stof_optional(const std::string& str, const float min_value, const float max_value) noexcept;
+	int_optional_t stoi_optional(const std::string& str) noexcept;
+	int_optional_t stoi_optional(const std::string& str, const int min_value, const int max_value) noexcept;
+	float_optional_t stof_optional(const std::string& str) noexcept;
+	float_optional_t stof_optional(const std::string& str, const float min_value, const float max_value) noexcept;
 }

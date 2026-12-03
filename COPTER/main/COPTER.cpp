@@ -39,7 +39,7 @@ static constexpr gpio_num_t __ICM20948_SDO_gpio_num = GPIO_NUM_14;
 static constexpr gpio_num_t __ICM20948_SDI_gpio_num = GPIO_NUM_3;
 static constexpr gpio_num_t __ICM20948_NCS_gpio_num = GPIO_NUM_12;
 static constexpr gpio_num_t __ICM20948_INT_gpio_num = GPIO_NUM_13;
-static constexpr ROBO_timer::__type __BMP280_update_interval_millis = 10;
+static constexpr ROBO_timer::tick_t __BMP280_update_interval_millis = 10;
 
 // BASE
 static ROBO_NVS_SPIFFS _BASE_NVS;
@@ -60,12 +60,12 @@ extern "C" void app_main()
 	ROBO_IPS_240x240_SPI _DISPLAY(_BASE_settings, __DISPLAY_SCK_GPIO_num, __DISPLAY_SDA_GPIO_num, __DISPLAY_RES_GPIO_num, __DISPLAY_DC_GPIO_num, __DISPLAY_BLK_GPIO_num);
 	ROBO_DISPLAY_WIFI _DISPLAY_WIFI(_BASE_settings, _DISPLAY);
 	ROBO_DISPLAY_MQTT _DISPLAY_MQTT(_BASE_settings, _DISPLAY, _SYSTEM_MQTT_processor);
-	ROBO_IPS_240x240::__type_position _last_x_g{};
-	ROBO_IPS_240x240::__type_position _last_y_g{};
-	ROBO_IPS_240x240::__type_position _last_x_K_g{};
-	ROBO_IPS_240x240::__type_position _last_y_K_g{};
-	ROBO_IPS_240x240::__type_position _last_x_azimuth{};
-	ROBO_IPS_240x240::__type_position _last_y_azimuth{};
+	ROBO_IPS_240x240::position_t _last_x_g{};
+	ROBO_IPS_240x240::position_t _last_y_g{};
+	ROBO_IPS_240x240::position_t _last_x_K_g{};
+	ROBO_IPS_240x240::position_t _last_y_K_g{};
+	ROBO_IPS_240x240::position_t _last_x_azimuth{};
+	ROBO_IPS_240x240::position_t _last_y_azimuth{};
 
 	if (__ESP_LOG_GPIO_off)
 	{
@@ -198,12 +198,12 @@ extern "C" void app_main()
 			const ROBO_math::vector v_g_pixels = _FC_vectors._v_g.normalized() * float(__max_pixels) + ROBO_math::vector(__offset_pixels, __offset_pixels, 0);
 			const ROBO_math::vector v_K_g_pixels = _FC_vectors._v_K_g * float(__max_pixels) + ROBO_math::vector(__offset_pixels, __offset_pixels, 0);
 			const ROBO_math::vector v_azimuth_pixels = _FC_vectors._v_azimuth * float(__max_pixels_azimuth) + ROBO_math::vector(__offset_pixels, __offset_pixels, 0);
-			const ROBO_IPS_240x240::__type_position x_g = v_g_pixels.x();
-			const ROBO_IPS_240x240::__type_position y_g = v_g_pixels.y();
-			const ROBO_IPS_240x240::__type_position x_K_g = v_K_g_pixels.x();
-			const ROBO_IPS_240x240::__type_position y_K_g = v_K_g_pixels.y();
-			const ROBO_IPS_240x240::__type_position x_azimuth = v_azimuth_pixels.x();
-			const ROBO_IPS_240x240::__type_position y_azimuth = v_azimuth_pixels.y();
+			const ROBO_IPS_240x240::position_t x_g = v_g_pixels.x();
+			const ROBO_IPS_240x240::position_t y_g = v_g_pixels.y();
+			const ROBO_IPS_240x240::position_t x_K_g = v_K_g_pixels.x();
+			const ROBO_IPS_240x240::position_t y_K_g = v_K_g_pixels.y();
+			const ROBO_IPS_240x240::position_t x_azimuth = v_azimuth_pixels.x();
+			const ROBO_IPS_240x240::position_t y_azimuth = v_azimuth_pixels.y();
 			if (x_g != _last_x_g || y_g != _last_y_g)
 			{
 				if (__g_enabled && (x_g != _last_x_g || y_g != _last_y_g))

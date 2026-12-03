@@ -408,7 +408,7 @@ extern "C" void app_main()
 
 	// SYSTEM
 	int _voltage_measures = 0;
-	__type_ROBO_timer_optional _last_change_connection_seconds = std::nullopt;
+	ROBO_timer_optional_t _last_change_connection_seconds = std::nullopt;
 	std::optional<CONTROL::__S_connection> _last_S_connection;
 	if (const esp_err_t err = _SYSTEM_DS3231.initialize(); err != ESP_OK)
 	{
@@ -556,7 +556,7 @@ extern "C" void app_main()
 				}
 				return __DISPLAY::__V::color_normal_voltage;
 			};
-			const auto V_text = [](const int V) -> __type_string_optional
+			const auto V_text = [](const int V) -> string_optional_t
 			{
 				if (V <= 0 || V > 999)
 				{
@@ -590,10 +590,10 @@ extern "C" void app_main()
 			// S3
 			V = _SYSTEM_control.voltage(CONTROL::__ADC_channels::S3);
 			_DISPLAY_S3.set_value(V_text(V));
-			const __type_float_optional To = _SYSTEM_MQTT_processor.WST_temperature();
-			_DISPLAY_To.set_value(To ? __type_string_optional(std::string(To < 0.0f ? "-" : (0.0f == To) ? " " : "+") + std::format("{:4.1f}", std::abs(*To))) : std::nullopt);
-			const __type_float_optional Ho = _SYSTEM_MQTT_processor.WST_humidity();
-			_DISPLAY_Ho.set_value(Ho ? __type_string_optional(std::format("{:5.1f}", std::abs(*Ho))) : std::nullopt);
+			const float_optional_t To = _SYSTEM_MQTT_processor.WST_temperature();
+			_DISPLAY_To.set_value(To ? string_optional_t(std::string(To < 0.0f ? "-" : (0.0f == To) ? " " : "+") + std::format("{:4.1f}", std::abs(*To))) : std::nullopt);
+			const float_optional_t Ho = _SYSTEM_MQTT_processor.WST_humidity();
+			_DISPLAY_Ho.set_value(Ho ? string_optional_t(std::format("{:5.1f}", std::abs(*Ho))) : std::nullopt);
 		}
 		if (ROBO_SNTP::__flags::time_updated.is_set_reset())
 		{
@@ -604,17 +604,17 @@ extern "C" void app_main()
 		}
 		if (_SYSTEM_AHT21.ready())
 		{
-			const __type_float_optional Ti = _SYSTEM_AHT21.temperature();
-			_DISPLAY_Ti.set_value(Ti ? __type_string_optional(std::string(Ti < 0.0 ? "-" : (0.0 == Ti) ? " " : "+") + std::format("{:4.1f}", std::abs(*Ti))) : std::nullopt);
+			const float_optional_t Ti = _SYSTEM_AHT21.temperature();
+			_DISPLAY_Ti.set_value(Ti ? string_optional_t(std::string(Ti < 0.0 ? "-" : (0.0 == Ti) ? " " : "+") + std::format("{:4.1f}", std::abs(*Ti))) : std::nullopt);
 			HOME_MQTT_processor::__publish::temperature.set();
-			const __type_float_optional Hi = _SYSTEM_AHT21.humidity();
-			_DISPLAY_Hi.set_value(Hi ? __type_string_optional(std::format("{:5.1f}", std::abs(*Hi))) : std::nullopt);
+			const float_optional_t Hi = _SYSTEM_AHT21.humidity();
+			_DISPLAY_Hi.set_value(Hi ? string_optional_t(std::format("{:5.1f}", std::abs(*Hi))) : std::nullopt);
 			HOME_MQTT_processor::__publish::humidity.set();
 		}
 		if (_SYSTEM_BMP280.ready())
 		{
-			const __type_float_optional P = _SYSTEM_BMP280.pressure_mmHg();
-			_DISPLAY_P.set_value(P ? __type_string_optional(std::format("{:5.1f}", std::abs(*P))) : std::nullopt);
+			const float_optional_t P = _SYSTEM_BMP280.pressure_mmHg();
+			_DISPLAY_P.set_value(P ? string_optional_t(std::format("{:5.1f}", std::abs(*P))) : std::nullopt);
 			HOME_MQTT_processor::__publish::pressure.set();
 		}
 		if (_SYSTEM_power_control.ready())

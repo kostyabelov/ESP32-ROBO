@@ -3,7 +3,7 @@
 void ROBO_base_thread::process()
 {
 	process_raw();
-	const ROBO_timer::__type current_micros = ROBO_timer::micros();
+	const ROBO_timer::tick_t current_micros = ROBO_timer::micros();
 	if (_interval_micros != 0 && (0 == _last_micros || ROBO_timer::exceeded(current_micros, _last_micros, _interval_micros)))
 	{
 		_last_micros = current_micros;

@@ -93,7 +93,7 @@ void ROBO_FC::Task(void* args)
 	while (true)
 	{
 		ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
-		ROBO_timer::__type start_micros = ROBO_timer::micros();
+		ROBO_timer::tick_t start_micros = ROBO_timer::micros();
 		_ICM20948.process();
 		_IMU.set_v_DPS(_ICM20948.v_DPS());
 		_IMU.set_v_g(_ICM20948.v_g());
@@ -235,7 +235,7 @@ void ROBO_FC::Task(void* args)
 				xEventGroupSetBits(_EventGroupHandle, __Event_calmag_done);
 			}
 		}
-		ROBO_timer::__type spent_micros = ROBO_timer::interval(ROBO_timer::micros(), start_micros);
+		ROBO_timer::tick_t spent_micros = ROBO_timer::interval(ROBO_timer::micros(), start_micros);
 		ROBO_debug::set(0, std::to_string(spent_micros));
 	}
 }

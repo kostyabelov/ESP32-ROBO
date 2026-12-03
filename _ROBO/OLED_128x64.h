@@ -70,8 +70,8 @@ class ROBO_OLED_128x64: public ROBO_display
 				static constexpr const auto COM_pins_hardware_configuration = 0xa1;
 			};
 		};
-		ROBO_I2C::__type_device _device{};
-		ROBO_I2C::__type_address _address{ROBO_I2C::__address::OLED_128x64};
+		ROBO_I2C::device_t _device{};
+		ROBO_I2C::address_t _address{ROBO_I2C::__address::OLED_128x64};
 		uint8_t _max_column{__max_column};
 		uint8_t _max_page{__max_page};
 		uint8_t _driver{__driver::OLED_128x64};
@@ -84,7 +84,7 @@ class ROBO_OLED_128x64: public ROBO_display
 		void write_data(const uint8_t data);
 		void write_data(const uint8_t* data, const uint8_t size);
 	public:
-		void initialize(const ROBO_I2C::__type_address address = ROBO_I2C::__address::OLED_128x64, const uint8_t driver = __driver::OLED_128x64);
+		void initialize(const ROBO_I2C::address_t address = ROBO_I2C::__address::OLED_128x64, const uint8_t driver = __driver::OLED_128x64);
 		uint16_t width() const override;
 		uint16_t height() const override;
 		void on() override;

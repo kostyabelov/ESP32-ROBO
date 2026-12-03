@@ -96,7 +96,7 @@ void ROBO_OLED_128x64::write_data(const uint8_t* data, const uint8_t size)
 	}
 }
 
-void ROBO_OLED_128x64::initialize(const ROBO_I2C::__type_address address, const uint8_t driver)
+void ROBO_OLED_128x64::initialize(const ROBO_I2C::address_t address, const uint8_t driver)
 {
 	_address = address;
 	_driver = driver;

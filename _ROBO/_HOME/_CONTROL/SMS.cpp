@@ -179,7 +179,7 @@ std::string CONTROL_SMS::SMS_status()
 			source);
 }
 
-std::string CONTROL_SMS::SMS_float(const __type_float_optional value)
+std::string CONTROL_SMS::SMS_float(const float_optional_t value)
 {
 	return value && std::isfinite(*value) ? std::format("{:.1f}", *value) : "-";
 }
@@ -311,7 +311,7 @@ void CONTROL_SMS::process_raw()
 			{
 				_state = __states::NORMAL;
 			}
-			else if (ROBO_timer::exceeded(ROBO_timer::millis(), _failure_millis, static_cast<ROBO_timer::__type>(_settings.SMS_delay()) * 1000))
+			else if (ROBO_timer::exceeded(ROBO_timer::millis(), _failure_millis, static_cast<ROBO_timer::tick_t>(_settings.SMS_delay()) * 1000))
 			{
 				_state = __states::FAILURE;
 				notify(L_state);

@@ -30,11 +30,11 @@ class ROBO_IPS_240x240_I2C: public ROBO_IPS_240x240
 		static constexpr auto __command_SET_DELAY = 0x90;
 		static constexpr auto __font_style_STRIKED_OUT = 0x01;
 	private:
-		static constexpr ROBO_timer::__type __longwait_timeout_millis = 500;
-		static constexpr ROBO_timer::__type __timeout_millis = 100;
+		static constexpr ROBO_timer::tick_t __longwait_timeout_millis = 500;
+		static constexpr ROBO_timer::tick_t __timeout_millis = 100;
 		static constexpr uint8_t __status_ok = 0;
 		static constexpr uint8_t __status_busy = 1;
-		ROBO_I2C::__type_device _device{};
+		ROBO_I2C::device_t _device{};
 		uint16_t _range{0};
 		uint8_t _last_accepted_command{__command_NOP};
 		bool _range_changed{true};
@@ -51,10 +51,10 @@ class ROBO_IPS_240x240_I2C: public ROBO_IPS_240x240
 		void automatic();
 		void off() override;
 		void on() override;
-		void set_color(const __type_color color) override;
-		void set_font(__type_font font, const bool striked_out = false) override;
+		void set_color(const color_t color) override;
+		void set_font(font_t font, const bool striked_out = false) override;
 		void set_font_scale(const uint8_t font_scale) override;
-		void set_striked_out_color(const __type_color _striked_out_color) override;
+		void set_striked_out_color(const color_t _striked_out_color) override;
 		void set_rotation(const uint8_t rotation) override;
 		void set_mode(const uint8_t mode);
 		void set_detect_range(const uint16_t detect_range);

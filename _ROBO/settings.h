@@ -20,7 +20,7 @@ class ROBO_settings: public ROBO_base_thread
 			static constexpr auto maximal_retry_interval = 60;
 		};
 	protected:
-		using __type_checksum = uint16_t;
+		using checksum_t = uint16_t;
 		struct __data_item
 		{
 			int _size;
@@ -44,7 +44,7 @@ class ROBO_settings: public ROBO_base_thread
 		size_t _bank_size{0};
 		std::vector<uint8_t> _bank;
 		bool _write_started{false};
-		ROBO_timer::__type _write_retry_at{};
+		ROBO_timer::tick_t _write_retry_at{};
 		enum class __tasks
 		{
 			idle,
@@ -53,7 +53,7 @@ class ROBO_settings: public ROBO_base_thread
 		};
 		__tasks _task{__tasks::idle};
 		bool _RESET{false};
-		__type_checksum calculate_checksum(const uint8_t* bank) const;
+		checksum_t calculate_checksum(const uint8_t* bank) const;
 		void clear();
 		struct __data
 		{

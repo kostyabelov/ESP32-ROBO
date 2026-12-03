@@ -149,8 +149,8 @@ class ROBO_CLI: public ROBO_thread
 		void print_section(const std::string& name);
 		void print_parameter(const std::string& name, const std::string& value, const bool tabulation = false);
 		void print_parameter(const std::string& name, const char* value, const bool tabulation = false);
-		void print_parameter(const std::string& name, const __type_int_optional value, const bool tabulation = false);
-		void print_parameter(const std::string& name, const __type_float_optional value, const bool tabulation = false);
+		void print_parameter(const std::string& name, const int_optional_t value, const bool tabulation = false);
+		void print_parameter(const std::string& name, const float_optional_t value, const bool tabulation = false);
 		void print_parameter(const std::string& name, const float value, const bool tabulation = false);
 		void print_parameter_precision_5(const std::string& name, const float value, const bool tabulation = false);
 		void print_parameter(const std::string& name, const int value, const bool tabulation = false);

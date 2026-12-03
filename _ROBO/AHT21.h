@@ -9,7 +9,7 @@ class ROBO_AHT21: public ROBO_thread
 {
 	private:
 		static constexpr auto __TAG = "ROBO_AHT21";
-		static constexpr ROBO_I2C::__type_address __address = ROBO_I2C::__address::AHT21;
+		static constexpr ROBO_I2C::address_t __address = ROBO_I2C::__address::AHT21;
 		struct __REGISTERS
 		{
 			static constexpr auto STATUS = 0x71;
@@ -29,17 +29,17 @@ class ROBO_AHT21: public ROBO_thread
 			waiting_80,
 			read
 		};
-		ROBO_I2C::__type_device _device{};
-		__type_float_optional _humidity{std::nullopt};
-		__type_float_optional _temperature{std::nullopt};
-		ROBO_timer::__type _last_millis{};
+		ROBO_I2C::device_t _device{};
+		float_optional_t _humidity{std::nullopt};
+		float_optional_t _temperature{std::nullopt};
+		ROBO_timer::tick_t _last_millis{};
 		__tasks _task{__tasks::idle};
 		bool _initialized{false};
-		inline void set_temperature(const __type_float_optional temperature)
+		inline void set_temperature(const float_optional_t temperature)
 		{
 			_temperature = temperature;
 		}
-		inline void set_humidity(const __type_float_optional humidity)
+		inline void set_humidity(const float_optional_t humidity)
 		{
 			_humidity = humidity;
 		}
@@ -49,11 +49,11 @@ class ROBO_AHT21: public ROBO_thread
 		{
 			return ROBO_I2C::detect(__address);
 		}
-		inline __type_float_optional temperature() const
+		inline float_optional_t temperature() const
 		{
 			return _temperature;
 		}
-		inline __type_float_optional humidity() const
+		inline float_optional_t humidity() const
 		{
 			return _humidity;
 		}

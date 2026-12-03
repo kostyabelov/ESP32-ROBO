@@ -23,7 +23,7 @@ int CONTROL::voltage(const int channel)
 	return 0;
 }
 
-__type_float_optional CONTROL::frequency(const int channel) const
+float_optional_t CONTROL::frequency(const int channel) const
 {
 	if (channel >= 0 && channel < CONTROL_voltage_measure::__channels)
 	{

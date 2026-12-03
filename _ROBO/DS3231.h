@@ -7,7 +7,7 @@ class ROBO_DS3231: public ROBO_thread
 {
 	private:
 		static constexpr auto __TAG = "ROBO_DS3231";
-		static constexpr ROBO_I2C::__type_address __address = ROBO_I2C::__address::DS3231;
+		static constexpr ROBO_I2C::address_t __address = ROBO_I2C::__address::DS3231;
 		static constexpr auto __register_date_time = 0x00;
 		static constexpr auto __size_date_time = 7;
 		static constexpr auto __register_seconds = 0x00;
@@ -83,7 +83,7 @@ class ROBO_DS3231: public ROBO_thread
 		uint8_t _control_status{0};
 		int8_t _aging_offset{0};
 		float _temperature{0};
-		ROBO_I2C::__type_device _device{};
+		ROBO_I2C::device_t _device{};
 		bool _valid{false};
 		esp_err_t read_data();
 		void read_date_time();

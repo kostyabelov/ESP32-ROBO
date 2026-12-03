@@ -84,7 +84,7 @@ class ROOM_settings: public HOME_settings
 			uint8_t _lights_23_mode;
 			uint8_t _lights_34_mode;
 			uint8_t _button_mode[__max_lights];
-			ROBO_timer::__type _lights_timeout;
+			ROBO_timer::tick_t _lights_timeout;
 			uint8_t _max_lights;
 			bool _light_state[__max_lights];
 			uint8_t _S_connection_change_delay;
@@ -124,8 +124,8 @@ class ROOM_settings: public HOME_settings
 		void set_lights_23_mode(const uint8_t lights_mode);
 		uint8_t lights_34_mode();
 		void set_lights_34_mode(const uint8_t lights_mode);
-		ROBO_timer::__type lights_timeout();
-		void set_lights_timeout(const ROBO_timer::__type lights_timeout);
+		ROBO_timer::tick_t lights_timeout();
+		void set_lights_timeout(const ROBO_timer::tick_t lights_timeout);
 		uint8_t max_lights();
 		bool light_exists(const uint8_t light);
 		void set_max_lights(const uint8_t max_lights);

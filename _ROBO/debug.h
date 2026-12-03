@@ -17,7 +17,7 @@ namespace ROBO_debug
 			void set(const std::string& value);
 	};
 	std::string get(const int index);
-	ROBO_timer::__type get_loop_micros();
+	ROBO_timer::tick_t get_loop_micros();
 	void set(const int index, const std::string& value);
 	void profile(const int index = -1);
 	void set_loop_micros();

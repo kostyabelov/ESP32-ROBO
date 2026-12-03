@@ -423,9 +423,9 @@ void ROBO_settings::set_tabulation(const bool tabulation)
 	set_changed(last != _data._tabulation);
 }
 
-ROBO_settings::__type_checksum ROBO_settings::calculate_checksum(const uint8_t* bank) const
+ROBO_settings::checksum_t ROBO_settings::calculate_checksum(const uint8_t* bank) const
 {
-	__type_checksum checksum = 0;
+	checksum_t checksum = 0;
 	for (const auto& item : _data_items)
 	{
 		for (off_t j = 0; j < item._size; ++j)
@@ -452,7 +452,7 @@ esp_err_t ROBO_settings::initialize()
 	{
 		_bank_size += item._size;
 	}
-	_bank_size += sizeof(__type_checksum);
+	_bank_size += sizeof(checksum_t);
 	_bank.resize(_bank_size);
 	const esp_err_t err = read();
 	if (err == ESP_OK)
@@ -506,7 +506,7 @@ esp_err_t ROBO_settings::read_bank(const int bank, uint8_t* data)
 	{
 		return err;
 	}
-	__type_checksum stored_checksum;
+	checksum_t stored_checksum;
 	std::memcpy(&stored_checksum, data + _bank_size - sizeof(stored_checksum), sizeof(stored_checksum));
 	return stored_checksum == calculate_checksum(data) ? ESP_OK : ESP_ERR_INVALID_CRC;
 }
@@ -559,7 +559,7 @@ void ROBO_settings::write()
 		memcpy(bank, item._data, item._size);
 		bank += item._size;
 	}
-	const __type_checksum checksum = calculate_checksum(_bank.data());
+	const checksum_t checksum = calculate_checksum(_bank.data());
 	std::memcpy(bank, &checksum, sizeof(checksum));
 	_task = __tasks::bank_1;
 }

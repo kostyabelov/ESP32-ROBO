@@ -10,7 +10,7 @@ void ROOM_button::initialize(const gpio_num_t gpio_num, const uint8_t mode, Even
 	_level = ROBO_GPIO::get_level(_gpio_num);
 }
 
-void IRAM_ATTR ROOM_button::ISR(const ROBO_timer::__type current_millis)
+void IRAM_ATTR ROOM_button::ISR(const ROBO_timer::tick_t current_millis)
 {
 	ROBO_GPIO::__level level = gpio_get_level(_gpio_num) == 0 ? ROBO_GPIO::__level::LOW : ROBO_GPIO::__level::HIGH;
 	if (level != _level)

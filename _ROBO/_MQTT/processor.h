@@ -54,11 +54,11 @@ class ROBO_MQTT_processor: public ROBO_thread
 	protected:
 		void subscribe_topic(const std::string& topic);
 		void publish_topic(const bool on_connected, const bool flag, const std::string& topic, const std::string& value, const bool retain = false);
-		void publish_topic(const bool on_connected, const bool flag, const std::string& topic, const __type_float_optional, const bool retain = false);
+		void publish_topic(const bool on_connected, const bool flag, const std::string& topic, const float_optional_t, const bool retain = false);
 		void publish_topic(const bool on_connected, const bool flag, const std::string& topic, const int value, const bool retain = false);
 		void publish_topic(const bool on_connected, const bool flag, const std::string& topic, const bool value, const bool retain = false);
 		void publish_topic(const bool on_connected, const bool flag, const std::string& topic, const float value, const bool retain = false);
-		void publish_topic(const bool on_connected, const bool flag, const std::string& topic, const ROBO_timer::__type value, const bool retain = false);
+		void publish_topic(const bool on_connected, const bool flag, const std::string& topic, const ROBO_timer::tick_t value, const bool retain = false);
 		virtual void subscribe() {}
 		virtual void publish(const bool on_connected = false);
 		virtual void on_CONNECTED();

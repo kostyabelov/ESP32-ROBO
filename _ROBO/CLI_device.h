@@ -37,7 +37,7 @@ class ROBO_CLI_device
 		static constexpr auto __two_spaces = "  ";
 		static constexpr auto __char_space = ' ';
 		static constexpr auto __error_message = "Bad command line";
-		static constexpr ROBO_timer::__type __flush_timeout_millis = 250;
+		static constexpr ROBO_timer::tick_t __flush_timeout_millis = 250;
 		struct __allowed_characters
 		{
 			static constexpr auto min_character = 0x1;

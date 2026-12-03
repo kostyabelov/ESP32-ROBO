@@ -21,8 +21,8 @@ class ROBO_SNTP: public ROBO_thread
 	private:
 		static constexpr auto __TAG = "ROBO_SNTP";
 		ROBO_SNTP_protocol& _SNTP_protocol;
-		ROBO_timer::__type _last_request_millis{};
-		ROBO_timer::__type _next_request_interval_millis{};
+		ROBO_timer::tick_t _last_request_millis{};
+		ROBO_timer::tick_t _next_request_interval_millis{};
 		__states _state{__states::none};
 		bool _secondary{false};
 		inline void set_state(const __states state)

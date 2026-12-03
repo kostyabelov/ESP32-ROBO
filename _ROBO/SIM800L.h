@@ -38,7 +38,7 @@ class ROBO_SIM800L: public ROBO_thread
 					ERROR,
 					TIMEOUT
 				};
-				inline __type_string_optional get_response()
+				inline string_optional_t get_response()
 				{
 					if (_response_queue.empty())
 					{
@@ -48,7 +48,7 @@ class ROBO_SIM800L: public ROBO_thread
 					_response_queue.pop();
 					return response;
 				}
-				template<typename Predicate> __type_string_optional get_response(Predicate predicate)
+				template<typename Predicate> string_optional_t get_response(Predicate predicate)
 				{
 					while (auto response = get_response())
 					{
@@ -100,11 +100,11 @@ class ROBO_SIM800L: public ROBO_thread
 				std::string _EOL;
 				std::string _text;
 				bool _SMS{false};
-				__type_int_optional _SMS_reference;
-				ROBO_timer::__type _start_millis{};
+				int_optional_t _SMS_reference;
+				ROBO_timer::tick_t _start_millis{};
 				__states _state{__states::NONE};
 				std::queue<std::string> _response_queue;
-				ROBO_timer::__type _timeout_millis{__timeout_millis};
+				ROBO_timer::tick_t _timeout_millis{__timeout_millis};
 			public:
 				__command()
 				{}
@@ -144,7 +144,7 @@ class ROBO_SIM800L: public ROBO_thread
 		static constexpr auto __SMS_recovery_timeout_millis = 10000;
 		static constexpr auto __SMS_recovery_probe_timeout_millis = 2000;
 		static constexpr auto __SMS_CNMI_timeout_millis = 2000;
-		ROBO_timer::__type _delay_millis{};
+		ROBO_timer::tick_t _delay_millis{};
 		static constexpr auto __command_AT = "AT";
 		static constexpr auto __command_ATE0 = "ATE0";
 		static constexpr auto __command_AT_GSN = "AT+GSN";
@@ -182,7 +182,7 @@ class ROBO_SIM800L: public ROBO_thread
 		int _SMS_scan_index{0};
 		int _SMS_scan_total{0};
 		void process_SMS_scan();
-		__type_int_optional read_SMS_scan_capacity();
+		int_optional_t read_SMS_scan_capacity();
 		static constexpr auto __SMS_read_timeout_millis = 10000;
 		enum class __SMS_read_states
 		{
@@ -198,7 +198,7 @@ class ROBO_SIM800L: public ROBO_thread
 		};
 		__SMS_read_states _SMS_read_state{__SMS_read_states::AT_CPMS};
 		__command _command_SMS_read;
-		__type_string_optional _SMS_PDU;
+		string_optional_t _SMS_PDU;
 		enum class __SMS_PDU_states
 		{
 			READY,
@@ -210,7 +210,7 @@ class ROBO_SIM800L: public ROBO_thread
 		void finish_SMS_delete(const bool success);
 		void execute_SMS_read_command(const __SMS_read_states state, const std::string& command);
 		void process_SMS_read();
-		__type_string_optional read_SMS_PDU();
+		string_optional_t read_SMS_PDU();
 		void execute_command(__command& command);
 		void execute_command(__command* command);
 		void begin_SMS_recovery();
@@ -246,8 +246,8 @@ class ROBO_SIM800L: public ROBO_thread
 		std::string _COPS;
 		std::string _operator;
 		std::string _CSQ;
-		__type_int_optional _RSSI;
-		__type_int_optional _RSSI_dBm;
+		int_optional_t _RSSI;
+		int_optional_t _RSSI_dBm;
 	public:
 		void reset();
 		inline bool connected() const
@@ -262,11 +262,11 @@ class ROBO_SIM800L: public ROBO_thread
 		{
 			return _operator;
 		}
-		inline __type_int_optional get_RSSI() const
+		inline int_optional_t get_RSSI() const
 		{
 			return _RSSI;
 		}
-		inline __type_int_optional get_RSSI_dBm() const
+		inline int_optional_t get_RSSI_dBm() const
 		{
 			return _RSSI_dBm;
 		}

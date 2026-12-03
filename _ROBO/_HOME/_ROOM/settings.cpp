@@ -281,14 +281,14 @@ void ROOM_settings::set_lights_34_mode(const uint8_t lights_mode)
 	set_changed(last != _data_3._lights_34_mode);
 }
 
-ROBO_timer::__type ROOM_settings::lights_timeout()
+ROBO_timer::tick_t ROOM_settings::lights_timeout()
 {
 	return _data_3._lights_timeout;
 }
 
-void ROOM_settings::set_lights_timeout(const ROBO_timer::__type lights_timeout)
+void ROOM_settings::set_lights_timeout(const ROBO_timer::tick_t lights_timeout)
 {
-	const ROBO_timer::__type last = _data_3._lights_timeout;
+	const ROBO_timer::tick_t last = _data_3._lights_timeout;
 	_data_3._lights_timeout = lights_timeout;
 	correct_lights_timeout();
 	set_changed(last != _data_3._lights_timeout);

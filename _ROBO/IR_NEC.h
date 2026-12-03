@@ -42,18 +42,18 @@ class ROBO_IR_NEC: public ROBO_IR
 		};
 		struct __ISR_event
 		{
-			ROBO_timer::__type _micros;
-			ROBO_timer::__type _pulse_width;
+			ROBO_timer::tick_t _micros;
+			ROBO_timer::tick_t _pulse_width;
 			bool _level;
 		};
 		static constexpr auto __queue_size = 200;
 		static QueueHandle_t _QueueHandle;
 		static __states _state;
-		static ROBO_timer::__type _bit_micros;
-		static ROBO_timer::__type _micros;
-		static ROBO_timer::__type _micros_high;
-		static ROBO_timer::__type _micros_interval;
-		static ROBO_timer::__type _micros_preamble;
+		static ROBO_timer::tick_t _bit_micros;
+		static ROBO_timer::tick_t _micros;
+		static ROBO_timer::tick_t _micros_high;
+		static ROBO_timer::tick_t _micros_interval;
+		static ROBO_timer::tick_t _micros_preamble;
 		static uint32_t _shift;
 		static gpio_num_t _gpio_num;
 		static bool _received;

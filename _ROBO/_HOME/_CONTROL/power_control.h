@@ -49,7 +49,7 @@ class CONTROL_power_control: public CONTROL_thread
 	private:
 		static constexpr auto __TAG = "CONTROL_power_control";
 		CONTROL_voltage_measure::__measure_result _measure_results[CONTROL_voltage_measure::__channels]{};
-		ROBO_timer::__type _next_measure_deadline_micros{};
+		ROBO_timer::tick_t _next_measure_deadline_micros{};
 	public:
 		const CONTROL_voltage_measure::__measure_result& measure_result(const int channel);
 		void process_raw() override;

@@ -45,7 +45,7 @@ class ROBO_BMP280: public ROBO_thread
 		};
 	private:
 		static constexpr auto __TAG = "ROBO_BMP280";
-		static constexpr ROBO_I2C::__type_address __address = ROBO_I2C::__address::BMP280;
+		static constexpr ROBO_I2C::address_t __address = ROBO_I2C::__address::BMP280;
 		static constexpr auto __mmHg_per_Pa = 0.0075;
 		static constexpr int32_t __skipped_measurement = 0x80000;
 		static constexpr uint8_t __mode_mask = 0x03;
@@ -85,7 +85,7 @@ class ROBO_BMP280: public ROBO_thread
 			uint8_t _CTRL_MEAS{__CTRL_MEAS::OSRS_T_16 | __CTRL_MEAS::OSRS_P_16 | __CTRL_MEAS::MODE_NORMAL};
 			uint8_t _CONFIG{0x0};
 		} _defaults;
-		ROBO_I2C::__type_device _device{};
+		ROBO_I2C::device_t _device{};
 		/* PA
 		float _pressure_altitude_DLPF{NAN};
 		*/
@@ -104,14 +104,14 @@ class ROBO_BMP280: public ROBO_thread
 			int16_t _DIG_P8{};
 			int16_t _DIG_P9{};
 		} _calibration;
-		__type_float_optional _temperature{std::nullopt};
-		__type_float_optional _pressure{std::nullopt};
+		float_optional_t _temperature{std::nullopt};
+		float_optional_t _pressure{std::nullopt};
 		bool _calibration_read{false};
 		esp_err_t read_calibration();
 		void reset();
 	public:
 		bool detect();
-		inline __type_float_optional pressure() const
+		inline float_optional_t pressure() const
 		{
 			return _pressure;
 		}
@@ -125,11 +125,11 @@ class ROBO_BMP280: public ROBO_thread
 			return _pressure_altitude_DLPF;
 		}
 		*/
-		inline __type_float_optional pressure_mmHg() const
+		inline float_optional_t pressure_mmHg() const
 		{
-			return _pressure ? __type_float_optional(*_pressure * __mmHg_per_Pa) : std::nullopt;
+			return _pressure ? float_optional_t(*_pressure * __mmHg_per_Pa) : std::nullopt;
 		}
-		inline __type_float_optional temperature() const
+		inline float_optional_t temperature() const
 		{
 			return _temperature;
 		}

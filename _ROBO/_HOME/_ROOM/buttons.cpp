@@ -4,7 +4,7 @@
 
 void IRAM_ATTR ROOM_buttons::ISR()
 {
-	const ROBO_timer::__type current_millis = ROBO_timer::millis();
+	const ROBO_timer::tick_t current_millis = ROBO_timer::millis();
 	_L1.ISR(current_millis);
 	_L2.ISR(current_millis);
 	_L3.ISR(current_millis);
@@ -22,7 +22,7 @@ esp_err_t ROOM_buttons::initialize()
 	return ESP_OK;
 }
 
-void ROOM_buttons::process_lights(const uint8_t mode, const ROBO_timer::__type current_millis, ROBO_timer::__type& lights_millis, const uint8_t light_1)
+void ROOM_buttons::process_lights(const uint8_t mode, const ROBO_timer::tick_t current_millis, ROBO_timer::tick_t& lights_millis, const uint8_t light_1)
 {
 	const uint8_t pairs[4]
 	{
@@ -75,7 +75,7 @@ void ROOM_buttons::process_lights(const uint8_t mode, const ROBO_timer::__type c
 void ROOM_buttons::process_raw()
 {
 	const EventBits_t EventBits = xEventGroupClearBits(_EventGroupHandle, __BITS::L1 | __BITS::L2 | __BITS::L3 | __BITS::L4);
-	const ROBO_timer::__type current_millis = ROBO_timer::millis();
+	const ROBO_timer::tick_t current_millis = ROBO_timer::millis();
 	if (EventBits & __BITS::L1)
 	{
 		const uint8_t mode = _settings.lights_12_mode();
@@ -123,6 +123,6 @@ ROOM_button ROOM_buttons::_L1;
 ROOM_button ROOM_buttons::_L2;
 ROOM_button ROOM_buttons::_L3;
 ROOM_button ROOM_buttons::_L4;
-ROBO_timer::__type ROOM_buttons::_lights_12_millis{};
-ROBO_timer::__type ROOM_buttons::_lights_23_millis{};
-ROBO_timer::__type ROOM_buttons::_lights_34_millis{};
+ROBO_timer::tick_t ROOM_buttons::_lights_12_millis{};
+ROBO_timer::tick_t ROOM_buttons::_lights_23_millis{};
+ROBO_timer::tick_t ROOM_buttons::_lights_34_millis{};

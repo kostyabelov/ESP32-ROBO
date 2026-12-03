@@ -27,7 +27,7 @@ class ROBO_beeper: public ROBO_thread
 		uint32_t _frequency;
 		bool _disabled{false};
 		const __sequence* _sequence{nullptr};
-		ROBO_timer::__type _millis{};
+		ROBO_timer::tick_t _millis{};
 		int _repeats{0};
 		int _cycle{0};
 		int _signal{0};

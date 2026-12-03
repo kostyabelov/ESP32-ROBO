@@ -5,18 +5,18 @@
 
 namespace ROBO_timer
 {
-	using __type = int64_t;
-	static constexpr auto __max = std::numeric_limits<__type>::max();
-	inline __type interval(const __type current, const __type last)
+	using tick_t = int64_t;
+	static constexpr auto __max = std::numeric_limits<tick_t>::max();
+	inline tick_t interval(const tick_t current, const tick_t last)
 	{
 		return current < last ? __max - last + current + 1: current - last;
 	}
-	inline bool exceeded(const __type current, const __type last, const __type duration)
+	inline bool exceeded(const tick_t current, const tick_t last, const tick_t duration)
 	{
 		return interval(current, last) >= duration;
 	}
-	__type micros();
-	__type millis();
-	__type seconds();
-	void delay_us(const __type us);
+	tick_t micros();
+	tick_t millis();
+	tick_t seconds();
+	void delay_us(const tick_t us);
 }

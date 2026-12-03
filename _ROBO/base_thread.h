@@ -8,8 +8,8 @@ class ROBO_base_thread: public ROBO_base
 {
 	private:
 		static constexpr auto __TAG = "ROBO_base_thread";
-		ROBO_timer::__type _interval_micros{};
-		ROBO_timer::__type _last_micros{};
+		ROBO_timer::tick_t _interval_micros{};
+		ROBO_timer::tick_t _last_micros{};
 		bool _as_timer{false};
 	protected:
 		ROBO_flag _awake;
@@ -38,16 +38,16 @@ class ROBO_base_thread: public ROBO_base
 		{
 			_as_timer = true;
 		}
-		inline void set_interval_micros(const ROBO_timer::__type interval_micros)
+		inline void set_interval_micros(const ROBO_timer::tick_t interval_micros)
 		{
 			_interval_micros = interval_micros > 0 ? interval_micros : 0;
 			_last_micros = 0;
 		}
-		inline void set_interval_millis(const ROBO_timer::__type interval_millis)
+		inline void set_interval_millis(const ROBO_timer::tick_t interval_millis)
 		{
 			set_interval_micros(interval_millis * 1000);
 		}
-		inline void set_interval_seconds(const ROBO_timer::__type interval_seconds)
+		inline void set_interval_seconds(const ROBO_timer::tick_t interval_seconds)
 		{
 			set_interval_millis(interval_seconds * 1000);
 		}

@@ -162,7 +162,7 @@ class CONTROL: public HOME
 		}
 		int amplitude(const int channel);
 		int voltage(const int channel);
-		__type_float_optional frequency(const int channel) const;
+		float_optional_t frequency(const int channel) const;
 		void set_power_states();
 		void set_measure_results();
 		CONTROL(ROBO_AHT21& AHT21, ROBO_BMP280& BMP280, ROBO_SIM800L& SIM800L, CONTROL_settings& settings, CONTROL_power_control& power_control):

@@ -131,7 +131,7 @@ void ROBO_MQTT_processor::publish_topic(const bool on_connected, const bool flag
 	}
 }
 
-void ROBO_MQTT_processor::publish_topic(const bool on_connected, const bool flag, const std::string& topic, const __type_float_optional value, const bool retain)
+void ROBO_MQTT_processor::publish_topic(const bool on_connected, const bool flag, const std::string& topic, const float_optional_t value, const bool retain)
 {
 	if (on_connected || flag)
 	{
@@ -160,7 +160,7 @@ void ROBO_MQTT_processor::publish_topic(const bool on_connected, const bool flag
 	}
 }
 
-void ROBO_MQTT_processor::publish_topic(const bool on_connected, const bool flag, const std::string& topic, const ROBO_timer::__type value, const bool retain)
+void ROBO_MQTT_processor::publish_topic(const bool on_connected, const bool flag, const std::string& topic, const ROBO_timer::tick_t value, const bool retain)
 {
 	if (on_connected || flag)
 	{

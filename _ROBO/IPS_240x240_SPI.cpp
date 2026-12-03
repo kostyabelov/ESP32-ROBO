@@ -100,10 +100,10 @@ esp_err_t ROBO_IPS_240x240_SPI::initialize()
 
 void ROBO_IPS_240x240_SPI::draw_character(const char character)
 {
-	const __type_position x = position_X();
-	const __type_position y = position_Y();
-	const __type_position width = font_width_scaled();
-	const __type_position height = font_height_scaled();
+	const position_t x = position_X();
+	const position_t y = position_Y();
+	const position_t width = font_width_scaled();
+	const position_t height = font_height_scaled();
 	if (x < 0 || y < 0 || width <= 0 || height <= 0 || x >= __screen_width || y >= __screen_height || width > __screen_width - x || height > __screen_height - y)
 	{
 		return;
@@ -119,19 +119,19 @@ void ROBO_IPS_240x240_SPI::draw_character(const char character)
 		return;
 	}
 	start_window(position_X(), position_Y(), position_X() + font_width_scaled() - 1, position_Y() + font_height_scaled() - 1);
-	const __type_position disabled_y = 4 * font_height_bytes() - 1;
+	const position_t disabled_y = 4 * font_height_bytes() - 1;
 	_buffer.resize(width * height);
 	int buffer_offset = 0;
 	for (int byte_y = 0; byte_y < font_height_bytes(); ++byte_y)
 	{
 		for (int bit_y = 0; bit_y < 8; ++bit_y)
 		{
-			const __type_position y = byte_y * 8 + bit_y;
+			const position_t y = byte_y * 8 + bit_y;
 			for (int scale_y = 0; scale_y < font_scale(); ++scale_y)
 			{
 				for (int x = 0; x < font_width(); ++x)
 				{
-					__type_color pixel_color = *(character_offset + byte_y * font_width() + x) & (0x1 << bit_y) ? color() : __color_BLACK;
+					color_t pixel_color = *(character_offset + byte_y * font_width() + x) & (0x1 << bit_y) ? color() : __color_BLACK;
 					if (striked_out() && (y >= disabled_y && y < disabled_y + font_height_bytes()))
 					{
 						pixel_color = striked_out_color();
@@ -145,10 +145,10 @@ void ROBO_IPS_240x240_SPI::draw_character(const char character)
 		}
 	}
 	set_DC_data();
-	SPI_transmit(reinterpret_cast<const uint8_t*>(_buffer.data()), _buffer.size() * sizeof(__type_color));
+	SPI_transmit(reinterpret_cast<const uint8_t*>(_buffer.data()), _buffer.size() * sizeof(color_t));
 }
 
-void ROBO_IPS_240x240_SPI::fill_rectangle(const __type_position x, const __type_position y, const __type_position width, const __type_position height, const __type_color color) 
+void ROBO_IPS_240x240_SPI::fill_rectangle(const position_t x, const position_t y, const position_t width, const position_t height, const color_t color)
 {
 	if (x < 0 || y < 0 || width <= 0 || height <= 0 || x >= __screen_width || y >= __screen_height || width > __screen_width - x || height > __screen_height - y)
 	{
@@ -156,17 +156,17 @@ void ROBO_IPS_240x240_SPI::fill_rectangle(const __type_position x, const __type_
 	}
 	const int buffer_size = width * height;
 	_buffer.resize(buffer_size);
-	const __type_color swapped_color = swap_color(color);
+	const color_t swapped_color = swap_color(color);
 	for (int i = 0; i < buffer_size; ++i)
 	{
 		_buffer[i] = swapped_color;
 	}
 	start_window(x, y, x + width - 1, y + height - 1);
 	set_DC_data();
-	SPI_transmit(reinterpret_cast<const uint8_t*>(_buffer.data()), _buffer.size() * sizeof(__type_color));
+	SPI_transmit(reinterpret_cast<const uint8_t*>(_buffer.data()), _buffer.size() * sizeof(color_t));
 }
 
-void ROBO_IPS_240x240_SPI::fill_screen(const __type_color color) 
+void ROBO_IPS_240x240_SPI::fill_screen(const color_t color)
 {
 	static constexpr auto __segments_x = 6;
 	static constexpr auto __segments_y = 6;
@@ -195,7 +195,7 @@ void ROBO_IPS_240x240_SPI::on()
 	set_BLK(ROBO_GPIO::__level::HIGH);
 }
 
-void ROBO_IPS_240x240_SPI::start_window(const __type_position x_start, const __type_position y_start, const __type_position x_end, const __type_position y_end)
+void ROBO_IPS_240x240_SPI::start_window(const position_t x_start, const position_t y_start, const position_t x_end, const position_t y_end)
 {
 	set_DC_command();
 	SPI_transmit_byte(__command_CASET);

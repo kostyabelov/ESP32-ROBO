@@ -26,10 +26,10 @@ class ROOM_buttons: public ROOM_thread
 		static ROOM_button _L2;
 		static ROOM_button _L3;
 		static ROOM_button _L4;
-		static ROBO_timer::__type _lights_12_millis;
-		static ROBO_timer::__type _lights_23_millis;
-		static ROBO_timer::__type _lights_34_millis;
-		void process_lights(const uint8_t mode, const ROBO_timer::__type current_millis, ROBO_timer::__type& lights_millis, const uint8_t light_1);
+		static ROBO_timer::tick_t _lights_12_millis;
+		static ROBO_timer::tick_t _lights_23_millis;
+		static ROBO_timer::tick_t _lights_34_millis;
+		void process_lights(const uint8_t mode, const ROBO_timer::tick_t current_millis, ROBO_timer::tick_t& lights_millis, const uint8_t light_1);
 	public:
 		static void IRAM_ATTR ISR();
 		esp_err_t initialize() override;

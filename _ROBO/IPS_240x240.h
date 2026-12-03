@@ -17,9 +17,9 @@ class ROBO_IPS_240x240: public ROBO_thread
 			static constexpr auto end_character = 3;
 			static constexpr auto data = 4;
 		};
-		using __type_font = const uint8_t*;
-		using __type_color = uint16_t;
-		using __type_position = int;
+		using font_t = const uint8_t*;
+		using color_t = uint16_t;
+		using position_t = int;
 		static constexpr auto __color_MAIN_LIGHT = RGBto565(255, 255, 255);
 		static constexpr auto __color_MAIN = RGBto565(208, 208, 208);
 		static constexpr auto __color_MAIN_DARK = RGBto565(144, 144, 144);
@@ -41,11 +41,11 @@ class ROBO_IPS_240x240: public ROBO_thread
 		static constexpr auto __screen_height = 240;
 		static constexpr auto __max_font_scale = 3;
 	private:
-		__type_font _font = _font_6x8;
-		__type_color _color{__color_WHITE};
-		__type_color _striked_out_color{__color_RED};
-		__type_position _position_X{0};
-		__type_position _position_Y{0};
+		font_t _font = _font_6x8;
+		color_t _color{__color_WHITE};
+		color_t _striked_out_color{__color_RED};
+		position_t _position_X{0};
+		position_t _position_Y{0};
 		uint8_t _font_scale{1};
 		bool _striked_out{false};
 		uint8_t font_start_character() const
@@ -77,11 +77,11 @@ class ROBO_IPS_240x240: public ROBO_thread
 		{
 			return *(font() + __font::height_bytes);
 		}
-		inline __type_position position_X() const
+		inline position_t position_X() const
 		{
 			return _position_X;
 		}
-		inline __type_position position_Y() const
+		inline position_t position_Y() const
 		{
 			return _position_Y;
 		}
@@ -94,11 +94,11 @@ class ROBO_IPS_240x240: public ROBO_thread
 		virtual void on() = 0;
 		virtual void off() = 0;
 		virtual void clear() = 0;
-		inline __type_font font() const
+		inline font_t font() const
 		{
 			return _font;
 		}
-		inline __type_color color() const
+		inline color_t color() const
 		{
 			return _color;
 		}
@@ -106,28 +106,28 @@ class ROBO_IPS_240x240: public ROBO_thread
 		{
 			return _striked_out;
 		}
-		inline __type_color striked_out_color() const
+		inline color_t striked_out_color() const
 		{
 			return _striked_out_color;
 		}
-		inline __type_position font_width_scaled() const
+		inline position_t font_width_scaled() const
 		{
 			return font_width() * font_scale();
 		}
-		static __type_position font_width_scaled(const __type_font font, const uint8_t font_scale)
+		static position_t font_width_scaled(const font_t font, const uint8_t font_scale)
 		{
 			return font[__font::width] * font_scale;
 		}
-		inline __type_position font_height_scaled() const
+		inline position_t font_height_scaled() const
 		{
 			return font_height() * font_scale();
 		}
-		virtual void set_font(const __type_font font, const bool striked_out = false)
+		virtual void set_font(const font_t font, const bool striked_out = false)
 		{
 			_font = font;
 			_striked_out = striked_out;
 		}
-		virtual void set_color(const __type_color color)
+		virtual void set_color(const color_t color)
 		{
 			_color = color;
 		}
@@ -138,11 +138,11 @@ class ROBO_IPS_240x240: public ROBO_thread
 				_font_scale = font_scale;
 			}
 		}
-		virtual void set_striked_out_color(const __type_color striked_out_color)
+		virtual void set_striked_out_color(const color_t striked_out_color)
 		{
 			_striked_out_color = striked_out_color;
 		}
-		virtual void set_position(const __type_position position_X = 0, const __type_position position_Y = 0)
+		virtual void set_position(const position_t position_X = 0, const position_t position_Y = 0)
 		{
 			_position_X = position_X;
 			_position_Y = position_Y;

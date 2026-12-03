@@ -777,17 +777,17 @@ extern "C" void app_main()
 		}
 		if (_SYSTEM_AHT21.ready())
 		{
-			const __type_float_optional T = _SYSTEM_AHT21.temperature();
-			_DISPLAY_T.set_value(T ? __type_string_optional(std::string(T < 0.0 ? "-" : (0.0 == T) ? " " : "+") + std::format("{:4.1f}", std::abs(*T))) : std::nullopt);
-			const __type_float_optional H = _SYSTEM_AHT21.humidity();
-			_DISPLAY_H.set_value(H ? __type_string_optional(std::format("{:5.1f}", std::abs(*H))) : std::nullopt);
+			const float_optional_t T = _SYSTEM_AHT21.temperature();
+			_DISPLAY_T.set_value(T ? string_optional_t(std::string(T < 0.0 ? "-" : (0.0 == T) ? " " : "+") + std::format("{:4.1f}", std::abs(*T))) : std::nullopt);
+			const float_optional_t H = _SYSTEM_AHT21.humidity();
+			_DISPLAY_H.set_value(H ? string_optional_t(std::format("{:5.1f}", std::abs(*H))) : std::nullopt);
 			HOME_MQTT_processor::__publish::temperature.set();
 			HOME_MQTT_processor::__publish::humidity.set();
 		}
 		if (_SYSTEM_BMP280.ready())
 		{
-			const __type_float_optional P = _SYSTEM_BMP280.pressure_mmHg();
-			_DISPLAY_P.set_value(P ? __type_string_optional(std::format("{:5.1f}", std::abs(*P))) : std::nullopt);
+			const float_optional_t P = _SYSTEM_BMP280.pressure_mmHg();
+			_DISPLAY_P.set_value(P ? string_optional_t(std::format("{:5.1f}", std::abs(*P))) : std::nullopt);
 			HOME_MQTT_processor::__publish::pressure.set();
 		}
 		if (ROBO_flags::restart.is_set_reset())

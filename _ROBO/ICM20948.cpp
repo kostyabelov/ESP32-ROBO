@@ -83,7 +83,7 @@ void ROBO_ICM20948::register_unset(const uint8_t REG_BANK_SEL, const uint8_t ID,
 	register_set(REG_BANK_SEL, ID, mask, uint8_t(0b00000000));
 }
 
-__type_byte_optional ROBO_ICM20948::SLV4_register_read(const uint8_t address, const uint8_t ID)
+byte_optional_t ROBO_ICM20948::SLV4_register_read(const uint8_t address, const uint8_t ID)
 {
 //	ESP_LOGW(__TAG, "RD:REG:%x", ID);
 	register_write(__REGISTERS::REG_BANK_SEL::USER_BANK_3, __REGISTERS::USER_BANK_3::I2C_SLV4_ADDR::ID, __REGISTERS::USER_BANK_3::I2C_SLV4_ADDR::I2C_SLV4_RNW | (address & __REGISTERS::USER_BANK_3::I2C_SLV4_ADDR::I2C_ID_4_MASK));
@@ -97,7 +97,7 @@ __type_byte_optional ROBO_ICM20948::SLV4_register_read(const uint8_t address, co
 		--attempts;
 	}
 //	ESP_LOGW(__TAG, "RD:DON:%d:ATT:%d", I2C_SLV4_DONE, attempts);
-	return I2C_SLV4_DONE ? __type_byte_optional(register_read(__REGISTERS::REG_BANK_SEL::USER_BANK_3, __REGISTERS::USER_BANK_3::I2C_SLV4_DI::ID)) : std::nullopt;
+	return I2C_SLV4_DONE ? byte_optional_t(register_read(__REGISTERS::REG_BANK_SEL::USER_BANK_3, __REGISTERS::USER_BANK_3::I2C_SLV4_DI::ID)) : std::nullopt;
 }
 
 bool ROBO_ICM20948::SLV4_register_write(const uint8_t address, const uint8_t ID, const uint8_t value)

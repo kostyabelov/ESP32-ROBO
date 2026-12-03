@@ -10,27 +10,27 @@ class ROBO_DISPLAY_parameter: public ROBO_DISPLAY_thread
 		{
 			struct
 			{
-				ROBO_IPS_240x240::__type_position _position_X{0};
-				ROBO_IPS_240x240::__type_position _position_Y{0};
-				ROBO_IPS_240x240::__type_font _font{ROBO_IPS_240x240::_font_6x8};
+				ROBO_IPS_240x240::position_t _position_X{0};
+				ROBO_IPS_240x240::position_t _position_Y{0};
+				ROBO_IPS_240x240::font_t _font{ROBO_IPS_240x240::_font_6x8};
 				uint8_t _font_scale{2};
-				ROBO_IPS_240x240::__type_color _color{ROBO_IPS_240x240::__color_MAIN};
+				ROBO_IPS_240x240::color_t _color{ROBO_IPS_240x240::__color_MAIN};
 				int _length{0};
 				char _character_zero{'\0'};
 				std::string _text{};
 			} _header{};
 			struct
 			{
-				ROBO_IPS_240x240::__type_position _position_X{-1};
-				ROBO_IPS_240x240::__type_position _position_Y{-1};
-				ROBO_IPS_240x240::__type_font _font{ROBO_IPS_240x240::_font_6x8};
+				ROBO_IPS_240x240::position_t _position_X{-1};
+				ROBO_IPS_240x240::position_t _position_Y{-1};
+				ROBO_IPS_240x240::font_t _font{ROBO_IPS_240x240::_font_6x8};
 				uint8_t _font_scale{2};
-				ROBO_IPS_240x240::__type_color _color{ROBO_IPS_240x240::__color_MAIN};
-				ROBO_IPS_240x240::__type_color _color_none{ROBO_IPS_240x240::__color_RED};
+				ROBO_IPS_240x240::color_t _color{ROBO_IPS_240x240::__color_MAIN};
+				ROBO_IPS_240x240::color_t _color_none{ROBO_IPS_240x240::__color_RED};
 				int _length{0};
 				char _character_zero{'\0'};
 				char _character_none{'-'};
-				__type_string_optional _text{std::nullopt};
+				string_optional_t _text{std::nullopt};
 			} _value{};
 			bool _visible{true};
 			bool _disabled{false};
@@ -50,22 +50,22 @@ class ROBO_DISPLAY_parameter: public ROBO_DISPLAY_thread
 			_header_changed |= header != _configuration._header._text;
 			_configuration._header._text = header;
 		}
-		inline void set_header_color(const ROBO_IPS_240x240::__type_color color)
+		inline void set_header_color(const ROBO_IPS_240x240::color_t color)
 		{
 			_header_changed |= color != _configuration._header._color;
 			_configuration._header._color = color;
 		}
-		inline void set_value(const __type_string_optional& value)
+		inline void set_value(const string_optional_t& value)
 		{
 			_value_changed |= value != _configuration._value._text;
 			_configuration._value._text = value;
 		}
-		inline void set_value_color(const ROBO_IPS_240x240::__type_color color)
+		inline void set_value_color(const ROBO_IPS_240x240::color_t color)
 		{
 			_value_changed |= color != _configuration._value._color;
 			_configuration._value._color = color;
 		}
-		inline void set_value_color_none(const ROBO_IPS_240x240::__type_color color_none)
+		inline void set_value_color_none(const ROBO_IPS_240x240::color_t color_none)
 		{
 			_value_changed |= color_none != _configuration._value._color_none;
 			_configuration._value._color_none = color_none;

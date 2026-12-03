@@ -25,10 +25,10 @@ namespace ROBO_esp
 {
 #ifndef CONFIG_IDF_TARGET_ESP32C3
 	__NOINIT_ATTR static __backtrace _backtrace;
-	__type_backtrace_optional backtrace()
+	backtrace_optional_t backtrace()
 	{
 		const esp_reset_reason_t reset_reason = esp_reset_reason();
-		return ESP_RST_UNKNOWN == reset_reason || ESP_RST_SW == reset_reason || ESP_RST_POWERON == reset_reason ? std::nullopt : __type_backtrace_optional(_backtrace);
+		return ESP_RST_UNKNOWN == reset_reason || ESP_RST_SW == reset_reason || ESP_RST_POWERON == reset_reason ? std::nullopt : backtrace_optional_t(_backtrace);
 	}
 	void reset_backtrace()
 	{

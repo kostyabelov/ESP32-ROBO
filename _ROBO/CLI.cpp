@@ -34,12 +34,12 @@ void ROBO_CLI::print_parameter(const std::string& name, const char* value, const
 	print_parameter(name, std::string(value), tabulation);
 }
 
-void ROBO_CLI::print_parameter(const std::string& name, const __type_int_optional value, const bool tabulation)
+void ROBO_CLI::print_parameter(const std::string& name, const int_optional_t value, const bool tabulation)
 {
 	print_parameter(name, value ? std::to_string(*value) : __values::no_data, tabulation);
 }
 
-void ROBO_CLI::print_parameter(const std::string& name, const __type_float_optional value, const bool tabulation)
+void ROBO_CLI::print_parameter(const std::string& name, const float_optional_t value, const bool tabulation)
 {
 	print_parameter(name, value ? std::format("{:.1f}", *value) : __values::no_data, tabulation);
 }
@@ -308,7 +308,7 @@ void ROBO_CLI::sh_system()
 	}
 	print_parameter(__ROBO::titles::system::reset_reason, reset_reason, true);
 #ifndef CONFIG_IDF_TARGET_ESP32C3
-	ROBO_esp::__type_backtrace_optional backtrace = ROBO_esp::backtrace();
+	ROBO_esp::backtrace_optional_t backtrace = ROBO_esp::backtrace();
 	if (backtrace)
 	{
 		std::string s;

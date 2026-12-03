@@ -46,7 +46,7 @@ void ROBO_IR_NEC::process_raw()
 			_shift = 0x1;
 			_received = false;
 		};
-		const auto compare_pulse_width = [](const ROBO_timer::__type pulse_width, const ROBO_timer::__type reference)
+		const auto compare_pulse_width = [](const ROBO_timer::tick_t pulse_width, const ROBO_timer::tick_t reference)
 		{
 			return std::abs(reference - pulse_width) < reference * __max_error / 100;
 		};
@@ -134,7 +134,7 @@ void ROBO_IR_NEC::process_raw()
 					}
 				case __states::packet:
 					{
-						const ROBO_timer::__type bit_width = ISR_event._micros - _bit_micros;
+						const ROBO_timer::tick_t bit_width = ISR_event._micros - _bit_micros;
 						_bit_micros = ISR_event._micros;
 						uint32_t bit = 0;
 						if (compare_pulse_width(bit_width, __bit_0))
@@ -177,11 +177,11 @@ void ROBO_IR_NEC::process_raw()
 uint32_t ROBO_IR_NEC::_data{};
 QueueHandle_t ROBO_IR_NEC::_QueueHandle{};
 ROBO_IR_NEC::__states ROBO_IR_NEC::_state{__states::waiting_preamble};
-ROBO_timer::__type ROBO_IR_NEC::_bit_micros{};
-ROBO_timer::__type ROBO_IR_NEC::_micros{};
-ROBO_timer::__type ROBO_IR_NEC::_micros_high{};
-ROBO_timer::__type ROBO_IR_NEC::_micros_interval{};
-ROBO_timer::__type ROBO_IR_NEC::_micros_preamble{};
+ROBO_timer::tick_t ROBO_IR_NEC::_bit_micros{};
+ROBO_timer::tick_t ROBO_IR_NEC::_micros{};
+ROBO_timer::tick_t ROBO_IR_NEC::_micros_high{};
+ROBO_timer::tick_t ROBO_IR_NEC::_micros_interval{};
+ROBO_timer::tick_t ROBO_IR_NEC::_micros_preamble{};
 uint32_t ROBO_IR_NEC::_shift{0x1};
 gpio_num_t ROBO_IR_NEC::_gpio_num{GPIO_NUM_NC};
 bool ROBO_IR_NEC::_received{};

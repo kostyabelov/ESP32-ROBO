@@ -15,7 +15,7 @@ namespace CONTROL_voltage_measure
 	static constexpr auto __result_timeout_micros = 1000000;
 	struct __measure_snapshot
 	{
-		ROBO_timer::__type _timestamp_micros{};
+		ROBO_timer::tick_t _timestamp_micros{};
 		__measure_result _results[__channels]{};
 	};
 	struct __channel_data
@@ -65,7 +65,7 @@ namespace CONTROL_voltage_measure
 		snapshot._timestamp_micros = ROBO_timer::micros();
 		xQueueOverwrite(_queue_handle, &snapshot);
 	}
-	static bool read_ADC(const ROBO_timer::__type start_micros)
+	static bool read_ADC(const ROBO_timer::tick_t start_micros)
 	{
 		while (!ROBO_timer::exceeded(ROBO_timer::micros(), start_micros, __measure_timeout_micros))
 		{

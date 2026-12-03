@@ -219,7 +219,7 @@ void ROBO_SIM800L::execute_SMS_read_command(const __SMS_read_states state, const
 	execute_command(_command_SMS_read);
 }
 
-__type_string_optional ROBO_SIM800L::read_SMS_PDU()
+string_optional_t ROBO_SIM800L::read_SMS_PDU()
 {
 	const auto header = _command_SMS_read.get_response([](const std::string& response) { return response.starts_with("+CMGR:"); });
 	if (!header)
@@ -256,7 +256,7 @@ __type_string_optional ROBO_SIM800L::read_SMS_PDU()
 	return PDU;
 }
 
-__type_int_optional ROBO_SIM800L::read_SMS_scan_capacity()
+int_optional_t ROBO_SIM800L::read_SMS_scan_capacity()
 {
 	const auto response = _command_SMS_read.get_response([](const std::string& response) { return response.starts_with("+CPMS:"); });
 	if (!response)

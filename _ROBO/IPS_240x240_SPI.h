@@ -43,7 +43,7 @@ class ROBO_IPS_240x240_SPI: public ROBO_IPS_240x240
 		gpio_num_t _RES_GPIO_num{GPIO_NUM_NC};
 		gpio_num_t _DC_GPIO_num{GPIO_NUM_NC};
 		gpio_num_t _BLK_GPIO_num{GPIO_NUM_NC};
-		inline __type_color swap_color(const uint16_t color)
+		inline color_t swap_color(const uint16_t color)
 		{
 			return color >> 8 | color << 8;
 		}
@@ -55,16 +55,16 @@ class ROBO_IPS_240x240_SPI: public ROBO_IPS_240x240
 		void set_BLK(const ROBO_GPIO::__level level);
 	protected:
 		void draw_character(const char character) override;
-		std::vector<__type_color> _buffer;
+		std::vector<color_t> _buffer;
 	public:
 		void clear() override;
 		void display_initialize(const uint8_t* commands);
 		esp_err_t initialize() override;
-		void fill_rectangle(const __type_position x, const __type_position y, const __type_position width, const __type_position height, const __type_color color);
-		void fill_screen(const __type_color color = __color_BLACK);
+		void fill_rectangle(const position_t x, const position_t y, const position_t width, const position_t height, const color_t color);
+		void fill_screen(const color_t color = __color_BLACK);
 		void off() override;
 		void on() override;
-		void start_window(const __type_position x_start, const __type_position y_start, const __type_position x_end, const __type_position y_end);
+		void start_window(const position_t x_start, const position_t y_start, const position_t x_end, const position_t y_end);
 		void set_rotation(const uint8_t rotation) override;
 		ROBO_IPS_240x240_SPI(ROBO_settings& settings, const gpio_num_t SCK_GPIO_num, const gpio_num_t SDA_GPIO_num, const gpio_num_t RES_GPIO_num, const gpio_num_t DC_GPIO_num, const gpio_num_t BLK_GPIO_num):
 			ROBO_IPS_240x240(settings),

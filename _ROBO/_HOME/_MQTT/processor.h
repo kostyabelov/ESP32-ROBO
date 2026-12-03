@@ -31,10 +31,10 @@ class HOME_MQTT_processor: public ROBO_MQTT_processor
 		HOME_MQTT_topics& _HOME_topics;
 		HOME& _home;
 		WST_MQTT_topics& _WST_topics{WST_MQTT_topics::instance()};
-		__type_float_optional _WST_temperature{std::nullopt};
-		__type_float_optional _WST_humidity{std::nullopt};
-		__type_ROBO_timer_optional _WST_temperature_timestamp{std::nullopt};
-		__type_ROBO_timer_optional _WST_humidity_timestamp{std::nullopt};
+		float_optional_t _WST_temperature{std::nullopt};
+		float_optional_t _WST_humidity{std::nullopt};
+		ROBO_timer_optional_t _WST_temperature_timestamp{std::nullopt};
+		ROBO_timer_optional_t _WST_humidity_timestamp{std::nullopt};
 		inline bool WST_temperature_expired() const
 		{
 			return !_WST_temperature_timestamp || ROBO_timer::exceeded(ROBO_timer::seconds(), *_WST_temperature_timestamp, __WST_expiration_seconds);
@@ -58,11 +58,11 @@ class HOME_MQTT_processor: public ROBO_MQTT_processor
 			_WST_topics.set_SITE_UNIT(_settings.MQTT_site(), _settings.MQTT_WST_unit());
 			return ESP_OK;
 		}
-		inline __type_float_optional WST_temperature() const
+		inline float_optional_t WST_temperature() const
 		{
 			return WST_temperature_expired() ? std::nullopt : _WST_temperature;
 		}
-		inline __type_float_optional WST_humidity() const
+		inline float_optional_t WST_humidity() const
 		{
 			return WST_humidity_expired() ? std::nullopt : _WST_humidity;
 		}

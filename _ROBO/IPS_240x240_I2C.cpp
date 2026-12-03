@@ -10,7 +10,7 @@ esp_err_t ROBO_IPS_240x240_I2C::write_command(const uint8_t command, const uint8
 		return ESP_ERR_INVALID_STATE;
 	}
 	const bool long_wait = command == __command_RESET || _last_accepted_command == __command_RESET || _last_accepted_command == __command_CLEAR;
-	const ROBO_timer::__type deadline = ROBO_timer::millis() + (long_wait ? __longwait_timeout_millis : __timeout_millis);
+	const ROBO_timer::tick_t deadline = ROBO_timer::millis() + (long_wait ? __longwait_timeout_millis : __timeout_millis);
 	const uint8_t request[]{command, data_1, data_2};
 	uint8_t response[3]{};
 	esp_err_t err{};
@@ -134,13 +134,13 @@ void ROBO_IPS_240x240_I2C::on()
 	write_command(__command_ON, 0, 0);
 }
 
-void ROBO_IPS_240x240_I2C::set_color(const __type_color color)
+void ROBO_IPS_240x240_I2C::set_color(const color_t color)
 {
 	ROBO_IPS_240x240::set_color(color);
 	write_command(__command_SET_COLOR, (color & 0xFF00) >> 8, color & 0xFF);
 }
 
-void ROBO_IPS_240x240_I2C::set_font(__type_font font, const bool striked_out)
+void ROBO_IPS_240x240_I2C::set_font(font_t font, const bool striked_out)
 {
 	const bool changed = ROBO_IPS_240x240_I2C::font() != font;
 	ROBO_IPS_240x240::set_font(font, striked_out);
@@ -179,7 +179,7 @@ void ROBO_IPS_240x240_I2C::set_font_scale(const uint8_t font_scale)
 	}
 }
 
-void ROBO_IPS_240x240_I2C::set_striked_out_color(const __type_color striked_out_color)
+void ROBO_IPS_240x240_I2C::set_striked_out_color(const color_t striked_out_color)
 {
 	ROBO_IPS_240x240::set_striked_out_color(striked_out_color);
 	write_command(__command_SET_STRIKED_OUT_COLOR, (striked_out_color & 0xFF00) >> 8, striked_out_color & 0xFF);

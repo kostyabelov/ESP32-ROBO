@@ -53,8 +53,8 @@ void ROBO_beeper::process_raw()
 	{
 		return;
 	}
-	const ROBO_timer::__type millis = ROBO_timer::millis();
-	const ROBO_timer::__type duration_millis = _pause ? _sequence->_signals[_signal]._pause_millis : _sequence->_signals[_signal]._signal_millis;
+	const ROBO_timer::tick_t millis = ROBO_timer::millis();
+	const ROBO_timer::tick_t duration_millis = _pause ? _sequence->_signals[_signal]._pause_millis : _sequence->_signals[_signal]._signal_millis;
 	if (!ROBO_timer::exceeded(millis, _millis, duration_millis))
 	{
 		return;

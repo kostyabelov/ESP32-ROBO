@@ -8,10 +8,10 @@ esp_err_t ROBO_IR::initialize()
 	return ESP_OK;
 }
 
-ROBO_IR::__type_packet_optional ROBO_IR::next_packet()
+ROBO_IR::packet_optional_t ROBO_IR::next_packet()
 {
 	__packet packet;
-	return xQueueReceive(_QueueHandle, &packet, 0) == pdTRUE ? __type_packet_optional(packet) : std::nullopt;
+	return xQueueReceive(_QueueHandle, &packet, 0) == pdTRUE ? packet_optional_t(packet) : std::nullopt;
 }
 
 void ROBO_IR::queue_packet(const __packet& packet)

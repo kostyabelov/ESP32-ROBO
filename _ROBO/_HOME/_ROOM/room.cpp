@@ -7,7 +7,7 @@ void ROOM::update_heating_state()
 	const bool last = _heating_state;
 	if (_settings.heating_enabled())
 	{
-		const __type_float_optional T = _AHT21.temperature();
+		const float_optional_t T = _AHT21.temperature();
 		if (T && (_settings.heating_mode() == ROOM_settings::__heating_modes::automatic))
 		{
 			const float d_T = _settings.automatic_temperature() - *T;
@@ -40,7 +40,7 @@ void ROOM::process_S_connection()
 {
 	if (_S_connection_delayed)
 	{
-		const ROBO_timer::__type current_millis = ROBO_timer::millis();
+		const ROBO_timer::tick_t current_millis = ROBO_timer::millis();
 		if (0 == _last_S_connection_millis || ROBO_timer::exceeded(current_millis, _last_S_connection_millis, _settings.S_connection_change_delay() * __millis_in_second))
 		{
 			if (_S_connection != *_S_connection_delayed)

@@ -9,8 +9,8 @@ class ROOM: public HOME
 		ROOM_settings& _settings;
 		bool _heating_state{false};
 		__S_connection _S_connection{__S_connection::unknown};
-		__type_S_connection_optional _S_connection_delayed{std::nullopt};
-		ROBO_timer::__type _last_S_connection_millis{0};
+		S_connection_optional_t _S_connection_delayed{std::nullopt};
+		ROBO_timer::tick_t _last_S_connection_millis{0};
 		bool _S_connection_overriden{false};
 	public:
 		inline bool heating_state() const

@@ -18,7 +18,7 @@ class CONTROL_SMS: public CONTROL_thread
 		CONTROL& _control;
 		CONTROL_MQTT_processor& _MQTT_processor;
 		__states _state{__states::NORMAL};
-		ROBO_timer::__type _failure_millis{};
+		ROBO_timer::tick_t _failure_millis{};
 		void notify(const CONTROL::__L_states L_state);
 		static constexpr auto __SMS_queue_max_size = 8;
 		struct __notification
@@ -34,14 +34,14 @@ class CONTROL_SMS: public CONTROL_thread
 		static constexpr auto __SMS_retry_interval_millis = 30000;
 		static constexpr auto __SMS_push_interval_millis = 1000;
 		uint8_t _SMS_retries{0};
-		ROBO_timer::__type _SMS_wait_started_millis{};
-		ROBO_timer::__type _SMS_wait_interval_millis{};
+		ROBO_timer::tick_t _SMS_wait_started_millis{};
+		ROBO_timer::tick_t _SMS_wait_interval_millis{};
 		void process_SMS();
 		void process_SMS_receive();
 		void process_SMS_command(const ROBO_SIM800L::__SMS_message& SMS);
 		bool SMS_authorized(const std::string& phone) const;
 		std::string SMS_status();
-		static std::string SMS_float(const __type_float_optional value);
+		static std::string SMS_float(const float_optional_t value);
 		std::string SMS_frequency();
 		std::string SMS_climate();
 	public:
