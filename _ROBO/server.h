@@ -7,8 +7,8 @@
 class ROBO_server
 {
 	private:
-		static constexpr auto __TAG = "ROBO_server";
-		static constexpr auto __backlog = 5;
+		static constexpr auto TAG = "ROBO_server";
+		static constexpr auto BACKLOG = 5;
 		esp_ip4_addr_t _server_IP{.addr = INADDR_ANY};
 		uint16_t _port{0};
 		int _server_socket_fd{-1};

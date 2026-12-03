@@ -186,24 +186,24 @@ void ROBO_DS3231::read_date_time()
 {
 	if (_valid)
 	{
-		_date_time.year = ((_data[__register_year] & (__bit_7 | __bit_6 | __bit_5 | __bit_4)) >> 4) * 10 + (_data[__register_year] & (__bit_3 | __bit_2 | __bit_1 | __bit_0));
-		_date_time.century_flag = (_data[__register_century_month] & __bit_7) != 0;
-		_date_time.month = ((_data[__register_century_month] & __bit_4) >> 4) * 10 + (_data[__register_century_month] & (__bit_3 | __bit_2 | __bit_1 | __bit_0));
-		_date_time.date = ((_data[__register_date] & (__bit_5 | __bit_4)) >> 4) * 10 + (_data[__register_date] & (__bit_3 | __bit_2 | __bit_1 | __bit_0));
-		_date_time.day = _data[__register_day] & (__bit_2 | __bit_1 | __bit_0);
-		_date_time.AM_PM_flag = (_data[__register_hour] & __bit_6) != 0;
-		_date_time.hour = (_data[__register_hour] & (__bit_3 | __bit_2 | __bit_1 | __bit_0)) + ((_data[__register_hour] & __bit_4) >> 4) * 10;
+		_date_time.year = ((_data[REGISTER_YEAR] & (BIT_7 | BIT_6 | BIT_5 | BIT_4)) >> 4) * 10 + (_data[REGISTER_YEAR] & (BIT_3 | BIT_2 | BIT_1 | BIT_0));
+		_date_time.century_flag = (_data[REGISTER_CENTURY_MONTH] & BIT_7) != 0;
+		_date_time.month = ((_data[REGISTER_CENTURY_MONTH] & BIT_4) >> 4) * 10 + (_data[REGISTER_CENTURY_MONTH] & (BIT_3 | BIT_2 | BIT_1 | BIT_0));
+		_date_time.date = ((_data[REGISTER_DATE] & (BIT_5 | BIT_4)) >> 4) * 10 + (_data[REGISTER_DATE] & (BIT_3 | BIT_2 | BIT_1 | BIT_0));
+		_date_time.day = _data[REGISTER_DAY] & (BIT_2 | BIT_1 | BIT_0);
+		_date_time.AM_PM_flag = (_data[REGISTER_HOUR] & BIT_6) != 0;
+		_date_time.hour = (_data[REGISTER_HOUR] & (BIT_3 | BIT_2 | BIT_1 | BIT_0)) + ((_data[REGISTER_HOUR] & BIT_4) >> 4) * 10;
 		if (_date_time.AM_PM_flag)
 		{
-			_date_time.PM_flag = (_data[__register_hour] & __bit_5) != 0;
+			_date_time.PM_flag = (_data[REGISTER_HOUR] & BIT_5) != 0;
 		}
 		else
 		{
 			_date_time.PM_flag = false;
-			_date_time.hour += ((_data[__register_hour] & __bit_5) >> 5) * 20;
+			_date_time.hour += ((_data[REGISTER_HOUR] & BIT_5) >> 5) * 20;
 		}
-		_date_time.minutes = ((_data[__register_minutes] & (__bit_6 | __bit_5 | __bit_4)) >> 4) * 10 + (_data[__register_minutes] & (__bit_3 | __bit_2 | __bit_1 | __bit_0));
-		_date_time.seconds = ((_data[__register_seconds] & (__bit_6 | __bit_5 | __bit_4)) >> 4) * 10 + (_data[__register_seconds] & (__bit_3 | __bit_2 | __bit_1 | __bit_0));
+		_date_time.minutes = ((_data[REGISTER_MINUTES] & (BIT_6 | BIT_5 | BIT_4)) >> 4) * 10 + (_data[REGISTER_MINUTES] & (BIT_3 | BIT_2 | BIT_1 | BIT_0));
+		_date_time.seconds = ((_data[REGISTER_SECONDS] & (BIT_6 | BIT_5 | BIT_4)) >> 4) * 10 + (_data[REGISTER_SECONDS] & (BIT_3 | BIT_2 | BIT_1 | BIT_0));
 	}
 	else
 	{
@@ -216,32 +216,32 @@ void ROBO_DS3231::read_A1()
 {
 	if (_valid)
 	{
-		_A1.M4_flag = (_data[__register_A1_day_date] & __bit_7) != 0;
-		_A1.DY_DT_flag = (_data[__register_A1_day_date] & __bit_6) != 0;
+		_A1.M4_flag = (_data[REGISTER_A1_DAY_DATE] & BIT_7) != 0;
+		_A1.DY_DT_flag = (_data[REGISTER_A1_DAY_DATE] & BIT_6) != 0;
 		if (_A1.DY_DT_flag)
 		{
-			_A1.day_date = _data[__register_A1_day_date] & (__bit_2 | __bit_1 | __bit_0);
+			_A1.day_date = _data[REGISTER_A1_DAY_DATE] & (BIT_2 | BIT_1 | BIT_0);
 		}
 		else
 		{
-			_A1.day_date = (_data[__register_A1_day_date] & (__bit_3 | __bit_2 | __bit_1 | __bit_0)) + ((_data[__register_A1_day_date] & (__bit_5 | __bit_4)) >> 4) * 10;
+			_A1.day_date = (_data[REGISTER_A1_DAY_DATE] & (BIT_3 | BIT_2 | BIT_1 | BIT_0)) + ((_data[REGISTER_A1_DAY_DATE] & (BIT_5 | BIT_4)) >> 4) * 10;
 		}
-		_A1.M3_flag = (_data[__register_A1_hour] & __bit_7) != 0;
-		_A1.AM_PM_flag = (_data[__register_A1_hour] & __bit_6) != 0;
-		_A1.hour = (_data[__register_A1_hour] & (__bit_3 | __bit_2 | __bit_1 | __bit_0)) + ((_data[__register_A1_hour] & __bit_4) >> 4) * 10;
+		_A1.M3_flag = (_data[REGISTER_A1_HOUR] & BIT_7) != 0;
+		_A1.AM_PM_flag = (_data[REGISTER_A1_HOUR] & BIT_6) != 0;
+		_A1.hour = (_data[REGISTER_A1_HOUR] & (BIT_3 | BIT_2 | BIT_1 | BIT_0)) + ((_data[REGISTER_A1_HOUR] & BIT_4) >> 4) * 10;
 		if (_A1.AM_PM_flag)
 		{
-			_A1.PM_flag = (_data[__register_A1_hour] & __bit_5) != 0;
+			_A1.PM_flag = (_data[REGISTER_A1_HOUR] & BIT_5) != 0;
 		}
 		else
 		{
 			_A1.PM_flag = false;
-			_A1.hour += ((_data[__register_A1_hour] & __bit_5) >> 5) * 20;
+			_A1.hour += ((_data[REGISTER_A1_HOUR] & BIT_5) >> 5) * 20;
 		}
-		_A1.M2_flag = (_data[__register_A1_minutes] & __bit_7) != 0;
-		_A1.minutes = ((_data[__register_A1_minutes] & (__bit_6 | __bit_5 | __bit_4)) >> 4) * 10 + (_data[__register_A1_minutes] & (__bit_3 | __bit_2 | __bit_1 | __bit_0));
-		_A1.M1_flag = (_data[__register_A1_seconds] & __bit_7) != 0;
-		_A1.seconds = ((_data[__register_A1_seconds] & (__bit_6 | __bit_5 | __bit_4)) >> 4) * 10 + (_data[__register_A1_seconds] & (__bit_3 | __bit_2 | __bit_1 | __bit_0));
+		_A1.M2_flag = (_data[REGISTER_A1_MINUTES] & BIT_7) != 0;
+		_A1.minutes = ((_data[REGISTER_A1_MINUTES] & (BIT_6 | BIT_5 | BIT_4)) >> 4) * 10 + (_data[REGISTER_A1_MINUTES] & (BIT_3 | BIT_2 | BIT_1 | BIT_0));
+		_A1.M1_flag = (_data[REGISTER_A1_SECONDS] & BIT_7) != 0;
+		_A1.seconds = ((_data[REGISTER_A1_SECONDS] & (BIT_6 | BIT_5 | BIT_4)) >> 4) * 10 + (_data[REGISTER_A1_SECONDS] & (BIT_3 | BIT_2 | BIT_1 | BIT_0));
 	}
 	else
 	{
@@ -254,30 +254,30 @@ void ROBO_DS3231::read_A2()
 {
 	if (_valid)
 	{
-		_A2.M4_flag = (_data[__register_A2_day_date] & __bit_7) != 0;
-		_A2.DY_DT_flag = (_data[__register_A2_day_date] & __bit_6) != 0;
+		_A2.M4_flag = (_data[REGISTER_A2_DAY_DATE] & BIT_7) != 0;
+		_A2.DY_DT_flag = (_data[REGISTER_A2_DAY_DATE] & BIT_6) != 0;
 		if (_A2.DY_DT_flag)
 		{
-			_A2.day_date = _data[__register_A2_day_date] & (__bit_2 | __bit_1 | __bit_0);
+			_A2.day_date = _data[REGISTER_A2_DAY_DATE] & (BIT_2 | BIT_1 | BIT_0);
 		}
 		else
 		{
-			_A2.day_date = (_data[__register_A2_day_date] & (__bit_3 | __bit_2 | __bit_1 | __bit_0)) + ((_data[__register_A2_day_date] & (__bit_5 | __bit_4)) >> 4) * 10;
+			_A2.day_date = (_data[REGISTER_A2_DAY_DATE] & (BIT_3 | BIT_2 | BIT_1 | BIT_0)) + ((_data[REGISTER_A2_DAY_DATE] & (BIT_5 | BIT_4)) >> 4) * 10;
 		}
-		_A2.M3_flag = (_data[__register_A2_hour] & __bit_7) != 0;
-		_A2.AM_PM_flag = (_data[__register_A2_hour] & __bit_6) != 0;
-		_A2.hour = (_data[__register_A2_hour] & (__bit_3 | __bit_2 | __bit_1 | __bit_0)) + ((_data[__register_A2_hour] & __bit_4) >> 4) * 10;
+		_A2.M3_flag = (_data[REGISTER_A2_HOUR] & BIT_7) != 0;
+		_A2.AM_PM_flag = (_data[REGISTER_A2_HOUR] & BIT_6) != 0;
+		_A2.hour = (_data[REGISTER_A2_HOUR] & (BIT_3 | BIT_2 | BIT_1 | BIT_0)) + ((_data[REGISTER_A2_HOUR] & BIT_4) >> 4) * 10;
 		if (_A2.AM_PM_flag)
 		{
-			_A2.PM_flag = (_data[__register_A2_hour] & __bit_5) != 0;
+			_A2.PM_flag = (_data[REGISTER_A2_HOUR] & BIT_5) != 0;
 		}
 		else
 		{
 			_A2.PM_flag = false;
-			_A2.hour += ((_data[__register_A2_hour] & __bit_5) >> 5) * 20;
+			_A2.hour += ((_data[REGISTER_A2_HOUR] & BIT_5) >> 5) * 20;
 		}
-		_A2.M2_flag = (_data[__register_A2_minutes] & __bit_7) != 0;
-		_A2.minutes = ((_data[__register_A2_minutes] & (__bit_6 | __bit_5 | __bit_4)) >> 4) * 10 + (_data[__register_A2_minutes] & (__bit_3 | __bit_2 | __bit_1 | __bit_0));
+		_A2.M2_flag = (_data[REGISTER_A2_MINUTES] & BIT_7) != 0;
+		_A2.minutes = ((_data[REGISTER_A2_MINUTES] & (BIT_6 | BIT_5 | BIT_4)) >> 4) * 10 + (_data[REGISTER_A2_MINUTES] & (BIT_3 | BIT_2 | BIT_1 | BIT_0));
 	}
 	else
 	{
@@ -290,7 +290,7 @@ void ROBO_DS3231::read_control()
 {
 	if (_valid)
 	{
-		_control = _data[__register_control];
+		_control = _data[REGISTER_CONTROL];
 	}
 	else
 	{
@@ -303,7 +303,7 @@ void ROBO_DS3231::read_control_status()
 {
 	if (_valid)
 	{
-		_control_status = _data[__register_control_status];
+		_control_status = _data[REGISTER_CONTROL_STATUS];
 	}
 	else
 	{
@@ -316,7 +316,7 @@ void ROBO_DS3231::read_aging_offset()
 {
 	if (_valid)
 	{
-		_aging_offset = _data[__register_aging_offset];
+		_aging_offset = _data[REGISTER_AGING_OFFSET];
 	}
 	else
 	{
@@ -329,7 +329,7 @@ void ROBO_DS3231::read_temperature()
 {
 	if (_valid)
 	{
-		_temperature = static_cast<int8_t>(_data[__register_temperature_MSB]) + (_data[__register_temperature_LSB] >> 6) * 0.25f;
+		_temperature = static_cast<int8_t>(_data[REGISTER_TEMPERATURE_MSB]) + (_data[REGISTER_TEMPERATURE_LSB] >> 6) * 0.25f;
 	}
 	else
 	{
@@ -515,37 +515,37 @@ esp_err_t ROBO_DS3231::write_date_time()
 	{
 		return ESP_ERR_INVALID_STATE;
 	}
-	_data[__register_year] = static_cast<uint8_t>((_date_time.year % 10) | ((_date_time.year / 10) << 4));
-	_data[__register_century_month] = static_cast<uint8_t>((_date_time.month % 10) | (((_date_time.month / 10) << 4) & __bit_4));
+	_data[REGISTER_YEAR] = static_cast<uint8_t>((_date_time.year % 10) | ((_date_time.year / 10) << 4));
+	_data[REGISTER_CENTURY_MONTH] = static_cast<uint8_t>((_date_time.month % 10) | (((_date_time.month / 10) << 4) & BIT_4));
 	if (_date_time.century_flag)
 	{
-		_data[__register_century_month] |= __bit_7;
+		_data[REGISTER_CENTURY_MONTH] |= BIT_7;
 	}
-	_data[__register_date] = static_cast<uint8_t>((_date_time.date % 10) | (((_date_time.date / 10) << 4) & (__bit_5 | __bit_4)));
-	_data[__register_day] = _date_time.day & (__bit_2 | __bit_1 | __bit_0);
-	_data[__register_hour] = static_cast<uint8_t>(((_date_time.hour % 10) & (__bit_3 | __bit_2 | __bit_1 | __bit_0)));
+	_data[REGISTER_DATE] = static_cast<uint8_t>((_date_time.date % 10) | (((_date_time.date / 10) << 4) & (BIT_5 | BIT_4)));
+	_data[REGISTER_DAY] = _date_time.day & (BIT_2 | BIT_1 | BIT_0);
+	_data[REGISTER_HOUR] = static_cast<uint8_t>(((_date_time.hour % 10) & (BIT_3 | BIT_2 | BIT_1 | BIT_0)));
 	if (_date_time.hour >= 10 && _date_time.hour < 20)
 	{
-		_data[__register_hour] |= __bit_4;
+		_data[REGISTER_HOUR] |= BIT_4;
 	}
 	if (_date_time.AM_PM_flag)
 	{
-		_data[__register_hour] |= __bit_6;
+		_data[REGISTER_HOUR] |= BIT_6;
 		if (_date_time.PM_flag)
 		{
-			_data[__register_hour] |= __bit_5;
+			_data[REGISTER_HOUR] |= BIT_5;
 		}
 	}
 	else
 	{
 		if (_date_time.hour >= 20)
 		{
-			_data[__register_hour] |= __bit_5;
+			_data[REGISTER_HOUR] |= BIT_5;
 		}
 	}
-	_data[__register_minutes] = static_cast<uint8_t>((_date_time.minutes % 10) | (((_date_time.minutes / 10) << 4) & (__bit_6 | __bit_5 | __bit_4)));
-	_data[__register_seconds] = static_cast<uint8_t>((_date_time.seconds % 10) | (((_date_time.seconds / 10) << 4) & (__bit_6 | __bit_5 | __bit_4)));
-	return ROBO_I2C::register_write_data(_device, __register_date_time, _data + __register_date_time, __size_date_time);
+	_data[REGISTER_MINUTES] = static_cast<uint8_t>((_date_time.minutes % 10) | (((_date_time.minutes / 10) << 4) & (BIT_6 | BIT_5 | BIT_4)));
+	_data[REGISTER_SECONDS] = static_cast<uint8_t>((_date_time.seconds % 10) | (((_date_time.seconds / 10) << 4) & (BIT_6 | BIT_5 | BIT_4)));
+	return ROBO_I2C::register_write_data(_device, REGISTER_DATE_TIME, _data + REGISTER_DATE_TIME, SIZE_DATE_TIME);
 }
 
 // A1
@@ -555,53 +555,53 @@ esp_err_t ROBO_DS3231::write_A1()
 	{
 		return ESP_ERR_INVALID_STATE;
 	}
-	_data[__register_A1_seconds] = static_cast<uint8_t>((_A1.seconds % 10) | (((_A1.seconds / 10) << 4) & (__bit_6 | __bit_5 | __bit_4)));
+	_data[REGISTER_A1_SECONDS] = static_cast<uint8_t>((_A1.seconds % 10) | (((_A1.seconds / 10) << 4) & (BIT_6 | BIT_5 | BIT_4)));
 	if (_A1.M1_flag)
 	{
-		_data[__register_A1_seconds] |= __bit_7;
+		_data[REGISTER_A1_SECONDS] |= BIT_7;
 	}
-	_data[__register_A1_minutes] = static_cast<uint8_t>((_A1.minutes % 10) | (((_A1.minutes / 10) << 4) & (__bit_6 | __bit_5 | __bit_4)));
+	_data[REGISTER_A1_MINUTES] = static_cast<uint8_t>((_A1.minutes % 10) | (((_A1.minutes / 10) << 4) & (BIT_6 | BIT_5 | BIT_4)));
 	if (_A1.M2_flag)
 	{
-		_data[__register_A1_minutes] |= __bit_7;
+		_data[REGISTER_A1_MINUTES] |= BIT_7;
 	}
-	_data[__register_A1_hour] = static_cast<uint8_t>((_A1.hour % 10) & (__bit_3 | __bit_2 | __bit_1 | __bit_0));
+	_data[REGISTER_A1_HOUR] = static_cast<uint8_t>((_A1.hour % 10) & (BIT_3 | BIT_2 | BIT_1 | BIT_0));
 	if (_A1.hour >= 10 && _A1.hour < 20)
 	{
-		_data[__register_A1_hour] |= __bit_4;
+		_data[REGISTER_A1_HOUR] |= BIT_4;
 	}
 	if (_A1.AM_PM_flag)
 	{
-		_data[__register_A1_hour] |= __bit_6;
+		_data[REGISTER_A1_HOUR] |= BIT_6;
 		if (_A1.PM_flag)
 		{
-			_data[__register_A1_hour] |= __bit_5;
+			_data[REGISTER_A1_HOUR] |= BIT_5;
 		}
 	}
 	else
 	{
 		if (_A1.hour >= 20)
 		{
-			_data[__register_A1_hour] |= __bit_5;
+			_data[REGISTER_A1_HOUR] |= BIT_5;
 		}
 	}
 	if (_A1.M3_flag)
 	{
-		_data[__register_A1_hour] |= __bit_7;
+		_data[REGISTER_A1_HOUR] |= BIT_7;
 	}
 	if (_A1.DY_DT_flag)
 	{
-		_data[__register_A1_day_date] = static_cast<uint8_t>((_A1.day_date & (__bit_2 | __bit_1 | __bit_0)) | __bit_6);
+		_data[REGISTER_A1_DAY_DATE] = static_cast<uint8_t>((_A1.day_date & (BIT_2 | BIT_1 | BIT_0)) | BIT_6);
 	}
 	else
 	{
-		_data[__register_A1_day_date] = static_cast<uint8_t>((_A1.day_date % 10) | (((_A1.day_date / 10) << 4) & (__bit_5 | __bit_4)));
+		_data[REGISTER_A1_DAY_DATE] = static_cast<uint8_t>((_A1.day_date % 10) | (((_A1.day_date / 10) << 4) & (BIT_5 | BIT_4)));
 	}
 	if (_A1.M4_flag)
 	{
-		_data[__register_A1_day_date] |= __bit_7;
+		_data[REGISTER_A1_DAY_DATE] |= BIT_7;
 	}
-	return ROBO_I2C::register_write_data(_device, __register_A1, _data + __register_A1, __size_A1);
+	return ROBO_I2C::register_write_data(_device, REGISTER_A1, _data + REGISTER_A1, SIZE_A1);
 }
 
 // A2
@@ -611,54 +611,54 @@ esp_err_t ROBO_DS3231::write_A2()
 	{
 		return ESP_ERR_INVALID_STATE;
 	}
-	_data[__register_A2_minutes] = static_cast<uint8_t>((_A2.minutes % 10) | (((_A2.minutes / 10) << 4) & (__bit_6 | __bit_5 | __bit_4)));
+	_data[REGISTER_A2_MINUTES] = static_cast<uint8_t>((_A2.minutes % 10) | (((_A2.minutes / 10) << 4) & (BIT_6 | BIT_5 | BIT_4)));
 	if (_A2.M2_flag)
 	{
-		_data[__register_A2_minutes] |= __bit_7;
+		_data[REGISTER_A2_MINUTES] |= BIT_7;
 	}
-	_data[__register_A2_hour] = static_cast<uint8_t>((_A2.hour % 10) & (__bit_3 | __bit_2 | __bit_1 | __bit_0));
+	_data[REGISTER_A2_HOUR] = static_cast<uint8_t>((_A2.hour % 10) & (BIT_3 | BIT_2 | BIT_1 | BIT_0));
 	if (_A2.hour >= 10 && _A2.hour < 20)
 	{
-		_data[__register_A2_hour] |= __bit_4;
+		_data[REGISTER_A2_HOUR] |= BIT_4;
 	}
 	if (_A2.AM_PM_flag)
 	{
-		_data[__register_A2_hour] |= __bit_6;
+		_data[REGISTER_A2_HOUR] |= BIT_6;
 		if (_A2.PM_flag)
 		{
-			_data[__register_A2_hour] |= __bit_5;
+			_data[REGISTER_A2_HOUR] |= BIT_5;
 		}
 	}
 	else
 	{
 		if (_A2.hour >= 20)
 		{
-			_data[__register_A2_hour] |= __bit_5;
+			_data[REGISTER_A2_HOUR] |= BIT_5;
 		}
 	}
 	if (_A2.M3_flag)
 	{
-		_data[__register_A2_hour] |= __bit_7;
+		_data[REGISTER_A2_HOUR] |= BIT_7;
 	}
 	if (_A2.DY_DT_flag)
 	{
-		_data[__register_A2_day_date] = static_cast<uint8_t>((_A2.day_date & (__bit_2 | __bit_1 | __bit_0)) | __bit_6);
+		_data[REGISTER_A2_DAY_DATE] = static_cast<uint8_t>((_A2.day_date & (BIT_2 | BIT_1 | BIT_0)) | BIT_6);
 	}
 	else
 	{
-		_data[__register_A2_day_date] = static_cast<uint8_t>((_A2.day_date % 10) | (((_A2.day_date / 10) << 4) & (__bit_5 | __bit_4)));
+		_data[REGISTER_A2_DAY_DATE] = static_cast<uint8_t>((_A2.day_date % 10) | (((_A2.day_date / 10) << 4) & (BIT_5 | BIT_4)));
 	}
 	if (_A2.M4_flag)
 	{
-		_data[__register_A2_day_date] |= __bit_7;
+		_data[REGISTER_A2_DAY_DATE] |= BIT_7;
 	}
-	return ROBO_I2C::register_write_data(_device, __register_A2, _data + __register_A2, __size_A2);
+	return ROBO_I2C::register_write_data(_device, REGISTER_A2, _data + REGISTER_A2, SIZE_A2);
 }
 
 // Detect
 bool ROBO_DS3231::detect() const
 {
-	return ROBO_I2C::detect(__address);
+	return ROBO_I2C::detect(ADDRESS);
 }
 
 // Initialization
@@ -667,7 +667,7 @@ esp_err_t ROBO_DS3231::initialize()
 	esp_err_t err{};
 	if (_device == nullptr)
 	{
-		err = ROBO_I2C::device(__address, _device);
+		err = ROBO_I2C::device(ADDRESS, _device);
 		if (err != ESP_OK)
 		{
 			return err;
@@ -695,8 +695,8 @@ esp_err_t ROBO_DS3231::initialize()
 		}
 		timeinfo.tm_hour = hour;
 		timeinfo.tm_mday = get_date();
-		timeinfo.tm_mon = get_month() - __DS3231_month_tm;
-		timeinfo.tm_year = get_year() + __DS3231_year_tm;
+		timeinfo.tm_mon = get_month() - DS3231_MONTH_TM;
+		timeinfo.tm_year = get_year() + DS3231_YEAR_TM;
 		timeinfo.tm_isdst = -1;
 		const struct tm original = timeinfo;
 		const time_t timestamp = mktime(&timeinfo);
@@ -727,7 +727,7 @@ esp_err_t ROBO_DS3231::update()
 {
 	if (_device == nullptr)
 	{
-		if (const esp_err_t err = ROBO_I2C::device(__address, _device); err != ESP_OK)
+		if (const esp_err_t err = ROBO_I2C::device(ADDRESS, _device); err != ESP_OK)
 		{
 			return err;
 		}
@@ -742,9 +742,9 @@ esp_err_t ROBO_DS3231::update()
 	{
 		return ESP_ERR_INVALID_ARG;
 	}
-	set_year(timeinfo.tm_year - __DS3231_year_tm);
+	set_year(timeinfo.tm_year - DS3231_YEAR_TM);
 	set_century_flag(false);
-	set_month(timeinfo.tm_mon + __DS3231_month_tm);
+	set_month(timeinfo.tm_mon + DS3231_MONTH_TM);
 	set_date(timeinfo.tm_mday);
 	set_day(static_cast<uint8_t>(timeinfo.tm_wday + 1));
 	set_AM_PM_flag(false);
@@ -764,7 +764,7 @@ esp_err_t ROBO_DS3231::read_data()
 	{
 		return ESP_ERR_INVALID_STATE;
 	}
-	const esp_err_t err = ROBO_I2C::register_read_data(_device, __register_date_time, _data, __data_size);
+	const esp_err_t err = ROBO_I2C::register_read_data(_device, REGISTER_DATE_TIME, _data, DATA_SIZE);
 	_valid = (err == ESP_OK);
 	return err;
 }
@@ -790,8 +790,8 @@ esp_err_t ROBO_DS3231::write_control()
 	{
 		return ESP_ERR_INVALID_STATE;
 	}
-	_data[__register_control] = _control;
-	return ROBO_I2C::register_write_data(_device, __register_control, _data + __register_control, __size_control);
+	_data[REGISTER_CONTROL] = _control;
+	return ROBO_I2C::register_write_data(_device, REGISTER_CONTROL, _data + REGISTER_CONTROL, SIZE_CONTROL);
 }
 
 // Control/Status
@@ -801,8 +801,8 @@ esp_err_t ROBO_DS3231::write_control_status()
 	{
 		return ESP_ERR_INVALID_STATE;
 	}
-	_data[__register_control_status] = _control_status;
-	return ROBO_I2C::register_write_data(_device, __register_control_status, _data + __register_control_status, __size_control_status);
+	_data[REGISTER_CONTROL_STATUS] = _control_status;
+	return ROBO_I2C::register_write_data(_device, REGISTER_CONTROL_STATUS, _data + REGISTER_CONTROL_STATUS, SIZE_CONTROL_STATUS);
 }
 
 // Aging offset
@@ -812,6 +812,6 @@ esp_err_t ROBO_DS3231::write_aging_offset()
 	{
 		return ESP_ERR_INVALID_STATE;
 	}
-	_data[__register_aging_offset] = _aging_offset;
-	return ROBO_I2C::register_write_data(_device, __register_aging_offset, _data + __register_aging_offset, __size_aging_offset);
+	_data[REGISTER_AGING_OFFSET] = _aging_offset;
+	return ROBO_I2C::register_write_data(_device, REGISTER_AGING_OFFSET, _data + REGISTER_AGING_OFFSET, SIZE_AGING_OFFSET);
 }

@@ -7,7 +7,7 @@
 class ROBO_base_thread: public ROBO_base
 {
 	private:
-		static constexpr auto __TAG = "ROBO_base_thread";
+		static constexpr auto TAG = "ROBO_base_thread";
 		ROBO_timer::tick_t _interval_micros{};
 		ROBO_timer::tick_t _last_micros{};
 		bool _as_timer{false};

@@ -8,8 +8,8 @@
 class ROBO_AHT21: public ROBO_thread
 {
 	private:
-		static constexpr auto __TAG = "ROBO_AHT21";
-		static constexpr ROBO_I2C::address_t __address = ROBO_I2C::__address::AHT21;
+		static constexpr auto TAG = "ROBO_AHT21";
+		static constexpr ROBO_I2C::address_t ADDRESS = ROBO_I2C::__address::AHT21;
 		struct __REGISTERS
 		{
 			static constexpr auto STATUS = 0x71;
@@ -20,20 +20,20 @@ class ROBO_AHT21: public ROBO_thread
 			static constexpr auto BYTE_1 = 0x33;
 			static constexpr auto BYTE_2 = 0x00;
 		};
-		static constexpr auto __STATUS_READY = 0x18;
-		static constexpr auto __delay_80_millis = 80;
-		static constexpr uint8_t __busy_mask = 0x80;
+		static constexpr auto STATUS_READY = 0x18;
+		static constexpr auto DELAY_80_MILLIS = 80;
+		static constexpr uint8_t BUSY_MASK = 0x80;
 		enum class __tasks
 		{
-			idle,
-			waiting_80,
-			read
+			IDLE,
+			WAITING_80,
+			READ
 		};
 		ROBO_I2C::device_t _device{};
 		float_optional_t _humidity{std::nullopt};
 		float_optional_t _temperature{std::nullopt};
 		ROBO_timer::tick_t _last_millis{};
-		__tasks _task{__tasks::idle};
+		__tasks _task{__tasks::IDLE};
 		bool _initialized{false};
 		inline void set_temperature(const float_optional_t temperature)
 		{
@@ -47,7 +47,7 @@ class ROBO_AHT21: public ROBO_thread
 	public:
 		inline bool detect() const
 		{
-			return ROBO_I2C::detect(__address);
+			return ROBO_I2C::detect(ADDRESS);
 		}
 		inline float_optional_t temperature() const
 		{

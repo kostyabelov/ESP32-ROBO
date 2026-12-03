@@ -6,7 +6,7 @@
 class ROBO_UDP
 {
 	private:
-		static constexpr auto __TAG = "ROBO_UDP";
+		static constexpr auto TAG = "ROBO_UDP";
 		int _server_socket{-1};
 		esp_ip4_addr_t _remote_IP{};
 		uint16_t _remote_port{};

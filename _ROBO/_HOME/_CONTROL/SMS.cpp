@@ -8,30 +8,30 @@ void CONTROL_SMS::notify(const CONTROL::__L_states L_state)
 	const char* message = nullptr;
 	switch (L_state)
 	{
-		case CONTROL::__L_states::power_on:
+		case CONTROL::__L_states::POWER_ON:
 			return;
-		case CONTROL::__L_states::up_1:
+		case CONTROL::__L_states::UP_1:
 			message = "LINE FAILURE: L2 L3";
 			break;
-		case CONTROL::__L_states::up_2:
+		case CONTROL::__L_states::UP_2:
 			message = "LINE FAILURE: L1 L3";
 			break;
-		case CONTROL::__L_states::up_3:
+		case CONTROL::__L_states::UP_3:
 			message = "LINE FAILURE: L1 L2";
 			break;
-		case CONTROL::__L_states::up_1_2:
+		case CONTROL::__L_states::UP_1_2:
 			message = "LINE FAILURE: L3";
 			break;
-		case CONTROL::__L_states::up_1_3:
+		case CONTROL::__L_states::UP_1_3:
 			message = "LINE FAILURE: L2";
 			break;
-		case CONTROL::__L_states::up_2_3:
+		case CONTROL::__L_states::UP_2_3:
 			message = "LINE FAILURE: L1";
 			break;
-		case CONTROL::__L_states::up_1_2_3:
+		case CONTROL::__L_states::UP_1_2_3:
 			message = "LINE RESTORED";
 			break;
-		case CONTROL::__L_states::down:
+		case CONTROL::__L_states::DOWN:
 			message = "LINE FAILURE: ALL PHASES";
 			break;
 	}
@@ -39,11 +39,11 @@ void CONTROL_SMS::notify(const CONTROL::__L_states L_state)
 	{
 		return;
 	}
-	ESP_LOGI(__TAG, "%s", message);
+	ESP_LOGI(TAG, "%s", message);
 	__notification notification;
 	notification.message = message;
 	bool has_phones = false;
-	for (int index = 0; index < CONTROL_settings::__SMS::phones; ++index)
+	for (int index = 0; index < CONTROL_settings::__SMS::PHONES; ++index)
 	{
 		notification.phones[index] = _settings.SMS_phone(index);
 		has_phones |= !notification.phones[index].empty();
@@ -52,9 +52,9 @@ void CONTROL_SMS::notify(const CONTROL::__L_states L_state)
 	{
 		return;
 	}
-	if (_SMS_queue.size() >= __SMS_queue_max_size)
+	if (_SMS_queue.size() >= SMS_QUEUE_MAX_SIZE)
 	{
-		ESP_LOGE(__TAG, "SMS queue overflow");
+		ESP_LOGE(TAG, "SMS queue overflow");
 		return;
 	}
 	_SMS_queue.push(notification);
@@ -76,7 +76,7 @@ void CONTROL_SMS::process_SMS()
 
 		while (auto response = _command_SMS.get_response())
 		{
-			ESP_LOGI(__TAG, "SMS: %s", response->c_str());
+			ESP_LOGI(TAG, "SMS: %s", response->c_str());
 			modem_error |= *response == "ERROR" || response->starts_with("+CMS ERROR:") || response->starts_with("+CME ERROR:");
 			SMS_reference |= response->starts_with("+CMGS:");
 		}
@@ -84,17 +84,17 @@ void CONTROL_SMS::process_SMS()
 		_SMS_active = false;
 		if (states::OK == state)
 		{
-			ESP_LOGI(__TAG, "SMS phone %d: OK", notification.index);
+			ESP_LOGI(TAG, "SMS phone %d: OK", notification.index);
 		}
 		else
 		{
-			ESP_LOGW(__TAG, "SMS phone %d: failed, state=%d", notification.index, static_cast<int>(state));
-			if (states::ERROR == state && modem_error && !SMS_reference && _SMS_retries < __SMS_max_retries)
+			ESP_LOGW(TAG, "SMS phone %d: failed, state=%d", notification.index, static_cast<int>(state));
+			if (states::ERROR == state && modem_error && !SMS_reference && _SMS_retries < SMS_MAX_RETRIES)
 			{
 				++_SMS_retries;
-				ESP_LOGW(__TAG, "SMS phone %d: retry %d/%d", notification.index, static_cast<int>(_SMS_retries), __SMS_max_retries);
+				ESP_LOGW(TAG, "SMS phone %d: retry %d/%d", notification.index, static_cast<int>(_SMS_retries), SMS_MAX_RETRIES);
 				_SMS_wait_started_millis = ROBO_timer::millis();
-				_SMS_wait_interval_millis = __SMS_retry_interval_millis;
+				_SMS_wait_interval_millis = SMS_RETRY_INTERVAL_MILLIS;
 				return;
 			}
 		}
@@ -109,11 +109,11 @@ void CONTROL_SMS::process_SMS()
 		}
 		_SMS_wait_interval_millis = 0;
 	}
-	while (notification.index < CONTROL_settings::__SMS::phones && notification.phones[notification.index].empty())
+	while (notification.index < CONTROL_settings::__SMS::PHONES && notification.phones[notification.index].empty())
 	{
 		++notification.index;
 	}
-	if (notification.index == CONTROL_settings::__SMS::phones)
+	if (notification.index == CONTROL_settings::__SMS::PHONES)
 	{
 		_SMS_queue.pop();
 		return;
@@ -122,7 +122,7 @@ void CONTROL_SMS::process_SMS()
 	if (!_SMS_active)
 	{
 		_SMS_wait_started_millis = ROBO_timer::millis();
-		_SMS_wait_interval_millis = __SMS_push_interval_millis;
+		_SMS_wait_interval_millis = SMS_PUSH_INTERVAL_MILLIS;
 	}
 }
 
@@ -132,7 +132,7 @@ bool CONTROL_SMS::SMS_authorized(const std::string& phone) const
 	{
 		return false;
 	}
-	for (int index = 0; index < CONTROL_settings::__SMS::phones; ++index)
+	for (int index = 0; index < CONTROL_settings::__SMS::PHONES; ++index)
 	{
 		if (_settings.SMS_phone(index) == phone)
 		{
@@ -144,7 +144,7 @@ bool CONTROL_SMS::SMS_authorized(const std::string& phone) const
 
 std::string CONTROL_SMS::SMS_status()
 {
-	if (_control.L_state() == CONTROL::__L_states::power_on)
+	if (_control.L_state() == CONTROL::__L_states::POWER_ON)
 	{
 		return "POWER ON";
 	}
@@ -152,15 +152,15 @@ std::string CONTROL_SMS::SMS_status()
 	const char* source = "UNKNOWN";
 	switch (_control.S_connection())
 	{
-		case CONTROL::__S_connection::line:
+		case CONTROL::__S_connection::LINE:
 			source = "LINE";
 			break;
 
-		case CONTROL::__S_connection::generator:
+		case CONTROL::__S_connection::GENERATOR:
 			source = "GENERATOR";
 			break;
 
-		case CONTROL::__S_connection::unknown:
+		case CONTROL::__S_connection::UNKNOWN:
 			break;
 	}
 	return std::format(
@@ -186,7 +186,7 @@ std::string CONTROL_SMS::SMS_float(const float_optional_t value)
 
 std::string CONTROL_SMS::SMS_frequency()
 {
-	if (_control.L_state() == CONTROL::__L_states::power_on)
+	if (_control.L_state() == CONTROL::__L_states::POWER_ON)
 	{
 		return "POWER ON";
 	}
@@ -222,7 +222,7 @@ void CONTROL_SMS::process_SMS_command(const ROBO_SIM800L::__SMS_message& SMS)
 {
 	if (!SMS_authorized(SMS._phone))
 	{
-		ESP_LOGW(__TAG, "Unauthorized SMS");
+		ESP_LOGW(TAG, "Unauthorized SMS");
 		return;
 	}
 	std::string command = SMS._text;
@@ -249,14 +249,14 @@ void CONTROL_SMS::process_SMS_command(const ROBO_SIM800L::__SMS_message& SMS)
 	{
 		return;
 	}
-	if (_SMS_queue.size() >= __SMS_queue_max_size - 1)
+	if (_SMS_queue.size() >= SMS_QUEUE_MAX_SIZE - 1)
 	{
-		ESP_LOGW(__TAG, "SMS reply queue overflow");
+		ESP_LOGW(TAG, "SMS reply queue overflow");
 		return;
 	}
 	if (notification.message.empty() || notification.message.size() > 160)
 	{
-		ESP_LOGE(__TAG, "Invalid SMS reply length");
+		ESP_LOGE(TAG, "Invalid SMS reply length");
 		return;
 	}
 	notification.phones[0] = SMS._phone;
@@ -278,11 +278,11 @@ void CONTROL_SMS::process_SMS_receive()
 	}
 	else
 	{
-		ESP_LOGW(__TAG, "SMS decode failed: %s,%d", PDU->_memory.c_str(), PDU->_index);
+		ESP_LOGW(TAG, "SMS decode failed: %s,%d", PDU->_memory.c_str(), PDU->_index);
 	}
 	if (!SIM800L.acknowledge_SMS_PDU())
 	{
-		ESP_LOGE(__TAG, "SMS acknowledge failed");
+		ESP_LOGE(TAG, "SMS acknowledge failed");
 	}
 }
 
@@ -290,12 +290,12 @@ void CONTROL_SMS::process_raw()
 {
 	process_SMS_receive();
 	const auto L_state = _control.L_state();
-	if (CONTROL::__L_states::power_on == L_state)
+	if (CONTROL::__L_states::POWER_ON == L_state)
 	{
 		process_SMS();
 		return;
 	}
-	const bool L_up = CONTROL::__L_states::up_1_2_3 == L_state;
+	const bool L_up = CONTROL::__L_states::UP_1_2_3 == L_state;
 	switch (_state)
 	{
 		case __states::NORMAL:

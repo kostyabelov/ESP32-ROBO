@@ -6,7 +6,7 @@ namespace ROBO_FWOTA
 	static esp_ota_handle_t _esp_ota_handle{};
 	static const esp_partition_t* _update_partition{};
 	static esp_http_client_handle_t _esp_http_client_handle{};
-	static char _buffer[__buffer_size]{};
+	static char _buffer[BUFFER_SIZE]{};
 	static int _bytes_read{};
 	int HTTP_open(const std::string& host, const uint16_t port, const std::string& binary)
 	{
@@ -43,7 +43,7 @@ namespace ROBO_FWOTA
 			_bytes_read = 0;
 			return -1;
 		}
-		_bytes_read = esp_http_client_read(_esp_http_client_handle, _buffer, __buffer_size);
+		_bytes_read = esp_http_client_read(_esp_http_client_handle, _buffer, BUFFER_SIZE);
 		return _bytes_read;
 	}
 	void HTTP_close()

@@ -6,11 +6,11 @@ class HOME_MQTT_topics: public ROBO_MQTT_topics
 {
 	protected:
 		HOME_MQTT_topics() = default;
-		static constexpr auto __PWR = "PWR";
-		static constexpr auto __SRC = "SRC";
-		static constexpr auto __DSM = "DSM";
-		static constexpr auto __CTL = "CTL";
-		static constexpr auto __CLM = "CLM";
+		static constexpr auto PWR = "PWR";
+		static constexpr auto SRC = "SRC";
+		static constexpr auto DSM = "DSM";
+		static constexpr auto CTL = "CTL";
+		static constexpr auto CLM = "CLM";
 	private:
 		std::string _SITE_PWR_SRC;
 		std::string _SITE_UNIT_DSM;
@@ -22,12 +22,12 @@ class HOME_MQTT_topics: public ROBO_MQTT_topics
 		void set() override
 		{
 			ROBO_MQTT_topics::set();
-			_SITE_PWR_SRC = concatenate({SITE(), __PWR, __SRC});
-			_SITE_UNIT_DSM = concatenate({SITE_UNIT(), __DSM});
-			_SITE_UNIT_DSM_CTL = concatenate({SITE_UNIT(), __DSM, __CTL});
-			_SITE_UNIT_CLM_TMP = concatenate({SITE_UNIT(), __CLM, __TMP});
-			_SITE_UNIT_CLM_HMD = concatenate({SITE_UNIT(), __CLM, __HMD});
-			_SITE_UNIT_CLM_PRS = concatenate({SITE_UNIT(), __CLM, __PRS});
+			_SITE_PWR_SRC = concatenate({SITE(), PWR, SRC});
+			_SITE_UNIT_DSM = concatenate({SITE_UNIT(), DSM});
+			_SITE_UNIT_DSM_CTL = concatenate({SITE_UNIT(), DSM, CTL});
+			_SITE_UNIT_CLM_TMP = concatenate({SITE_UNIT(), CLM, TMP});
+			_SITE_UNIT_CLM_HMD = concatenate({SITE_UNIT(), CLM, HMD});
+			_SITE_UNIT_CLM_PRS = concatenate({SITE_UNIT(), CLM, PRS});
 		}
 	public:
 		const std::string& SITE_PWR_SRC() const

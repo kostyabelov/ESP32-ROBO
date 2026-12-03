@@ -21,16 +21,16 @@ namespace ROBO_WIFI_device
 			{
 				if (const esp_err_t err = esp_wifi_connect(); err != ESP_OK)
 				{
-					ESP_LOGW(__TAG, "Connect failed: %s", esp_err_to_name(err));
+					ESP_LOGW(TAG, "Connect failed: %s", esp_err_to_name(err));
 				}
 				return;
 			}
 			if (WIFI_EVENT_STA_DISCONNECTED == event_id)
 			{
-				xEventGroupClearBits(_event_group, __BIT_connected);
+				xEventGroupClearBits(_event_group, BIT_CONNECTED);
 				if (const esp_err_t err = esp_wifi_connect(); err != ESP_OK)
 				{
-					ESP_LOGW(__TAG, "Connect failed: %s", esp_err_to_name(err));
+					ESP_LOGW(TAG, "Connect failed: %s", esp_err_to_name(err));
 				}
 				return;
 			}
@@ -40,12 +40,12 @@ namespace ROBO_WIFI_device
 		{
 			if (IP_EVENT_STA_GOT_IP == event_id)
 			{
-				xEventGroupSetBits(_event_group, __BIT_connected);
+				xEventGroupSetBits(_event_group, BIT_CONNECTED);
 				return;
 			}
 			if (IP_EVENT_STA_LOST_IP == event_id)
 			{
-				xEventGroupClearBits(_event_group, __BIT_connected);
+				xEventGroupClearBits(_event_group, BIT_CONNECTED);
 				return;
 			}
 			return;
@@ -82,12 +82,12 @@ namespace ROBO_WIFI_device
 	}
 	bool connected()
 	{
-		return _event_group != nullptr && (xEventGroupGetBits(_event_group) & __BIT_connected) != 0;
+		return _event_group != nullptr && (xEventGroupGetBits(_event_group) & BIT_CONNECTED) != 0;
 	}
 	esp_ip4_addr_t DNSIP()
 	{
-		static constexpr auto __DNS_no = 0;
-		const ip_addr_t* ip_addr = dns_getserver(__DNS_no);
+		static constexpr auto DNS_NO = 0;
+		const ip_addr_t* ip_addr = dns_getserver(DNS_NO);
 
 		if (ip_addr != nullptr && IP_IS_V4(ip_addr))
 		{
@@ -116,14 +116,14 @@ namespace ROBO_WIFI_device
 	}
 	std::string MAC_address()
 	{
-		static constexpr auto __MAC_cstr_size = 18;
+		static constexpr auto MAC_CSTR_SIZE = 18;
 		uint8_t MAC[6]{0};
-		char MAC_cstr[__MAC_cstr_size]{0};
+		char MAC_cstr[MAC_CSTR_SIZE]{0};
 		if (esp_wifi_get_mac(WIFI_IF_STA, MAC) != ESP_OK)
 		{
 			return std::string();
 		}
-		snprintf(MAC_cstr, __MAC_cstr_size, "%02X:%02X:%02X:%02X:%02X:%02X", MAC[0], MAC[1], MAC[2], MAC[3], MAC[4], MAC[5]);
+		snprintf(MAC_cstr, MAC_CSTR_SIZE, "%02X:%02X:%02X:%02X:%02X:%02X", MAC[0], MAC[1], MAC[2], MAC[3], MAC[4], MAC[5]);
 		return MAC_cstr;
 	}
 	esp_ip4_addr_t netmask()

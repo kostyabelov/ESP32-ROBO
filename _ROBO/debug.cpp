@@ -2,7 +2,7 @@
 
 namespace ROBO_debug
 {
-	static __value _values[__values_quantity]{};
+	static __value _values[VALUES_QUANTITY]{};
 	static ROBO_timer::tick_t _profile_micros{};
 	static ROBO_timer::tick_t _loop_micros{};
 	static ROBO_timer::tick_t _loop_last_micros{};
@@ -18,7 +18,7 @@ namespace ROBO_debug
 	}
 	std::string get(const int index)
 	{
-		return index >= 0 && index < __values_quantity ? _values[index].get() : std::string();
+		return index >= 0 && index < VALUES_QUANTITY ? _values[index].get() : std::string();
 	}
 	ROBO_timer::tick_t get_loop_micros()
 	{
@@ -26,7 +26,7 @@ namespace ROBO_debug
 	}
 	void set(const int index, const std::string& value)
 	{
-		if (index >= 0 && index < __values_quantity)
+		if (index >= 0 && index < VALUES_QUANTITY)
 		{
 			_values[index].set(value);
 		}
@@ -34,7 +34,7 @@ namespace ROBO_debug
 	void profile(const int index)
 	{
 		const ROBO_timer::tick_t current_micros = ROBO_timer::micros();
-		if (index >= 0 && index < __values_quantity)
+		if (index >= 0 && index < VALUES_QUANTITY)
 		{
 			set(index, std::to_string(current_micros - _profile_micros));
 		}

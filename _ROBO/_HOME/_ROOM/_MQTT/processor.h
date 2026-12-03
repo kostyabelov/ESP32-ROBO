@@ -15,9 +15,9 @@ class ROOM_MQTT_processor final: public HOME_MQTT_processor
 			static ROBO_flag RS_state;
 		};
 	private:
-		static constexpr auto __TAG = "ROOM_MQTT_processor";
-		static constexpr auto __0 = '0';
-		static constexpr auto __1 = '1';
+		static constexpr auto TAG = "ROOM_MQTT_processor";
+		static constexpr auto CHAR_0 = '0';
+		static constexpr auto CHAR_1 = '1';
 		ROOM_settings& _settings;
 		ROOM_MQTT_topics& _ROOM_topics;
 		ROOM& _room;

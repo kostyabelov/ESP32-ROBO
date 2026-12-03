@@ -21,12 +21,12 @@
 #include "_ROBO/_WST/CLI.h"
 #include "_ROBO/_WST/_MQTT/processor.h"
 
-const char* __firmware_version = "2.0.1";
+const char* FIRMWARE_VERSION = "2.0.1";
 
-static constexpr auto __TAG = "WST";
-static constexpr TickType_t __app_main_delay_millis = 10;
-static constexpr gpio_num_t __I2C_SDA_gpio_num = GPIO_NUM_2;
-static constexpr gpio_num_t __I2C_SCL_gpio_num = GPIO_NUM_3;
+static constexpr auto TAG = "WST";
+static constexpr TickType_t APP_MAIN_DELAY_MILLIS = 10;
+static constexpr gpio_num_t I2C_SDA_GPIO_NUM = GPIO_NUM_2;
+static constexpr gpio_num_t I2C_SCL_GPIO_NUM = GPIO_NUM_3;
 
 // BASE
 static ROBO_NVS_SPIFFS _BASE_NVS;
@@ -50,7 +50,7 @@ extern "C" void app_main()
 	ROBO_GPIO::initialize();
 	ROBO_NVS::initialize();
 	ROBO_SPIFFS::mount();
-	ESP_ERROR_CHECK(ROBO_I2C::initialize(__I2C_SDA_gpio_num, __I2C_SCL_gpio_num));
+	ESP_ERROR_CHECK(ROBO_I2C::initialize(I2C_SDA_GPIO_NUM, I2C_SCL_GPIO_NUM));
 	ESP_ERROR_CHECK(_BASE_NVS.initialize());
 	ESP_ERROR_CHECK(_BASE_settings.initialize());
 	ROBO_flags::settings_changed.set();
@@ -61,7 +61,7 @@ extern "C" void app_main()
 	_SYSTEM_WIFI.initialize();
 	if (const esp_err_t err = _SYSTEM_SHT30.initialize(); err != ESP_OK)
 	{
-		ESP_LOGW(__TAG, "SHT30 init failed: %s", esp_err_to_name(err));
+		ESP_LOGW(TAG, "SHT30 init failed: %s", esp_err_to_name(err));
 	}
 	_SYSTEM_SHT30.set_interval_seconds(_BASE_settings.update_interval());
 	_SYSTEM_SNTP_protocol.initialize();
@@ -107,9 +107,9 @@ extern "C" void app_main()
 		ROBO_debug::set_loop_micros();
 
 		// DELAY
-		if (__app_main_delay_millis)
+		if (APP_MAIN_DELAY_MILLIS)
 		{
-			vTaskDelay(pdMS_TO_TICKS(__app_main_delay_millis));
+			vTaskDelay(pdMS_TO_TICKS(APP_MAIN_DELAY_MILLIS));
 		}
 		else
 		{

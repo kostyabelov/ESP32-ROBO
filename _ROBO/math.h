@@ -8,12 +8,12 @@
 
 namespace ROBO_math
 {
-	static constexpr auto __TAG = "ROBO_math";
-	static constexpr float __degrees_to_radians = M_PI / 180.0;
+	static constexpr auto TAG = "ROBO_math";
+	static constexpr float DEGREES_TO_RADIANS = M_PI / 180.0;
 	class vector
 	{
 		private:
-			static constexpr auto __TAG = "ROBO_math";
+			static constexpr auto TAG = "ROBO_math";
 			float _x{0.0};
 			float _y{0.0};
 			float _z{0.0};
@@ -132,7 +132,7 @@ namespace ROBO_math
 			}
 			void log(const std::string& name)
 			{
-				ESP_LOGI(__TAG, "%s: %06.3f %06.3f %06.3f", name.c_str(), _x, _y, _z);
+				ESP_LOGI(TAG, "%s: %06.3f %06.3f %06.3f", name.c_str(), _x, _y, _z);
 			}
 			const vector& swap_xy()
 			{
@@ -192,7 +192,7 @@ namespace ROBO_math
 	class matrix
 	{
 		private:
-			static constexpr auto __TAG = "ROBO_math::matrix";
+			static constexpr auto TAG = "ROBO_math::matrix";
 			unsigned int _rows;
 			unsigned int _columns;
 			double* _v;
@@ -335,7 +335,7 @@ namespace ROBO_math
 			}
 			void log(const std::string& name)
 			{
-				ESP_LOGI(__TAG, "%s: %d %d", name.c_str(), _rows, _columns);
+				ESP_LOGI(TAG, "%s: %d %d", name.c_str(), _rows, _columns);
 				for (unsigned int i = 0; i < _rows; ++i)
 				{
 					std::string row;
@@ -343,7 +343,7 @@ namespace ROBO_math
 					{
 						row += std::format(" {:010.4f}", at(i, j));
 					}
-					ESP_LOGI(__TAG, "%s", row.c_str());
+					ESP_LOGI(TAG, "%s", row.c_str());
 				}
 			}
 			~matrix()

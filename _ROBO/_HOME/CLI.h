@@ -11,19 +11,19 @@ class HOME_CLI: public ROBO_CLI
 		{
 			struct variables
 			{
-				static constexpr auto MQTT_WST_unit = "MQTTWSTUNIT";
-				static constexpr auto display_mode = "DISPLAYMODE";
-				static constexpr auto display_detect_range = "DISPLAYDETECTRANGE";
-				static constexpr auto display_delay = "DISPLAYDELAY";
+				static constexpr auto MQTT_WST_UNIT = "MQTTWSTUNIT";
+				static constexpr auto DISPLAY_MODE = "DISPLAYMODE";
+				static constexpr auto DISPLAY_DETECT_RANGE = "DISPLAYDETECTRANGE";
+				static constexpr auto DISPLAY_DELAY = "DISPLAYDELAY";
 			};
 			struct titles
 			{
 				struct NVRAM
 				{
-					static constexpr auto MQTT_WST_unit = "MQTT WST unit";
-					static constexpr auto display_mode = "Display mode";
-					static constexpr auto display_detect_range = "Display detect range (cm)";
-					static constexpr auto display_delay = "Display delay (sec)";
+					static constexpr auto MQTT_WST_UNIT = "MQTT WST unit";
+					static constexpr auto DISPLAY_MODE = "Display mode";
+					static constexpr auto DISPLAY_DETECT_RANGE = "Display detect range (cm)";
+					static constexpr auto DISPLAY_DELAY = "Display delay (sec)";
 				};
 			};
 		};

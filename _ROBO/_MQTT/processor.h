@@ -8,23 +8,23 @@
 class ROBO_MQTT_processor: public ROBO_thread
 {
 	private:
-		static constexpr auto __TAG = "ROBO_MQTT_processor";
-		static constexpr auto __session_keep_alive = 15;
-		static constexpr auto __last_will_online = "1";
-		static constexpr auto __last_will_offline = "0";
-		static constexpr auto __nan = "nan";
-		static constexpr auto __message_queue_size = 8;
-		static constexpr auto __state_queue_size = 1;
+		static constexpr auto TAG = "ROBO_MQTT_processor";
+		static constexpr auto SESSION_KEEP_ALIVE = 15;
+		static constexpr auto LAST_WILL_ONLINE = "1";
+		static constexpr auto LAST_WILL_OFFLINE = "0";
+		static constexpr auto NAN_TEXT = "nan";
+		static constexpr auto MESSAGE_QUEUE_SIZE = 8;
+		static constexpr auto STATE_QUEUE_SIZE = 1;
 		ROBO_MQTT_topics& _ROBO_topics;
 		struct __message_queue_item
 		{
 			struct sizes
 			{
-				static constexpr auto topic = 64;
-				static constexpr auto data = 256;
+				static constexpr auto TOPIC = 64;
+				static constexpr auto DATA = 256;
 			};
-			char topic[sizes::topic]{};
-			char data[sizes::data]{};
+			char topic[sizes::TOPIC]{};
+			char data[sizes::DATA]{};
 		};
 		struct __message_assembly
 		{

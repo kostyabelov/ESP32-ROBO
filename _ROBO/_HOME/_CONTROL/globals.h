@@ -1,5 +1,5 @@
 #pragma once
 
-static constexpr auto __device_name = "CONTROL";
+static constexpr auto DEVICE_NAME = "CONTROL";
 
-extern const char* __firmware_version;
+extern const char* FIRMWARE_VERSION;

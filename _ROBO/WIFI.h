@@ -9,8 +9,8 @@
 
 namespace ROBO_WIFI_device
 {
-	static constexpr auto __TAG = "ROBO_WIFI_device";
-	static constexpr EventBits_t __BIT_connected = BIT0;
+	static constexpr auto TAG = "ROBO_WIFI_device";
+	static constexpr EventBits_t BIT_CONNECTED = BIT0;
 	void connect(const std::string& SSID, const std::string& password, const std::string& hostname);
 	void reconnect();
 	bool connected();

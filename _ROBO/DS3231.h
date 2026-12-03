@@ -6,40 +6,40 @@
 class ROBO_DS3231: public ROBO_thread
 {
 	private:
-		static constexpr auto __TAG = "ROBO_DS3231";
-		static constexpr ROBO_I2C::address_t __address = ROBO_I2C::__address::DS3231;
-		static constexpr auto __register_date_time = 0x00;
-		static constexpr auto __size_date_time = 7;
-		static constexpr auto __register_seconds = 0x00;
-		static constexpr auto __register_minutes = 0x01;
-		static constexpr auto __register_hour = 0x02;
-		static constexpr auto __register_day = 0x03;
-		static constexpr auto __register_date = 0x04;
-		static constexpr auto __register_century_month = 0x05;
-		static constexpr auto __register_year = 0x06;
-		static constexpr auto __register_A1 = 0x07;
-		static constexpr auto __size_A1 = 4;
-		static constexpr auto __register_A1_seconds = 0x07;
-		static constexpr auto __register_A1_minutes = 0x08;
-		static constexpr auto __register_A1_hour = 0x09;
-		static constexpr auto __register_A1_day_date = 0x0a;
-		static constexpr auto __register_A2 = 0x0b;
-		static constexpr auto __size_A2 = 3;
-		static constexpr auto __register_A2_minutes = 0x0b;
-		static constexpr auto __register_A2_hour = 0x0c;
-		static constexpr auto __register_A2_day_date = 0x0d;
-		static constexpr auto __register_control = 0x0e;
-		static constexpr auto __size_control = 1;
-		static constexpr auto __register_control_status = 0x0f;
-		static constexpr auto __size_control_status = 1;
-		static constexpr auto __register_aging_offset = 0x10;
-		static constexpr auto __size_aging_offset = 1;
-		static constexpr auto __register_temperature = 0x11;
-		static constexpr auto __size_temperature = 2;
-		static constexpr auto __register_temperature_MSB = 0x11;
-		static constexpr auto __register_temperature_LSB = 0x12;
-		static constexpr auto __data_size = 19;
-		uint8_t _data[__data_size]{};
+		static constexpr auto TAG = "ROBO_DS3231";
+		static constexpr ROBO_I2C::address_t ADDRESS = ROBO_I2C::__address::DS3231;
+		static constexpr auto REGISTER_DATE_TIME = 0x00;
+		static constexpr auto SIZE_DATE_TIME = 7;
+		static constexpr auto REGISTER_SECONDS = 0x00;
+		static constexpr auto REGISTER_MINUTES = 0x01;
+		static constexpr auto REGISTER_HOUR = 0x02;
+		static constexpr auto REGISTER_DAY = 0x03;
+		static constexpr auto REGISTER_DATE = 0x04;
+		static constexpr auto REGISTER_CENTURY_MONTH = 0x05;
+		static constexpr auto REGISTER_YEAR = 0x06;
+		static constexpr auto REGISTER_A1 = 0x07;
+		static constexpr auto SIZE_A1 = 4;
+		static constexpr auto REGISTER_A1_SECONDS = 0x07;
+		static constexpr auto REGISTER_A1_MINUTES = 0x08;
+		static constexpr auto REGISTER_A1_HOUR = 0x09;
+		static constexpr auto REGISTER_A1_DAY_DATE = 0x0a;
+		static constexpr auto REGISTER_A2 = 0x0b;
+		static constexpr auto SIZE_A2 = 3;
+		static constexpr auto REGISTER_A2_MINUTES = 0x0b;
+		static constexpr auto REGISTER_A2_HOUR = 0x0c;
+		static constexpr auto REGISTER_A2_DAY_DATE = 0x0d;
+		static constexpr auto REGISTER_CONTROL = 0x0e;
+		static constexpr auto SIZE_CONTROL = 1;
+		static constexpr auto REGISTER_CONTROL_STATUS = 0x0f;
+		static constexpr auto SIZE_CONTROL_STATUS = 1;
+		static constexpr auto REGISTER_AGING_OFFSET = 0x10;
+		static constexpr auto SIZE_AGING_OFFSET = 1;
+		static constexpr auto REGISTER_TEMPERATURE = 0x11;
+		static constexpr auto SIZE_TEMPERATURE = 2;
+		static constexpr auto REGISTER_TEMPERATURE_MSB = 0x11;
+		static constexpr auto REGISTER_TEMPERATURE_LSB = 0x12;
+		static constexpr auto DATA_SIZE = 19;
+		uint8_t _data[DATA_SIZE]{};
 		struct
 		{
 			uint8_t year{0};
@@ -94,8 +94,8 @@ class ROBO_DS3231: public ROBO_thread
 		void read_aging_offset();
 		void read_temperature();
 	public:
-		static constexpr auto __DS3231_year_tm = 100;
-		static constexpr auto __DS3231_month_tm = 1;
+		static constexpr auto DS3231_YEAR_TM = 100;
+		static constexpr auto DS3231_MONTH_TM = 1;
 		bool detect() const;
 		esp_err_t initialize() override;
 		esp_err_t update();

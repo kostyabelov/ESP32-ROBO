@@ -24,9 +24,9 @@
 namespace ROBOHOME
 {
 	// Globals
-	static constexpr auto __device_name = "ROBOHOME CONTROL";
-	static constexpr auto __firmware_version = "2.1.0";
-	static constexpr auto __SERIAL_2_speed = 115200;
+	static constexpr auto DEVICE_NAME = "ROBOHOME CONTROL";
+	static constexpr auto FIRMWARE_VERSION = "2.1.0";
+	static constexpr auto SERIAL_2_SPEED = 115200;
 
 	// Events
 	struct events: public ROBOHOME_events
@@ -65,8 +65,8 @@ namespace ROBOHOME
 		class WIFI: public ROBO_thread
 		{
 			private:
-				static constexpr auto __reconnect_timeout = 5000;
-				static constexpr auto __display_update_interval = 1000;
+				static constexpr auto RECONNECT_TIMEOUT = 5000;
+				static constexpr auto DISPLAY_UPDATE_INTERVAL = 1000;
 				unsigned long _last_display_updated = 0;
 				unsigned long _last_connect_attempt = 0;
 				bool _state = false;
@@ -99,12 +99,12 @@ namespace ROBOHOME
 					unsigned long current_millis = millis();
 					bool last_state = _state;
 					_state = connected();
-					if (last_state != _state || current_millis - _last_display_updated >= __display_update_interval)
+					if (last_state != _state || current_millis - _last_display_updated >= DISPLAY_UPDATE_INTERVAL)
 					{
 						_last_display_updated = current_millis;
 						_events._display_WiFi.set();
 					}
-					if (__states::disconnected == _state && current_millis - _last_connect_attempt >= __reconnect_timeout)
+					if (__states::disconnected == _state && current_millis - _last_connect_attempt >= RECONNECT_TIMEOUT)
 					{
 						_last_connect_attempt = current_millis;
 						WiFi.reconnect();
@@ -116,7 +116,7 @@ namespace ROBOHOME
 		{
 			private:
 				ROBO_SIM800L _ROBO_SIM800L;
-				static constexpr auto __display_update_interval = 1000;
+				static constexpr auto DISPLAY_UPDATE_INTERVAL = 1000;
 				unsigned long _last_display_updated = 0;
 			public:
 				bool connected() const
@@ -135,7 +135,7 @@ namespace ROBOHOME
 				{
 					unsigned long current_millis = millis();
 					_ROBO_SIM800L.process();
-					if (current_millis - _last_display_updated >= __display_update_interval)
+					if (current_millis - _last_display_updated >= DISPLAY_UPDATE_INTERVAL)
 					{
 						_last_display_updated = current_millis;
 						_events._display_GSM.set();
@@ -153,15 +153,15 @@ namespace ROBOHOME
 				public:
 					enum state
 					{
-						__state_none,
-						__state_processing,
-						__state_failed
+						STATE_NONE,
+						STATE_PROCESSING,
+						STATE_FAILED
 					};
 				private:
 					ROBO_SNTP _SNTP;
 					unsigned long _last_request_millis = 0;
 					unsigned long _next_request_interval_millis = 0;
-					state _state = __state_none;
+					state _state = STATE_NONE;
 				public:
 					void initialize() override
 					{
@@ -186,7 +186,7 @@ namespace ROBOHOME
 									}
 									if (_last_request_millis == 0 || (current_millis - _last_request_millis) > _next_request_interval_millis)
 									{
-										_state = __state_processing;
+										_state = STATE_PROCESSING;
 										_SNTP.set_host_name(_settings.get_NTP_host());
 										_SNTP.set_TZ(_settings.get_TZ());
 										_SNTP.request();
@@ -195,7 +195,7 @@ namespace ROBOHOME
 									break;
 								case ROBO_SNTP::__state_success:
 									{
-										_state = __state_none;
+										_state = STATE_NONE;
 										_SNTP.clear();
 										_last_request_millis = current_millis;
 										_next_request_interval_millis = _settings.get_NTP_request_interval() * __one_second_millis;
@@ -218,7 +218,7 @@ namespace ROBOHOME
 								case ROBO_SNTP::__state_timeout:
 								case ROBO_SNTP::__state_error:
 									{
-										_state = __state_failed;
+										_state = STATE_FAILED;
 										_SNTP.clear();
 										_last_request_millis = current_millis;
 										_next_request_interval_millis = _settings.get_NTP_retry_interval() * __one_second_millis;
@@ -244,10 +244,10 @@ namespace ROBOHOME
 			class RTC: public ROBO_thread
 			{
 				public:
-					static constexpr auto __days = "Mon\0Tue\0Wed\0Thu\0Fri\0Sat\0Sun\0";
-					static constexpr auto __days_length = 4;
-					static constexpr auto __max_day = 7;
-					static constexpr auto __request_interval = 50;
+					static constexpr auto DAYS = "Mon\0Tue\0Wed\0Thu\0Fri\0Sat\0Sun\0";
+					static constexpr auto DAYS_LENGTH = 4;
+					static constexpr auto MAX_DAY = 7;
+					static constexpr auto REQUEST_INTERVAL = 50;
 				private:
 					unsigned long _last_request = 0;
 					uint8_t _last_seconds = 0;
@@ -277,7 +277,7 @@ namespace ROBOHOME
 					}
 					const char* get_day_cstr()
 					{
-						return __days + (((_DS3231.get_day() > __max_day) | (_DS3231.get_day() == 0) ? __max_day : _DS3231.get_day()) - 1) * __days_length;
+						return DAYS + (((_DS3231.get_day() > MAX_DAY) | (_DS3231.get_day() == 0) ? MAX_DAY : _DS3231.get_day()) - 1) * DAYS_LENGTH;
 					}
 					uint8_t get_hour() const
 					{
@@ -294,7 +294,7 @@ namespace ROBOHOME
 					void process() override
 					{
 						unsigned long current_millis = millis();
-						if (0 == _last_request || current_millis - _last_request >= __request_interval)
+						if (0 == _last_request || current_millis - _last_request >= REQUEST_INTERVAL)
 						{
 							_DS3231.read_date_time();
 							_last_request = current_millis;
@@ -366,8 +366,8 @@ namespace ROBOHOME
 		class Oregon: public ROBO_thread
 		{
 			private:
-				static constexpr auto __RF433_pin = 4;
-				static constexpr auto __update_interval = 10000;
+				static constexpr auto RF433_PIN = 4;
+				static constexpr auto UPDATE_INTERVAL = 10000;
 				ROBO_Oregon _Oregon;
 				ROBO_Oregon::sensor_data _sensor_data;
 				unsigned long _last_update = 0;
@@ -405,12 +405,12 @@ namespace ROBOHOME
 				}
 				void initialize() override
 				{
-					_Oregon.initialize(__RF433_pin);
+					_Oregon.initialize(RF433_PIN);
 				}
 				void process() override
 				{
 					unsigned long current_millis = millis();
-					if (0 == _last_update || current_millis - _last_update >= __update_interval)
+					if (0 == _last_update || current_millis - _last_update >= UPDATE_INTERVAL)
 					{
 						_sensor_data = _Oregon.get_sensor_data();
 						_events._display_sensors_humidity.set();
@@ -430,10 +430,10 @@ namespace ROBOHOME
 			class topics: public ROBO_thread
 			{
 				private:
-					static constexpr auto __divider = '/';
-					static constexpr auto __humidity = 'H';
-					static constexpr auto __temperature = 'T';
-					static constexpr auto __battery_low = 'B';
+					static constexpr auto DIVIDER = '/';
+					static constexpr auto HUMIDITY = 'H';
+					static constexpr auto TEMPERATURE = 'T';
+					static constexpr auto BATTERY_LOW = 'B';
 					String _humidity;
 					String _temperature;
 					String _battery_low;
@@ -441,11 +441,11 @@ namespace ROBOHOME
 					void initialize() override
 					{
 						// Common prefix
-						String prefix = String() + _settings.get_MQTT_site() + __divider + _settings.get_MQTT_unit() + __divider;
+						String prefix = String() + _settings.get_MQTT_site() + DIVIDER + _settings.get_MQTT_unit() + DIVIDER;
 						// Climate
-						_humidity = prefix + __humidity;
-						_temperature = prefix + __temperature;
-						_battery_low = prefix + __battery_low;
+						_humidity = prefix + HUMIDITY;
+						_temperature = prefix + TEMPERATURE;
+						_battery_low = prefix + BATTERY_LOW;
 					}
 					// Humidity
 					const String& get_humidity() const
@@ -467,13 +467,13 @@ namespace ROBOHOME
 			class client: public ROBO_thread
 			{
 				private:
-					static constexpr auto __heater_off = 0;
-					static constexpr auto __heater_on = 1;
-					static constexpr auto __text_size = 32;
+					static constexpr auto HEATER_OFF = 0;
+					static constexpr auto HEATER_ON = 1;
+					static constexpr auto TEXT_SIZE = 32;
 					static constexpr auto TAG = "MQTT";
 					static esp_mqtt_client_config_t _mqtt_client_config;
 					static esp_mqtt_client_handle_t _mqtt_client;
-					static char _text[__text_size];
+					static char _text[TEXT_SIZE];
 					static bool _is_connected;
 					bool _is_started = false;
 					static void subscribe_topic(const String& topic)
@@ -493,17 +493,17 @@ namespace ROBOHOME
 					}
 					static void publish_bool(const String& topic, const bool value)
 					{
-						snprintf(_text, __text_size, "%d", value);
+						snprintf(_text, TEXT_SIZE, "%d", value);
 						publish(topic, _text);
 					}
 					static void publish_int(const String& topic, const int value)
 					{
-						snprintf(_text, __text_size, "%d", value);
+						snprintf(_text, TEXT_SIZE, "%d", value);
 						publish(topic, _text);
 					}
 					static void publish_float(const String& topic, const double value)
 					{
-						snprintf(_text, __text_size, "%.1f", value);
+						snprintf(_text, TEXT_SIZE, "%.1f", value);
 						publish(topic, _text);
 					}
 					// Humidity
@@ -554,7 +554,7 @@ namespace ROBOHOME
 							case MQTT_EVENT_CONNECTED:
 								ESP_LOGI(TAG, "MQTT_EVENT_CONNECTED");
 								subscribe();
-								publish_all(__unconditionally);
+								publish_all(UNCONDITIONALLY);
 								_is_connected = true;
 								_events._display_MQTT.set();
 								break;
@@ -628,7 +628,7 @@ namespace ROBOHOME
 			} _client;
 			esp_mqtt_client_config_t client::_mqtt_client_config;
 			esp_mqtt_client_handle_t client::_mqtt_client;
-			char client::_text[client::__text_size];
+			char client::_text[client::TEXT_SIZE];
 			bool client::_is_connected = false;
 			// MQTT::initialize()
 			void initialize()
@@ -647,9 +647,9 @@ namespace ROBOHOME
 		class timer: public ROBO_thread
 		{
 			public:
-				static constexpr const auto __timer_id = 0;
-				static constexpr const auto __timer_prescaler = 80;
-				static constexpr const auto __timer_counter = 1000;
+				static constexpr const auto TIMER_ID = 0;
+				static constexpr const auto TIMER_PRESCALER = 80;
+				static constexpr const auto TIMER_COUNTER = 1000;
 			private:
 				static hw_timer_t* _timer;
 				static portMUX_TYPE _mutex;
@@ -659,9 +659,9 @@ namespace ROBOHOME
 				{
 					if (NULL == _timer)
 					{
-						_timer = timerBegin(__timer_id, __timer_prescaler, true);
+						_timer = timerBegin(TIMER_ID, TIMER_PRESCALER, true);
 						timerAttachInterrupt(_timer, &ISR, true);
-						timerAlarmWrite(_timer, __timer_counter, true);
+						timerAlarmWrite(_timer, TIMER_COUNTER, true);
 						timerAlarmEnable(_timer);
 					}
 				}
@@ -702,17 +702,17 @@ namespace ROBOHOME
 	{
 		// DISPLAY13::globals
 		ROBO_ST7789 _ST7789;
-		static constexpr auto __space = ' ';
+		static constexpr auto SPACE = ' ';
 		struct __specials
 		{
-			static constexpr auto space = '\x01';
-			static constexpr auto disconnected = '\x02';
-			static constexpr auto connected = '\x03';
-			static constexpr auto paused = '\x04';
-			static constexpr auto on = '\x05';
-			static constexpr auto off = '\x06';
-			static constexpr auto stop = '\x07';
-			static constexpr auto on_off = '\x08';
+			static constexpr auto SPACE = '\x01';
+			static constexpr auto DISCONNECTED = '\x02';
+			static constexpr auto CONNECTED = '\x03';
+			static constexpr auto PAUSED = '\x04';
+			static constexpr auto ON = '\x05';
+			static constexpr auto OFF = '\x06';
+			static constexpr auto STOP = '\x07';
+			static constexpr auto ON_OFF = '\x08';
 		};
 		// DISPLAY13::area
 		class area
@@ -725,69 +725,69 @@ namespace ROBOHOME
 		class WIFI: public area
 		{
 			private:
-				static constexpr auto __header = "WiFi";
-				static constexpr auto __scale_size = 6;
+				static constexpr auto HEADER = "WiFi";
+				static constexpr auto SCALE_SIZE = 6;
 				struct __cursors
 				{
 					static constexpr auto X = 0;
 					static constexpr auto Y = 0;
-					static constexpr auto scale_X = 9;
+					static constexpr auto SCALE_X = 9;
 				};
 				struct __characters
 				{
-					static constexpr auto empty = 1;
-					static constexpr auto scale = 2;
-					static constexpr auto not_connected = 8;
+					static constexpr auto EMPTY = 1;
+					static constexpr auto SCALE = 2;
+					static constexpr auto NOT_CONNECTED = 8;
 				};
 				struct __RSSI
 				{
-					static constexpr auto level_1 = -85;
-					static constexpr auto level_2 = -80;
-					static constexpr auto level_3 = -75;
-					static constexpr auto level_4 = -70;
-					static constexpr auto level_5 = -60;
-					static constexpr auto level_6 = -50;
+					static constexpr auto LEVEL_1 = -85;
+					static constexpr auto LEVEL_2 = -80;
+					static constexpr auto LEVEL_3 = -75;
+					static constexpr auto LEVEL_4 = -70;
+					static constexpr auto LEVEL_5 = -60;
+					static constexpr auto LEVEL_6 = -50;
 				};
-				static constexpr auto __text_size = 7;
-				char _text[__text_size];
+				static constexpr auto TEXT_SIZE = 7;
+				char _text[TEXT_SIZE];
 			public:
 				void initialize() override
 				{
 					_ST7789.set_font(ROBO_ST7789::_font_6x8);
 					_ST7789.set_cursor(__cursors::X, __cursors::Y);
 					_ST7789.set_color(ROBO_ST7789::__color_WHITE);
-					snprintf(_text, __text_size, __header);
+					snprintf(_text, TEXT_SIZE, HEADER);
 					_ST7789.print(_text);
-					process(__unconditionally);
+					process(UNCONDITIONALLY);
 				}
 				void process(const bool is_unconditionally = false) override
 				{
 					if (_events._display_WiFi.get(is_unconditionally))
 					{
 						_ST7789.set_font(ROBO_ST7789::_font_3x8_RSSI);
-						_ST7789.set_cursor(__cursors::scale_X, __cursors::Y);
+						_ST7789.set_cursor(__cursors::SCALE_X, __cursors::Y);
 						_ST7789.set_color(ROBO_ST7789::__color_WHITE);
 						uint8_t scale_level = 0;
 						if (SYSTEM::_WIFI.connected())
 						{
 							long RSSI = SYSTEM::_WIFI.get_RSSI();
-							scale_level += RSSI >= __RSSI::level_1;
-							scale_level += RSSI >= __RSSI::level_2;
-							scale_level += RSSI >= __RSSI::level_3;
-							scale_level += RSSI >= __RSSI::level_4;
-							scale_level += RSSI >= __RSSI::level_5;
-							scale_level += RSSI >= __RSSI::level_6;
+							scale_level += RSSI >= __RSSI::LEVEL_1;
+							scale_level += RSSI >= __RSSI::LEVEL_2;
+							scale_level += RSSI >= __RSSI::LEVEL_3;
+							scale_level += RSSI >= __RSSI::LEVEL_4;
+							scale_level += RSSI >= __RSSI::LEVEL_5;
+							scale_level += RSSI >= __RSSI::LEVEL_6;
 							_ST7789.set_color(ROBO_ST7789::__color_GREEN);
 						}
 						else
 						{
 							_ST7789.set_color(ROBO_ST7789::__color_RED);
 						}
-						for (uint8_t i = 0; i < __scale_size; ++i)
+						for (uint8_t i = 0; i < SCALE_SIZE; ++i)
 						{
-							_text[i] = SYSTEM::_WIFI.connected() ? (i < scale_level ? char(__characters::scale + i) : __characters::empty) : char(__characters::not_connected + i);
+							_text[i] = SYSTEM::_WIFI.connected() ? (i < scale_level ? char(__characters::SCALE + i) : __characters::EMPTY) : char(__characters::NOT_CONNECTED + i);
 						}
-						_text[__scale_size] = '\0';
+						_text[SCALE_SIZE] = '\0';
 						_ST7789.print(_text);
 					}
 				}
@@ -796,69 +796,69 @@ namespace ROBOHOME
 		class GSM: public area
 		{
 			private:
-				static constexpr auto __header = "GSM";
-				static constexpr auto __scale_size = 6;
+				static constexpr auto HEADER = "GSM";
+				static constexpr auto SCALE_SIZE = 6;
 				struct __cursors
 				{
 					static constexpr auto X = 8;
 					static constexpr auto Y = 0;
-					static constexpr auto scale_X = 23;
+					static constexpr auto SCALE_X = 23;
 				};
 				struct __characters
 				{
-					static constexpr auto empty = 1;
-					static constexpr auto scale = 2;
-					static constexpr auto not_connected = 8;
+					static constexpr auto EMPTY = 1;
+					static constexpr auto SCALE = 2;
+					static constexpr auto NOT_CONNECTED = 8;
 				};
 				struct __RSSI
 				{
-					static constexpr auto level_1 = -110;
-					static constexpr auto level_2 = -100;
-					static constexpr auto level_3 = -90;
-					static constexpr auto level_4 = -80;
-					static constexpr auto level_5 = -70;
-					static constexpr auto level_6 = -60;
+					static constexpr auto LEVEL_1 = -110;
+					static constexpr auto LEVEL_2 = -100;
+					static constexpr auto LEVEL_3 = -90;
+					static constexpr auto LEVEL_4 = -80;
+					static constexpr auto LEVEL_5 = -70;
+					static constexpr auto LEVEL_6 = -60;
 				};
-				static constexpr auto __text_size = 7;
-				char _text[__text_size];
+				static constexpr auto TEXT_SIZE = 7;
+				char _text[TEXT_SIZE];
 			public:
 				void initialize() override
 				{
 					_ST7789.set_font(ROBO_ST7789::_font_6x8);
 					_ST7789.set_cursor(__cursors::X, __cursors::Y);
 					_ST7789.set_color(ROBO_ST7789::__color_WHITE);
-					snprintf(_text, __text_size, __header);
+					snprintf(_text, TEXT_SIZE, HEADER);
 					_ST7789.print(_text);
-					process(__unconditionally);
+					process(UNCONDITIONALLY);
 				}
 				void process(const bool is_unconditionally = false) override
 				{
 					if (_events._display_GSM.get(is_unconditionally))
 					{
 						_ST7789.set_font(ROBO_ST7789::_font_3x8_RSSI);
-						_ST7789.set_cursor(__cursors::scale_X, __cursors::Y);
+						_ST7789.set_cursor(__cursors::SCALE_X, __cursors::Y);
 						_ST7789.set_color(ROBO_ST7789::__color_WHITE);
 						uint8_t scale_level = 0;
 						if (SYSTEM::_GSM.connected())
 						{
 							long RSSI = SYSTEM::_GSM.get_RSSI();
-							scale_level += RSSI >= __RSSI::level_1;
-							scale_level += RSSI >= __RSSI::level_2;
-							scale_level += RSSI >= __RSSI::level_3;
-							scale_level += RSSI >= __RSSI::level_4;
-							scale_level += RSSI >= __RSSI::level_5;
-							scale_level += RSSI >= __RSSI::level_6;
+							scale_level += RSSI >= __RSSI::LEVEL_1;
+							scale_level += RSSI >= __RSSI::LEVEL_2;
+							scale_level += RSSI >= __RSSI::LEVEL_3;
+							scale_level += RSSI >= __RSSI::LEVEL_4;
+							scale_level += RSSI >= __RSSI::LEVEL_5;
+							scale_level += RSSI >= __RSSI::LEVEL_6;
 							_ST7789.set_color(ROBO_ST7789::__color_GREEN);
 						}
 						else
 						{
 							_ST7789.set_color(ROBO_ST7789::__color_RED);
 						}
-						for (uint8_t i = 0; i < __scale_size; ++i)
+						for (uint8_t i = 0; i < SCALE_SIZE; ++i)
 						{
-							_text[i] = SYSTEM::_GSM.connected() ? (i < scale_level ? char(__characters::scale + i) : __characters::empty) : char(__characters::not_connected + i);
+							_text[i] = SYSTEM::_GSM.connected() ? (i < scale_level ? char(__characters::SCALE + i) : __characters::EMPTY) : char(__characters::NOT_CONNECTED + i);
 						}
-						_text[__scale_size] = '\0';
+						_text[SCALE_SIZE] = '\0';
 						_ST7789.print(_text);
 					}
 				}
@@ -867,41 +867,41 @@ namespace ROBOHOME
 		class MQTT: public area
 		{
 			private:
-				static constexpr auto __header = "MQTT";
+				static constexpr auto HEADER = "MQTT";
 				struct __cursors
 				{
 					static constexpr auto X = 15;
-					static constexpr auto state_X = 19;
+					static constexpr auto STATE_X = 19;
 					static constexpr auto Y = 0;
 				};
-				static constexpr auto __text_size = 5;
-				char _text[__text_size];
+				static constexpr auto TEXT_SIZE = 5;
+				char _text[TEXT_SIZE];
 			public:
 				void initialize() override
 				{
 					_ST7789.set_font(ROBO_ST7789::_font_6x8);
 					_ST7789.set_cursor(__cursors::X, __cursors::Y);
 					_ST7789.set_color(ROBO_ST7789::__color_WHITE);
-					snprintf(_text, __text_size, __header);
+					snprintf(_text, TEXT_SIZE, HEADER);
 					_ST7789.print(_text);
-					process(__unconditionally);
+					process(UNCONDITIONALLY);
 				};
 				void process(const bool is_unconditionally = false) override
 				{
 					if (_events._display_MQTT.get(is_unconditionally))
 					{
 						_ST7789.set_font(ROBO_ST7789::_font_6x8_special);
-						_ST7789.set_cursor(__cursors::state_X, __cursors::Y);
+						_ST7789.set_cursor(__cursors::STATE_X, __cursors::Y);
 						_ST7789.set_color(ROBO_ST7789::__color_WHITE);
 						if (SYSTEM::MQTT::_client.connected())
 						{
 							_ST7789.set_color(ROBO_ST7789::__color_GREEN);
-							_ST7789.print(__specials::connected);
+							_ST7789.print(__specials::CONNECTED);
 						}
 						else
 						{
 							_ST7789.set_color(ROBO_ST7789::__color_RED);
-							_ST7789.print(__specials::disconnected);
+							_ST7789.print(__specials::DISCONNECTED);
 						}
 					}
 				}
@@ -918,7 +918,7 @@ namespace ROBOHOME
 			public:
 				void initialize() override
 				{
-					process(__unconditionally);
+					process(UNCONDITIONALLY);
 				}
 				void process(const bool is_unconditionally = false) override
 				{
@@ -932,21 +932,21 @@ namespace ROBOHOME
 							case SYSTEM::DATE_TIME::SNTP::__state_processing:
 								{
 									_ST7789.set_color(ROBO_ST7789::__color_GREEN);
-									_ST7789.print(__specials::connected);
-									_ST7789.print(__specials::connected);
+									_ST7789.print(__specials::CONNECTED);
+									_ST7789.print(__specials::CONNECTED);
 									break;
 								}
 							case SYSTEM::DATE_TIME::SNTP::__state_failed:
 								{
 									_ST7789.set_color(ROBO_ST7789::__color_RED);
-									_ST7789.print(__specials::disconnected);
-									_ST7789.print(__specials::disconnected);
+									_ST7789.print(__specials::DISCONNECTED);
+									_ST7789.print(__specials::DISCONNECTED);
 									break;
 								}
 							case SYSTEM::DATE_TIME::SNTP::__state_none:
 								{
-									_ST7789.print(__specials::space);
-									_ST7789.print(__specials::space);
+									_ST7789.print(__specials::SPACE);
+									_ST7789.print(__specials::SPACE);
 									break;
 								}
 						}
@@ -972,8 +972,8 @@ namespace ROBOHOME
 		static constexpr auto humidity_Y = 3;
 		static constexpr auto pressure_Y = 4;
 		};
-		static constexpr auto __text_size = 9;
-		char _text[__text_size];
+		static constexpr auto TEXT_SIZE = 9;
+		char _text[TEXT_SIZE];
 		public:
 		void initialize() override
 		{
@@ -995,11 +995,11 @@ namespace ROBOHOME
 		_ST7789.set_cursor(__cursors::value_X, __cursors::temperature_Y);
 		if (isnan(temperature))
 		{
-		snprintf(_text, __text_size, "-----");
+		snprintf(_text, TEXT_SIZE, "-----");
 		}
 		else
 		{
-		snprintf(_text, __text_size, "%c%4.1f", temperature < 0 ? '-' : '+', abs(temperature));
+		snprintf(_text, TEXT_SIZE, "%c%4.1f", temperature < 0 ? '-' : '+', abs(temperature));
 		}
 		_ST7789.print(_text);
 		}
@@ -1009,11 +1009,11 @@ namespace ROBOHOME
 		_ST7789.set_cursor(__cursors::value_X, __cursors::humidity_Y);
 		if (isnan(humidity))
 		{
-		snprintf(_text, __text_size, "-----");
+		snprintf(_text, TEXT_SIZE, "-----");
 		}
 		else
 		{
-		snprintf(_text, __text_size, "%5.1f", humidity);
+		snprintf(_text, TEXT_SIZE, "%5.1f", humidity);
 		}
 		_ST7789.print(_text);
 		}
@@ -1023,11 +1023,11 @@ namespace ROBOHOME
 		_ST7789.set_cursor(__cursors::value_X, __cursors::pressure_Y);
 		if (isnan(pressure))
 		{
-		snprintf(_text, __text_size, "-----");
+		snprintf(_text, TEXT_SIZE, "-----");
 	}
 		else
 		{
-			snprintf(_text, __text_size, "%5.1f", pressure);
+			snprintf(_text, TEXT_SIZE, "%5.1f", pressure);
 		}
 		_ST7789.print(_text);
 	}
@@ -1040,52 +1040,52 @@ namespace ROBOHOME
 		private:
 			struct cursors
 			{
-				static constexpr auto hour_minutes_X = 0;
-				static constexpr auto hour_minutes_Y = 1;
-				static constexpr auto seconds_X = 10;
-				static constexpr auto seconds_Y = 2;
-				static constexpr auto date_X = 0;
-				static constexpr auto date_Y = 5;
-				static constexpr auto day_X = 9;
-				static constexpr auto day_Y = 5;
+				static constexpr auto HOUR_MINUTES_X = 0;
+				static constexpr auto HOUR_MINUTES_Y = 1;
+				static constexpr auto SECONDS_X = 10;
+				static constexpr auto SECONDS_Y = 2;
+				static constexpr auto DATE_X = 0;
+				static constexpr auto DATE_Y = 5;
+				static constexpr auto DAY_X = 9;
+				static constexpr auto DAY_Y = 5;
 			};
-			static constexpr auto __text_size = 9;
-			char _text[__text_size];
+			static constexpr auto TEXT_SIZE = 9;
+			char _text[TEXT_SIZE];
 			// Hour, minutes
 			void update_hour_minutes()
 			{
 				_ST7789.set_font(ROBO_ST7789::_font_12x16);
-				_ST7789.set_cursor(cursors::hour_minutes_X, cursors::hour_minutes_Y);
-				snprintf(_text, __text_size, "%02d:%02d", SYSTEM::DATE_TIME::_RTC.get_hour(), SYSTEM::DATE_TIME::_RTC.get_minutes());
+				_ST7789.set_cursor(cursors::HOUR_MINUTES_X, cursors::HOUR_MINUTES_Y);
+				snprintf(_text, TEXT_SIZE, "%02d:%02d", SYSTEM::DATE_TIME::_RTC.get_hour(), SYSTEM::DATE_TIME::_RTC.get_minutes());
 				_ST7789.print(_text);
 			}
 			// Seconds
 			void update_seconds()
 			{
 				_ST7789.set_font(ROBO_ST7789::_font_6x8);
-				_ST7789.set_cursor(cursors::seconds_X, cursors::seconds_Y);
-				snprintf(_text, __text_size, "%02d", SYSTEM::DATE_TIME::_RTC.get_seconds());
+				_ST7789.set_cursor(cursors::SECONDS_X, cursors::SECONDS_Y);
+				snprintf(_text, TEXT_SIZE, "%02d", SYSTEM::DATE_TIME::_RTC.get_seconds());
 				_ST7789.print(_text);
 			}
 			// Date, month, year
 			void update_date_month_year()
 			{
 				_ST7789.set_font(ROBO_ST7789::_font_6x8);
-				_ST7789.set_cursor(cursors::date_X, cursors::date_Y);
-				snprintf(_text, __text_size, "%02d.%02d.%02d", SYSTEM::DATE_TIME::_RTC.get_date(), SYSTEM::DATE_TIME::_RTC.get_month(), SYSTEM::DATE_TIME::_RTC.get_year());
+				_ST7789.set_cursor(cursors::DATE_X, cursors::DATE_Y);
+				snprintf(_text, TEXT_SIZE, "%02d.%02d.%02d", SYSTEM::DATE_TIME::_RTC.get_date(), SYSTEM::DATE_TIME::_RTC.get_month(), SYSTEM::DATE_TIME::_RTC.get_year());
 				_ST7789.print(_text);
 			}
 			// Day
 			void update_day()
 			{
 				_ST7789.set_font(ROBO_ST7789::_font_6x8);
-				_ST7789.set_cursor(cursors::day_X, cursors::day_Y);
+				_ST7789.set_cursor(cursors::DAY_X, cursors::DAY_Y);
 				_ST7789.print(SYSTEM::DATE_TIME::_RTC.get_day_cstr());
 			}
 		public:
 			void initialize() override
 			{
-				process(__unconditionally);
+				process(UNCONDITIONALLY);
 			}
 			void process(const bool is_unconditionally = false) override
 			{
@@ -1139,120 +1139,120 @@ namespace ROBOHOME
 	namespace CLI
 	{
 		// CLI::globals
-		static constexpr auto __telnet_port = 23;
-		static constexpr auto __telnet_timeout = 0;
+		static constexpr auto TELNET_PORT = 23;
+		static constexpr auto TELNET_TIMEOUT = 0;
 		ROBO_CLI _CLI;
 		WiFiServer _telnet_host(__telnet_port);
 		WiFiClient _telnet_client;
 		struct __messages
 		{
-			static constexpr auto need_to_restart = "Warning: need to restart for changes to take affect";
-			static constexpr auto NTP_synchronization_forced = "NTP sychronization forced";
+			static constexpr auto NEED_TO_RESTART = "Warning: need to restart for changes to take affect";
+			static constexpr auto NTP_SYNCHRONIZATION_FORCED = "NTP sychronization forced";
 		};
 		struct __commands
 		{
 			static constexpr auto NTP = "NTP";
-			static constexpr auto restart = "RESTART";
-			static constexpr auto sh = "SH";
-			static constexpr auto set = "SET";
-			static constexpr auto update = "UPDATE";
+			static constexpr auto RESTART = "RESTART";
+			static constexpr auto SH = "SH";
+			static constexpr auto SET = "SET";
+			static constexpr auto UPDATE = "UPDATE";
 		};
 		struct __objects
 		{
 			static constexpr auto EEPROM = "EEPROM";
-			static constexpr auto WiFi = "WIFI";
-			static constexpr auto sensors = "SENSORS";
-			static constexpr auto date_time = "DATETIME";
-			static constexpr auto runtime = "RUNTIME";
+			static constexpr auto WI_FI = "WIFI";
+			static constexpr auto SENSORS = "SENSORS";
+			static constexpr auto DATE_TIME = "DATETIME";
+			static constexpr auto RUNTIME = "RUNTIME";
 		};
 		struct __variables
 		{
-			static constexpr auto device_name = "DEVICENAME";
-			static constexpr auto device_password = "DEVICEPASSWORD";
+			static constexpr auto DEVICE_NAME = "DEVICENAME";
+			static constexpr auto DEVICE_PASSWORD = "DEVICEPASSWORD";
 			static constexpr auto WIFI_SSID = "WIFISSID";
-			static constexpr auto WIFI_password = "WIFIPASSWORD";
-			static constexpr auto update_host = "UPDATEHOST";
-			static constexpr auto update_binary = "UPDATEBINARY";
-			static constexpr auto MQTT_host = "MQTTHOST";
-			static constexpr auto MQTT_port = "MQTTPORT";
-			static constexpr auto MQTT_login = "MQTTLOGIN";
-			static constexpr auto MQTT_password = "MQTTPASSWORD";
+			static constexpr auto WIFI_PASSWORD = "WIFIPASSWORD";
+			static constexpr auto UPDATE_HOST = "UPDATEHOST";
+			static constexpr auto UPDATE_BINARY = "UPDATEBINARY";
+			static constexpr auto MQTT_HOST = "MQTTHOST";
+			static constexpr auto MQTT_PORT = "MQTTPORT";
+			static constexpr auto MQTT_LOGIN = "MQTTLOGIN";
+			static constexpr auto MQTT_PASSWORD = "MQTTPASSWORD";
 			static constexpr auto MQTT_ID = "MQTTID";
-			static constexpr auto MQTT_site = "MQTTSITE";
-			static constexpr auto MQTT_unit = "MQTTUNIT";
+			static constexpr auto MQTT_SITE = "MQTTSITE";
+			static constexpr auto MQTT_UNIT = "MQTTUNIT";
 			static constexpr auto PUTTY = "PUTTY";
-			static constexpr auto NTP_host = "NTPHOST";
-			static constexpr auto NTP_request_interval = "NTPREQUESTINTERVAL";
-			static constexpr auto NTP_retry_interval = "NTPRETRYINTERVAL";
+			static constexpr auto NTP_HOST = "NTPHOST";
+			static constexpr auto NTP_REQUEST_INTERVAL = "NTPREQUESTINTERVAL";
+			static constexpr auto NTP_RETRY_INTERVAL = "NTPRETRYINTERVAL";
 			static constexpr auto TZ = "TIMEZONE";
 		};
 		struct __titles
 		{
 			struct EEPROM
 			{
-				static constexpr auto device_name = "Device name";
-				static constexpr auto device_password = "Device password";
+				static constexpr auto DEVICE_NAME = "Device name";
+				static constexpr auto DEVICE_PASSWORD = "Device password";
 				static constexpr auto WIFI_SSID = "WIFI SSID";
-				static constexpr auto WIFI_password = "WIFI password";
-				static constexpr auto update_host = "Update host";
-				static constexpr auto update_binary = "Update binary";
-				static constexpr auto MQTT_host = "MQTT host";
-				static constexpr auto MQTT_port = "MQTT port";
-				static constexpr auto MQTT_login = "MQTT login";
-				static constexpr auto MQTT_password = "MQTT password";
+				static constexpr auto WIFI_PASSWORD = "WIFI password";
+				static constexpr auto UPDATE_HOST = "Update host";
+				static constexpr auto UPDATE_BINARY = "Update binary";
+				static constexpr auto MQTT_HOST = "MQTT host";
+				static constexpr auto MQTT_PORT = "MQTT port";
+				static constexpr auto MQTT_LOGIN = "MQTT login";
+				static constexpr auto MQTT_PASSWORD = "MQTT password";
 				static constexpr auto MQTT_ID = "MQTT ID";
-				static constexpr auto MQTT_site = "MQTT site";
-				static constexpr auto MQTT_unit = "MQTT unit";
+				static constexpr auto MQTT_SITE = "MQTT site";
+				static constexpr auto MQTT_UNIT = "MQTT unit";
 				static constexpr auto PUTTY = "PUTTY";
-				static constexpr auto NTP_host = "NTP host";
-				static constexpr auto NTP_request_interval = "NTP request interval";
-				static constexpr auto NTP_retry_interval = "NTP retry interval";
+				static constexpr auto NTP_HOST = "NTP host";
+				static constexpr auto NTP_REQUEST_INTERVAL = "NTP request interval";
+				static constexpr auto NTP_RETRY_INTERVAL = "NTP retry interval";
 				static constexpr auto TZ = "Time zone";
 			};
 			struct WIFI
 			{
-				static constexpr auto status = "Status";
+				static constexpr auto STATUS = "Status";
 				static constexpr auto SSID = "SSID";
 				static constexpr auto RSSI = "RSSI (dBm)";
-				static constexpr auto MAC_address = "MAC address";
-				static constexpr auto IP_address = "IP adrress";
-				static constexpr auto netmask = "Netmask";
-				static constexpr auto gateway = "Gateway";
+				static constexpr auto MAC_ADDRESS = "MAC address";
+				static constexpr auto IP_ADDRESS = "IP adrress";
+				static constexpr auto NETMASK = "Netmask";
+				static constexpr auto GATEWAY = "Gateway";
 				static constexpr auto DNS = "DNS";
 			};
 			struct sensors
 			{
-				static constexpr auto Oregon_ID = "Oregon ID";
-				static constexpr auto channel = "Channel";
-				static constexpr auto rolling_code = "Rolling code";
-				static constexpr auto battery_low = "Battery low";
-				static constexpr auto temperature = "Temperature (C)";
-				static constexpr auto humidity = "Humidity (%)";
+				static constexpr auto OREGON_ID = "Oregon ID";
+				static constexpr auto CHANNEL = "Channel";
+				static constexpr auto ROLLING_CODE = "Rolling code";
+				static constexpr auto BATTERY_LOW = "Battery low";
+				static constexpr auto TEMPERATURE = "Temperature (C)";
+				static constexpr auto HUMIDITY = "Humidity (%)";
 			};
 			struct date_time
 			{
-				static constexpr auto date = "Date";
-				static constexpr auto time = "Time";
+				static constexpr auto DATE = "Date";
+				static constexpr auto TIME = "Time";
 			};
 			struct runtime
 			{
-				static constexpr auto debug_value = "Debug value";
+				static constexpr auto DEBUG_VALUE = "Debug value";
 			};
 		};
 		struct __values
 		{
-			static constexpr auto connected = "connected";
-			static constexpr auto not_connected = "not connected";
-			static constexpr auto no_data = "no data";
-			static constexpr auto bool_true = "1 (true)";
-			static constexpr auto bool_false = "0 (false)";
+			static constexpr auto CONNECTED = "connected";
+			static constexpr auto NOT_CONNECTED = "not connected";
+			static constexpr auto NO_DATA = "no data";
+			static constexpr auto BOOL_TRUE = "1 (true)";
+			static constexpr auto BOOL_FALSE = "0 (false)";
 		};
-		static constexpr auto __parameter_title_length = 26;
+		static constexpr auto PARAMETER_TITLE_LENGTH = 26;
 		static void print_title_spaces(const char* name)
 		{
 			if (_settings.get_PUTTY())
 			{
-				int spaces = __parameter_title_length - strlen(name) - 1;
+				int spaces = PARAMETER_TITLE_LENGTH - strlen(name) - 1;
 				if (spaces > 0)
 				{
 					String s;
@@ -1281,7 +1281,7 @@ namespace ROBOHOME
 		}
 		static void print_parameter(const char* name, const double value)
 		{
-			print_parameter(name, isnan(value) ? __values::no_data : String(value));
+			print_parameter(name, isnan(value) ? __values::NO_DATA : String(value));
 		}
 		static void print_parameter(const char* name, const uint16_t value)
 		{
@@ -1297,7 +1297,7 @@ namespace ROBOHOME
 		}
 		static void print_parameter(const char* name, const bool value)
 		{
-			print_parameter(name, value ? __values::bool_true : __values::bool_false);
+			print_parameter(name, value ? __values::BOOL_TRUE : __values::BOOL_FALSE);
 		}
 		static void print_parameter(const char* name, const IPAddress& value)
 		{
@@ -1308,11 +1308,11 @@ namespace ROBOHOME
 		}
 		static void message_need_to_restart()
 		{
-			_CLI.serial()->println(__messages::need_to_restart);
+			_CLI.serial()->println(__messages::NEED_TO_RESTART);
 		}
 		static void message_NTP_synchronization_forced()
 		{
-			_CLI.serial()->println(__messages::NTP_synchronization_forced);
+			_CLI.serial()->println(__messages::NTP_SYNCHRONIZATION_FORCED);
 		}
 		// CLI::sh
 		class sh
@@ -1322,9 +1322,9 @@ namespace ROBOHOME
 				{
 					static constexpr auto EEPROM = "EEPROM";
 					static constexpr auto WIFI = "WIFI";
-					static constexpr auto sensors = "SENSORS";
-					static constexpr auto date_time = "DATE, TIME";
-					static constexpr auto runtime = "RUNTIME";
+					static constexpr auto SENSORS = "SENSORS";
+					static constexpr auto DATE_TIME = "DATE, TIME";
+					static constexpr auto RUNTIME = "RUNTIME";
 				};
 				static void print_section(const char* name, const bool header_flag)
 				{
@@ -1340,61 +1340,61 @@ namespace ROBOHOME
 				static void EEPROM(const bool header_flag = false)
 				{
 					print_section(__sections::EEPROM, header_flag);
-					print_parameter(__titles::EEPROM::device_name, _settings.get_device_name());
-					print_parameter(__titles::EEPROM::device_password, _settings.get_device_password());
+					print_parameter(__titles::EEPROM::DEVICE_NAME, _settings.get_device_name());
+					print_parameter(__titles::EEPROM::DEVICE_PASSWORD, _settings.get_device_password());
 					print_parameter(__titles::EEPROM::WIFI_SSID, _settings.get_WIFI_SSID());
-					print_parameter(__titles::EEPROM::WIFI_password, _settings.get_WIFI_password());
-					print_parameter(__titles::EEPROM::update_host, _settings.get_update_host());
-					print_parameter(__titles::EEPROM::update_binary, _settings.get_update_binary());
-					print_parameter(__titles::EEPROM::MQTT_host, _settings.get_MQTT_host());
-					print_parameter(__titles::EEPROM::MQTT_port, _settings.get_MQTT_port());
-					print_parameter(__titles::EEPROM::MQTT_login, _settings.get_MQTT_login());
-					print_parameter(__titles::EEPROM::MQTT_password, _settings.get_MQTT_password());
+					print_parameter(__titles::EEPROM::WIFI_PASSWORD, _settings.get_WIFI_password());
+					print_parameter(__titles::EEPROM::UPDATE_HOST, _settings.get_update_host());
+					print_parameter(__titles::EEPROM::UPDATE_BINARY, _settings.get_update_binary());
+					print_parameter(__titles::EEPROM::MQTT_HOST, _settings.get_MQTT_host());
+					print_parameter(__titles::EEPROM::MQTT_PORT, _settings.get_MQTT_port());
+					print_parameter(__titles::EEPROM::MQTT_LOGIN, _settings.get_MQTT_login());
+					print_parameter(__titles::EEPROM::MQTT_PASSWORD, _settings.get_MQTT_password());
 					print_parameter(__titles::EEPROM::MQTT_ID, _settings.get_MQTT_ID());
-					print_parameter(__titles::EEPROM::MQTT_site, _settings.get_MQTT_site());
-					print_parameter(__titles::EEPROM::MQTT_unit, _settings.get_MQTT_unit());
-					print_parameter(__titles::EEPROM::NTP_host, _settings.get_NTP_host());
-					print_parameter(__titles::EEPROM::NTP_request_interval, _settings.get_NTP_request_interval());
-					print_parameter(__titles::EEPROM::NTP_retry_interval, _settings.get_NTP_retry_interval());
+					print_parameter(__titles::EEPROM::MQTT_SITE, _settings.get_MQTT_site());
+					print_parameter(__titles::EEPROM::MQTT_UNIT, _settings.get_MQTT_unit());
+					print_parameter(__titles::EEPROM::NTP_HOST, _settings.get_NTP_host());
+					print_parameter(__titles::EEPROM::NTP_REQUEST_INTERVAL, _settings.get_NTP_request_interval());
+					print_parameter(__titles::EEPROM::NTP_RETRY_INTERVAL, _settings.get_NTP_retry_interval());
 					print_parameter(__titles::EEPROM::TZ, _settings.get_TZ());
 					print_parameter(__titles::EEPROM::PUTTY, _settings.get_PUTTY());
 				}
 				static void WIFI(const bool header_flag = false)
 				{
 					print_section(__sections::WIFI, header_flag);
-					print_parameter(__titles::WIFI::status, WiFi.isConnected() ? __values::connected : __values::not_connected);
+					print_parameter(__titles::WIFI::STATUS, WiFi.isConnected() ? __values::CONNECTED : __values::NOT_CONNECTED);
 					if (WiFi.isConnected())
 					{
 						print_parameter(__titles::WIFI::SSID, SYSTEM::_WIFI.get_SSID());
 						print_parameter(__titles::WIFI::RSSI, SYSTEM::_WIFI.get_RSSI());
-						print_parameter(__titles::WIFI::MAC_address, WiFi.macAddress());
-						print_parameter(__titles::WIFI::IP_address, WiFi.localIP());
-						print_parameter(__titles::WIFI::netmask, WiFi.subnetMask());
-						print_parameter(__titles::WIFI::gateway, WiFi.gatewayIP());
+						print_parameter(__titles::WIFI::MAC_ADDRESS, WiFi.macAddress());
+						print_parameter(__titles::WIFI::IP_ADDRESS, WiFi.localIP());
+						print_parameter(__titles::WIFI::NETMASK, WiFi.subnetMask());
+						print_parameter(__titles::WIFI::GATEWAY, WiFi.gatewayIP());
 						print_parameter(__titles::WIFI::DNS, WiFi.dnsIP());
 					}
 				}
 				static void sensors(const bool header_flag = false)
 				{
-					print_section(__sections::sensors, header_flag);
-					print_parameter(__titles::sensors::temperature, SYSTEM::_Oregon.get_temperature());
-					print_parameter(__titles::sensors::humidity, SYSTEM::_Oregon.get_humidity());
-					print_parameter(__titles::sensors::battery_low, SYSTEM::_Oregon.get_battery_low());
+					print_section(__sections::SENSORS, header_flag);
+					print_parameter(__titles::sensors::TEMPERATURE, SYSTEM::_Oregon.get_temperature());
+					print_parameter(__titles::sensors::HUMIDITY, SYSTEM::_Oregon.get_humidity());
+					print_parameter(__titles::sensors::BATTERY_LOW, SYSTEM::_Oregon.get_battery_low());
 				}
 				static void date_time(const bool header_flag = false)
 				{
-					static constexpr auto __text_size = 14;
-					char text[__text_size];
-					print_section(__sections::date_time, header_flag);
-					snprintf(text, __text_size, "%02d.%02d.%02d, %s", SYSTEM::DATE_TIME::_RTC.get_date(), SYSTEM::DATE_TIME::_RTC.get_month(), SYSTEM::DATE_TIME::_RTC.get_year(), SYSTEM::DATE_TIME::_RTC.get_day_cstr());
-					print_parameter(__titles::date_time::date, text);
-					snprintf(text, __text_size, "%02d:%02d.%02d", SYSTEM::DATE_TIME::_RTC.get_hour(), SYSTEM::DATE_TIME::_RTC.get_minutes(), SYSTEM::DATE_TIME::_RTC.get_seconds());
-					print_parameter(__titles::date_time::time, text);
+					static constexpr auto TEXT_SIZE = 14;
+					char text[TEXT_SIZE];
+					print_section(__sections::DATE_TIME, header_flag);
+					snprintf(text, TEXT_SIZE, "%02d.%02d.%02d, %s", SYSTEM::DATE_TIME::_RTC.get_date(), SYSTEM::DATE_TIME::_RTC.get_month(), SYSTEM::DATE_TIME::_RTC.get_year(), SYSTEM::DATE_TIME::_RTC.get_day_cstr());
+					print_parameter(__titles::date_time::DATE, text);
+					snprintf(text, TEXT_SIZE, "%02d:%02d.%02d", SYSTEM::DATE_TIME::_RTC.get_hour(), SYSTEM::DATE_TIME::_RTC.get_minutes(), SYSTEM::DATE_TIME::_RTC.get_seconds());
+					print_parameter(__titles::date_time::TIME, text);
 				}
 				static void runtime(const bool header_flag = false)
 				{
-					print_section(__sections::runtime, header_flag);
-					print_parameter(__titles::runtime::debug_value, isnan(_debug_value) ? __values::no_data : String(_debug_value));
+					print_section(__sections::RUNTIME, header_flag);
+					print_parameter(__titles::runtime::DEBUG_VALUE, isnan(_debug_value) ? __values::NO_DATA : String(_debug_value));
 				}
 				static void process()
 				{
@@ -1406,19 +1406,19 @@ namespace ROBOHOME
 						{
 							EEPROM();
 						}
-						else if (token == __objects::WiFi)
+						else if (token == __objects::WI_FI)
 						{
 							WIFI();
 						}
-						else if (token == __objects::sensors)
+						else if (token == __objects::SENSORS)
 						{
 							sensors();
 						}
-						else if (token == __objects::date_time)
+						else if (token == __objects::DATE_TIME)
 						{
 							date_time();
 						}
-						else if (token == __objects::runtime)
+						else if (token == __objects::RUNTIME)
 						{
 							runtime();
 						}
@@ -1481,21 +1481,21 @@ namespace ROBOHOME
 				}
 				static void print_variable(const char* name, const bool value)
 				{
-					print_variable(name, value ? __values::bool_true : __values::bool_false);
+					print_variable(name, value ? __values::BOOL_TRUE : __values::BOOL_FALSE);
 				}
 			public:
 				// Device name
 				static void device_name(const String& value)
 				{
 					_settings.set_device_name(value.c_str());
-					print_variable(__titles::EEPROM::device_name, _settings.get_device_name());
+					print_variable(__titles::EEPROM::DEVICE_NAME, _settings.get_device_name());
 					_events._system_CLI_device_name.set();
 				}
 				// Device password
 				static void device_password(const String& value)
 				{
 					_settings.set_device_password(value.c_str());
-					print_variable(__titles::EEPROM::device_password, _settings.get_device_password());
+					print_variable(__titles::EEPROM::DEVICE_PASSWORD, _settings.get_device_password());
 				}
 				// WIFI SSID
 				static void WIFI_SSID(const String& value)
@@ -1508,47 +1508,47 @@ namespace ROBOHOME
 				static void WIFI_password(const String& value)
 				{
 					_settings.set_WIFI_password(value.c_str());
-					print_variable(__titles::EEPROM::WIFI_password, _settings.get_WIFI_password());
+					print_variable(__titles::EEPROM::WIFI_PASSWORD, _settings.get_WIFI_password());
 					message_need_to_restart();
 				}
 				// Update host
 				static void update_host(const String& value)
 				{
 					_settings.set_update_host(value.c_str());
-					print_variable(__titles::EEPROM::update_host, _settings.get_update_host());
+					print_variable(__titles::EEPROM::UPDATE_HOST, _settings.get_update_host());
 				}
 				// Update binary
 				static void update_binary(const String& value)
 				{
 					_settings.set_update_binary(value.c_str());
-					print_variable(__titles::EEPROM::update_binary, _settings.get_update_binary());
+					print_variable(__titles::EEPROM::UPDATE_BINARY, _settings.get_update_binary());
 				}
 				// MQTT host
 				static void MQTT_host(const String& value)
 				{
 					_settings.set_MQTT_host(value.c_str());
-					print_variable(__titles::EEPROM::MQTT_host, _settings.get_MQTT_host());
+					print_variable(__titles::EEPROM::MQTT_HOST, _settings.get_MQTT_host());
 					message_need_to_restart();
 				}
 				// MQTT port
 				static void MQTT_port(const String& value)
 				{
 					_settings.set_MQTT_port(value.toInt());
-					print_variable(__titles::EEPROM::MQTT_port, _settings.get_MQTT_port());
+					print_variable(__titles::EEPROM::MQTT_PORT, _settings.get_MQTT_port());
 					message_need_to_restart();
 				}
 				// MQTT login
 				static void MQTT_login(const String& value)
 				{
 					_settings.set_MQTT_login(value.c_str());
-					print_variable(__titles::EEPROM::MQTT_login, _settings.get_MQTT_login());
+					print_variable(__titles::EEPROM::MQTT_LOGIN, _settings.get_MQTT_login());
 					message_need_to_restart();
 				}
 				// MQTT password
 				static void MQTT_password(const String& value)
 				{
 					_settings.set_MQTT_password(value.c_str());
-					print_variable(__titles::EEPROM::MQTT_password, _settings.get_MQTT_password());
+					print_variable(__titles::EEPROM::MQTT_PASSWORD, _settings.get_MQTT_password());
 					message_need_to_restart();
 				}
 				// MQTT ID
@@ -1562,21 +1562,21 @@ namespace ROBOHOME
 				static void MQTT_site(const String& value)
 				{
 					_settings.set_MQTT_site(value.c_str());
-					print_variable(__titles::EEPROM::MQTT_site, _settings.get_MQTT_site());
+					print_variable(__titles::EEPROM::MQTT_SITE, _settings.get_MQTT_site());
 					message_need_to_restart();
 				}
 				// MQTT unit
 				static void MQTT_unit(const String& value)
 				{
 					_settings.set_MQTT_unit(value.c_str());
-					print_variable(__titles::EEPROM::MQTT_unit, _settings.get_MQTT_unit());
+					print_variable(__titles::EEPROM::MQTT_UNIT, _settings.get_MQTT_unit());
 					message_need_to_restart();
 				}
 				// NTP host
 				static void NTP_host(const String& value)
 				{
 					_settings.set_NTP_host(value.c_str());
-					print_variable(__titles::EEPROM::NTP_host, _settings.get_NTP_host());
+					print_variable(__titles::EEPROM::NTP_HOST, _settings.get_NTP_host());
 					message_NTP_synchronization_forced();
 					_events._system_SNTP.set();
 				}
@@ -1584,7 +1584,7 @@ namespace ROBOHOME
 				static void NTP_request_interval(const String& value)
 				{
 					_settings.set_NTP_request_interval(value.toInt());
-					print_variable(__titles::EEPROM::NTP_request_interval, _settings.get_NTP_request_interval());
+					print_variable(__titles::EEPROM::NTP_REQUEST_INTERVAL, _settings.get_NTP_request_interval());
 					message_NTP_synchronization_forced();
 					_events._system_SNTP.set();
 				}
@@ -1592,7 +1592,7 @@ namespace ROBOHOME
 				static void NTP_retry_interval(const String& value)
 				{
 					_settings.set_NTP_retry_interval(value.toInt());
-					print_variable(__titles::EEPROM::NTP_retry_interval, _settings.get_NTP_retry_interval());
+					print_variable(__titles::EEPROM::NTP_RETRY_INTERVAL, _settings.get_NTP_retry_interval());
 					message_NTP_synchronization_forced();
 					_events._system_SNTP.set();
 				}
@@ -1621,12 +1621,12 @@ namespace ROBOHOME
 					String variable = _CLI._command.token(ROBO_CLI::command::__token_1);
 					variable.toUpperCase();
 					String value = _CLI._command.token(ROBO_CLI::command::__token_2);
-					if (variable == __variables::device_name)
+					if (variable == __variables::DEVICE_NAME)
 					{
 						device_name(value);
 						return;
 					}
-					if (variable == __variables::device_password)
+					if (variable == __variables::DEVICE_PASSWORD)
 					{
 						device_password(value);
 						return;
@@ -1636,37 +1636,37 @@ namespace ROBOHOME
 						WIFI_SSID(value);
 						return;
 					}
-					if (variable == __variables::WIFI_password)
+					if (variable == __variables::WIFI_PASSWORD)
 					{
 						WIFI_password(value);
 						return;
 					}
-					if (variable == __variables::update_host)
+					if (variable == __variables::UPDATE_HOST)
 					{
 						update_host(value);
 						return;
 					}
-					if (variable == __variables::update_binary)
+					if (variable == __variables::UPDATE_BINARY)
 					{
 						update_binary(value);
 						return;
 					}
-					if (variable == __variables::MQTT_host)
+					if (variable == __variables::MQTT_HOST)
 					{
 						MQTT_host(value);
 						return;
 					}
-					if (variable == __variables::MQTT_port)
+					if (variable == __variables::MQTT_PORT)
 					{
 						MQTT_port(value);
 						return;
 					}
-					if (variable == __variables::MQTT_login)
+					if (variable == __variables::MQTT_LOGIN)
 					{
 						MQTT_login(value);
 						return;
 					}
-					if (variable == __variables::MQTT_password)
+					if (variable == __variables::MQTT_PASSWORD)
 					{
 						MQTT_password(value);
 						return;
@@ -1676,27 +1676,27 @@ namespace ROBOHOME
 						MQTT_ID(value);
 						return;
 					}
-					if (variable == __variables::MQTT_site)
+					if (variable == __variables::MQTT_SITE)
 					{
 						MQTT_site(value);
 						return;
 					}
-					if (variable == __variables::MQTT_unit)
+					if (variable == __variables::MQTT_UNIT)
 					{
 						MQTT_unit(value);
 						return;
 					}
-					if (variable == __variables::NTP_host)
+					if (variable == __variables::NTP_HOST)
 					{
 						NTP_host(value);
 						return;
 					}
-					if (variable == __variables::NTP_request_interval)
+					if (variable == __variables::NTP_REQUEST_INTERVAL)
 					{
 						NTP_request_interval(value);
 						return;
 					}
-					if (variable == __variables::NTP_retry_interval)
+					if (variable == __variables::NTP_RETRY_INTERVAL)
 					{
 						NTP_retry_interval(value);
 						return;
@@ -1718,13 +1718,13 @@ namespace ROBOHOME
 		class update
 		{
 			private:
-				static constexpr auto __HTTP_port = 80;
-				static constexpr auto __HTTP_timeout = 3000;
-				static constexpr auto __HTTP_response = "HTTP/1.1";
-				static constexpr auto __HTTP_200 = "200";
-				static constexpr auto __HTTP_content_length_header = "Content-Length: ";
-				static constexpr auto __HTTP_content_type_header = "Content-Type: ";
-				static constexpr auto __HTTP_content_type_octet_stream = "application/octet-stream";
+				static constexpr auto HTTP_PORT = 80;
+				static constexpr auto HTTP_TIMEOUT = 3000;
+				static constexpr auto HTTP_RESPONSE = "HTTP/1.1";
+				static constexpr auto HTTP_200 = "200";
+				static constexpr auto HTTP_CONTENT_LENGTH_HEADER = "Content-Length: ";
+				static constexpr auto HTTP_CONTENT_TYPE_HEADER = "Content-Type: ";
+				static constexpr auto HTTP_CONTENT_TYPE_OCTET_STREAM = "application/octet-stream";
 				static String get_header_value(String line, String header)
 				{
 					return line.substring(strlen(header.c_str()));
@@ -1746,7 +1746,7 @@ namespace ROBOHOME
 						bool is_HTTP_valid = false;
 						_CLI.serial()->print("Connecting to: ");
 						_CLI.serial()->println(host);
-						if (!client.connect(host.c_str(), __HTTP_port))
+						if (!client.connect(host.c_str(), HTTP_PORT))
 						{
 							_CLI.serial()->println("Connection failed");
 							break;
@@ -1763,7 +1763,7 @@ namespace ROBOHOME
 						unsigned long timeout = millis();
 						while (0 == client.available())
 						{
-							if (millis() - timeout >= __HTTP_timeout)
+							if (millis() - timeout >= HTTP_TIMEOUT)
 							{
 								_CLI.serial()->println("HTTP timeout");
 								break;
@@ -1781,22 +1781,22 @@ namespace ROBOHOME
 							{
 								break;
 							}
-							if (line.startsWith(__HTTP_response))
+							if (line.startsWith(HTTP_RESPONSE))
 							{
-								if (line.indexOf(__HTTP_200) < 0)
+								if (line.indexOf(HTTP_200) < 0)
 								{
 									_CLI.serial()->println("Bad HTTP response");
 									break;
 								}
 							}
-							if (line.startsWith(__HTTP_content_length_header))
+							if (line.startsWith(HTTP_CONTENT_LENGTH_HEADER))
 							{
-								content_length = atol((get_header_value(line, __HTTP_content_length_header)).c_str());
+								content_length = atol((get_header_value(line, HTTP_CONTENT_LENGTH_HEADER)).c_str());
 							}
-							if (line.startsWith(__HTTP_content_type_header))
+							if (line.startsWith(HTTP_CONTENT_TYPE_HEADER))
 							{
-								String content_type = get_header_value(line, __HTTP_content_type_header);
-								if (content_type == __HTTP_content_type_octet_stream)
+								String content_type = get_header_value(line, HTTP_CONTENT_TYPE_HEADER);
+								if (content_type == HTTP_CONTENT_TYPE_OCTET_STREAM)
 								{
 									is_HTTP_valid = true;
 								}
@@ -1851,9 +1851,9 @@ namespace ROBOHOME
 			_CLI.serial()->println("Welcome to ROBOHOME controller!");
 			_CLI.serial()->println();
 			_CLI.serial()->print("Device name: ");
-			_CLI.serial()->println(__device_name);
+			_CLI.serial()->println(DEVICE_NAME);
 			_CLI.serial()->print("Firmware version: ");
-			_CLI.serial()->println(__firmware_version);
+			_CLI.serial()->println(FIRMWARE_VERSION);
 			_CLI.serial()->println();
 			_CLI.set_authorization(_settings.get_device_password()[0] != '\0');
 			_CLI.request();
@@ -1873,7 +1873,7 @@ namespace ROBOHOME
 			{
 				_telnet_client.stop();
 				_telnet_client = client;
-				_telnet_client.setTimeout(__telnet_timeout);
+				_telnet_client.setTimeout(TELNET_TIMEOUT);
 				_CLI.set_serial(&_telnet_client);
 				welcome();
 			}
@@ -1907,19 +1907,19 @@ namespace ROBOHOME
 								_events._system_SNTP.set();
 								message_NTP_synchronization_forced();
 							}
-							else if (token == __commands::restart)
+							else if (token == __commands::RESTART)
 							{
 								_events._system_restart.set();
 							}
-							else if (token == __commands::sh)
+							else if (token == __commands::SH)
 							{
 								sh::process();
 							}
-							else if (token == __commands::set)
+							else if (token == __commands::SET)
 							{
 								set::process();
 							}
-							else if (token == __commands::update)
+							else if (token == __commands::UPDATE)
 							{
 								update::process();
 							}
@@ -1939,7 +1939,7 @@ namespace ROBOHOME
 		}
 	};
 
-	static constexpr auto __settings_write_delay = 100;
+	static constexpr auto SETTINGS_WRITE_DELAY = 100;
 	TaskHandle_t _x_settings_write_handle = NULL;
 	uint8_t _settings_write_parameter = 0;
 	void v_settings_write(void* parameters)
@@ -1956,18 +1956,18 @@ namespace ROBOHOME
 				_storage.write();
 				_debug_value = millis() - start_millis;
 			}
-			vTaskDelay(__settings_write_delay / portTICK_RATE_MS);
+			vTaskDelay(SETTINGS_WRITE_DELAY / portTICK_RATE_MS);
 		}
 	}
 
-	static constexpr auto __app_main_delay = 20;
+	static constexpr auto APP_MAIN_DELAY = 20;
 	extern "C" void app_main()
 	{
 		// Initialization
 		initArduino();
 		Serial.begin(__SERIAL_speed);
 		while (!Serial);
-		Serial2.begin(__SERIAL_2_speed);
+		Serial2.begin(SERIAL_2_SPEED);
 		while (!Serial2);
 		ROBO_I2C.initialize();
 		_storage.initialize();
@@ -2005,7 +2005,7 @@ namespace ROBOHOME
 			   }
 			   Serial.println();
 			   */
-			vTaskDelay(__app_main_delay / portTICK_RATE_MS );
+			vTaskDelay(APP_MAIN_DELAY / portTICK_RATE_MS );
 		}
 	}
 

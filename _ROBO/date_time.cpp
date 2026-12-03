@@ -36,7 +36,7 @@ int ROBO_date_time::wday()
 
 const char* ROBO_date_time::wday_cstr()
 {
-	return __wdays_cstr + (_tm.tm_wday >= __max_wday ? __max_wday : _tm.tm_wday) * __wday_length;
+	return WDAYS_CSTR + (_tm.tm_wday >= MAX_WDAY ? MAX_WDAY : _tm.tm_wday) * WDAY_LENGTH;
 }
 
 int ROBO_date_time::hour()

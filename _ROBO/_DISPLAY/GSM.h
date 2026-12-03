@@ -6,9 +6,9 @@
 class ROBO_DISPLAY_GSM: public ROBO_DISPLAY_parameter
 {
 	private:
-		static constexpr auto __TAG = "ROBO_DISPLAY_GSM";
-		static constexpr auto __interval_millis = 1000;
-		static constexpr ROBO_DISPLAY_parameter::__configuration __configuration{
+		static constexpr auto TAG = "ROBO_DISPLAY_GSM";
+		static constexpr auto INTERVAL_MILLIS = 1000;
+		static constexpr ROBO_DISPLAY_parameter::__configuration CONFIGURATION{
 			._header
 			{
 				._position_X = 96,
@@ -18,32 +18,32 @@ class ROBO_DISPLAY_GSM: public ROBO_DISPLAY_parameter
 			},
 			._value
 			{
-				._font = ROBO_IPS_240x240::_font_3x8_RSSI,
+				._font = ROBO_IPS_240x240::FONT_3X8_RSSI,
 				._length = 6
 			}
 		};
 		struct __scale
 		{
-			static constexpr auto size = 6;
+			static constexpr auto SIZE = 6;
 			struct RSSI
 			{
-				static constexpr auto level_1 = -110;
-				static constexpr auto level_2 = -100;
-				static constexpr auto level_3 = -90;
-				static constexpr auto level_4 = -80;
-				static constexpr auto level_5 = -70;
-				static constexpr auto level_6 = -60;
+				static constexpr auto LEVEL_1 = -110;
+				static constexpr auto LEVEL_2 = -100;
+				static constexpr auto LEVEL_3 = -90;
+				static constexpr auto LEVEL_4 = -80;
+				static constexpr auto LEVEL_5 = -70;
+				static constexpr auto LEVEL_6 = -60;
 			};
 			struct colors
 			{
-				static constexpr auto connected = ROBO_IPS_240x240::__color_GREEN;
-				static constexpr auto not_connected = ROBO_IPS_240x240::__color_RED;
+				static constexpr auto CONNECTED = ROBO_IPS_240x240::COLOR_GREEN;
+				static constexpr auto NOT_CONNECTED = ROBO_IPS_240x240::COLOR_RED;
 			};
 			struct characters
 			{
-				static constexpr auto empty = 1;
-				static constexpr auto scale = 2;
-				static constexpr auto not_connected = 8;
+				static constexpr auto EMPTY = 1;
+				static constexpr auto SCALE = 2;
+				static constexpr auto NOT_CONNECTED = 8;
 			};
 		};
 		ROBO_SIM800L& _SIM800L;
@@ -51,7 +51,7 @@ class ROBO_DISPLAY_GSM: public ROBO_DISPLAY_parameter
 		esp_err_t initialize() override;
 		void process_event() override;
 		ROBO_DISPLAY_GSM(ROBO_settings& settings, ROBO_IPS_240x240& IPS_240x240, ROBO_SIM800L& SIM800L):
-			ROBO_DISPLAY_parameter(settings, IPS_240x240, __configuration),
+			ROBO_DISPLAY_parameter(settings, IPS_240x240, CONFIGURATION),
 			_SIM800L(SIM800L)
 		{}
 };

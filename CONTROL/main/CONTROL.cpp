@@ -37,47 +37,47 @@
 #include "_ROBO/_HOME/_CONTROL/_MQTT/processor.h"
 #include "_ROBO/_HOME/_CONTROL/SMS.h"
 
-const char* __firmware_version = "3.0.2";
+const char* FIRMWARE_VERSION = "3.0.2";
 
-static constexpr auto __TAG = "CONTROL";
-static constexpr auto __ESP_LOG_off = false;
-static constexpr auto __ESP_LOG_GPIO_off = true;
-static constexpr auto __DEBUG_display_range = false;
-static constexpr auto __app_main_delay_millis = 0;
+static constexpr auto TAG = "CONTROL";
+static constexpr auto ESP_LOG_OFF = false;
+static constexpr auto ESP_LOG_GPIO_OFF = true;
+static constexpr auto DEBUG_DISPLAY_RANGE = false;
+static constexpr auto APP_MAIN_DELAY_MILLIS = 0;
 #if CONFIG_IDF_TARGET_ESP32S2
-static constexpr auto __reset_gpio_num = GPIO_NUM_21;
-static constexpr auto __beeper_gpio_num = GPIO_NUM_35;
-static constexpr auto __SIM800L_RST_gpio_num = GPIO_NUM_18;
-static constexpr auto __SIM800L_UART_num = UART_NUM_0;
-static constexpr auto __SIM800L_TX_gpio_num = GPIO_NUM_16;
-static constexpr auto __SIM800L_RX_gpio_num = GPIO_NUM_33;
-static constexpr auto __I2C_SDA_gpio_num = GPIO_NUM_37;
-static constexpr auto __I2C_SCL_gpio_num = GPIO_NUM_39;
+static constexpr auto RESET_GPIO_NUM = GPIO_NUM_21;
+static constexpr auto BEEPER_GPIO_NUM = GPIO_NUM_35;
+static constexpr auto SIM800L_RST_GPIO_NUM = GPIO_NUM_18;
+static constexpr auto SIM800L_UART_NUM = UART_NUM_0;
+static constexpr auto SIM800L_TX_GPIO_NUM = GPIO_NUM_16;
+static constexpr auto SIM800L_RX_GPIO_NUM = GPIO_NUM_33;
+static constexpr auto I2C_SDA_GPIO_NUM = GPIO_NUM_37;
+static constexpr auto I2C_SCL_GPIO_NUM = GPIO_NUM_39;
 #else
-static constexpr auto __reset_gpio_num = GPIO_NUM_21;
-static constexpr auto __beeper_gpio_num = GPIO_NUM_36;
-static constexpr auto __SIM800L_RST_gpio_num = GPIO_NUM_18;
-static constexpr auto __SIM800L_UART_num = UART_NUM_0;
-static constexpr auto __SIM800L_TX_gpio_num = GPIO_NUM_16;
-static constexpr auto __SIM800L_RX_gpio_num = GPIO_NUM_35;
-static constexpr auto __I2C_SDA_gpio_num = GPIO_NUM_44;
-static constexpr auto __I2C_SCL_gpio_num = GPIO_NUM_43;
+static constexpr auto RESET_GPIO_NUM = GPIO_NUM_21;
+static constexpr auto BEEPER_GPIO_NUM = GPIO_NUM_36;
+static constexpr auto SIM800L_RST_GPIO_NUM = GPIO_NUM_18;
+static constexpr auto SIM800L_UART_NUM = UART_NUM_0;
+static constexpr auto SIM800L_TX_GPIO_NUM = GPIO_NUM_16;
+static constexpr auto SIM800L_RX_GPIO_NUM = GPIO_NUM_35;
+static constexpr auto I2C_SDA_GPIO_NUM = GPIO_NUM_44;
+static constexpr auto I2C_SCL_GPIO_NUM = GPIO_NUM_43;
 #endif
-static constexpr auto __sensors_update_interval_millis = 10000;
-static constexpr auto __timer_1_second_interval_seconds = 1;
-static constexpr auto __voltage_measures_minimal = 10;
-static constexpr ROBO_beeper::__sequence::__signal __test_signals[]{{100, 100}, {200, 100}, {300, 1000}};
-static constexpr ROBO_beeper::__sequence __test_sequence{3, __test_signals};
-static constexpr ROBO_beeper::__sequence::__signal __L_up_signals[]{{100, 100}, {100, 100}, {100, 500}};
-static constexpr ROBO_beeper::__sequence __L_up_sequence{3, __L_up_signals};
-static constexpr ROBO_beeper::__sequence::__signal __L_up_partial_signals[]{{700, 100}, {100, 100}};
-static constexpr ROBO_beeper::__sequence __L_up_partial_sequence{2, __L_up_partial_signals};
-static constexpr ROBO_beeper::__sequence::__signal __L_down_signals[]{{700, 300}};
-static constexpr ROBO_beeper::__sequence __L_down_sequence{1, __L_down_signals};
+static constexpr auto SENSORS_UPDATE_INTERVAL_MILLIS = 10000;
+static constexpr auto TIMER_1_SECOND_INTERVAL_SECONDS = 1;
+static constexpr auto VOLTAGE_MEASURES_MINIMAL = 10;
+static constexpr ROBO_beeper::__sequence::__signal TEST_SIGNALS[]{{100, 100}, {200, 100}, {300, 1000}};
+static constexpr ROBO_beeper::__sequence TEST_SEQUENCE{3, TEST_SIGNALS};
+static constexpr ROBO_beeper::__sequence::__signal L_UP_SIGNALS[]{{100, 100}, {100, 100}, {100, 500}};
+static constexpr ROBO_beeper::__sequence L_UP_SEQUENCE{3, L_UP_SIGNALS};
+static constexpr ROBO_beeper::__sequence::__signal L_UP_PARTIAL_SIGNALS[]{{700, 100}, {100, 100}};
+static constexpr ROBO_beeper::__sequence L_UP_PARTIAL_SEQUENCE{2, L_UP_PARTIAL_SIGNALS};
+static constexpr ROBO_beeper::__sequence::__signal L_DOWN_SIGNALS[]{{700, 300}};
+static constexpr ROBO_beeper::__sequence L_DOWN_SEQUENCE{1, L_DOWN_SIGNALS};
 // TODO
-static constexpr auto __beeper_change_connection_interval_seconds = 60;
-static constexpr auto __beeper_repeats_short = 3;
-static constexpr auto __beeper_repeats_long = 10;
+static constexpr auto BEEPER_CHANGE_CONNECTION_INTERVAL_SECONDS = 60;
+static constexpr auto BEEPER_REPEATS_SHORT = 3;
+static constexpr auto BEEPER_REPEATS_LONG = 10;
 
 // BASE
 static ROBO_NVS_SPIFFS _BASE_NVS;
@@ -88,8 +88,8 @@ static ROBO_IPS_240x240_I2C _IPS_240x240(_BASE_settings);
 static ROBO_DS3231 _SYSTEM_DS3231(_BASE_settings);
 static ROBO_AHT21 _SYSTEM_AHT21(_BASE_settings);
 static ROBO_BMP280 _SYSTEM_BMP280(_BASE_settings);
-static ROBO_SIM800L _SYSTEM_SIM800L(_BASE_settings, __SIM800L_UART_num, __SIM800L_TX_gpio_num, __SIM800L_RX_gpio_num, __SIM800L_RST_gpio_num);
-static ROBO_beeper _SYSTEM_beeper(_BASE_settings, __beeper_gpio_num);
+static ROBO_SIM800L _SYSTEM_SIM800L(_BASE_settings, SIM800L_UART_NUM, SIM800L_TX_GPIO_NUM, SIM800L_RX_GPIO_NUM, SIM800L_RST_GPIO_NUM);
+static ROBO_beeper _SYSTEM_beeper(_BASE_settings, BEEPER_GPIO_NUM);
 static ROBO_WIFI _SYSTEM_WIFI(_BASE_settings);
 static ROBO_SNTP_protocol _SYSTEM_SNTP_protocol(_BASE_settings);
 static ROBO_SNTP _SYSTEM_SNTP(_BASE_settings, _SYSTEM_SNTP_protocol);
@@ -106,16 +106,16 @@ namespace __DISPLAY
 {
 	struct __V
 	{
-		static constexpr auto very_low = 180;
-		static constexpr auto low = 200;
-		static constexpr auto high = 240;
-		static constexpr auto very_high = 260;
+		static constexpr auto VERY_LOW = 180;
+		static constexpr auto LOW = 200;
+		static constexpr auto HIGH = 240;
+		static constexpr auto VERY_HIGH = 260;
 		static constexpr auto RGB = 200;
-		static constexpr auto color_very_low_voltage = RGBto565(RGB, 0, 0);
-		static constexpr auto color_low_voltage = RGBto565(RGB, RGB, 0);
-		static constexpr auto color_normal_voltage = RGBto565(0, RGB, 0);
-		static constexpr auto color_high_voltage = RGBto565(RGB, RGB, 0);
-		static constexpr auto color_very_high_voltage = RGBto565(RGB, 0, 0);
+		static constexpr auto COLOR_VERY_LOW_VOLTAGE = RGBto565(RGB, 0, 0);
+		static constexpr auto COLOR_LOW_VOLTAGE = RGBto565(RGB, RGB, 0);
+		static constexpr auto COLOR_NORMAL_VOLTAGE = RGBto565(0, RGB, 0);
+		static constexpr auto COLOR_HIGH_VOLTAGE = RGBto565(RGB, RGB, 0);
+		static constexpr auto COLOR_VERY_HIGH_VOLTAGE = RGBto565(RGB, 0, 0);
 	};
 }
 
@@ -130,13 +130,13 @@ static ROBO_DISPLAY_parameter _DISPLAY_Ti(_BASE_settings, _IPS_240x240,
 		{
 			._position_X = 156,
 			._position_Y = 64,
-			._color = ROBO_IPS_240x240::__color_MAIN_DARK,
+			._color = ROBO_IPS_240x240::COLOR_MAIN_DARK,
 			._length = 2,
 			._text = "T "
 		},
 		._value
 		{
-			._color = ROBO_IPS_240x240::__color_MAIN_DARK,
+			._color = ROBO_IPS_240x240::COLOR_MAIN_DARK,
 			._length = 5
 		}
 	}
@@ -147,13 +147,13 @@ static ROBO_DISPLAY_parameter _DISPLAY_Hi(_BASE_settings, _IPS_240x240,
 		{
 			._position_X = 156,
 			._position_Y = 80,
-			._color = ROBO_IPS_240x240::__color_MAIN_DARK,
+			._color = ROBO_IPS_240x240::COLOR_MAIN_DARK,
 			._length = 2,
 			._text = "H "
 		},
 		._value
 		{
-			._color = ROBO_IPS_240x240::__color_MAIN_DARK,
+			._color = ROBO_IPS_240x240::COLOR_MAIN_DARK,
 			._length = 5
 		}
 	}
@@ -164,13 +164,13 @@ static ROBO_DISPLAY_parameter _DISPLAY_To(_BASE_settings, _IPS_240x240,
 		{
 			._position_X = 156,
 			._position_Y = 32,
-			._color = ROBO_IPS_240x240::__color_MAIN_LIGHT,
+			._color = ROBO_IPS_240x240::COLOR_MAIN_LIGHT,
 			._length = 2,
 			._text = "T "
 		},
 		._value
 		{
-			._color = ROBO_IPS_240x240::__color_MAIN_LIGHT,
+			._color = ROBO_IPS_240x240::COLOR_MAIN_LIGHT,
 			._length = 5
 		}
 	}
@@ -181,13 +181,13 @@ static ROBO_DISPLAY_parameter _DISPLAY_Ho(_BASE_settings, _IPS_240x240,
 		{
 			._position_X = 156,
 			._position_Y = 48,
-			._color = ROBO_IPS_240x240::__color_MAIN_LIGHT,
+			._color = ROBO_IPS_240x240::COLOR_MAIN_LIGHT,
 			._length = 2,
 			._text = "H "
 		},
 		._value
 		{
-			._color = ROBO_IPS_240x240::__color_MAIN_LIGHT,
+			._color = ROBO_IPS_240x240::COLOR_MAIN_LIGHT,
 			._length = 5
 		}
 	}
@@ -198,13 +198,13 @@ static ROBO_DISPLAY_parameter _DISPLAY_P(_BASE_settings, _IPS_240x240,
 		{
 			._position_X = 156,
 			._position_Y = 96,
-			._color = ROBO_IPS_240x240::__color_MAIN_DARK,
+			._color = ROBO_IPS_240x240::COLOR_MAIN_DARK,
 			._length = 2,
 			._text = "P "
 		},
 		._value
 		{
-			._color = ROBO_IPS_240x240::__color_MAIN_DARK,
+			._color = ROBO_IPS_240x240::COLOR_MAIN_DARK,
 			._length = 5
 		}
 	}
@@ -228,7 +228,7 @@ static ROBO_DISPLAY_parameter _DISPLAY_header_S_L(_BASE_settings, _IPS_240x240,
 			._position_X = 57,
 			._position_Y = 124,
 			._font_scale = 2,
-			._color = ROBO_IPS_240x240::__color_MAIN,
+			._color = ROBO_IPS_240x240::COLOR_MAIN,
 			._length = 3,
 			._text = "<<<"
 		},
@@ -242,9 +242,9 @@ static ROBO_DISPLAY_parameter _DISPLAY_header_S(_BASE_settings, _IPS_240x240,
 			._position_X = 93,
 			._position_Y = 120,
 			._font_scale = 3,
-			._color = HOME::__DISPLAY::S_connection::colors::unknown,
+			._color = HOME::__DISPLAY::S_connection::colors::UNKNOWN,
 			._length = 3,
-			._text = HOME::__DISPLAY::S_connection::headers::unknown
+			._text = HOME::__DISPLAY::S_connection::headers::UNKNOWN
 		}
 	}
 );
@@ -255,7 +255,7 @@ static ROBO_DISPLAY_parameter _DISPLAY_header_S_G(_BASE_settings, _IPS_240x240,
 			._position_X = 147,
 			._position_Y = 124,
 			._font_scale = 2,
-			._color = ROBO_IPS_240x240::__color_MAIN,
+			._color = ROBO_IPS_240x240::COLOR_MAIN,
 			._length = 3,
 			._text = ">>>"
 		},
@@ -340,7 +340,7 @@ static ROBO_DISPLAY_parameter _DISPLAY_S1(_BASE_settings, _IPS_240x240,
 		._value
 		{
 			._font_scale = 3,
-			._color = ROBO_IPS_240x240::__color_MAIN_DARK,
+			._color = ROBO_IPS_240x240::COLOR_MAIN_DARK,
 			._length = 3
 		}
 	}
@@ -355,7 +355,7 @@ static ROBO_DISPLAY_parameter _DISPLAY_S2(_BASE_settings, _IPS_240x240,
 		._value
 		{
 			._font_scale = 3,
-			._color = ROBO_IPS_240x240::__color_MAIN_DARK,
+			._color = ROBO_IPS_240x240::COLOR_MAIN_DARK,
 			._length = 3
 		}
 	}
@@ -370,14 +370,14 @@ static ROBO_DISPLAY_parameter _DISPLAY_S3(_BASE_settings, _IPS_240x240,
 		._value
 		{
 			._font_scale = 3,
-			._color = ROBO_IPS_240x240::__color_MAIN_DARK,
+			._color = ROBO_IPS_240x240::COLOR_MAIN_DARK,
 			._length = 3
 		}
 	}
 );
 
-static constexpr auto __auxilary_task_name = "auxilary";
-static constexpr auto __auxilary_stack_size = 2048;
+static constexpr auto AUXILARY_TASK_NAME = "auxilary";
+static constexpr auto AUXILARY_STACK_SIZE = 2048;
 static TaskHandle_t _auxilary_task_handle{};
 static StackType_t* _auxilary_stack{};
 static StaticTask_t _auxilary_static_task{};
@@ -395,12 +395,12 @@ extern "C" void app_main()
 {
 	// BASE
 	ROBO_GPIO::initialize();
-	ROBO_GPIO::set_input_pullup(__reset_gpio_num);
+	ROBO_GPIO::set_input_pullup(RESET_GPIO_NUM);
 	ROBO_NVS::initialize();
 	ROBO_SPIFFS::mount();
-	ESP_ERROR_CHECK(ROBO_I2C::initialize(__I2C_SDA_gpio_num, __I2C_SCL_gpio_num));
+	ESP_ERROR_CHECK(ROBO_I2C::initialize(I2C_SDA_GPIO_NUM, I2C_SCL_GPIO_NUM));
 	ESP_ERROR_CHECK(_BASE_NVS.initialize());
-	_BASE_settings.set_RESET(ROBO_GPIO::get_level(__reset_gpio_num) == ROBO_GPIO::__level::LOW);
+	_BASE_settings.set_RESET(ROBO_GPIO::get_level(RESET_GPIO_NUM) == ROBO_GPIO::__level::LOW);
 	ESP_ERROR_CHECK(_BASE_settings.initialize());
 	ROBO_flags::settings_changed.set();
 	ROBO_date_time::TZ_set(_BASE_settings.TZ());
@@ -412,12 +412,12 @@ extern "C" void app_main()
 	std::optional<CONTROL::__S_connection> _last_S_connection;
 	if (const esp_err_t err = _SYSTEM_DS3231.initialize(); err != ESP_OK)
 	{
-		ESP_LOGW(__TAG, "DS3231 init failed: %s", esp_err_to_name(err));
+		ESP_LOGW(TAG, "DS3231 init failed: %s", esp_err_to_name(err));
 	}
 	_SYSTEM_AHT21.initialize();
-	_SYSTEM_AHT21.set_interval_millis(__sensors_update_interval_millis);
+	_SYSTEM_AHT21.set_interval_millis(SENSORS_UPDATE_INTERVAL_MILLIS);
 	_SYSTEM_BMP280.initialize();
-	_SYSTEM_BMP280.set_interval_millis(__sensors_update_interval_millis);
+	_SYSTEM_BMP280.set_interval_millis(SENSORS_UPDATE_INTERVAL_MILLIS);
 	_SYSTEM_SIM800L.initialize();
 	_SYSTEM_beeper.initialize();
 	_SYSTEM_beeper.set_frequency(_BASE_settings.beeper_frequency());
@@ -428,26 +428,26 @@ extern "C" void app_main()
 	_SYSTEM_MQTT_topics.set_SITE_UNIT(_BASE_settings.MQTT_site(), _BASE_settings.MQTT_unit());
 	ESP_ERROR_CHECK(_SYSTEM_MQTT_processor.initialize());
 	_SYSTEM_CLI.initialize();
-	_SYSTEM_timer_1_second.set_interval_seconds(__timer_1_second_interval_seconds);
+	_SYSTEM_timer_1_second.set_interval_seconds(TIMER_1_SECOND_INTERVAL_SECONDS);
 	_SYSTEM_timer_1_second.set_as_timer();
 
 	// AUXILARY
 	ESP_ERROR_CHECK(CONTROL_voltage_measure::initialize());
-	_auxilary_stack = static_cast<StackType_t*>(heap_caps_malloc_prefer(__auxilary_stack_size * sizeof(StackType_t), 2, MALLOC_CAP_DEFAULT | MALLOC_CAP_SPIRAM, MALLOC_CAP_DEFAULT | MALLOC_CAP_INTERNAL));
+	_auxilary_stack = static_cast<StackType_t*>(heap_caps_malloc_prefer(AUXILARY_STACK_SIZE * sizeof(StackType_t), 2, MALLOC_CAP_DEFAULT | MALLOC_CAP_SPIRAM, MALLOC_CAP_DEFAULT | MALLOC_CAP_INTERNAL));
 	ESP_ERROR_CHECK(_auxilary_stack != nullptr ? ESP_OK : ESP_ERR_NO_MEM);
 #if CONFIG_IDF_TARGET_ESP32S2
-	_auxilary_task_handle = xTaskCreateStatic(auxilary, __auxilary_task_name, __auxilary_stack_size, NULL, uxTaskPriorityGet(NULL), _auxilary_stack, &_auxilary_static_task);
+	_auxilary_task_handle = xTaskCreateStatic(auxilary, AUXILARY_TASK_NAME, AUXILARY_STACK_SIZE, NULL, uxTaskPriorityGet(NULL), _auxilary_stack, &_auxilary_static_task);
 #else
-	_auxilary_task_handle = xTaskCreateStaticPinnedToCore(auxilary, __auxilary_task_name, __auxilary_stack_size, NULL, uxTaskPriorityGet(NULL), _auxilary_stack, &_auxilary_static_task, 1);
+	_auxilary_task_handle = xTaskCreateStaticPinnedToCore(auxilary, AUXILARY_TASK_NAME, AUXILARY_STACK_SIZE, NULL, uxTaskPriorityGet(NULL), _auxilary_stack, &_auxilary_static_task, 1);
 #endif
 	ESP_ERROR_CHECK(_auxilary_task_handle != nullptr ? ESP_OK : ESP_FAIL);
 
 	// DISPLAY
 	if (const esp_err_t err = _IPS_240x240.initialize(); err != ESP_OK)
 	{
-		ESP_LOGW(__TAG, "IPS_240x240 init failed: %s", esp_err_to_name(err));
+		ESP_LOGW(TAG, "IPS_240x240 init failed: %s", esp_err_to_name(err));
 	}
-	_IPS_240x240.set_striked_out_color(ROBO_IPS_240x240::__color_RED);
+	_IPS_240x240.set_striked_out_color(ROBO_IPS_240x240::COLOR_RED);
 	_DISPLAY_WIFI.initialize();
 	_DISPLAY_GSM.initialize();
 	_DISPLAY_MQTT.initialize();
@@ -458,11 +458,11 @@ extern "C" void app_main()
 	_IPS_240x240.set_delay(_BASE_settings.display_delay());
 
 	// LOG
-	if (__ESP_LOG_GPIO_off)
+	if (ESP_LOG_GPIO_OFF)
 	{
 		esp_log_level_set("gpio", ESP_LOG_NONE);
 	}
-	if (__ESP_LOG_off)
+	if (ESP_LOG_OFF)
 	{
 		esp_log_level_set("*", ESP_LOG_NONE);
 	}
@@ -502,7 +502,7 @@ extern "C" void app_main()
 		// ACTIONS
 		if (CONTROL_CLI::__actions::beeper_test.is_set_reset())
 		{
-			_SYSTEM_beeper.set_sequence(&__test_sequence, __beeper_repeats_short);
+			_SYSTEM_beeper.set_sequence(&TEST_SEQUENCE, BEEPER_REPEATS_SHORT);
 		}
 
 		// FIELDS
@@ -532,29 +532,29 @@ extern "C" void app_main()
 		if (_SYSTEM_timer_1_second.ready())
 		{
 			CONTROL_MQTT_processor::__publish::S_connection.set();
-			if (__voltage_measures_minimal == _voltage_measures)
+			if (VOLTAGE_MEASURES_MINIMAL == _voltage_measures)
 			{
 				CONTROL_MQTT_processor::__publish::voltage.set();
 			}
 			const auto V_color = [](const int V)
 			{
-				if (V < __DISPLAY::__V::very_low)
+				if (V < __DISPLAY::__V::VERY_LOW)
 				{
-					return __DISPLAY::__V::color_very_low_voltage;
+					return __DISPLAY::__V::COLOR_VERY_LOW_VOLTAGE;
 				}
-				if (V < __DISPLAY::__V::low)
+				if (V < __DISPLAY::__V::LOW)
 				{
-					return __DISPLAY::__V::color_low_voltage;
+					return __DISPLAY::__V::COLOR_LOW_VOLTAGE;
 				}
-				if (V > __DISPLAY::__V::very_high)
+				if (V > __DISPLAY::__V::VERY_HIGH)
 				{
-					return __DISPLAY::__V::color_very_high_voltage;
+					return __DISPLAY::__V::COLOR_VERY_HIGH_VOLTAGE;
 				}
-				if (V > __DISPLAY::__V::high)
+				if (V > __DISPLAY::__V::HIGH)
 				{
-					return __DISPLAY::__V::color_high_voltage;
+					return __DISPLAY::__V::COLOR_HIGH_VOLTAGE;
 				}
-				return __DISPLAY::__V::color_normal_voltage;
+				return __DISPLAY::__V::COLOR_NORMAL_VOLTAGE;
 			};
 			const auto V_text = [](const int V) -> string_optional_t
 			{
@@ -599,7 +599,7 @@ extern "C" void app_main()
 		{
 			if (const esp_err_t err = _SYSTEM_DS3231.update(); err != ESP_OK)
 			{
-				ESP_LOGW(__TAG, "DS3231 update failed: %s", esp_err_to_name(err));
+				ESP_LOGW(TAG, "DS3231 update failed: %s", esp_err_to_name(err));
 			}
 		}
 		if (_SYSTEM_AHT21.ready())
@@ -619,7 +619,7 @@ extern "C" void app_main()
 		}
 		if (_SYSTEM_power_control.ready())
 		{
-			if (_voltage_measures < __voltage_measures_minimal)
+			if (_voltage_measures < VOLTAGE_MEASURES_MINIMAL)
 			{
 				++_voltage_measures;
 			}
@@ -631,46 +631,46 @@ extern "C" void app_main()
 		_SYSTEM_SMS.process();
 		if (_SYSTEM_control.L_state_changed())
 		{
-			const int repeats = CONTROL::__L_states::power_on == _SYSTEM_control.L_state_previous() ? __beeper_repeats_short : __beeper_repeats_long;
+			const int repeats = CONTROL::__L_states::POWER_ON == _SYSTEM_control.L_state_previous() ? BEEPER_REPEATS_SHORT : BEEPER_REPEATS_LONG;
 			switch (_SYSTEM_control.L_state())
 			{
-				case CONTROL::__L_states::power_on:
+				case CONTROL::__L_states::POWER_ON:
 					{
 						break;
 					}
-				case CONTROL::__L_states::up_1_2_3:
+				case CONTROL::__L_states::UP_1_2_3:
 					{
-						_SYSTEM_beeper.set_sequence(&__L_up_sequence, repeats);
+						_SYSTEM_beeper.set_sequence(&L_UP_SEQUENCE, repeats);
 						break;
 					}
-				case CONTROL::__L_states::up_1:
-				case CONTROL::__L_states::up_2:
-				case CONTROL::__L_states::up_3:
-				case CONTROL::__L_states::up_1_2:
-				case CONTROL::__L_states::up_1_3:
-				case CONTROL::__L_states::up_2_3:
+				case CONTROL::__L_states::UP_1:
+				case CONTROL::__L_states::UP_2:
+				case CONTROL::__L_states::UP_3:
+				case CONTROL::__L_states::UP_1_2:
+				case CONTROL::__L_states::UP_1_3:
+				case CONTROL::__L_states::UP_2_3:
 					{
-						_SYSTEM_beeper.set_sequence(&__L_up_partial_sequence, repeats);
+						_SYSTEM_beeper.set_sequence(&L_UP_PARTIAL_SEQUENCE, repeats);
 						break;
 					}
-				case CONTROL::__L_states::down:
+				case CONTROL::__L_states::DOWN:
 					{
-						_SYSTEM_beeper.set_sequence(&__L_down_sequence, repeats);
+						_SYSTEM_beeper.set_sequence(&L_DOWN_SEQUENCE, repeats);
 						break;
 					}
 			}
 		}
 		switch (_SYSTEM_control.L_state())
 		{
-				case CONTROL::__L_states::up_1:
-				case CONTROL::__L_states::up_2:
-				case CONTROL::__L_states::up_3:
-				case CONTROL::__L_states::up_1_2:
-				case CONTROL::__L_states::up_1_3:
-				case CONTROL::__L_states::up_2_3:
-				case CONTROL::__L_states::up_1_2_3:
+				case CONTROL::__L_states::UP_1:
+				case CONTROL::__L_states::UP_2:
+				case CONTROL::__L_states::UP_3:
+				case CONTROL::__L_states::UP_1_2:
+				case CONTROL::__L_states::UP_1_3:
+				case CONTROL::__L_states::UP_2_3:
+				case CONTROL::__L_states::UP_1_2_3:
 					{
-						if (_SYSTEM_control.S_connection() != CONTROL::__S_connection::line)
+						if (_SYSTEM_control.S_connection() != CONTROL::__S_connection::LINE)
 						{
 							const auto current_seconds = ROBO_timer::seconds();
 							if (std::nullopt == _last_change_connection_seconds)
@@ -679,10 +679,10 @@ extern "C" void app_main()
 							}
 							else
 							{
-								if (ROBO_timer::exceeded(current_seconds, *_last_change_connection_seconds, __beeper_change_connection_interval_seconds))
+								if (ROBO_timer::exceeded(current_seconds, *_last_change_connection_seconds, BEEPER_CHANGE_CONNECTION_INTERVAL_SECONDS))
 								{
 									_last_change_connection_seconds = current_seconds;
-									_SYSTEM_beeper.set_sequence(&__L_up_sequence, __beeper_repeats_long);
+									_SYSTEM_beeper.set_sequence(&L_UP_SEQUENCE, BEEPER_REPEATS_LONG);
 								}
 							}
 						}
@@ -692,8 +692,8 @@ extern "C" void app_main()
 						}
 						break;
 					}
-				case CONTROL::__L_states::power_on:
-				case CONTROL::__L_states::down:
+				case CONTROL::__L_states::POWER_ON:
+				case CONTROL::__L_states::DOWN:
 					{
 						_last_change_connection_seconds = std::nullopt;
 						break;
@@ -705,26 +705,26 @@ extern "C" void app_main()
 			_last_S_connection = S_connection;
 			switch (S_connection)
 			{
-				case CONTROL::__S_connection::unknown:
+				case CONTROL::__S_connection::UNKNOWN:
 					{
-						_DISPLAY_header_S.set_header_color(HOME::__DISPLAY::S_connection::colors::unknown);
-						_DISPLAY_header_S.set_header(HOME::__DISPLAY::S_connection::headers::unknown);
+						_DISPLAY_header_S.set_header_color(HOME::__DISPLAY::S_connection::colors::UNKNOWN);
+						_DISPLAY_header_S.set_header(HOME::__DISPLAY::S_connection::headers::UNKNOWN);
 						_DISPLAY_header_S_L.set_visible(false);
 						_DISPLAY_header_S_G.set_visible(false);
 						break;
 					}
-				case CONTROL::__S_connection::line:
+				case CONTROL::__S_connection::LINE:
 					{
-						_DISPLAY_header_S.set_header_color(HOME::__DISPLAY::S_connection::colors::line);
-						_DISPLAY_header_S.set_header(HOME::__DISPLAY::S_connection::headers::line);
+						_DISPLAY_header_S.set_header_color(HOME::__DISPLAY::S_connection::colors::LINE);
+						_DISPLAY_header_S.set_header(HOME::__DISPLAY::S_connection::headers::LINE);
 						_DISPLAY_header_S_L.set_visible();
 						_DISPLAY_header_S_G.set_visible(false);
 						break;
 					}
-				case CONTROL::__S_connection::generator:
+				case CONTROL::__S_connection::GENERATOR:
 					{
-						_DISPLAY_header_S.set_header_color(HOME::__DISPLAY::S_connection::colors::generator);
-						_DISPLAY_header_S.set_header(HOME::__DISPLAY::S_connection::headers::generator);
+						_DISPLAY_header_S.set_header_color(HOME::__DISPLAY::S_connection::colors::GENERATOR);
+						_DISPLAY_header_S.set_header(HOME::__DISPLAY::S_connection::headers::GENERATOR);
 						_DISPLAY_header_S_L.set_visible(false);
 						_DISPLAY_header_S_G.set_visible();
 						break;
@@ -762,7 +762,7 @@ extern "C" void app_main()
 		_DISPLAY_S3.process();
 
 		// DUBUG #0: display range
-		if (__DEBUG_display_range && _IPS_240x240.range_changed())
+		if (DEBUG_DISPLAY_RANGE && _IPS_240x240.range_changed())
 		{
 			ROBO_debug::set(0, std::to_string(_IPS_240x240.range()));
 		}
@@ -771,9 +771,9 @@ extern "C" void app_main()
 		ROBO_debug::set_loop_micros();
 
 		// DELAY
-		if (__app_main_delay_millis)
+		if (APP_MAIN_DELAY_MILLIS)
 		{
-			vTaskDelay(pdMS_TO_TICKS(__app_main_delay_millis));
+			vTaskDelay(pdMS_TO_TICKS(APP_MAIN_DELAY_MILLIS));
 		}
 		else
 		{

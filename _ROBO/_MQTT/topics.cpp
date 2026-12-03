@@ -7,7 +7,7 @@ std::string ROBO_MQTT_topics::concatenate(std::initializer_list<std::string> lis
 	{
 		if (result.length())
 		{
-			result += __DIV;
+			result += DIV;
 		}
 		result += item;
 	}

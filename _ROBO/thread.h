@@ -6,7 +6,7 @@
 class ROBO_thread: public ROBO_base_thread
 {
 	private:
-		static constexpr auto __TAG = "ROBO_thread";
+		static constexpr auto TAG = "ROBO_thread";
 	protected:
 		ROBO_settings& _settings;
 	public:

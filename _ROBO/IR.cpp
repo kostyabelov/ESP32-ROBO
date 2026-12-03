@@ -3,8 +3,8 @@
 
 esp_err_t ROBO_IR::initialize()
 {
-	_QueueHandle = xQueueCreate(__queue_size, sizeof(__packet));
-	ESP_RETURN_ON_FALSE(_QueueHandle != nullptr, ESP_FAIL, __TAG, "Failed to create Queue");
+	_QueueHandle = xQueueCreate(QUEUE_SIZE, sizeof(__packet));
+	ESP_RETURN_ON_FALSE(_QueueHandle != nullptr, ESP_FAIL, TAG, "Failed to create Queue");
 	return ESP_OK;
 }
 
@@ -18,7 +18,7 @@ void ROBO_IR::queue_packet(const __packet& packet)
 {
 	if (pdPASS != xQueueSend(_QueueHandle, &packet, 0))
 	{
-		ESP_LOGW(__TAG, "IR packet queue full");
+		ESP_LOGW(TAG, "IR packet queue full");
 	}
 }
 

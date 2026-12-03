@@ -21,25 +21,25 @@
 #include "_ROBO/_COPTER/CLI.h"
 #include "_ROBO/_COPTER/_MQTT/processor.h"
 
-static constexpr auto __TAG = "COPTER";
-const char* __firmware_version = "0.0.2";
+static constexpr auto TAG = "COPTER";
+const char* FIRMWARE_VERSION = "0.0.2";
 
-static constexpr TickType_t __MAIN_delay_millis = 1;
-static constexpr bool __ESP_LOG_off = false;
-static constexpr bool __ESP_LOG_GPIO_off = true;
-static constexpr gpio_num_t __I2C_SDA_gpio_num = GPIO_NUM_18;
-static constexpr gpio_num_t __I2C_SCL_gpio_num = GPIO_NUM_1; // ***
-static constexpr gpio_num_t __DISPLAY_SCK_GPIO_num = GPIO_NUM_17;
-static constexpr gpio_num_t __DISPLAY_SDA_GPIO_num = GPIO_NUM_16;
-static constexpr gpio_num_t __DISPLAY_RES_GPIO_num = GPIO_NUM_6;
-static constexpr gpio_num_t __DISPLAY_DC_GPIO_num = GPIO_NUM_5;
-static constexpr gpio_num_t __DISPLAY_BLK_GPIO_num = GPIO_NUM_4;
-static constexpr gpio_num_t __ICM20948_SCLK_gpio_num = GPIO_NUM_8;
-static constexpr gpio_num_t __ICM20948_SDO_gpio_num = GPIO_NUM_14;
-static constexpr gpio_num_t __ICM20948_SDI_gpio_num = GPIO_NUM_3;
-static constexpr gpio_num_t __ICM20948_NCS_gpio_num = GPIO_NUM_12;
-static constexpr gpio_num_t __ICM20948_INT_gpio_num = GPIO_NUM_13;
-static constexpr ROBO_timer::tick_t __BMP280_update_interval_millis = 10;
+static constexpr TickType_t MAIN_DELAY_MILLIS = 1;
+static constexpr bool ESP_LOG_OFF = false;
+static constexpr bool ESP_LOG_GPIO_OFF = true;
+static constexpr gpio_num_t I2C_SDA_GPIO_NUM = GPIO_NUM_18;
+static constexpr gpio_num_t I2C_SCL_GPIO_NUM = GPIO_NUM_1; // ***
+static constexpr gpio_num_t DISPLAY_SCK_GPIO_NUM = GPIO_NUM_17;
+static constexpr gpio_num_t DISPLAY_SDA_GPIO_NUM = GPIO_NUM_16;
+static constexpr gpio_num_t DISPLAY_RES_GPIO_NUM = GPIO_NUM_6;
+static constexpr gpio_num_t DISPLAY_DC_GPIO_NUM = GPIO_NUM_5;
+static constexpr gpio_num_t DISPLAY_BLK_GPIO_NUM = GPIO_NUM_4;
+static constexpr gpio_num_t ICM20948_SCLK_GPIO_NUM = GPIO_NUM_8;
+static constexpr gpio_num_t ICM20948_SDO_GPIO_NUM = GPIO_NUM_14;
+static constexpr gpio_num_t ICM20948_SDI_GPIO_NUM = GPIO_NUM_3;
+static constexpr gpio_num_t ICM20948_NCS_GPIO_NUM = GPIO_NUM_12;
+static constexpr gpio_num_t ICM20948_INT_GPIO_NUM = GPIO_NUM_13;
+static constexpr ROBO_timer::tick_t BMP280_UPDATE_INTERVAL_MILLIS = 10;
 
 // BASE
 static ROBO_NVS_SPIFFS _BASE_NVS;
@@ -57,7 +57,7 @@ extern "C" void app_main()
 	ROBO_FC _SYSTEM_FC;
 
 	// DISPLAY
-	ROBO_IPS_240x240_SPI _DISPLAY(_BASE_settings, __DISPLAY_SCK_GPIO_num, __DISPLAY_SDA_GPIO_num, __DISPLAY_RES_GPIO_num, __DISPLAY_DC_GPIO_num, __DISPLAY_BLK_GPIO_num);
+	ROBO_IPS_240x240_SPI _DISPLAY(_BASE_settings, DISPLAY_SCK_GPIO_NUM, DISPLAY_SDA_GPIO_NUM, DISPLAY_RES_GPIO_NUM, DISPLAY_DC_GPIO_NUM, DISPLAY_BLK_GPIO_NUM);
 	ROBO_DISPLAY_WIFI _DISPLAY_WIFI(_BASE_settings, _DISPLAY);
 	ROBO_DISPLAY_MQTT _DISPLAY_MQTT(_BASE_settings, _DISPLAY, _SYSTEM_MQTT_processor);
 	ROBO_IPS_240x240::position_t _last_x_g{};
@@ -67,11 +67,11 @@ extern "C" void app_main()
 	ROBO_IPS_240x240::position_t _last_x_azimuth{};
 	ROBO_IPS_240x240::position_t _last_y_azimuth{};
 
-	if (__ESP_LOG_GPIO_off)
+	if (ESP_LOG_GPIO_OFF)
 	{
 		esp_log_level_set("gpio", ESP_LOG_NONE);
 	}
-	if (__ESP_LOG_off)
+	if (ESP_LOG_OFF)
 	{
 		esp_log_level_set("*", ESP_LOG_NONE);
 	}
@@ -111,11 +111,11 @@ extern "C" void app_main()
 	_DISPLAY_MQTT.initialize();
 
 	// CPU1 Task
-	_SYSTEM_FC._settings._SPI._SCLK_gpio_num = __ICM20948_SCLK_gpio_num;
-	_SYSTEM_FC._settings._SPI._SDO_gpio_num = __ICM20948_SDO_gpio_num;
-	_SYSTEM_FC._settings._SPI._SDI_gpio_num = __ICM20948_SDI_gpio_num;
-	_SYSTEM_FC._settings._SPI_ICM20948._NCS_gpio_num = __ICM20948_NCS_gpio_num;
-	_SYSTEM_FC._settings._SPI_ICM20948._INT_gpio_num = __ICM20948_INT_gpio_num;
+	_SYSTEM_FC._settings._SPI._SCLK_gpio_num = ICM20948_SCLK_GPIO_NUM;
+	_SYSTEM_FC._settings._SPI._SDO_gpio_num = ICM20948_SDO_GPIO_NUM;
+	_SYSTEM_FC._settings._SPI._SDI_gpio_num = ICM20948_SDI_GPIO_NUM;
+	_SYSTEM_FC._settings._SPI_ICM20948._NCS_gpio_num = ICM20948_NCS_GPIO_NUM;
+	_SYSTEM_FC._settings._SPI_ICM20948._INT_gpio_num = ICM20948_INT_GPIO_NUM;
 	_SYSTEM_FC._settings._ICM20948._SMPLRT_DIV = _BASE_settings.ICM20948_SMPLRT_DIV();
 	_SYSTEM_FC._settings._ICM20948._FCHOICE = _BASE_settings.ICM20948_FCHOICE();
 	_SYSTEM_FC._settings._ICM20948._GYRO_FS = _BASE_settings.ICM20948_GYRO_FS();
@@ -161,7 +161,7 @@ extern "C" void app_main()
 		// EVENTS
 		if (_SYSTEM_FC.idle())
 		{
-			ESP_LOGI(__TAG, "FC: idle");
+			ESP_LOGI(TAG, "FC: idle");
 		}
 		if (COPTER_CLI::__commands::calmag.is_set_reset())
 		{
@@ -169,11 +169,11 @@ extern "C" void app_main()
 		}
 		if (_SYSTEM_FC.calmag_started())
 		{
-			ESP_LOGI(__TAG, "Magnetometer calibration started");
+			ESP_LOGI(TAG, "Magnetometer calibration started");
 		}
 		if (_SYSTEM_FC.calmag_refused())
 		{
-			ESP_LOGI(__TAG, "Magnetometer calibration refused");
+			ESP_LOGI(TAG, "Magnetometer calibration refused");
 		}
 		if (_SYSTEM_FC.calmag_done())
 		{
@@ -183,21 +183,21 @@ extern "C" void app_main()
 			_BASE_settings.set_calmag_gain_x(_SYSTEM_FC._settings._calmag._gain_x);
 			_BASE_settings.set_calmag_gain_y(_SYSTEM_FC._settings._calmag._gain_y);
 			_BASE_settings.set_calmag_gain_z(_SYSTEM_FC._settings._calmag._gain_z);
-			ESP_LOGI(__TAG, "Magnetometer calibration done");
+			ESP_LOGI(TAG, "Magnetometer calibration done");
 		}
 		ROBO_FC::__vectors _FC_vectors;
 		if (_SYSTEM_FC.vectors(_FC_vectors))
 		{
-			static constexpr const bool __g_enabled = false;
-			static constexpr const bool __K_g_enabled = true;
-			static constexpr const bool __azimuth_enabled = true;
-			static constexpr const auto __offset_pixels = 120;
-			static constexpr const auto __max_pixels = 96;
-			static constexpr const auto __max_pixels_azimuth = 100;
-			static constexpr const auto __spot_R_pixels = 1;
-			const ROBO_math::vector v_g_pixels = _FC_vectors._v_g.normalized() * float(__max_pixels) + ROBO_math::vector(__offset_pixels, __offset_pixels, 0);
-			const ROBO_math::vector v_K_g_pixels = _FC_vectors._v_K_g * float(__max_pixels) + ROBO_math::vector(__offset_pixels, __offset_pixels, 0);
-			const ROBO_math::vector v_azimuth_pixels = _FC_vectors._v_azimuth * float(__max_pixels_azimuth) + ROBO_math::vector(__offset_pixels, __offset_pixels, 0);
+			static constexpr const bool G_ENABLED = false;
+			static constexpr const bool K_G_ENABLED = true;
+			static constexpr const bool AZIMUTH_ENABLED = true;
+			static constexpr const auto OFFSET_PIXELS = 120;
+			static constexpr const auto MAX_PIXELS = 96;
+			static constexpr const auto MAX_PIXELS_AZIMUTH = 100;
+			static constexpr const auto SPOT_R_PIXELS = 1;
+			const ROBO_math::vector v_g_pixels = _FC_vectors._v_g.normalized() * float(MAX_PIXELS) + ROBO_math::vector(OFFSET_PIXELS, OFFSET_PIXELS, 0);
+			const ROBO_math::vector v_K_g_pixels = _FC_vectors._v_K_g * float(MAX_PIXELS) + ROBO_math::vector(OFFSET_PIXELS, OFFSET_PIXELS, 0);
+			const ROBO_math::vector v_azimuth_pixels = _FC_vectors._v_azimuth * float(MAX_PIXELS_AZIMUTH) + ROBO_math::vector(OFFSET_PIXELS, OFFSET_PIXELS, 0);
 			const ROBO_IPS_240x240::position_t x_g = v_g_pixels.x();
 			const ROBO_IPS_240x240::position_t y_g = v_g_pixels.y();
 			const ROBO_IPS_240x240::position_t x_K_g = v_K_g_pixels.x();
@@ -206,39 +206,39 @@ extern "C" void app_main()
 			const ROBO_IPS_240x240::position_t y_azimuth = v_azimuth_pixels.y();
 			if (x_g != _last_x_g || y_g != _last_y_g)
 			{
-				if (__g_enabled && (x_g != _last_x_g || y_g != _last_y_g))
+				if (G_ENABLED && (x_g != _last_x_g || y_g != _last_y_g))
 				{
 					if (_last_x_g != 0)
 					{
-						_DISPLAY.fill_rectangle(_last_x_g - __spot_R_pixels, _last_y_g - __spot_R_pixels, __spot_R_pixels * 2 + 1, __spot_R_pixels * 2 + 1, ROBO_IPS_240x240::__color_BLACK);
+						_DISPLAY.fill_rectangle(_last_x_g - SPOT_R_PIXELS, _last_y_g - SPOT_R_PIXELS, SPOT_R_PIXELS * 2 + 1, SPOT_R_PIXELS * 2 + 1, ROBO_IPS_240x240::COLOR_BLACK);
 					}
-					_DISPLAY.fill_rectangle(x_g - __spot_R_pixels, y_g - __spot_R_pixels, __spot_R_pixels * 2 + 1, __spot_R_pixels * 2 + 1, ROBO_IPS_240x240::__color_RED);
+					_DISPLAY.fill_rectangle(x_g - SPOT_R_PIXELS, y_g - SPOT_R_PIXELS, SPOT_R_PIXELS * 2 + 1, SPOT_R_PIXELS * 2 + 1, ROBO_IPS_240x240::COLOR_RED);
 					_last_x_g = x_g;
 					_last_y_g = y_g;
 				}
 			}
 			if (x_K_g != _last_x_K_g || y_K_g != _last_y_K_g)
 			{
-				if (__K_g_enabled && (x_K_g != _last_x_K_g || y_K_g != _last_y_K_g))
+				if (K_G_ENABLED && (x_K_g != _last_x_K_g || y_K_g != _last_y_K_g))
 				{
 					if (_last_x_K_g != 0)
 					{
-						_DISPLAY.fill_rectangle(_last_x_K_g - __spot_R_pixels, _last_y_K_g - __spot_R_pixels, __spot_R_pixels * 2 + 1, __spot_R_pixels * 2 + 1, ROBO_IPS_240x240::__color_BLACK);
+						_DISPLAY.fill_rectangle(_last_x_K_g - SPOT_R_PIXELS, _last_y_K_g - SPOT_R_PIXELS, SPOT_R_PIXELS * 2 + 1, SPOT_R_PIXELS * 2 + 1, ROBO_IPS_240x240::COLOR_BLACK);
 					}
-					_DISPLAY.fill_rectangle(x_K_g - __spot_R_pixels, y_K_g - __spot_R_pixels, __spot_R_pixels * 2 + 1, __spot_R_pixels * 2 + 1, ROBO_IPS_240x240::__color_YELLOW);
+					_DISPLAY.fill_rectangle(x_K_g - SPOT_R_PIXELS, y_K_g - SPOT_R_PIXELS, SPOT_R_PIXELS * 2 + 1, SPOT_R_PIXELS * 2 + 1, ROBO_IPS_240x240::COLOR_YELLOW);
 					_last_x_K_g = x_K_g;
 					_last_y_K_g = y_K_g;
 				}
 			}
 			if (x_azimuth != _last_x_azimuth || y_azimuth != _last_y_azimuth)
 			{
-				if (__azimuth_enabled && (x_azimuth != _last_x_azimuth || y_azimuth != _last_y_azimuth))
+				if (AZIMUTH_ENABLED && (x_azimuth != _last_x_azimuth || y_azimuth != _last_y_azimuth))
 				{
 					if (_last_x_azimuth != 0)
 					{
-						_DISPLAY.fill_rectangle(_last_x_azimuth - __spot_R_pixels, _last_y_azimuth - __spot_R_pixels, __spot_R_pixels * 2 + 1, __spot_R_pixels * 2 + 1, ROBO_IPS_240x240::__color_BLACK);
+						_DISPLAY.fill_rectangle(_last_x_azimuth - SPOT_R_PIXELS, _last_y_azimuth - SPOT_R_PIXELS, SPOT_R_PIXELS * 2 + 1, SPOT_R_PIXELS * 2 + 1, ROBO_IPS_240x240::COLOR_BLACK);
 					}
-					_DISPLAY.fill_rectangle(x_azimuth - __spot_R_pixels, y_azimuth - __spot_R_pixels, __spot_R_pixels * 2 + 1, __spot_R_pixels * 2 + 1, ROBO_IPS_240x240::__color_BLUE);
+					_DISPLAY.fill_rectangle(x_azimuth - SPOT_R_PIXELS, y_azimuth - SPOT_R_PIXELS, SPOT_R_PIXELS * 2 + 1, SPOT_R_PIXELS * 2 + 1, ROBO_IPS_240x240::COLOR_BLUE);
 					_last_x_azimuth = x_azimuth;
 					_last_y_azimuth = y_azimuth;
 				}
@@ -258,9 +258,9 @@ extern "C" void app_main()
 		ROBO_debug::set_loop_micros();
 
 		// DELAY
-		if (__MAIN_delay_millis)
+		if (MAIN_DELAY_MILLIS)
 		{
-			vTaskDelay(pdMS_TO_TICKS(__MAIN_delay_millis));
+			vTaskDelay(pdMS_TO_TICKS(MAIN_DELAY_MILLIS));
 		}
 		else
 		{

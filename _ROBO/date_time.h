@@ -6,9 +6,9 @@
 class ROBO_date_time
 {
 	private:
-		static constexpr auto __wdays_cstr = "Sun\0Mon\0Tue\0Wed\0Thu\0Fri\0Sat\0";
-		static constexpr auto __wday_length = 4;
-		static constexpr auto __max_wday = 6;
+		static constexpr auto WDAYS_CSTR = "Sun\0Mon\0Tue\0Wed\0Thu\0Fri\0Sat\0";
+		static constexpr auto WDAY_LENGTH = 4;
+		static constexpr auto MAX_WDAY = 6;
 		static struct tm _tm;
 	public:
 		static time_t set();

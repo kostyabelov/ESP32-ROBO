@@ -14,68 +14,68 @@ class ROOM_CLI: public HOME_CLI
 		{
 			struct sections
 			{
-				static constexpr auto power = "POWER";
-				static constexpr auto sensors = "SENSORS";
+				static constexpr auto POWER = "POWER";
+				static constexpr auto SENSORS = "SENSORS";
 			};
 			struct variables
 			{
-				static constexpr auto automatic_temperature = "AUTOMATICTEMPERATURE";
-				static constexpr auto power_relay_mode = "POWERRELAYMODE";
-				static constexpr auto max_heaters = "MAXHEATERS";
-				static constexpr auto heating_mode = "HEATINGMODE";
-				static constexpr auto RS_name = "RSNAME";
-				static constexpr auto RS_state = "RSSTATE";
-				static constexpr auto RS_timer_enabled = "RSTIMERENABLED";
-				static constexpr auto RS_timer_hour_on = "RSTIMERHOURON";
-				static constexpr auto RS_timer_hour_off = "RSTIMERHOUROFF";
-				static constexpr auto lights_12_mode = "LIGHTS12MODE";
-				static constexpr auto lights_23_mode = "LIGHTS23MODE";
-				static constexpr auto lights_34_mode = "LIGHTS34MODE";
-				static constexpr auto button_mode_button = "BUTTON";
-				static constexpr auto button_mode_mode = "MODE";
-				static constexpr auto lights_timeout = "LIGHTSTIMEOUT";
-				static constexpr auto max_lights = "MAXLIGHTS";
-				static constexpr auto light_state_light = "LIGHT";
-				static constexpr auto light_state_state = "STATE";
-				static constexpr auto power_overriden = "POWEROVERRIDEN";
-				static constexpr auto S_connection_change_delay = "SCONNECTIONCHANGEDELAY";
+				static constexpr auto AUTOMATIC_TEMPERATURE = "AUTOMATICTEMPERATURE";
+				static constexpr auto POWER_RELAY_MODE = "POWERRELAYMODE";
+				static constexpr auto MAX_HEATERS = "MAXHEATERS";
+				static constexpr auto HEATING_MODE = "HEATINGMODE";
+				static constexpr auto RS_NAME = "RSNAME";
+				static constexpr auto RS_STATE = "RSSTATE";
+				static constexpr auto RS_TIMER_ENABLED = "RSTIMERENABLED";
+				static constexpr auto RS_TIMER_HOUR_ON = "RSTIMERHOURON";
+				static constexpr auto RS_TIMER_HOUR_OFF = "RSTIMERHOUROFF";
+				static constexpr auto LIGHTS_12_MODE = "LIGHTS12MODE";
+				static constexpr auto LIGHTS_23_MODE = "LIGHTS23MODE";
+				static constexpr auto LIGHTS_34_MODE = "LIGHTS34MODE";
+				static constexpr auto BUTTON_MODE_BUTTON = "BUTTON";
+				static constexpr auto BUTTON_MODE_MODE = "MODE";
+				static constexpr auto LIGHTS_TIMEOUT = "LIGHTSTIMEOUT";
+				static constexpr auto MAX_LIGHTS = "MAXLIGHTS";
+				static constexpr auto LIGHT_STATE_LIGHT = "LIGHT";
+				static constexpr auto LIGHT_STATE_STATE = "STATE";
+				static constexpr auto POWER_OVERRIDEN = "POWEROVERRIDEN";
+				static constexpr auto S_CONNECTION_CHANGE_DELAY = "SCONNECTIONCHANGEDELAY";
 			};
 			struct titles
 			{
 				struct NVRAM
 				{
-					static constexpr auto automatic_temperature = "Automatic temperature";
-					static constexpr auto power_relay_mode = "Power relay mode";
-					static constexpr auto max_heaters = "Max heaters";
-					static constexpr auto heating_mode = "Heating mode";
-					static constexpr auto heating_state = "Heating state (*)";
-					static constexpr auto RS_enabled = "RS enabled";
-					static constexpr auto RS_name = "RS name";
-					static constexpr auto RS_state = "RS state";
-					static constexpr auto RS_timer_enabled = "RS timer enabled";
-					static constexpr auto RS_timer_hour_on = "RS timer hour on";
-					static constexpr auto RS_timer_hour_off = "RS timer hour off";
-					static constexpr auto lights_12_mode = "Lights 12 mode";
-					static constexpr auto lights_23_mode = "Lights 23 mode";
-					static constexpr auto lights_34_mode = "Lights 34 mode";
-					static constexpr auto button_mode_button = "Button ";
-					static constexpr auto button_mode_mode = " mode";
-					static constexpr auto lights_timeout = "Lights timeout";
-					static constexpr auto max_lights = "Max lights";
-					static constexpr auto light_state_light = "Light ";
-					static constexpr auto light_state_state = " state";
-					static constexpr auto S_connection_change_delay = "S connection change delay";
+					static constexpr auto AUTOMATIC_TEMPERATURE = "Automatic temperature";
+					static constexpr auto POWER_RELAY_MODE = "Power relay mode";
+					static constexpr auto MAX_HEATERS = "Max heaters";
+					static constexpr auto HEATING_MODE = "Heating mode";
+					static constexpr auto HEATING_STATE = "Heating state (*)";
+					static constexpr auto RS_ENABLED = "RS enabled";
+					static constexpr auto RS_NAME = "RS name";
+					static constexpr auto RS_STATE = "RS state";
+					static constexpr auto RS_TIMER_ENABLED = "RS timer enabled";
+					static constexpr auto RS_TIMER_HOUR_ON = "RS timer hour on";
+					static constexpr auto RS_TIMER_HOUR_OFF = "RS timer hour off";
+					static constexpr auto LIGHTS_12_MODE = "Lights 12 mode";
+					static constexpr auto LIGHTS_23_MODE = "Lights 23 mode";
+					static constexpr auto LIGHTS_34_MODE = "Lights 34 mode";
+					static constexpr auto BUTTON_MODE_BUTTON = "Button ";
+					static constexpr auto BUTTON_MODE_MODE = " mode";
+					static constexpr auto LIGHTS_TIMEOUT = "Lights timeout";
+					static constexpr auto MAX_LIGHTS = "Max lights";
+					static constexpr auto LIGHT_STATE_LIGHT = "Light ";
+					static constexpr auto LIGHT_STATE_STATE = " state";
+					static constexpr auto S_CONNECTION_CHANGE_DELAY = "S connection change delay";
 				};
 				struct power
 				{
-					static constexpr auto source = "Power source";
-					static constexpr auto overriden = "Power overriden";
+					static constexpr auto SOURCE = "Power source";
+					static constexpr auto OVERRIDEN = "Power overriden";
 				};
 				struct sensors
 				{
-					static constexpr auto temperature = "Temperature (C)";
-					static constexpr auto humidity = "Humidity (%)";
-					static constexpr auto pressure = "Pressure (mmHg)";
+					static constexpr auto TEMPERATURE = "Temperature (C)";
+					static constexpr auto HUMIDITY = "Humidity (%)";
+					static constexpr auto PRESSURE = "Pressure (mmHg)";
 				};
 			};
 		};

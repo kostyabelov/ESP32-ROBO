@@ -6,7 +6,7 @@
 class ROOM_buttons: public ROOM_thread
 {
 	private:
-		static constexpr auto __TAG = "ROBO_buttons";
+		static constexpr auto TAG = "ROBO_buttons";
 		struct __GPIO
 		{
 			static constexpr gpio_num_t L1 = GPIO_NUM_35;

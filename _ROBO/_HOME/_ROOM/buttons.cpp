@@ -14,11 +14,11 @@ void IRAM_ATTR ROOM_buttons::ISR()
 esp_err_t ROOM_buttons::initialize()
 {
 	_EventGroupHandle = xEventGroupCreate();
-	ESP_RETURN_ON_FALSE(_EventGroupHandle != nullptr, ESP_FAIL, __TAG, "Failed to create Event Group");
-	_L1.initialize(__GPIO::L1, _settings.button_mode(ROOM_settings::__lights::_1), _EventGroupHandle, __BITS::L1);
-	_L2.initialize(__GPIO::L2, _settings.button_mode(ROOM_settings::__lights::_2), _EventGroupHandle, __BITS::L2);
-	_L3.initialize(__GPIO::L3, _settings.button_mode(ROOM_settings::__lights::_3), _EventGroupHandle, __BITS::L3);
-	_L4.initialize(__GPIO::L4, _settings.button_mode(ROOM_settings::__lights::_4), _EventGroupHandle, __BITS::L4);
+	ESP_RETURN_ON_FALSE(_EventGroupHandle != nullptr, ESP_FAIL, TAG, "Failed to create Event Group");
+	_L1.initialize(__GPIO::L1, _settings.button_mode(ROOM_settings::__lights::VALUE_1), _EventGroupHandle, __BITS::L1);
+	_L2.initialize(__GPIO::L2, _settings.button_mode(ROOM_settings::__lights::VALUE_2), _EventGroupHandle, __BITS::L2);
+	_L3.initialize(__GPIO::L3, _settings.button_mode(ROOM_settings::__lights::VALUE_3), _EventGroupHandle, __BITS::L3);
+	_L4.initialize(__GPIO::L4, _settings.button_mode(ROOM_settings::__lights::VALUE_4), _EventGroupHandle, __BITS::L4);
 	return ESP_OK;
 }
 
@@ -34,11 +34,11 @@ void ROOM_buttons::process_lights(const uint8_t mode, const ROBO_timer::tick_t c
 	uint8_t pair = 0;
 	if (_settings.light_state(light_1))
 	{
-		pair |= __bit_0;
+		pair |= BIT_0;
 	}
 	if (_settings.light_state(light_1 + 1))
 	{
-		pair |= __bit_1;
+		pair |= BIT_1;
 	}
 	const bool is_timeout = 0 == lights_millis || (current_millis - lights_millis > _settings.lights_timeout());
 	lights_millis = current_millis;
@@ -68,8 +68,8 @@ void ROOM_buttons::process_lights(const uint8_t mode, const ROBO_timer::tick_t c
 			}
 		}
 	}
-	_settings.set_light_state(light_1, (pair & __bit_0) != 0);
-	_settings.set_light_state(light_1 + 1, (pair & __bit_1) != 0);
+	_settings.set_light_state(light_1, (pair & BIT_0) != 0);
+	_settings.set_light_state(light_1 + 1, (pair & BIT_1) != 0);
 }
 
 void ROOM_buttons::process_raw()
@@ -79,42 +79,42 @@ void ROOM_buttons::process_raw()
 	if (EventBits & __BITS::L1)
 	{
 		const uint8_t mode = _settings.lights_12_mode();
-		if (mode && _settings.light_exists(ROOM_settings::__lights::_2))
+		if (mode && _settings.light_exists(ROOM_settings::__lights::VALUE_2))
 		{
-			process_lights(mode, current_millis, _lights_12_millis, ROOM_settings::__lights::_1);
+			process_lights(mode, current_millis, _lights_12_millis, ROOM_settings::__lights::VALUE_1);
 		}
 		else
 		{
-			_settings.set_light_state(ROOM_settings::__lights::_1, ROBO_settings::__toggle);
+			_settings.set_light_state(ROOM_settings::__lights::VALUE_1, ROBO_settings::TOGGLE);
 		}
 	}
 	if (EventBits & __BITS::L2)
 	{
 		const uint8_t mode = _settings.lights_23_mode();
-		if (mode && _settings.light_exists(ROOM_settings::__lights::_3))
+		if (mode && _settings.light_exists(ROOM_settings::__lights::VALUE_3))
 		{
-			process_lights(mode, current_millis, _lights_23_millis, ROOM_settings::__lights::_2);
+			process_lights(mode, current_millis, _lights_23_millis, ROOM_settings::__lights::VALUE_2);
 		}
 		else
 		{
-			_settings.set_light_state(ROOM_settings::__lights::_2, ROBO_settings::__toggle);
+			_settings.set_light_state(ROOM_settings::__lights::VALUE_2, ROBO_settings::TOGGLE);
 		}
 	}
 	if (EventBits & __BITS::L3)
 	{
 		const uint8_t mode = _settings.lights_34_mode();
-		if (mode && _settings.light_exists(ROOM_settings::__lights::_4))
+		if (mode && _settings.light_exists(ROOM_settings::__lights::VALUE_4))
 		{
-			process_lights(mode, current_millis, _lights_34_millis, ROOM_settings::__lights::_3);
+			process_lights(mode, current_millis, _lights_34_millis, ROOM_settings::__lights::VALUE_3);
 		}
 		else
 		{
-			_settings.set_light_state(ROOM_settings::__lights::_3, ROBO_settings::__toggle);
+			_settings.set_light_state(ROOM_settings::__lights::VALUE_3, ROBO_settings::TOGGLE);
 		}
 	}
 	if (EventBits & __BITS::L4)
 	{
-		_settings.set_light_state(ROOM_settings::__lights::_4, ROBO_settings::__toggle);
+		_settings.set_light_state(ROOM_settings::__lights::VALUE_4, ROBO_settings::TOGGLE);
 	}
 }
 

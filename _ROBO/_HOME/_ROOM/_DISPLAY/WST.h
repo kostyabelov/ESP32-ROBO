@@ -7,9 +7,9 @@
 class ROOM_DISPLAY_WST: public ROOM_DISPLAY_thread
 {
 	private:
-		static constexpr auto __TAG = "ROBO_DISPLAY_WST";
-		static constexpr auto __interval_millis = 1000;
-		static constexpr ROBO_DISPLAY_parameter::__configuration __configuration_T_out{
+		static constexpr auto TAG = "ROBO_DISPLAY_WST";
+		static constexpr auto INTERVAL_MILLIS = 1000;
+		static constexpr ROBO_DISPLAY_parameter::__configuration CONFIGURATION_T_OUT{
 			._header
 			{
 				._position_X = 120,
@@ -21,13 +21,13 @@ class ROOM_DISPLAY_WST: public ROOM_DISPLAY_thread
 			{
 				._position_X = 0,
 				._position_Y = 112,
-				._font = ROBO_IPS_240x240::_font_12x16,
-				._color = ROBO_IPS_240x240::__color_WHITE,
-				._color_none = ROBO_IPS_240x240::__color_WHITE,
+				._font = ROBO_IPS_240x240::FONT_12X16,
+				._color = ROBO_IPS_240x240::COLOR_WHITE,
+				._color_none = ROBO_IPS_240x240::COLOR_WHITE,
 				._length = 5
 			}
 		};
-		static constexpr ROBO_DISPLAY_parameter::__configuration __configuration_H_out{
+		static constexpr ROBO_DISPLAY_parameter::__configuration CONFIGURATION_H_OUT{
 			._header
 			{
 				._position_X = 228,
@@ -39,13 +39,13 @@ class ROOM_DISPLAY_WST: public ROOM_DISPLAY_thread
 			{
 				._position_X = 156,
 				._position_Y = 112,
-				._font = ROBO_IPS_240x240::_font_12x16,
-				._color = ROBO_IPS_240x240::__color_WHITE,
-				._color_none = ROBO_IPS_240x240::__color_WHITE,
+				._font = ROBO_IPS_240x240::FONT_12X16,
+				._color = ROBO_IPS_240x240::COLOR_WHITE,
+				._color_none = ROBO_IPS_240x240::COLOR_WHITE,
 				._length = 3
 			}
 		};
-		static constexpr ROBO_DISPLAY_parameter::__configuration __configuration_T_in{
+		static constexpr ROBO_DISPLAY_parameter::__configuration CONFIGURATION_T_IN{
 			._header
 			{
 				._position_X = 120,
@@ -57,13 +57,13 @@ class ROOM_DISPLAY_WST: public ROOM_DISPLAY_thread
 			{
 				._position_X = 0,
 				._position_Y = 144,
-				._font = ROBO_IPS_240x240::_font_12x16,
-				._color = ROBO_IPS_240x240::__color_MAIN,
-				._color_none = ROBO_IPS_240x240::__color_MAIN,
+				._font = ROBO_IPS_240x240::FONT_12X16,
+				._color = ROBO_IPS_240x240::COLOR_MAIN,
+				._color_none = ROBO_IPS_240x240::COLOR_MAIN,
 				._length = 5
 			}
 		};
-		static constexpr ROBO_DISPLAY_parameter::__configuration __configuration_H_in{
+		static constexpr ROBO_DISPLAY_parameter::__configuration CONFIGURATION_H_IN{
 			._header
 			{
 				._position_X = 228,
@@ -75,13 +75,13 @@ class ROOM_DISPLAY_WST: public ROOM_DISPLAY_thread
 			{
 				._position_X = 156,
 				._position_Y = 144,
-				._font = ROBO_IPS_240x240::_font_12x16,
-				._color = ROBO_IPS_240x240::__color_MAIN,
-				._color_none = ROBO_IPS_240x240::__color_MAIN,
+				._font = ROBO_IPS_240x240::FONT_12X16,
+				._color = ROBO_IPS_240x240::COLOR_MAIN,
+				._color_none = ROBO_IPS_240x240::COLOR_MAIN,
 				._length = 3
 			}
 		};
-		static constexpr ROBO_DISPLAY_parameter::__configuration __configuration_P_in{
+		static constexpr ROBO_DISPLAY_parameter::__configuration CONFIGURATION_P_IN{
 			._header
 			{
 				._position_X = 120,
@@ -93,9 +93,9 @@ class ROOM_DISPLAY_WST: public ROOM_DISPLAY_thread
 			{
 				._position_X = 0,
 				._position_Y = 176,
-				._font = ROBO_IPS_240x240::_font_12x16,
-				._color = ROBO_IPS_240x240::__color_MAIN,
-				._color_none = ROBO_IPS_240x240::__color_MAIN,
+				._font = ROBO_IPS_240x240::FONT_12X16,
+				._color = ROBO_IPS_240x240::COLOR_MAIN,
+				._color_none = ROBO_IPS_240x240::COLOR_MAIN,
 				._length = 5
 			}
 		};
@@ -117,10 +117,10 @@ class ROOM_DISPLAY_WST: public ROOM_DISPLAY_thread
 			_MQTT_processor(MQTT_processor),
 			_AHT21(AHT21),
 			_BMP280(BMP280),
-			_T_out(settings, IPS_240x240, __configuration_T_out),
-			_H_out(settings, IPS_240x240, __configuration_H_out),
-			_T_in(settings, IPS_240x240, __configuration_T_in),
-			_H_in(settings, IPS_240x240, __configuration_H_in),
-			_P_in(settings, IPS_240x240, __configuration_P_in)
+			_T_out(settings, IPS_240x240, CONFIGURATION_T_OUT),
+			_H_out(settings, IPS_240x240, CONFIGURATION_H_OUT),
+			_T_in(settings, IPS_240x240, CONFIGURATION_T_IN),
+			_H_in(settings, IPS_240x240, CONFIGURATION_H_IN),
+			_P_in(settings, IPS_240x240, CONFIGURATION_P_IN)
 		{}
 };

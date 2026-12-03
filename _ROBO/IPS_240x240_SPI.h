@@ -8,31 +8,31 @@
 class ROBO_IPS_240x240_SPI: public ROBO_IPS_240x240
 {
 	private:
-		static constexpr auto __TAG = "ROBO_IPS_240x240_SPI";
+		static constexpr auto TAG = "ROBO_IPS_240x240_SPI";
 	public:
-		static constexpr auto __command_SWRESET = 0x01;
-		static constexpr auto __command_SLPIN = 0x10;
-		static constexpr auto __command_SLPOUT = 0x11;
-		static constexpr auto __command_COLMOD = 0x3A;
-		static constexpr auto __command_MADCTL = 0x36;
-		static constexpr auto __data_MADCTL_MY = 0x80;
-		static constexpr auto __data_MADCTL_MX = 0x40;
-		static constexpr auto __data_MADCTL_MV = 0x20;
-		static constexpr auto __data_MADCTL_RGB = 0x0;
-		static constexpr auto __command_CASET = 0x2A;
-		static constexpr auto __command_RASET = 0x2B;
-		static constexpr auto __command_RAMWR = 0x2C;
-		static constexpr auto __command_INVOFF = 0x20;
-		static constexpr auto __command_INVON = 0x21;
-		static constexpr auto __command_NORON = 0x13;
-		static constexpr auto __command_DISPOFF = 0x28;
-		static constexpr auto __command_DISPON = 0x29;
-		static constexpr auto __mask_DELAY = 0x80;
-		static constexpr auto __240x240_XSTART = 0;
-		static constexpr auto __240x240_YSTART = 0;
+		static constexpr auto COMMAND_SWRESET = 0x01;
+		static constexpr auto COMMAND_SLPIN = 0x10;
+		static constexpr auto COMMAND_SLPOUT = 0x11;
+		static constexpr auto COMMAND_COLMOD = 0x3A;
+		static constexpr auto COMMAND_MADCTL = 0x36;
+		static constexpr auto DATA_MADCTL_MY = 0x80;
+		static constexpr auto DATA_MADCTL_MX = 0x40;
+		static constexpr auto DATA_MADCTL_MV = 0x20;
+		static constexpr auto DATA_MADCTL_RGB = 0x0;
+		static constexpr auto COMMAND_CASET = 0x2A;
+		static constexpr auto COMMAND_RASET = 0x2B;
+		static constexpr auto COMMAND_RAMWR = 0x2C;
+		static constexpr auto COMMAND_INVOFF = 0x20;
+		static constexpr auto COMMAND_INVON = 0x21;
+		static constexpr auto COMMAND_NORON = 0x13;
+		static constexpr auto COMMAND_DISPOFF = 0x28;
+		static constexpr auto COMMAND_DISPON = 0x29;
+		static constexpr auto MASK_DELAY = 0x80;
+		static constexpr auto DISPLAY_240X240_X_START = 0;
+		static constexpr auto DISPLAY_240X240_Y_START = 0;
 	private:
-		static constexpr auto __reset_delay = 50;
-		static const uint8_t _initialization_commands_240x240[]; 
+		static constexpr auto RESET_DELAY = 50;
+		static const uint8_t INITIALIZATION_COMMANDS_240X240[];
 		spi_device_handle_t _spi_device_handle{};
 		uint8_t _column_start{};
 		uint8_t _row_start{};
@@ -61,7 +61,7 @@ class ROBO_IPS_240x240_SPI: public ROBO_IPS_240x240
 		void display_initialize(const uint8_t* commands);
 		esp_err_t initialize() override;
 		void fill_rectangle(const position_t x, const position_t y, const position_t width, const position_t height, const color_t color);
-		void fill_screen(const color_t color = __color_BLACK);
+		void fill_screen(const color_t color = COLOR_BLACK);
 		void off() override;
 		void on() override;
 		void start_window(const position_t x_start, const position_t y_start, const position_t x_end, const position_t y_end);

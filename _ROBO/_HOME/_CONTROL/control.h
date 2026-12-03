@@ -8,8 +8,8 @@ class CONTROL: public HOME
 {
 	public:
 		// TODO (possibly)
-		static constexpr auto __maximal_measure_fails = 3;
-		static constexpr auto __phase_shift_counter = 5;
+		static constexpr auto MAXIMAL_MEASURE_FAILS = 3;
+		static constexpr auto PHASE_SHIFT_COUNTER = 5;
 		struct __ADC_channels
 		{
 #if CONFIG_IDF_TARGET_ESP32S2
@@ -34,27 +34,27 @@ class CONTROL: public HOME
 		};
 		enum class __L_states
 		{
-			power_on,
-			up_1,
-			up_2,
-			up_3,
-			up_1_2,
-			up_1_3,
-			up_2_3,
-			up_1_2_3,
-			down
+			POWER_ON,
+			UP_1,
+			UP_2,
+			UP_3,
+			UP_1_2,
+			UP_1_3,
+			UP_2_3,
+			UP_1_2_3,
+			DOWN
 		};
 		enum class __phase_shifts
 		{
-			unknown,
-			_0,
-			_120
+			UNKNOWN,
+			VALUE_0,
+			VALUE_120
 		};
 		enum class __S_connection
 		{
-			unknown,
-			line,
-			generator
+			UNKNOWN,
+			LINE,
+			GENERATOR
 		};
 	private:
 		ROBO_SIM800L& _SIM800L;
@@ -63,8 +63,8 @@ class CONTROL: public HOME
 		struct __amplitude
 		{
 			private:
-				static constexpr auto __buffer_size = 20;
-				int _buffer[__buffer_size]{};
+				static constexpr auto BUFFER_SIZE = 20;
+				int _buffer[BUFFER_SIZE]{};
 				int _current{0};
 				int _fails{0};
 				int _average{0};
@@ -77,7 +77,7 @@ class CONTROL: public HOME
 				void clear()
 				{
 					_average = 0;
-					for (int i = 0; i < __buffer_size; ++i)
+					for (int i = 0; i < BUFFER_SIZE; ++i)
 					{
 						_buffer[i] = 0;
 					}
@@ -90,13 +90,13 @@ class CONTROL: public HOME
 					{
 						_fails = 0;
 						_buffer[_current++] = amplitude;
-						if (__buffer_size == _current)
+						if (BUFFER_SIZE == _current)
 						{
 							_current = 0;
 						}
 						int sum = 0;
 						int counter = 0;
-						for (int i = 0; i < __buffer_size; ++i)
+						for (int i = 0; i < BUFFER_SIZE; ++i)
 						{
 							if (_buffer[i] != 0)
 							{
@@ -110,23 +110,23 @@ class CONTROL: public HOME
 					else if (!_clear)
 					{
 						++_fails;
-						if (_fails > __maximal_measure_fails)
+						if (_fails > MAXIMAL_MEASURE_FAILS)
 						{
 							clear();
 						}
 					}
 				}
 		};
-		__amplitude _amplitude[CONTROL_voltage_measure::__channels]{};
-		CONTROL_voltage_measure::__measure_result _measure_results[CONTROL_voltage_measure::__channels]{};
-		__L_states _L_state{__L_states::power_on};
-		__L_states _L_state_previous{__L_states::power_on};
+		__amplitude _amplitude[CONTROL_voltage_measure::CHANNELS]{};
+		CONTROL_voltage_measure::__measure_result _measure_results[CONTROL_voltage_measure::CHANNELS]{};
+		__L_states _L_state{__L_states::POWER_ON};
+		__L_states _L_state_previous{__L_states::POWER_ON};
 		ROBO_flag _L_state_changed;
-		__L_states _S_state{__L_states::power_on};
-		__phase_shifts _S_phase_shift{__phase_shifts::unknown};
-		__phase_shifts _S_phase_shift_current{__phase_shifts::unknown};
+		__L_states _S_state{__L_states::POWER_ON};
+		__phase_shifts _S_phase_shift{__phase_shifts::UNKNOWN};
+		__phase_shifts _S_phase_shift_current{__phase_shifts::UNKNOWN};
 		int _S_phase_shift_counter{0};
-		__S_connection _S_connection{__S_connection::unknown};
+		__S_connection _S_connection{__S_connection::UNKNOWN};
 	public:
 		inline ROBO_SIM800L& SIM800L()
 		{

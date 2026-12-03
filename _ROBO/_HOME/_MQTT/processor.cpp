@@ -36,7 +36,7 @@ void HOME_MQTT_processor::on_DATA(const std::string& topic, const std::string& p
 	}
 	if (_WST_topics.SITE_UNIT_TMP() == topic)
 	{
-		_WST_temperature = ROBO_std::stof_optional(payload, __WST_temperature_min, __WST_temperature_max);
+		_WST_temperature = ROBO_std::stof_optional(payload, WST_TEMPERATURE_MIN, WST_TEMPERATURE_MAX);
 		_WST_temperature_timestamp = ROBO_timer::seconds();
 		__received::WST_temperature.set();
 	}

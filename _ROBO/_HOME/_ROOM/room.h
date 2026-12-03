@@ -8,7 +8,7 @@ class ROOM: public HOME
 	private:
 		ROOM_settings& _settings;
 		bool _heating_state{false};
-		__S_connection _S_connection{__S_connection::unknown};
+		__S_connection _S_connection{__S_connection::UNKNOWN};
 		S_connection_optional_t _S_connection_delayed{std::nullopt};
 		ROBO_timer::tick_t _last_S_connection_millis{0};
 		bool _S_connection_overriden{false};
@@ -32,7 +32,7 @@ class ROOM: public HOME
 		void set_S_connection_overriden(const bool S_connection_overriden);
 		inline bool power_status() const
 		{
-			return (__S_connection::line == _S_connection) || _S_connection_overriden;
+			return (__S_connection::LINE == _S_connection) || _S_connection_overriden;
 		}
 		ROOM(ROOM_settings& settings, ROBO_AHT21& AHT21, ROBO_BMP280& BMP280):
 			HOME(AHT21, BMP280),

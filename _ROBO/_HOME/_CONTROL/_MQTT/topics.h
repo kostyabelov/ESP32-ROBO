@@ -5,14 +5,14 @@
 class CONTROL_MQTT_topics final: public HOME_MQTT_topics
 {
 	private:
-		static constexpr auto __VL1 = "VL1";
-		static constexpr auto __VL2 = "VL2";
-		static constexpr auto __VL3 = "VL3";
-		static constexpr auto __VGE = "VGE";
-		static constexpr auto __VS1 = "VS1";
-		static constexpr auto __VS2 = "VS2";
-		static constexpr auto __VS3 = "VS3";
-		static constexpr auto __VAU = "VAU";
+		static constexpr auto VL1 = "VL1";
+		static constexpr auto VL2 = "VL2";
+		static constexpr auto VL3 = "VL3";
+		static constexpr auto VGE = "VGE";
+		static constexpr auto VS1 = "VS1";
+		static constexpr auto VS2 = "VS2";
+		static constexpr auto VS3 = "VS3";
+		static constexpr auto VAU = "VAU";
 		std::string _SITE_UNIT_VL1;
 		std::string _SITE_UNIT_VL2;
 		std::string _SITE_UNIT_VL3;
@@ -25,14 +25,14 @@ class CONTROL_MQTT_topics final: public HOME_MQTT_topics
 		void set() override
 		{
 			HOME_MQTT_topics::set();
-			_SITE_UNIT_VL1 = concatenate({SITE_UNIT(), __VL1});
-			_SITE_UNIT_VL2 = concatenate({SITE_UNIT(), __VL2});
-			_SITE_UNIT_VL3 = concatenate({SITE_UNIT(), __VL3});
-			_SITE_UNIT_VGE = concatenate({SITE_UNIT(), __VGE});
-			_SITE_UNIT_VS1 = concatenate({SITE_UNIT(), __VS1});
-			_SITE_UNIT_VS2 = concatenate({SITE_UNIT(), __VS2});
-			_SITE_UNIT_VS3 = concatenate({SITE_UNIT(), __VS3});
-			_SITE_UNIT_VAU = concatenate({SITE_UNIT(), __VAU});
+			_SITE_UNIT_VL1 = concatenate({SITE_UNIT(), VL1});
+			_SITE_UNIT_VL2 = concatenate({SITE_UNIT(), VL2});
+			_SITE_UNIT_VL3 = concatenate({SITE_UNIT(), VL3});
+			_SITE_UNIT_VGE = concatenate({SITE_UNIT(), VGE});
+			_SITE_UNIT_VS1 = concatenate({SITE_UNIT(), VS1});
+			_SITE_UNIT_VS2 = concatenate({SITE_UNIT(), VS2});
+			_SITE_UNIT_VS3 = concatenate({SITE_UNIT(), VS3});
+			_SITE_UNIT_VAU = concatenate({SITE_UNIT(), VAU});
 		}
 	public:
 		static CONTROL_MQTT_topics& instance()

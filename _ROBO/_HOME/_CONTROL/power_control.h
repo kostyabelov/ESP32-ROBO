@@ -7,32 +7,32 @@
 
 namespace CONTROL_voltage_measure
 {
-	static constexpr auto __TAG = "CONTROL_voltage_measure";
-	static constexpr auto __channels = 8;
-	static constexpr auto __conv_frame_size = 1024;
-	static constexpr auto __conv_frames = 4;
-	static constexpr auto __max_store_buf_size = __conv_frame_size * __conv_frames;
-	static constexpr auto __samples_per_cycle = 180;
-	static constexpr auto __cycles = 5;
-	static constexpr auto __minimal_cycles = 3;
-	static constexpr auto __maximal_cycles = 7;
-	static constexpr auto __samples_per_measure = __cycles * __samples_per_cycle;
-	static constexpr auto __idle_cycles = 2;
-	static constexpr auto __idle_samples = __idle_cycles * __samples_per_cycle * __channels;
-	static constexpr auto __sample_freq_hz_per_channel = __samples_per_cycle * 50;
-	static constexpr auto __sample_freq_hz = __channels * __sample_freq_hz_per_channel;
-	static constexpr auto __digital_filter_coefficient = 0.9f;
-	static constexpr auto __D_max = 4096;
-	static constexpr auto __calibration_voltage = 220;
+	static constexpr auto TAG = "CONTROL_voltage_measure";
+	static constexpr auto CHANNELS = 8;
+	static constexpr auto CONV_FRAME_SIZE = 1024;
+	static constexpr auto CONV_FRAMES = 4;
+	static constexpr auto MAX_STORE_BUF_SIZE = CONV_FRAME_SIZE * CONV_FRAMES;
+	static constexpr auto SAMPLES_PER_CYCLE = 180;
+	static constexpr auto CYCLES = 5;
+	static constexpr auto MINIMAL_CYCLES = 3;
+	static constexpr auto MAXIMAL_CYCLES = 7;
+	static constexpr auto SAMPLES_PER_MEASURE = CYCLES * SAMPLES_PER_CYCLE;
+	static constexpr auto IDLE_CYCLES = 2;
+	static constexpr auto IDLE_SAMPLES = IDLE_CYCLES * SAMPLES_PER_CYCLE * CHANNELS;
+	static constexpr auto SAMPLE_FREQ_HZ_PER_CHANNEL = SAMPLES_PER_CYCLE * 50;
+	static constexpr auto SAMPLE_FREQ_HZ = CHANNELS * SAMPLE_FREQ_HZ_PER_CHANNEL;
+	static constexpr auto DIGITAL_FILTER_COEFFICIENT = 0.9f;
+	static constexpr auto D_MAX = 4096;
+	static constexpr auto CALIBRATION_VOLTAGE = 220;
 #if CONFIG_IDF_TARGET_ESP32S2
-	static constexpr auto __calibration_default_amplitude = 2600;
+	static constexpr auto CALIBRATION_DEFAULT_AMPLITUDE = 2600;
 #else
-	static constexpr auto __calibration_default_amplitude = 1970;
+	static constexpr auto CALIBRATION_DEFAULT_AMPLITUDE = 1970;
 #endif
-	static constexpr auto __calibration_amplitude_per_volt = static_cast<float>(__calibration_default_amplitude) / __calibration_voltage;
-	static constexpr auto __minimal_V_deviation = 80;
-	static constexpr auto __minimal_D_deviation = __minimal_V_deviation * __calibration_amplitude_per_volt / 2;
-	static constexpr auto __queue_size = 1;
+	static constexpr auto CALIBRATION_AMPLITUDE_PER_VOLT = static_cast<float>(CALIBRATION_DEFAULT_AMPLITUDE) / CALIBRATION_VOLTAGE;
+	static constexpr auto MINIMAL_V_DEVIATION = 80;
+	static constexpr auto MINIMAL_D_DEVIATION = MINIMAL_V_DEVIATION * CALIBRATION_AMPLITUDE_PER_VOLT / 2;
+	static constexpr auto QUEUE_SIZE = 1;
 	struct __measure_result
 	{
 		bool _valid{false};
@@ -47,8 +47,8 @@ namespace CONTROL_voltage_measure
 class CONTROL_power_control: public CONTROL_thread
 {
 	private:
-		static constexpr auto __TAG = "CONTROL_power_control";
-		CONTROL_voltage_measure::__measure_result _measure_results[CONTROL_voltage_measure::__channels]{};
+		static constexpr auto TAG = "CONTROL_power_control";
+		CONTROL_voltage_measure::__measure_result _measure_results[CONTROL_voltage_measure::CHANNELS]{};
 		ROBO_timer::tick_t _next_measure_deadline_micros{};
 	public:
 		const CONTROL_voltage_measure::__measure_result& measure_result(const int channel);

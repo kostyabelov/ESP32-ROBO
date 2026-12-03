@@ -7,9 +7,9 @@
 class ROBO_DISPLAY_date_time: public ROBO_DISPLAY_thread
 {
 	private:
-		static constexpr auto __TAG = "ROBO_DISPLAY_date_time";
-		static constexpr auto __interval_millis = 50;
-		static constexpr ROBO_DISPLAY_parameter::__configuration __configuration_hour{
+		static constexpr auto TAG = "ROBO_DISPLAY_date_time";
+		static constexpr auto INTERVAL_MILLIS = 50;
+		static constexpr ROBO_DISPLAY_parameter::__configuration CONFIGURATION_HOUR{
 			._header
 			{
 				._position_X = 0,
@@ -17,12 +17,12 @@ class ROBO_DISPLAY_date_time: public ROBO_DISPLAY_thread
 			},
 			._value
 			{
-				._font = ROBO_IPS_240x240::_font_12x16,
-				._color = ROBO_IPS_240x240::__color_WHITE,
+				._font = ROBO_IPS_240x240::FONT_12X16,
+				._color = ROBO_IPS_240x240::COLOR_WHITE,
 				._length = 2
 			}
 		};
-		static constexpr ROBO_DISPLAY_parameter::__configuration __configuration_colon{
+		static constexpr ROBO_DISPLAY_parameter::__configuration CONFIGURATION_COLON{
 			._header
 			{
 				._position_X = 48,
@@ -30,12 +30,12 @@ class ROBO_DISPLAY_date_time: public ROBO_DISPLAY_thread
 			},
 			._value
 			{
-				._font = ROBO_IPS_240x240::_font_12x16,
-				._color = ROBO_IPS_240x240::__color_WHITE,
+				._font = ROBO_IPS_240x240::FONT_12X16,
+				._color = ROBO_IPS_240x240::COLOR_WHITE,
 				._length = 1
 			}
 		};
-		static constexpr ROBO_DISPLAY_parameter::__configuration __configuration_minutes{
+		static constexpr ROBO_DISPLAY_parameter::__configuration CONFIGURATION_MINUTES{
 			._header
 			{
 				._position_X = 72,
@@ -43,12 +43,12 @@ class ROBO_DISPLAY_date_time: public ROBO_DISPLAY_thread
 			},
 			._value
 			{
-				._font = ROBO_IPS_240x240::_font_12x16,
-				._color = ROBO_IPS_240x240::__color_WHITE,
+				._font = ROBO_IPS_240x240::FONT_12X16,
+				._color = ROBO_IPS_240x240::COLOR_WHITE,
 				._length = 2
 			}
 		};
-		static constexpr ROBO_DISPLAY_parameter::__configuration __configuration_seconds{
+		static constexpr ROBO_DISPLAY_parameter::__configuration CONFIGURATION_SECONDS{
 			._header
 			{
 				._position_X = 120,
@@ -56,11 +56,11 @@ class ROBO_DISPLAY_date_time: public ROBO_DISPLAY_thread
 			},
 			._value
 			{
-				._color = ROBO_IPS_240x240::__color_WHITE,
+				._color = ROBO_IPS_240x240::COLOR_WHITE,
 				._length = 2
 			}
 		};
-		static constexpr ROBO_DISPLAY_parameter::__configuration __configuration_date{
+		static constexpr ROBO_DISPLAY_parameter::__configuration CONFIGURATION_DATE{
 			._header
 			{
 				._position_X = 0,
@@ -68,14 +68,14 @@ class ROBO_DISPLAY_date_time: public ROBO_DISPLAY_thread
 			},
 			._value
 			{
-				._color = ROBO_IPS_240x240::__color_WHITE,
+				._color = ROBO_IPS_240x240::COLOR_WHITE,
 				._length = 12
 			}
 		};
 		struct __characters
 		{
-			static constexpr auto space = ' ';
-			static constexpr auto colon = ':';
+			static constexpr auto SPACE = ' ';
+			static constexpr auto COLON = ':';
 		};
 		ROBO_DISPLAY_parameter _hour;
 		ROBO_DISPLAY_parameter _colon;
@@ -90,10 +90,10 @@ class ROBO_DISPLAY_date_time: public ROBO_DISPLAY_thread
 		void process_raw() override;
 		ROBO_DISPLAY_date_time(ROBO_settings& settings, ROBO_IPS_240x240& IPS_240x240):
 			ROBO_DISPLAY_thread(settings, IPS_240x240),
-			_hour(settings, IPS_240x240, __configuration_hour),
-			_colon(settings, IPS_240x240, __configuration_colon),
-			_minutes(settings, IPS_240x240, __configuration_minutes),
-			_seconds(settings, IPS_240x240, __configuration_seconds),
-			_date(settings, IPS_240x240, __configuration_date)
+			_hour(settings, IPS_240x240, CONFIGURATION_HOUR),
+			_colon(settings, IPS_240x240, CONFIGURATION_COLON),
+			_minutes(settings, IPS_240x240, CONFIGURATION_MINUTES),
+			_seconds(settings, IPS_240x240, CONFIGURATION_SECONDS),
+			_date(settings, IPS_240x240, CONFIGURATION_DATE)
 		{}
 };

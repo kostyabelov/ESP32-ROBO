@@ -6,9 +6,9 @@
 class ROBO_DISPLAY_SNTP: public ROBO_DISPLAY_parameter
 {
 	private:
-		static constexpr auto __TAG = "ROBO_DISPLAY_SNTP";
-		static constexpr auto __interval_millis = 100;
-		static constexpr ROBO_DISPLAY_parameter::__configuration __configuration{
+		static constexpr auto TAG = "ROBO_DISPLAY_SNTP";
+		static constexpr auto INTERVAL_MILLIS = 100;
+		static constexpr ROBO_DISPLAY_parameter::__configuration CONFIGURATION{
 			._header
 			{
 				._position_X = 120,
@@ -16,7 +16,7 @@ class ROBO_DISPLAY_SNTP: public ROBO_DISPLAY_parameter
 			},
 			._value
 			{
-				._font = ROBO_IPS_240x240::_font_6x8_special,
+				._font = ROBO_IPS_240x240::FONT_6X8_SPECIAL,
 				._length = 2
 			}
 		};
@@ -24,15 +24,15 @@ class ROBO_DISPLAY_SNTP: public ROBO_DISPLAY_parameter
 		{
 			struct colors
 			{
-				static constexpr auto processing = ROBO_IPS_240x240::__color_GREEN;
-				static constexpr auto failed = ROBO_IPS_240x240::__color_RED;
-				static constexpr auto none = ROBO_IPS_240x240::__color_MAIN;
+				static constexpr auto PROCESSING = ROBO_IPS_240x240::COLOR_GREEN;
+				static constexpr auto FAILED = ROBO_IPS_240x240::COLOR_RED;
+				static constexpr auto NONE = ROBO_IPS_240x240::COLOR_MAIN;
 			};
 			struct characters
 			{
-				static constexpr auto processing = __special_characters::connected;
-				static constexpr auto failed = __special_characters::not_connected;
-				static constexpr auto none = __special_characters::space;
+				static constexpr auto PROCESSING = __special_characters::CONNECTED;
+				static constexpr auto FAILED = __special_characters::NOT_CONNECTED;
+				static constexpr auto NONE = __special_characters::SPACE;
 			};
 		};
 		ROBO_SNTP& _SNTP;
@@ -40,7 +40,7 @@ class ROBO_DISPLAY_SNTP: public ROBO_DISPLAY_parameter
 		esp_err_t initialize() override;
 		void process_event() override;
 		ROBO_DISPLAY_SNTP(ROBO_settings& settings, ROBO_IPS_240x240& IPS_240x240, ROBO_SNTP& SNTP):
-			ROBO_DISPLAY_parameter(settings, IPS_240x240, __configuration),
+			ROBO_DISPLAY_parameter(settings, IPS_240x240, CONFIGURATION),
 			_SNTP(SNTP)
 		{}
 };

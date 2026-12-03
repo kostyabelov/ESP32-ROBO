@@ -20,8 +20,8 @@ class ROBO_bitset_bit
 class ROBO_bitset
 {
 	private:
-		static constexpr auto __max_bit = 256;
-		std::bitset<__max_bit> _bitset;
+		static constexpr auto MAX_BIT = 256;
+		std::bitset<MAX_BIT> _bitset;
 	public:
 		bool is_set(const std::size_t bit) const;
 		bool is_set() const;

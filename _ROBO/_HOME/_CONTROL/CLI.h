@@ -14,49 +14,49 @@ class CONTROL_CLI: public HOME_CLI
 			static ROBO_flag beeper_test;
 		};
 	private:
-		static constexpr auto __TAG = "CONTROL_CLI";
+		static constexpr auto TAG = "CONTROL_CLI";
 		struct __CONTROL
 		{
 			struct messages
 			{
-				static constexpr auto V_calibration_saved = "V calibration saved";
-				static constexpr auto V_calibration_failed = "V calibration failed";
+				static constexpr auto V_CALIBRATION_SAVED = "V calibration saved";
+				static constexpr auto V_CALIBRATION_FAILED = "V calibration failed";
 			};
 			struct sections
 			{
 				static constexpr auto GSM = "GSM";
-				static constexpr auto frequency = "FREQUENCY";
+				static constexpr auto FREQUENCY = "FREQUENCY";
 			};
 			struct commands
 			{
-				static constexpr auto GSM_reset = "GSMRESET";
-				static constexpr auto V_calibrate = "VCALIBRATE";
-				static constexpr auto beeper_test = "BEEPERTEST";
-				static constexpr auto SMS_test = "SMSTEST";
+				static constexpr auto GSM_RESET = "GSMRESET";
+				static constexpr auto V_CALIBRATE = "VCALIBRATE";
+				static constexpr auto BEEPER_TEST = "BEEPERTEST";
+				static constexpr auto SMS_TEST = "SMSTEST";
 			};
 			struct variables
 			{
-				static constexpr auto V_calibration = "VCALIBRATION";
-				static constexpr auto beeper_frequency = "BEEPERFREQUENCY";
-				static constexpr auto beeper_disabled = "BEEPERDISABLED";
-				static constexpr auto SMS_phone = "SMSPHONE";
-				static constexpr auto SMS_delay = "SMSDELAY";
+				static constexpr auto V_CALIBRATION = "VCALIBRATION";
+				static constexpr auto BEEPER_FREQUENCY = "BEEPERFREQUENCY";
+				static constexpr auto BEEPER_DISABLED = "BEEPERDISABLED";
+				static constexpr auto SMS_PHONE = "SMSPHONE";
+				static constexpr auto SMS_DELAY = "SMSDELAY";
 			};
 			struct titles
 			{
 				struct NVRAM
 				{
-					static constexpr auto V_calibration = "V calibration";
-					static constexpr auto beeper_frequency = "Beeper frequency";
-					static constexpr auto beeper_disabled = "Beeper disabled";
-					static constexpr auto SMS_phone = "SMS phone";
-					static constexpr auto SMS_delay = "SMS delay (sec)";
+					static constexpr auto V_CALIBRATION = "V calibration";
+					static constexpr auto BEEPER_FREQUENCY = "Beeper frequency";
+					static constexpr auto BEEPER_DISABLED = "Beeper disabled";
+					static constexpr auto SMS_PHONE = "SMS phone";
+					static constexpr auto SMS_DELAY = "SMS delay (sec)";
 				};
 				struct GSM
 				{
-					static constexpr auto status = "Status";
+					static constexpr auto STATUS = "Status";
 					static constexpr auto RSSI = "RSSI (dBm)";
-					static constexpr auto operator_ = "Operator";
+					static constexpr auto OPERATOR_NAME = "Operator";
 					static constexpr auto IMEI = "IMEI";
 				};
 				struct frequency

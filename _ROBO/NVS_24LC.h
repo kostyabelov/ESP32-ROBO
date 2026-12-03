@@ -6,9 +6,9 @@
 class ROBO_NVS_24LC: public ROBO_NVS_storage
 {
 	private:
-		static constexpr auto __TAG = "ROBO_NVS_24LC";
-		static constexpr auto __page_size = 16;
-		static constexpr auto __timeout = 100;
+		static constexpr auto TAG = "ROBO_NVS_24LC";
+		static constexpr auto PAGE_SIZE = 16;
+		static constexpr auto TIMEOUT = 100;
 		ROBO_I2C::device_t _device{};
 		uint16_t _address{};
 		const uint8_t* _data{};

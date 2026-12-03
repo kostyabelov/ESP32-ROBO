@@ -10,50 +10,50 @@
 class ROBO_ICM20948: public ROBO_base
 {
 	private:
-		static constexpr bool __gyroscope_swap_xy = false;
+		static constexpr bool GYROSCOPE_SWAP_XY = false;
 		struct __gyroscope_mirror
 		{
-			static constexpr float x = -1;
-			static constexpr float y = -1;
-			static constexpr float z = -1;
+			static constexpr float X = -1;
+			static constexpr float Y = -1;
+			static constexpr float Z = -1;
 		};
-		static constexpr float __accelerometer_swap_xy = false;
+		static constexpr float ACCELEROMETER_SWAP_XY = false;
 		struct __accelerometer_mirror
 		{
-			static constexpr float x = -1;
-			static constexpr float y = 1;
-			static constexpr float z = -1;
+			static constexpr float X = -1;
+			static constexpr float Y = 1;
+			static constexpr float Z = -1;
 		};
 	public:
-		static constexpr float __default_output_rate = 9000.0;
-		static constexpr float __DLPF_output_rate = 1125.0;
+		static constexpr float DEFAULT_OUTPUT_RATE = 9000.0;
+		static constexpr float DLPF_OUTPUT_RATE = 1125.0;
 		enum class __ACCEL_FS
 		{
-			_2g,
-			_4g,
-			_8g,
-			_16g
+			VALUE_2G,
+			VALUE_4G,
+			VALUE_8G,
+			VALUE_16G
 		};
 		enum class __GYRO_FS
 		{
-			_250DPS,
-			_500DPS,
-			_1000DPS,
-			_2000DPS
+			VALUE_250DPS,
+			VALUE_500DPS,
+			VALUE_1000DPS,
+			VALUE_2000DPS
 		};
 	private:
-		static constexpr auto __TAG = "ROBO_ICM20948";
-		static constexpr auto __AK09916_I2C_address = 0x0c;
-		static constexpr auto __SPI_frequency = 7000000;
-		static constexpr auto __SPI_mode = 0;
-		static constexpr auto __SPI_queue_size = 1;
-		static constexpr auto __DEVICE_startup_delay = 1000;
-		static constexpr auto __DEVICE_write_delay = 1;
-		static constexpr auto __I2C_SLV_attempts = 5;
-		static constexpr auto __MAG_RST_attempts = 10;
-		static constexpr auto __MAG_WIA_attempts = 10;
-		static constexpr auto __MAG_data_length = 9;
-		static constexpr float __MAG_uT_resolution = 0.15;
+		static constexpr auto TAG = "ROBO_ICM20948";
+		static constexpr auto AK09916_I2C_ADDRESS = 0x0c;
+		static constexpr auto SPI_FREQUENCY = 7000000;
+		static constexpr auto SPI_MODE = 0;
+		static constexpr auto SPI_QUEUE_SIZE = 1;
+		static constexpr auto DEVICE_STARTUP_DELAY = 1000;
+		static constexpr auto DEVICE_WRITE_DELAY = 1;
+		static constexpr auto I2C_SLV_ATTEMPTS = 5;
+		static constexpr auto MAG_RST_ATTEMPTS = 10;
+		static constexpr auto MAG_WIA_ATTEMPTS = 10;
+		static constexpr auto MAG_DATA_LENGTH = 9;
+		static constexpr float MAG_U_T_RESOLUTION = 0.15;
 		struct __REGISTERS
 		{
 			struct REG_BANK_SEL
@@ -173,10 +173,10 @@ class ROBO_ICM20948: public ROBO_base
 					static constexpr uint8_t GYRO_DLPFCFG_6			= 0b00110000;
 					static constexpr uint8_t GYRO_DLPFCFG_7			= 0b00111000;
 					static constexpr uint8_t GYRO_FS_SEL_MASK		= 0b00000110;
-					static constexpr uint8_t GYRO_FS_SEL_250dps		= 0b00000000;
-					static constexpr uint8_t GYRO_FS_SEL_500dps		= 0b00000010;
-					static constexpr uint8_t GYRO_FS_SEL_1000dps	= 0b00000100;
-					static constexpr uint8_t GYRO_FS_SEL_2000dps	= 0b00000110;
+					static constexpr uint8_t GYRO_FS_SEL_250DPS		= 0b00000000;
+					static constexpr uint8_t GYRO_FS_SEL_500DPS		= 0b00000010;
+					static constexpr uint8_t GYRO_FS_SEL_1000DPS	= 0b00000100;
+					static constexpr uint8_t GYRO_FS_SEL_2000DPS	= 0b00000110;
 					static constexpr uint8_t GYRO_FCHOICE			= 0b00000001;
 				};
 				struct ACCEL_SMPLRT_DIV_1
@@ -200,10 +200,10 @@ class ROBO_ICM20948: public ROBO_base
 					static constexpr uint8_t ACCEL_DLPFCFG_6		= 0b00110000;
 					static constexpr uint8_t ACCEL_DLPFCFG_7		= 0b00111000;
 					static constexpr uint8_t ACCEL_FS_SEL_MASK		= 0b00000110;
-					static constexpr uint8_t ACCEL_FS_SEL_2g		= 0b00000000;
-					static constexpr uint8_t ACCEL_FS_SEL_4g		= 0b00000010;
-					static constexpr uint8_t ACCEL_FS_SEL_8g		= 0b00000100;
-					static constexpr uint8_t ACCEL_FS_SEL_16g		= 0b00000110;
+					static constexpr uint8_t ACCEL_FS_SEL_2G		= 0b00000000;
+					static constexpr uint8_t ACCEL_FS_SEL_4G		= 0b00000010;
+					static constexpr uint8_t ACCEL_FS_SEL_8G		= 0b00000100;
+					static constexpr uint8_t ACCEL_FS_SEL_16G		= 0b00000110;
 					static constexpr uint8_t ACCEL_FCHOICE			= 0b00000001;
 				};
 			};
@@ -329,13 +329,13 @@ class ROBO_ICM20948: public ROBO_base
 		ROBO_math::vector _v_uT;
 		bool _FCHOICE{false};
 		uint8_t _SMPLRT_DIV{};
-		__GYRO_FS _GYRO_FS{__GYRO_FS::_250DPS};
+		__GYRO_FS _GYRO_FS{__GYRO_FS::VALUE_250DPS};
 		uint8_t _GYRO_DLPFCFG{};
-		__ACCEL_FS _ACCEL_FS{__ACCEL_FS::_2g};
+		__ACCEL_FS _ACCEL_FS{__ACCEL_FS::VALUE_2G};
 		uint8_t _ACCEL_DLPFCFG{};
 		float _ACCEL_g_resolution{};
 		float _GYRO_DPS_resolution{};
-		float _output_rate{__default_output_rate};
+		float _output_rate{DEFAULT_OUTPUT_RATE};
 		static void IRAM_ATTR ISR(void* args);
 		static uint8_t SPI_register_read(const uint8_t ID);
 		static void SPI_register_write(const uint8_t ID, const uint8_t value);

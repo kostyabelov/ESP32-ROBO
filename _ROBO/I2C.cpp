@@ -2,8 +2,8 @@
 
 namespace
 {
-	constexpr i2c_port_t __master_port = I2C_NUM_0;
-	constexpr auto __master_timeout_ms = 50;
+	constexpr i2c_port_t MASTER_PORT = I2C_NUM_0;
+	constexpr auto MASTER_TIMEOUT_MS = 50;
 	i2c_master_bus_handle_t _i2c_master_bus_handle{};
 }
 
@@ -27,7 +27,7 @@ esp_err_t ROBO_I2C::initialize(const gpio_num_t SDA_gpio_num, const gpio_num_t S
 	}
 	i2c_master_bus_config_t i2c_master_bus_config{};
 	i2c_master_bus_config.clk_source = I2C_CLK_SRC_DEFAULT;
-	i2c_master_bus_config.i2c_port = __master_port;
+	i2c_master_bus_config.i2c_port = MASTER_PORT;
 	i2c_master_bus_config.scl_io_num = SCL_gpio_num;
 	i2c_master_bus_config.sda_io_num = SDA_gpio_num;
 	i2c_master_bus_config.glitch_ignore_cnt = 7;
@@ -41,7 +41,7 @@ esp_err_t ROBO_I2C::initialize(const gpio_num_t SDA_gpio_num, const gpio_num_t S
 
 esp_err_t ROBO_I2C::probe(const address_t address)
 {
-	return i2c_master_probe(_i2c_master_bus_handle, address, __master_timeout_ms);
+	return i2c_master_probe(_i2c_master_bus_handle, address, MASTER_TIMEOUT_MS);
 }
 
 bool ROBO_I2C::detect(const address_t address)
@@ -56,7 +56,7 @@ esp_err_t ROBO_I2C::address_read_data(device_t device, const uint16_t address, u
 		return ESP_ERR_INVALID_ARG;
 	}
 	const uint8_t buffer[]{uint8_t(address >> 8), uint8_t(address & 0xff)};
-	return i2c_master_transmit_receive(device, buffer, sizeof(buffer), data, size, __master_timeout_ms);
+	return i2c_master_transmit_receive(device, buffer, sizeof(buffer), data, size, MASTER_TIMEOUT_MS);
 }
 
 esp_err_t ROBO_I2C::address_write_data(device_t device, const uint16_t address, const uint8_t* data, const size_t size)
@@ -70,7 +70,7 @@ esp_err_t ROBO_I2C::address_write_data(device_t device, const uint16_t address, 
 	{
 		{buffer, sizeof(buffer)}, {data, size}
 	};
-	return i2c_master_multi_buffer_transmit(device, buffers, 2, __master_timeout_ms);
+	return i2c_master_multi_buffer_transmit(device, buffers, 2, MASTER_TIMEOUT_MS);
 }
 
 esp_err_t ROBO_I2C::register_read_byte(device_t device, const uint8_t request, uint8_t& byte)
@@ -80,13 +80,13 @@ esp_err_t ROBO_I2C::register_read_byte(device_t device, const uint8_t request, u
 
 esp_err_t ROBO_I2C::register_read_data(device_t device, const uint8_t request, uint8_t* data, const size_t size)
 {
-	return i2c_master_transmit_receive(device, &request, 1, data, size, __master_timeout_ms);
+	return i2c_master_transmit_receive(device, &request, 1, data, size, MASTER_TIMEOUT_MS);
 }
 
 esp_err_t ROBO_I2C::register_write_byte(device_t device, const uint8_t request, const uint8_t byte)
 {
 	const uint8_t buffer[]{request, byte};
-	return i2c_master_transmit(device, buffer, sizeof(buffer), __master_timeout_ms);
+	return i2c_master_transmit(device, buffer, sizeof(buffer), MASTER_TIMEOUT_MS);
 }
 
 esp_err_t ROBO_I2C::register_write_data(device_t device, const uint8_t request, const uint8_t* data, const size_t size)
@@ -99,7 +99,7 @@ esp_err_t ROBO_I2C::register_write_data(device_t device, const uint8_t request, 
 	{
 		{&request, sizeof(request)}, {data, size}
 	};
-	return i2c_master_multi_buffer_transmit(device, buffers, 2, __master_timeout_ms);
+	return i2c_master_multi_buffer_transmit(device, buffers, 2, MASTER_TIMEOUT_MS);
 }
 
 esp_err_t ROBO_I2C::register_read_LSB_MSB(device_t device, const uint8_t request, uint16_t& word)
@@ -128,15 +128,15 @@ esp_err_t ROBO_I2C::register_read_LSB_MSB(device_t device, const uint8_t request
 
 esp_err_t ROBO_I2C::read_data(device_t device, uint8_t* data, const size_t size)
 {
-	return i2c_master_receive(device, data, size, __master_timeout_ms);
+	return i2c_master_receive(device, data, size, MASTER_TIMEOUT_MS);
 }
 
 esp_err_t ROBO_I2C::write_data(device_t device, const uint8_t* data, const size_t size)
 {
-	return i2c_master_transmit(device, data, size, __master_timeout_ms);
+	return i2c_master_transmit(device, data, size, MASTER_TIMEOUT_MS);
 }
 
 esp_err_t ROBO_I2C::write_read_data(device_t device, const uint8_t* write_data, const size_t write_size, uint8_t* read_data, const size_t read_size)
 {
-	return i2c_master_transmit_receive(device, write_data, write_size, read_data, read_size, __master_timeout_ms);
+	return i2c_master_transmit_receive(device, write_data, write_size, read_data, read_size, MASTER_TIMEOUT_MS);
 }

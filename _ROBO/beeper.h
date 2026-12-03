@@ -18,8 +18,8 @@ class ROBO_beeper: public ROBO_thread
 			const __signal* _signals;
 		};
 	private:
-		static constexpr auto __TAG = "ROBO_beeper";
-		static constexpr auto __frequency = 1953;
+		static constexpr auto TAG = "ROBO_beeper";
+		static constexpr auto FREQUENCY = 1953;
 		std::mutex _mutex;
 		ledc_channel_t _ledc_channel;
 		ledc_timer_t _ledc_timer;
@@ -44,7 +44,7 @@ class ROBO_beeper: public ROBO_thread
 		void set_sequence(const __sequence* sequence, const int repeats);
 		esp_err_t initialize() override;
 		void process_raw() override;
-		ROBO_beeper(ROBO_settings& settings, const gpio_num_t gpio_num, const ledc_channel_t ledc_channel = LEDC_CHANNEL_0, const ledc_timer_t ledc_timer = LEDC_TIMER_0, const uint32_t frequency = __frequency):
+		ROBO_beeper(ROBO_settings& settings, const gpio_num_t gpio_num, const ledc_channel_t ledc_channel = LEDC_CHANNEL_0, const ledc_timer_t ledc_timer = LEDC_TIMER_0, const uint32_t frequency = FREQUENCY):
 			ROBO_thread(settings),
 			_ledc_channel(ledc_channel),
 			_ledc_timer(ledc_timer),

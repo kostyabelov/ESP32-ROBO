@@ -28,7 +28,7 @@ namespace ROBO_ADC
 		{
 			return;
 		}
-		static constexpr adc_channel_t adc_channel[]
+		static constexpr adc_channel_t ADC_CHANNEL[]
 		{
 			ADC_CHANNEL_0,
 			ADC_CHANNEL_1,
@@ -41,7 +41,7 @@ namespace ROBO_ADC
 			ADC_CHANNEL_8,
 			ADC_CHANNEL_9
 		};
-		ESP_ERROR_CHECK(_channels == 0 || _channels > sizeof(adc_channel) / sizeof(adc_channel[0]) || _channels > SOC_ADC_PATT_LEN_MAX ? ESP_ERR_INVALID_ARG : ESP_OK);
+		ESP_ERROR_CHECK(_channels == 0 || _channels > sizeof(ADC_CHANNEL) / sizeof(ADC_CHANNEL[0]) || _channels > SOC_ADC_PATT_LEN_MAX ? ESP_ERR_INVALID_ARG : ESP_OK);
 		adc_continuous_handle_cfg_t adc_continuous_handle_cfg{};
 		adc_continuous_handle_cfg.max_store_buf_size = _max_store_buf_size;
 		adc_continuous_handle_cfg.conv_frame_size = _conv_frame_size;
@@ -59,16 +59,16 @@ namespace ROBO_ADC
 		for (uint32_t i = 0; i < _channels; ++i)
 		{
 			adc_digi_pattern_config[i].atten = _atten;
-			adc_digi_pattern_config[i].channel = adc_channel[i];
+			adc_digi_pattern_config[i].channel = ADC_CHANNEL[i];
 			adc_digi_pattern_config[i].unit = ADC_UNIT_1;
 			adc_digi_pattern_config[i].bit_width = SOC_ADC_DIGI_MAX_BITWIDTH;
 		}
 		adc_continuous_config.adc_pattern = adc_digi_pattern_config;
 		ESP_ERROR_CHECK(::adc_continuous_config(_adc_continuous_handle, &adc_continuous_config));
-		static constexpr auto __controller_clock_divider = 16;
+		static constexpr auto CONTROLLER_CLOCK_DIVIDER = 16;
 		uint32_t clock_freq_hz{};
 		ESP_ERROR_CHECK(esp_clk_tree_src_get_freq_hz(SOC_MOD_CLK_APB, ESP_CLK_TREE_SRC_FREQ_PRECISION_CACHED, &clock_freq_hz));
-		const uint32_t controller_freq_hz = clock_freq_hz / __controller_clock_divider;
+		const uint32_t controller_freq_hz = clock_freq_hz / CONTROLLER_CLOCK_DIVIDER;
 		const uint32_t interval = controller_freq_hz / 2 / _sample_freq_hz;
 		ESP_ERROR_CHECK(interval == 0 ? ESP_ERR_INVALID_ARG : ESP_OK);
 		_actual_sample_freq_hz = static_cast<float>(controller_freq_hz) / (2 * interval);

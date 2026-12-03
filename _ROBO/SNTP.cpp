@@ -20,7 +20,7 @@ void ROBO_SNTP::process_raw()
 		const ROBO_timer::tick_t current_millis = ROBO_timer::millis();
 		switch (_SNTP_protocol.get_state())
 		{
-			case ROBO_SNTP_protocol::__states::none:
+			case ROBO_SNTP_protocol::__states::NONE:
 				{
 					if (__flags::time_request.is_set_reset())
 					{
@@ -28,32 +28,32 @@ void ROBO_SNTP::process_raw()
 					}
 					if (_last_request_millis == 0 || ROBO_timer::exceeded(current_millis, _last_request_millis, _next_request_interval_millis))
 					{
-						set_state(__states::processing);
+						set_state(__states::PROCESSING);
 						_SNTP_protocol.request(_secondary ? _settings.NTP_secondary_host() : _settings.NTP_host());
 						_secondary = !_secondary;
 					}
 				}
 				break;
-			case ROBO_SNTP_protocol::__states::success:
+			case ROBO_SNTP_protocol::__states::SUCCESS:
 				{
 					__flags::time_updated.set();
-					set_state(__states::none);
+					set_state(__states::NONE);
 					_SNTP_protocol.clear();
 					_last_request_millis = current_millis;
-					_next_request_interval_millis = _settings.NTP_request_interval() * __millis_in_second;
+					_next_request_interval_millis = _settings.NTP_request_interval() * MILLIS_IN_SECOND;
 					break;
 				}
-			case ROBO_SNTP_protocol::__states::timeout:
-			case ROBO_SNTP_protocol::__states::error:
+			case ROBO_SNTP_protocol::__states::TIMEOUT:
+			case ROBO_SNTP_protocol::__states::ERROR:
 				{
-					set_state(__states::failed);
+					set_state(__states::FAILED);
 					_SNTP_protocol.clear();
 					_last_request_millis = current_millis;
-					_next_request_interval_millis = _settings.NTP_retry_interval() * __millis_in_second;
+					_next_request_interval_millis = _settings.NTP_retry_interval() * MILLIS_IN_SECOND;
 					break;
 				}
-			case ROBO_SNTP_protocol::__states::resolving:
-			case ROBO_SNTP_protocol::__states::waiting:
+			case ROBO_SNTP_protocol::__states::RESOLVING:
+			case ROBO_SNTP_protocol::__states::WAITING:
 				{
 					_SNTP_protocol.process();
 					break;

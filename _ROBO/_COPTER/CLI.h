@@ -12,12 +12,12 @@ class COPTER_CLI: public ROBO_CLI
 			static ROBO_flag calmag;
 		};
 	private:
-		static constexpr auto __TAG = "COPTER_CLI";
+		static constexpr auto TAG = "COPTER_CLI";
 		struct __COPTER
 		{
 			struct commands
 			{
-				static constexpr auto calmag = "CALMAG";
+				static constexpr auto CALMAG = "CALMAG";
 			};
 			struct variables
 			{
@@ -27,12 +27,12 @@ class COPTER_CLI: public ROBO_CLI
 				static constexpr auto ICM20948_GYRO_DLPFCFG = "ICM20948GYRODLPFCFG";
 				static constexpr auto ICM20948_ACCEL_FS = "ICM20948ACCELFS";
 				static constexpr auto ICM20948_ACCEL_DLPFCFG = "ICM20948ACCELDLPFCFG";
-				static constexpr auto IMU_SOR_deviation_g = "IMUSORDEVIATIONG";
-				static constexpr auto IMU_SOR_counts = "IMUSORCOUNTS";
-				static constexpr auto IMU_K_gyroscope = "IMUKGYROSCOPE";
-				static constexpr auto calmag_degrees_1 = "CALMAGDEGREES1";
-				static constexpr auto calmag_degrees_2 = "CALMAGDEGREES2";
-				static constexpr auto calmag_vectors = "CALMAGVECTORS";
+				static constexpr auto IMU_SOR_DEVIATION_G = "IMUSORDEVIATIONG";
+				static constexpr auto IMU_SOR_COUNTS = "IMUSORCOUNTS";
+				static constexpr auto IMU_K_GYROSCOPE = "IMUKGYROSCOPE";
+				static constexpr auto CALMAG_DEGREES_1 = "CALMAGDEGREES1";
+				static constexpr auto CALMAG_DEGREES_2 = "CALMAGDEGREES2";
+				static constexpr auto CALMAG_VECTORS = "CALMAGVECTORS";
 			};
 			struct titles
 			{
@@ -44,18 +44,18 @@ class COPTER_CLI: public ROBO_CLI
 					static constexpr auto ICM20948_GYRO_DLPFCFG = "ICM20948 GYRO_DLPF_CFG";
 					static constexpr auto ICM20948_ACCEL_FS = "ICM20948 ACCEL_FS";
 					static constexpr auto ICM20948_ACCEL_DLPFCFG = "ICM20948 ACCEL_DLPF_CFG";
-					static constexpr auto IMU_SOR_deviation_g = "IMU SOR deviation g (*1000)";
-					static constexpr auto IMU_SOR_counts = "IMU SOR counts";
-					static constexpr auto IMU_K_gyroscope = "IMU K gyroscope (*1000)";
-					static constexpr auto calmag_degrees_1 = "calmag degrees 1";
-					static constexpr auto calmag_degrees_2 = "calmag degrees 2";
-					static constexpr auto calmag_vectors = "calmag vectors";
-					static constexpr auto calmag_offset_x = "calmag offset X";
-					static constexpr auto calmag_offset_y = "calmag offset Y";
-					static constexpr auto calmag_offset_z = "calmag offset Z";
-					static constexpr auto calmag_gain_x = "calmag gain X";
-					static constexpr auto calmag_gain_y = "calmag gain Y";
-					static constexpr auto calmag_gain_z = "calmag gain Z";
+					static constexpr auto IMU_SOR_DEVIATION_G = "IMU SOR deviation g (*1000)";
+					static constexpr auto IMU_SOR_COUNTS = "IMU SOR counts";
+					static constexpr auto IMU_K_GYROSCOPE = "IMU K gyroscope (*1000)";
+					static constexpr auto CALMAG_DEGREES_1 = "calmag degrees 1";
+					static constexpr auto CALMAG_DEGREES_2 = "calmag degrees 2";
+					static constexpr auto CALMAG_VECTORS = "calmag vectors";
+					static constexpr auto CALMAG_OFFSET_X = "calmag offset X";
+					static constexpr auto CALMAG_OFFSET_Y = "calmag offset Y";
+					static constexpr auto CALMAG_OFFSET_Z = "calmag offset Z";
+					static constexpr auto CALMAG_GAIN_X = "calmag gain X";
+					static constexpr auto CALMAG_GAIN_Y = "calmag gain Y";
+					static constexpr auto CALMAG_GAIN_Z = "calmag gain Z";
 				};
 			};
 		};

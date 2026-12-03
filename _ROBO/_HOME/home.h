@@ -9,9 +9,9 @@ class HOME
 	public:
 		enum class __S_connection
 		{
-			unknown,
-			line,
-			generator
+			UNKNOWN,
+			LINE,
+			GENERATOR
 		};
 		using S_connection_optional_t = std::optional<__S_connection>;
 		struct __DISPLAY
@@ -20,17 +20,17 @@ class HOME
 			{
 				struct colors
 				{
-					static constexpr auto unknown = ROBO_IPS_240x240::__color_MAIN;
-					static constexpr auto line = RGBto565(0, 255, 0);
-					static constexpr auto generator = RGBto565(255, 255, 0);
-					static constexpr auto overriden = RGBto565(255, 0, 0);
+					static constexpr auto UNKNOWN = ROBO_IPS_240x240::COLOR_MAIN;
+					static constexpr auto LINE = RGBto565(0, 255, 0);
+					static constexpr auto GENERATOR = RGBto565(255, 255, 0);
+					static constexpr auto OVERRIDEN = RGBto565(255, 0, 0);
 				};
 				struct headers
 				{
-					static constexpr auto unknown = "[-]";
-					static constexpr auto line = "[L]";
-					static constexpr auto generator = "[G]";
-					static constexpr auto overriden = "[!]";
+					static constexpr auto UNKNOWN = "[-]";
+					static constexpr auto LINE = "[L]";
+					static constexpr auto GENERATOR = "[G]";
+					static constexpr auto OVERRIDEN = "[!]";
 				};
 			};
 		};

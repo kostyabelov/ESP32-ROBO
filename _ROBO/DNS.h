@@ -10,15 +10,15 @@ class ROBO_DNS
 	public:
 		enum class __resolve_state
 		{
-			pending,
-			resolved,
-			failed
+			PENDING,
+			RESOLVED,
+			FAILED
 		};
 	private:
 		struct __resolve_data
 		{
 			ip_addr_t _ip_addr{};
-			__resolve_state _state{__resolve_state::failed};
+			__resolve_state _state{__resolve_state::FAILED};
 		} _resolve_data;
 		std::string _hostname;
 		QueueHandle_t _resolve_queue_handle{};

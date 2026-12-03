@@ -23,13 +23,13 @@ esp_err_t ROBO_server::start(const uint16_t port)
 		_server_socket_fd = socket(AF_INET , SOCK_STREAM, 0);
 		if (-1 == _server_socket_fd)
 		{
-			ESP_LOGE(__TAG, "Can not create socket: %d", errno);
+			ESP_LOGE(TAG, "Can not create socket: %d", errno);
 			return ESP_FAIL;
 		}
 		int one = 1;
 		if (setsockopt(_server_socket_fd, SOL_SOCKET, SO_REUSEADDR, &one, sizeof(one)) < 0)
 		{
-			ESP_LOGE(__TAG, "Can not set socket option SO_REUSEADDR: %d", errno);
+			ESP_LOGE(TAG, "Can not set socket option SO_REUSEADDR: %d", errno);
 			stop();
 			return ESP_FAIL;
 		}
@@ -39,19 +39,19 @@ esp_err_t ROBO_server::start(const uint16_t port)
 		server_sockaddr_in.sin_port = htons(_port);
 		if (bind(_server_socket_fd, reinterpret_cast<const sockaddr*>(&server_sockaddr_in), sizeof(server_sockaddr_in)) < 0)
 		{
-			ESP_LOGE(__TAG, "Can not bind socket: %d", errno);
+			ESP_LOGE(TAG, "Can not bind socket: %d", errno);
 			stop();
 			return ESP_FAIL;
 		}
-		if (listen(_server_socket_fd, __backlog) < 0)
+		if (listen(_server_socket_fd, BACKLOG) < 0)
 		{
-			ESP_LOGE(__TAG, "Can not listen socket: %d", errno);
+			ESP_LOGE(TAG, "Can not listen socket: %d", errno);
 			stop();
 			return ESP_FAIL;
 		}
 		if (fcntl(_server_socket_fd, F_SETFL, O_NONBLOCK) == -1)
 		{
-			ESP_LOGE(__TAG, "Can not set nonblocking: %d", errno);
+			ESP_LOGE(TAG, "Can not set nonblocking: %d", errno);
 			stop();
 			return ESP_FAIL;
 		}

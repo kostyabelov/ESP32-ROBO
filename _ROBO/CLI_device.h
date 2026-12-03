@@ -7,77 +7,77 @@
 class ROBO_CLI_device
 {
 	private:
-		static constexpr auto __TAG = "ROBO_CLI_device";
+		static constexpr auto TAG = "ROBO_CLI_device";
 	public:
 		struct __special_characters
 		{
-			static constexpr auto space = ' ';
+			static constexpr auto SPACE = ' ';
 			static constexpr auto CR = '\r';
 			static constexpr auto LF = '\n';
 			static constexpr auto FF = '\f';
-			static constexpr auto char_delete = '\x7f';
-			static constexpr auto char_backspace = '\x8';
-			static constexpr auto char_EOT = '\x3';
-			static constexpr auto char_EOF = '\x4';
-			static constexpr auto asterisk = '*';
-			static constexpr auto tab = '\t';
+			static constexpr auto CHAR_DELETE = '\x7f';
+			static constexpr auto CHAR_BACKSPACE = '\x8';
+			static constexpr auto CHAR_EOT = '\x3';
+			static constexpr auto CHAR_EOF = '\x4';
+			static constexpr auto ASTERISK = '*';
+			static constexpr auto TAB = '\t';
 		};
 		struct __ESC
 		{
-			static constexpr auto clear_window = "\x1b[2J";
-			static constexpr auto cursor_to_1x1 = "\x1b[H";
-			static constexpr auto backspace = "\x1b[D\x1b[K";
+			static constexpr auto CLEAR_WINDOW = "\x1b[2J";
+			static constexpr auto CURSOR_TO_1X1 = "\x1b[H";
+			static constexpr auto BACKSPACE = "\x1b[D\x1b[K";
 		};
 	private:
-		static constexpr auto __device_name = "DEVICE";
-		static constexpr auto __section_divider = "/";
-		static constexpr auto __prompt = "> ";
-		static constexpr auto __empty = "";
-		static constexpr auto __space = " ";
-		static constexpr auto __two_spaces = "  ";
-		static constexpr auto __char_space = ' ';
-		static constexpr auto __error_message = "Bad command line";
-		static constexpr ROBO_timer::tick_t __flush_timeout_millis = 250;
+		static constexpr auto DEVICE_NAME = "DEVICE";
+		static constexpr auto SECTION_DIVIDER = "/";
+		static constexpr auto PROMPT = "> ";
+		static constexpr auto EMPTY = "";
+		static constexpr auto SPACE = " ";
+		static constexpr auto TWO_SPACES = "  ";
+		static constexpr auto CHAR_SPACE = ' ';
+		static constexpr auto ERROR_MESSAGE = "Bad command line";
+		static constexpr ROBO_timer::tick_t FLUSH_TIMEOUT_MILLIS = 250;
 		struct __allowed_characters
 		{
-			static constexpr auto min_character = 0x1;
-			static constexpr auto letter_a = 'a';
-			static constexpr auto letter_z = 'z';
-			static constexpr auto letter_A = 'A';
-			static constexpr auto letter_Z = 'Z';
-			static constexpr auto digit_0 = '0';
-			static constexpr auto digit_9 = '9';
-			static constexpr auto dot = '.';
-			static constexpr auto underline = '_';
-			static constexpr auto minus_mark = '-';
-			static constexpr auto plus_mark = '+';
-			static constexpr auto colon = ':';
-			static constexpr auto slash = '/';
-			static constexpr auto max_character = 0x7f;
+			static constexpr auto MIN_CHARACTER = 0x1;
+			static constexpr auto LOWERCASE_A = 'a';
+			static constexpr auto LOWERCASE_Z = 'z';
+			static constexpr auto UPPERCASE_A = 'A';
+			static constexpr auto UPPERCASE_Z = 'Z';
+			static constexpr auto DIGIT_0 = '0';
+			static constexpr auto DIGIT_9 = '9';
+			static constexpr auto DOT = '.';
+			static constexpr auto UNDERLINE = '_';
+			static constexpr auto MINUS_MARK = '-';
+			static constexpr auto PLUS_MARK = '+';
+			static constexpr auto COLON = ':';
+			static constexpr auto SLASH = '/';
+			static constexpr auto MAX_CHARACTER = 0x7f;
 		};
 		struct __character_types
 		{
-			static constexpr auto unknown = 0;
-			static constexpr auto escape = 1;
-			static constexpr auto lowercase_letter = 2;
-			static constexpr auto uppercase_letter = 3;
-			static constexpr auto digit = 4;
-			static constexpr auto character = 5;
-			static constexpr auto special = 6;
+			static constexpr auto UNKNOWN = 0;
+			static constexpr auto ESCAPE = 1;
+			static constexpr auto LOWERCASE_LETTER = 2;
+			static constexpr auto UPPERCASE_LETTER = 3;
+			static constexpr auto DIGIT = 4;
+			static constexpr auto CHARACTER = 5;
+			static constexpr auto SPECIAL = 6;
 		};
 		struct __escape_characters
 		{
-			static constexpr auto escape = 0x1B;
-			static constexpr auto opening_brasket = 0x5B;
-			static constexpr auto cursor_up = 0x41;
+			static constexpr auto ESCAPE = 0x1B;
+			static constexpr auto OPENING_BRASKET = 0x5B;
+			static constexpr auto CURSOR_UP = 0x41;
 		};
 		enum class __escape_states
 		{
-			none,
-			brasket,
-			character
+			NONE,
+			BRASKET,
+			CHARACTER
 		};
-		__escape_states _escape_state{__escape_states::none};
+		__escape_states _escape_state{__escape_states::NONE};
 		struct __commands
 		{
 			static constexpr auto IAC = 0xff;
@@ -90,23 +90,23 @@ class ROBO_CLI_device
 		};
 		enum class __command_states
 		{
-			none,
+			NONE,
 			IAC,
-			option,
-			subnegotiation,
-			subnegotiation_IAC,
-			complete
+			OPTION,
+			SUBNEGOTIATION,
+			SUBNEGOTIATION_IAC,
+			COMPLETE
 		};
 		struct __options
 		{
 			static constexpr auto ECHO = 1;
 			static constexpr auto SUPPRESS_GO_AHEAD = 3;
 		};
-		__command_states _command_state{__command_states::none};
+		__command_states _command_state{__command_states::NONE};
 		uint8_t _command{};
 		uint8_t _option{};
 		ROBO_socket _socket{};
-		std::string _device_name{__device_name};
+		std::string _device_name{DEVICE_NAME};
 		std::string _section_name{};
 		std::string _buffer_read{};
 		std::string _buffer_write{};
@@ -114,9 +114,9 @@ class ROBO_CLI_device
 		bool _previous{};
 		bool _end_of_file{};
 		bool _end_of_text{};
-		static constexpr std::size_t __max_line_size = 512;
-		static constexpr std::size_t __max_pending_input = 4 * 1024;
-		static constexpr std::size_t __max_output_batch = 8 * 1024;
+		static constexpr std::size_t MAX_LINE_SIZE = 512;
+		static constexpr std::size_t MAX_PENDING_INPUT = 4 * 1024;
+		static constexpr std::size_t MAX_OUTPUT_BATCH = 8 * 1024;
 		bool process_socket();
 		bool append_input(char character);
 		void append_output(std::string_view text);
@@ -125,15 +125,15 @@ class ROBO_CLI_device
 	public:
 		struct __command_line
 		{
-			static constexpr auto __token_0 = 0;
-			static constexpr auto __token_1 = 1;
-			static constexpr auto __token_2 = 2;
-			static constexpr auto __max_tokens = 5;
-			static constexpr auto __error_quantity = -1;
+			static constexpr auto TOKEN_0 = 0;
+			static constexpr auto TOKEN_1 = 1;
+			static constexpr auto TOKEN_2 = 2;
+			static constexpr auto MAX_TOKENS = 5;
+			static constexpr auto ERROR_QUANTITY = -1;
 			std::string _previous_line;
 			std::string _line;
-			std::string _tokens[__max_tokens];
-			int _tokens_quantity = __error_quantity;
+			std::string _tokens[MAX_TOKENS];
+			int _tokens_quantity = ERROR_QUANTITY;
 			void clear();
 			void clear_line();
 			void clear_tokens();
@@ -163,7 +163,7 @@ class ROBO_CLI_device
 		void set_device_name(const std::string& device_name);
 		void write_buffer();
 	public:
-		ROBO_CLI_device(const std::string device_name = __device_name);
+		ROBO_CLI_device(const std::string device_name = DEVICE_NAME);
 		virtual ~ROBO_CLI_device()
 		{}
 };

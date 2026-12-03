@@ -26,10 +26,10 @@ namespace ROBO_std
 	}
 	std::string to_string(const esp_ip4_addr_t esp_ip4_addr)
 	{
-		static constexpr auto __IP_cstr_size = 16;
-		char IP_cstr[__IP_cstr_size]{0};
+		static constexpr auto IP_CSTR_SIZE = 16;
+		char IP_cstr[IP_CSTR_SIZE]{0};
 		const auto* addr = reinterpret_cast<const uint8_t*>(&esp_ip4_addr.addr);
-		snprintf(IP_cstr, __IP_cstr_size, "%d.%d.%d.%d", addr[0], addr[1], addr[2], addr[3]);
+		snprintf(IP_cstr, IP_CSTR_SIZE, "%d.%d.%d.%d", addr[0], addr[1], addr[2], addr[3]);
 		return IP_cstr;
 	}
 	void to_upper(std::string& s)
@@ -38,13 +38,13 @@ namespace ROBO_std
 	}
 	void trim(std::string& s)
 	{
-		const auto first = s.find_first_not_of(__white_spaces);
+		const auto first = s.find_first_not_of(WHITE_SPACES);
 		if (first == std::string::npos)
 		{
 			s.clear();
 			return;
 		}
-		const auto last = s.find_last_not_of(__white_spaces);
+		const auto last = s.find_last_not_of(WHITE_SPACES);
 		s.erase(last + 1);
 		s.erase(0, first);
 	}

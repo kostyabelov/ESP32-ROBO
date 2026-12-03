@@ -7,26 +7,26 @@
 class ROBO_OLED_128x64: public ROBO_display
 {
 	private:
-		static constexpr const auto __TAG = "ROBO_OLED_128x64";
+		static constexpr const auto TAG = "ROBO_OLED_128x64";
 	public:
 		struct __driver
 		{
-			static constexpr const __type_enum OLED_128x64 = 0;
+			static constexpr const __type_enum OLED_128X64 = 0;
 			static constexpr const __type_enum SH1106 = 1;
 		};
 	private:
-		static constexpr const auto __start_delay_ms = 100;
-		static constexpr const auto __bit_Co = 7;
-		static constexpr const auto __bit_DC = 6;
-		static constexpr const auto __command = 0 << __bit_Co | 0 << __bit_DC;
-		static constexpr const auto __data = 0 << __bit_Co | 1 << __bit_DC;
-		static constexpr const auto __max_page = 8;
-		static constexpr const auto __max_column = 127;
-		static constexpr const auto __SH1106_max_column = 131;
-		static constexpr const auto __width = 128;
-		static constexpr const auto __height = 64;
-		static constexpr const auto __display_bits_per_page = 8;
-		static constexpr const auto __striked_mask = 0x08;
+		static constexpr const auto START_DELAY_MS = 100;
+		static constexpr const auto BIT_CO = 7;
+		static constexpr const auto BIT_DC = 6;
+		static constexpr const auto COMMAND = 0 << BIT_CO | 0 << BIT_DC;
+		static constexpr const auto DATA = 0 << BIT_CO | 1 << BIT_DC;
+		static constexpr const auto MAX_PAGE = 8;
+		static constexpr const auto MAX_COLUMN = 127;
+		static constexpr const auto SH1106_MAX_COLUMN = 131;
+		static constexpr const auto WIDTH = 128;
+		static constexpr const auto HEIGHT = 64;
+		static constexpr const auto DISPLAY_BITS_PER_PAGE = 8;
+		static constexpr const auto STRIKED_MASK = 0x08;
 		struct _commands
 		{
 			static constexpr const auto DISPLAY_ON = 0xAF;
@@ -50,31 +50,31 @@ class ROBO_OLED_128x64: public ROBO_display
 			static constexpr const auto INVERSE_DISPLAY = 0xA7;
 			struct SH1106
 			{
-				static constexpr const auto lower_column = 0x00;
-				static constexpr const auto higher_column = 0x10;
-				static constexpr const auto page_0 = 0xb0;
-				static constexpr const auto end = 0xee;
+				static constexpr const auto LOWER_COLUMN = 0x00;
+				static constexpr const auto HIGHER_COLUMN = 0x10;
+				static constexpr const auto PAGE_0 = 0xb0;
+				static constexpr const auto END = 0xee;
 			};
 			struct fundamental
 			{
-				static constexpr const auto entire_display_on = 0xa5;
+				static constexpr const auto ENTIRE_DISPLAY_ON = 0xa5;
 			};
 			struct addressing
 			{
-				static constexpr const auto column_address = 0x21;
-				static constexpr const auto page_address = 0x22;
+				static constexpr const auto COLUMN_ADDRESS = 0x21;
+				static constexpr const auto PAGE_ADDRESS = 0x22;
 			};
 			struct hardware_configuration
 			{
-				static constexpr const auto segment_remap_RL = 0xa1;
-				static constexpr const auto COM_pins_hardware_configuration = 0xa1;
+				static constexpr const auto SEGMENT_REMAP_RL = 0xa1;
+				static constexpr const auto COM_PINS_HARDWARE_CONFIGURATION = 0xa1;
 			};
 		};
 		ROBO_I2C::device_t _device{};
-		ROBO_I2C::address_t _address{ROBO_I2C::__address::OLED_128x64};
-		uint8_t _max_column{__max_column};
-		uint8_t _max_page{__max_page};
-		uint8_t _driver{__driver::OLED_128x64};
+		ROBO_I2C::address_t _address{ROBO_I2C::__address::OLED_128X64};
+		uint8_t _max_column{MAX_COLUMN};
+		uint8_t _max_page{MAX_PAGE};
+		uint8_t _driver{__driver::OLED_128X64};
 		bool _detected{false};
 		void clear_area(const uint8_t start_column, const uint8_t start_page, const uint8_t end_column, const uint8_t end_page, const uint8_t mask = 0b00000000);
 		void set_next_position_X() override;
@@ -84,7 +84,7 @@ class ROBO_OLED_128x64: public ROBO_display
 		void write_data(const uint8_t data);
 		void write_data(const uint8_t* data, const uint8_t size);
 	public:
-		void initialize(const ROBO_I2C::address_t address = ROBO_I2C::__address::OLED_128x64, const uint8_t driver = __driver::OLED_128x64);
+		void initialize(const ROBO_I2C::address_t address = ROBO_I2C::__address::OLED_128X64, const uint8_t driver = __driver::OLED_128X64);
 		uint16_t width() const override;
 		uint16_t height() const override;
 		void on() override;

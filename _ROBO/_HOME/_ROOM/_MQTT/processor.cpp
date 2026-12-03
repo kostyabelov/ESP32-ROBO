@@ -20,7 +20,7 @@ void ROOM_MQTT_processor::publish(const bool on_connected)
 	if (on_connected_request || heating_state_changed)
 	{
 		std::string heating_state = std::to_string(_settings.heating_mode());
-		if (ROOM_settings::__heating_modes::automatic == _settings.heating_mode())
+		if (ROOM_settings::__heating_modes::AUTOMATIC == _settings.heating_mode())
 		{
 			heating_state += std::to_string(_room.heating_state());
 		}
@@ -33,7 +33,7 @@ void ROOM_MQTT_processor::publish(const bool on_connected)
 		publish_topic(on_connected_request, ROOM_settings::__fields::RS_timer_hour_on.is_set_reset(), _ROOM_topics.SITE_UNIT_RMS_TMR_HON(), _settings.RS_timer_hour_on());
 		publish_topic(on_connected_request, ROOM_settings::__fields::RS_timer_hour_off.is_set_reset(), _ROOM_topics.SITE_UNIT_RMS_TMR_HOF(), _settings.RS_timer_hour_off());
 	}
-	for (int i = 0; i < __max_lights; ++i)
+	for (int i = 0; i < MAX_LIGHTS; ++i)
 	{
 		publish_topic(on_connected_request, ROOM_settings::__fields::light_state[i].is_set_reset(), _ROOM_topics.SITE_UNIT_LGT(i), _settings.light_state(i));
 	}
@@ -55,7 +55,7 @@ void ROOM_MQTT_processor::subscribe()
 	subscribe_topic(_ROOM_topics.SITE_UNIT_RMS_TMR_HON_DEC());
 	subscribe_topic(_ROOM_topics.SITE_UNIT_RMS_TMR_HOF_INC());
 	subscribe_topic(_ROOM_topics.SITE_UNIT_RMS_TMR_HOF_DEC());
-	for (uint8_t i = 0; i < __max_lights; ++i)
+	for (uint8_t i = 0; i < MAX_LIGHTS; ++i)
 	{
 		subscribe_topic(_ROOM_topics.SITE_UNIT_LGT_CTL(i));
 	}
@@ -86,7 +86,7 @@ void ROOM_MQTT_processor::on_DATA(const std::string& topic, const std::string& p
 	{
 		if (_ROOM_topics.SITE_HTN_MOD_CTL() == topic || _ROOM_topics.SITE_UNIT_HTN_MOD_CTL() == topic)
 		{
-			if (const auto value = ROBO_std::stoi_optional(payload, ROOM_settings::__heating_modes::off, ROOM_settings::__heating_modes::automatic))
+			if (const auto value = ROBO_std::stoi_optional(payload, ROOM_settings::__heating_modes::OFF, ROOM_settings::__heating_modes::AUTOMATIC))
 			{
 				_settings.set_heating_mode(static_cast<uint8_t>(*value));
 			}
@@ -104,14 +104,14 @@ void ROOM_MQTT_processor::on_DATA(const std::string& topic, const std::string& p
 	{
 		if (_ROOM_topics.SITE_UNIT_RMS_CTL() == topic)
 		{
-			if (const auto value = ROBO_std::stoi_optional(payload, 0, ROBO_settings::__toggle))
+			if (const auto value = ROBO_std::stoi_optional(payload, 0, ROBO_settings::TOGGLE))
 			{
 				_settings.set_RS_state(*value);
 			}
 		}
 		if (_ROOM_topics.SITE_UNIT_RMS_TMR_CTL() == topic)
 		{
-			if (const auto value = ROBO_std::stoi_optional(payload, 0, ROBO_settings::__toggle))
+			if (const auto value = ROBO_std::stoi_optional(payload, 0, ROBO_settings::TOGGLE))
 			{
 				_settings.set_RS_timer_enabled(*value);
 			}
@@ -135,13 +135,13 @@ void ROOM_MQTT_processor::on_DATA(const std::string& topic, const std::string& p
 	}
 	if (_settings.max_lights())
 	{
-		for (uint8_t i = 0; i < __max_lights; ++i)
+		for (uint8_t i = 0; i < MAX_LIGHTS; ++i)
 		{
 			if (_settings.light_exists(i))
 			{
 				if (_ROOM_topics.SITE_UNIT_LGT_CTL(i) == topic)
 				{
-					if (const auto value = ROBO_std::stoi_optional(payload, 0, ROBO_settings::__toggle))
+					if (const auto value = ROBO_std::stoi_optional(payload, 0, ROBO_settings::TOGGLE))
 					{
 						_settings.set_light_state(i, *value);
 					}

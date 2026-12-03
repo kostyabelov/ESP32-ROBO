@@ -37,22 +37,22 @@ class ROBO_BMP280: public ROBO_thread
 			static constexpr auto T_SB_2000		= 0b11000000;
 			static constexpr auto T_SB_4000		= 0b11100000;
 			static constexpr auto FILTER_OFF 	= 0b00000000;
-			static constexpr auto FILTER_x2		= 0b00000100;
-			static constexpr auto FILTER_x4		= 0b00001000;
-			static constexpr auto FILTER_x8		= 0b00001100;
-			static constexpr auto FILTER_x16	= 0b00010000;
+			static constexpr auto FILTER_X2		= 0b00000100;
+			static constexpr auto FILTER_X4		= 0b00001000;
+			static constexpr auto FILTER_X8		= 0b00001100;
+			static constexpr auto FILTER_X16	= 0b00010000;
 			static constexpr auto SPI3W_EN		= 0b00000001;
 		};
 	private:
-		static constexpr auto __TAG = "ROBO_BMP280";
-		static constexpr ROBO_I2C::address_t __address = ROBO_I2C::__address::BMP280;
-		static constexpr auto __mmHg_per_Pa = 0.0075;
-		static constexpr int32_t __skipped_measurement = 0x80000;
-		static constexpr uint8_t __mode_mask = 0x03;
-		static constexpr uint8_t __chip_id = 0x58;
-		static constexpr uint8_t __im_update_mask = 0x01;
+		static constexpr auto TAG = "ROBO_BMP280";
+		static constexpr ROBO_I2C::address_t ADDRESS = ROBO_I2C::__address::BMP280;
+		static constexpr auto MM_HG_PER_PA = 0.0075;
+		static constexpr int32_t SKIPPED_MEASUREMENT = 0x80000;
+		static constexpr uint8_t MODE_MASK = 0x03;
+		static constexpr uint8_t CHIP_ID = 0x58;
+		static constexpr uint8_t IM_UPDATE_MASK = 0x01;
 		/* PA
-		static constexpr const float __pressure_altitude_DLPF_K = 0.99;
+		static constexpr const float PRESSURE_ALTITUDE_DLPF_K = 0.99;
 		*/
 		struct __REGISTERS
 		{
@@ -62,10 +62,10 @@ class ROBO_BMP280: public ROBO_thread
 			static constexpr auto CONFIG		= 0xF5;
 			static constexpr auto PRESS_MSB		= 0xF7;
 			static constexpr auto PRESS_LSB		= 0xF8;
-			static constexpr auto PRESS_xLSB	= 0xF9;
+			static constexpr auto PRESS_X_LSB	= 0xF9;
 			static constexpr auto TEMP_MSB		= 0xFA;
 			static constexpr auto TEMP_LSB		= 0xFB;
-			static constexpr auto TEMP_xLSB		= 0xFC;
+			static constexpr auto TEMP_X_LSB		= 0xFC;
 			static constexpr auto DIG_T1		= 0x88;
 			static constexpr auto DIG_T2		= 0x8A;
 			static constexpr auto DIG_T3		= 0x8C;
@@ -127,7 +127,7 @@ class ROBO_BMP280: public ROBO_thread
 		*/
 		inline float_optional_t pressure_mmHg() const
 		{
-			return _pressure ? float_optional_t(*_pressure * __mmHg_per_Pa) : std::nullopt;
+			return _pressure ? float_optional_t(*_pressure * MM_HG_PER_PA) : std::nullopt;
 		}
 		inline float_optional_t temperature() const
 		{

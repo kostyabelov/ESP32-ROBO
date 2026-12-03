@@ -60,49 +60,49 @@ class ROBO_FC
 			ROBO_math::vector _v_K_g;
 			ROBO_math::vector _v_azimuth;
 		};
-		static constexpr EventBits_t __Event_idle = __bit_1;
-		static constexpr EventBits_t __Command_calmag = __bit_2;
-		static constexpr EventBits_t __Event_calmag_refused = __bit_3;
-		static constexpr EventBits_t __Event_calmag_started = __bit_4;
-		static constexpr EventBits_t __Event_calmag_done = __bit_5;
+		static constexpr EventBits_t EVENT_IDLE = BIT_1;
+		static constexpr EventBits_t COMMAND_CALMAG = BIT_2;
+		static constexpr EventBits_t EVENT_CALMAG_REFUSED = BIT_3;
+		static constexpr EventBits_t EVENT_CALMAG_STARTED = BIT_4;
+		static constexpr EventBits_t EVENT_CALMAG_DONE = BIT_5;
 	private:
-		static constexpr auto __TAG = "ROBO_FC";
-		static constexpr auto __Task_name = "FC";
-		static constexpr auto __Task_stack_size = 4096;
+		static constexpr auto TAG = "ROBO_FC";
+		static constexpr auto TASK_NAME = "FC";
+		static constexpr auto TASK_STACK_SIZE = 4096;
 		static TaskHandle_t _TaskHandle;
 		static EventGroupHandle_t _EventGroupHandle;
 		static void Task(void* args);
 		static QueueHandle_t _vectors_QueueHandle;
-		static constexpr EventBits_t __Event_started = __bit_0;
+		static constexpr EventBits_t EVENT_STARTED = BIT_0;
 		enum class __states
 		{
 			SOR,
-			idle,
-			calmag,
-			running
+			IDLE,
+			CALMAG,
+			RUNNING
 		};
 		static __states _state;
 	public:
 		void start();
 		bool idle()
 		{
-			return (xEventGroupClearBits(_EventGroupHandle, __Event_idle) & __Event_idle) != 0;
+			return (xEventGroupClearBits(_EventGroupHandle, EVENT_IDLE) & EVENT_IDLE) != 0;
 		}
 		void calmag()
 		{
-			xEventGroupSetBits(_EventGroupHandle, __Command_calmag);
+			xEventGroupSetBits(_EventGroupHandle, COMMAND_CALMAG);
 		}
 		bool calmag_started()
 		{
-			return (xEventGroupClearBits(_EventGroupHandle, __Event_calmag_started) & __Event_calmag_started) != 0;
+			return (xEventGroupClearBits(_EventGroupHandle, EVENT_CALMAG_STARTED) & EVENT_CALMAG_STARTED) != 0;
 		}
 		bool calmag_refused()
 		{
-			return (xEventGroupClearBits(_EventGroupHandle, __Event_calmag_refused) & __Event_calmag_refused) != 0;
+			return (xEventGroupClearBits(_EventGroupHandle, EVENT_CALMAG_REFUSED) & EVENT_CALMAG_REFUSED) != 0;
 		}
 		bool calmag_done()
 		{
-			return (xEventGroupClearBits(_EventGroupHandle, __Event_calmag_done) & __Event_calmag_done) != 0;
+			return (xEventGroupClearBits(_EventGroupHandle, EVENT_CALMAG_DONE) & EVENT_CALMAG_DONE) != 0;
 		}
 		inline bool vectors(__vectors& vectors)
 		{

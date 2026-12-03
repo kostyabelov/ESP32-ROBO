@@ -8,7 +8,7 @@
 class ROBO_IR: public ROBO_thread
 {
 	private:
-		static constexpr auto __TAG = "ROBO_IR";
+		static constexpr auto TAG = "ROBO_IR";
 	public:
 		struct __packet
 		{
@@ -18,7 +18,7 @@ class ROBO_IR: public ROBO_thread
 		};
 		using packet_optional_t = std::optional<__packet>;
 	private:
-		static constexpr auto __queue_size = 5;
+		static constexpr auto QUEUE_SIZE = 5;
 		static QueueHandle_t _QueueHandle;
 	protected:
 		static void queue_packet(const __packet& packet);

@@ -34,9 +34,9 @@ esp_err_t ROBO_BMP280::read_calibration()
 		{
 			return err;
 		}
-		if ((ctrl_meas & __mode_mask) != __CTRL_MEAS::MODE_SLEEP)
+		if ((ctrl_meas & MODE_MASK) != __CTRL_MEAS::MODE_SLEEP)
 		{
-			const auto sleep_ctrl = static_cast<uint8_t>(ctrl_meas & ~__mode_mask);
+			const auto sleep_ctrl = static_cast<uint8_t>(ctrl_meas & ~MODE_MASK);
 			err = ROBO_I2C::register_write_byte(_device, __REGISTERS::CTRL_MEAS, sleep_ctrl);
 			return err == ESP_OK ? ESP_ERR_INVALID_STATE : err;
 		}
@@ -46,7 +46,7 @@ esp_err_t ROBO_BMP280::read_calibration()
 		{
 			return err;
 		}
-		if ((status & __im_update_mask) != 0)
+		if ((status & IM_UPDATE_MASK) != 0)
 		{
 			return ESP_ERR_INVALID_STATE;
 		}
@@ -115,7 +115,7 @@ esp_err_t ROBO_BMP280::read_calibration()
 
 bool ROBO_BMP280::detect()
 {
-	const bool detected = ROBO_I2C::detect(__address);
+	const bool detected = ROBO_I2C::detect(ADDRESS);
 	if (!detected)
 	{
 		_calibration_read = false;
@@ -148,13 +148,13 @@ void ROBO_BMP280::process_event()
 	const int32_t raw_pressure = (static_cast<int32_t>(data[0]) << 12) | (static_cast<int32_t>(data[1]) << 4) | (static_cast<int32_t>(data[2]) >> 4);
 	const int32_t raw_temperature = (static_cast<int32_t>(data[3]) << 12) |
 		(static_cast<int32_t>(data[4]) << 4) | (static_cast<int32_t>(data[5]) >> 4);
-	if (raw_pressure == __skipped_measurement || raw_temperature == __skipped_measurement)
+	if (raw_pressure == SKIPPED_MEASUREMENT || raw_temperature == SKIPPED_MEASUREMENT)
 	{
-		if ((_defaults._CTRL_MEAS & __mode_mask) == __CTRL_MEAS::MODE_NORMAL)
+		if ((_defaults._CTRL_MEAS & MODE_MASK) == __CTRL_MEAS::MODE_NORMAL)
 		{
 			uint8_t ctrl_meas = 0;
 			const esp_err_t err = ROBO_I2C::register_read_byte(_device, __REGISTERS::CTRL_MEAS, ctrl_meas);
-			if (err == ESP_OK && (ctrl_meas & __mode_mask) == __CTRL_MEAS::MODE_SLEEP)
+			if (err == ESP_OK && (ctrl_meas & MODE_MASK) == __CTRL_MEAS::MODE_SLEEP)
 			{
 				_calibration_read = false;
 			}
@@ -202,7 +202,7 @@ esp_err_t ROBO_BMP280::initialize()
 {
 	if (_device == nullptr)
 	{
-		const esp_err_t err = ROBO_I2C::device(__address, _device);
+		const esp_err_t err = ROBO_I2C::device(ADDRESS, _device);
 		if (err != ESP_OK)
 		{
 			return err;
@@ -221,7 +221,7 @@ void ROBO_BMP280::process_event()
 	}
 	else
 	{
-		_pressure_altitude_DLPF = _pressure_altitude_DLPF * __pressure_altitude_DLPF_K + pressure_altitude() * (1.0 - __pressure_altitude_DLPF_K);
+		_pressure_altitude_DLPF = _pressure_altitude_DLPF * PRESSURE_ALTITUDE_DLPF_K + pressure_altitude() * (1.0 - PRESSURE_ALTITUDE_DLPF_K);
 	}
 }
 */

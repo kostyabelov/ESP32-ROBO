@@ -7,18 +7,18 @@ class ROBO_MQTT_topics
 {
 	protected:
 		ROBO_MQTT_topics() = default;
-		static constexpr auto __REQ = "REQ";
-		static constexpr auto __TMP = "TMP";
-		static constexpr auto __HMD = "HMD";
-		static constexpr auto __PRS = "PRS";
-		static constexpr auto __ONL = "ONL";
+		static constexpr auto REQ = "REQ";
+		static constexpr auto TMP = "TMP";
+		static constexpr auto HMD = "HMD";
+		static constexpr auto PRS = "PRS";
+		static constexpr auto ONL = "ONL";
 	private:
 		std::string _SITE;
 		std::string _SITE_REQ;
 		std::string _SITE_UNIT;
 		std::string _SITE_UNIT_ONL;
 	protected:
-		static constexpr auto __DIV = '/';
+		static constexpr auto DIV = '/';
 		static std::string concatenate(std::initializer_list<std::string> list);
 		const std::string& SITE() const
 		{
@@ -30,8 +30,8 @@ class ROBO_MQTT_topics
 		}
 		virtual void set()
 		{
-			_SITE_REQ = concatenate({SITE(), __REQ});
-			_SITE_UNIT_ONL = concatenate({SITE_UNIT(), __ONL});
+			_SITE_REQ = concatenate({SITE(), REQ});
+			_SITE_UNIT_ONL = concatenate({SITE_UNIT(), ONL});
 		}
 	public:
 		ROBO_MQTT_topics(const ROBO_MQTT_topics&) = delete;

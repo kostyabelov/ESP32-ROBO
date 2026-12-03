@@ -6,9 +6,9 @@
 class ROBO_DISPLAY_MQTT: public ROBO_DISPLAY_parameter
 {
 	private:
-		static constexpr auto __TAG = "ROBO_DISPLAY_MQTT";
-		static constexpr auto __interval_millis = 100;
-		static constexpr ROBO_DISPLAY_parameter::__configuration __configuration{
+		static constexpr auto TAG = "ROBO_DISPLAY_MQTT";
+		static constexpr auto INTERVAL_MILLIS = 100;
+		static constexpr ROBO_DISPLAY_parameter::__configuration CONFIGURATION{
 			._header
 			{
 				._position_X = 180,
@@ -18,7 +18,7 @@ class ROBO_DISPLAY_MQTT: public ROBO_DISPLAY_parameter
 			},
 			._value
 			{
-				._font = ROBO_IPS_240x240::_font_6x8_special,
+				._font = ROBO_IPS_240x240::FONT_6X8_SPECIAL,
 				._length = 1
 			}
 		};
@@ -26,13 +26,13 @@ class ROBO_DISPLAY_MQTT: public ROBO_DISPLAY_parameter
 		{
 			struct colors
 			{
-				static constexpr auto connected = ROBO_IPS_240x240::__color_GREEN;
-				static constexpr auto not_connected = ROBO_IPS_240x240::__color_RED;
+				static constexpr auto CONNECTED = ROBO_IPS_240x240::COLOR_GREEN;
+				static constexpr auto NOT_CONNECTED = ROBO_IPS_240x240::COLOR_RED;
 			};
 			struct characters
 			{
-				static constexpr auto connected = __special_characters::connected;
-				static constexpr auto not_connected = __special_characters::not_connected;
+				static constexpr auto CONNECTED = __special_characters::CONNECTED;
+				static constexpr auto NOT_CONNECTED = __special_characters::NOT_CONNECTED;
 			};
 		};
 		ROBO_MQTT_processor& _MQTT_processor;
@@ -40,7 +40,7 @@ class ROBO_DISPLAY_MQTT: public ROBO_DISPLAY_parameter
 		esp_err_t initialize() override;
 		void process_event() override;
 		ROBO_DISPLAY_MQTT(ROBO_settings& settings, ROBO_IPS_240x240& IPS_240x240, ROBO_MQTT_processor& MQTT_processor):
-			ROBO_DISPLAY_parameter(settings, IPS_240x240, __configuration),
+			ROBO_DISPLAY_parameter(settings, IPS_240x240, CONFIGURATION),
 			_MQTT_processor(MQTT_processor)
 		{}
 };

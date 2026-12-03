@@ -7,20 +7,20 @@ void ROBO_OLED_128x64::clear_area(const uint8_t start_column, const uint8_t star
 		uint8_t column = start_column;
 		for (uint8_t page = start_page; page <= end_page; ++page)
 		{
-			write_command(_commands::SH1106::page_0 + page);
-			write_command(_commands::SH1106::lower_column + (column & 0x0f));
-			write_command(_commands::SH1106::higher_column + ((column & 0xf0) >> 4));
+			write_command(_commands::SH1106::PAGE_0 + page);
+			write_command(_commands::SH1106::LOWER_COLUMN + (column & 0x0f));
+			write_command(_commands::SH1106::HIGHER_COLUMN + ((column & 0xf0) >> 4));
 			for (uint16_t i = 0; i < (end_column - start_column + 1); ++i)
 			{
 				write_data(mask);
 			}
-			write_command(_commands::SH1106::end);
+			write_command(_commands::SH1106::END);
 		}
 	}
 	else
 	{
-		write_command(_commands::addressing::column_address, start_column, end_column);
-		write_command(_commands::addressing::page_address, start_page, end_page);
+		write_command(_commands::addressing::COLUMN_ADDRESS, start_column, end_column);
+		write_command(_commands::addressing::PAGE_ADDRESS, start_page, end_page);
 		for (uint16_t i = 0; i < (end_column - start_column + 1) * (end_page - start_page + 1); ++i)
 		{
 			write_data(mask);
@@ -37,12 +37,12 @@ void ROBO_OLED_128x64::write_command(const uint8_t command)
 {
 	if (_detected)
 	{
-		static constexpr const ROBO_I2C::__type_size __buffer_size = 2;
-		ROBO_I2C::__type_data buffer[__buffer_size]{
-			__command,
+		static constexpr const ROBO_I2C::__type_size BUFFER_SIZE = 2;
+		ROBO_I2C::__type_data buffer[BUFFER_SIZE]{
+			COMMAND,
 			command
 		};
-		_I2C.write_data(_device, buffer, __buffer_size);
+		_I2C.write_data(_device, buffer, BUFFER_SIZE);
 	}
 }
 
@@ -50,13 +50,13 @@ void ROBO_OLED_128x64::write_command(const uint8_t command, const uint8_t data)
 {
 	if (_detected)
 	{
-		static constexpr const ROBO_I2C::__type_size __buffer_size = 3;
-		ROBO_I2C::__type_data buffer[__buffer_size]{
-			__command,
+		static constexpr const ROBO_I2C::__type_size BUFFER_SIZE = 3;
+		ROBO_I2C::__type_data buffer[BUFFER_SIZE]{
+			COMMAND,
 			command,
 			data
 		};
-		_I2C.write_data(_device, buffer, __buffer_size);
+		_I2C.write_data(_device, buffer, BUFFER_SIZE);
 	}
 }
 
@@ -64,14 +64,14 @@ void ROBO_OLED_128x64::write_command(const uint8_t command, const uint8_t data_1
 {
 	if (_detected)
 	{
-		static constexpr const ROBO_I2C::__type_size __buffer_size = 4;
-		ROBO_I2C::__type_data buffer[__buffer_size]{
-			__command,
+		static constexpr const ROBO_I2C::__type_size BUFFER_SIZE = 4;
+		ROBO_I2C::__type_data buffer[BUFFER_SIZE]{
+			COMMAND,
 			command,
 			data_1,
 			data_2
 		};
-		_I2C.write_data(_device, buffer, __buffer_size);
+		_I2C.write_data(_device, buffer, BUFFER_SIZE);
 	}
 }
 
@@ -79,12 +79,12 @@ void ROBO_OLED_128x64::write_data(const uint8_t data)
 {
 	if (_detected)
 	{
-		static constexpr const ROBO_I2C::__type_size __buffer_size = 2;
-		ROBO_I2C::__type_data buffer[__buffer_size]{
-			__data,
+		static constexpr const ROBO_I2C::__type_size BUFFER_SIZE = 2;
+		ROBO_I2C::__type_data buffer[BUFFER_SIZE]{
+			DATA,
 			data
 		};
-		_I2C.write_data(_device, buffer, __buffer_size);
+		_I2C.write_data(_device, buffer, BUFFER_SIZE);
 	}
 }
 
@@ -92,7 +92,7 @@ void ROBO_OLED_128x64::write_data(const uint8_t* data, const uint8_t size)
 {
 	if (_detected)
 	{
-		_I2C.write_1_data(_device, __data, data, size);
+		_I2C.write_1_data(_device, DATA, data, size);
 	}
 }
 
@@ -121,12 +121,12 @@ void ROBO_OLED_128x64::initialize(const ROBO_I2C::address_t address, const uint8
 
 uint16_t ROBO_OLED_128x64::width() const
 {
-	return __width;
+	return WIDTH;
 }
 
 uint16_t ROBO_OLED_128x64::height() const
 {
-	return __height;
+	return HEIGHT;
 }
 
 void ROBO_OLED_128x64::off()
@@ -141,7 +141,7 @@ void ROBO_OLED_128x64::on()
 
 void ROBO_OLED_128x64::clear()
 {
-	clear_area(0, 0, _driver == __driver::SH1106 ? __SH1106_max_column: _max_column, _max_page);
+	clear_area(0, 0, _driver == __driver::SH1106 ? SH1106_MAX_COLUMN: _max_column, _max_page);
 }
 
 void ROBO_OLED_128x64::set_position(const uint16_t position_X, const uint16_t position_Y)
@@ -161,33 +161,33 @@ void ROBO_OLED_128x64::draw_character(const char character)
 		uint8_t column = position_X() + 2;
 		for (uint8_t page = 0; page < font_height_bytes(); ++page)
 		{
-			write_command(_commands::SH1106::page_0 + position_Y() + page);
-			write_command(_commands::SH1106::lower_column + (column & 0x0f));
-			write_command(_commands::SH1106::higher_column + ((column & 0xf0) >> 4));
+			write_command(_commands::SH1106::PAGE_0 + position_Y() + page);
+			write_command(_commands::SH1106::LOWER_COLUMN + (column & 0x0f));
+			write_command(_commands::SH1106::HIGHER_COLUMN + ((column & 0xf0) >> 4));
 			uint8_t data[font_width()];
 			for (uint8_t i = 0; i < font_width(); ++i)
 			{
 				data[i] = *(offset + font_width() * page + i);
 				if (font_striked_out())
 				{
-					data[i] |= __striked_mask;
+					data[i] |= STRIKED_MASK;
 				}
 			}
 			write_data(data, font_width());
-			write_command(_commands::SH1106::end, false);
+			write_command(_commands::SH1106::END, false);
 		}
 	}
 	else
 	{
-		write_command(_commands::addressing::column_address, position_X() * font_width(), position_X() * font_width() + font_width() - 1);
-		write_command(_commands::addressing::page_address, position_Y(), position_Y() + font_height_bytes() - 1);
+		write_command(_commands::addressing::COLUMN_ADDRESS, position_X() * font_width(), position_X() * font_width() + font_width() - 1);
+		write_command(_commands::addressing::PAGE_ADDRESS, position_Y(), position_Y() + font_height_bytes() - 1);
 		uint8_t data[font_width() * font_height_bytes()];
 		for (int i = 0; i < font_width() * font_height_bytes(); ++i)
 		{
 			data[i] = *(font_character_offset(character) + i);
 			if (_font_striked_out)
 			{
-				data[i] |= __striked_mask;
+				data[i] |= STRIKED_MASK;
 			}
 		}
 		write_data(data, font_width() * font_height_bytes());

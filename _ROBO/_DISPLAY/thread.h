@@ -8,19 +8,19 @@ class ROBO_DISPLAY_thread: public ROBO_thread
 	public:
 		struct __special_characters
 		{
-			static constexpr auto space = '\x1';
-			static constexpr auto not_connected = '\x2';
-			static constexpr auto disabled = '\x2';
-			static constexpr auto connected = '\x3';
-			static constexpr auto paused = '\x4';
-			static constexpr auto stop = '\x5';
-			static constexpr auto on = '\x6';
-			static constexpr auto off = '\x7';
-			static constexpr auto on_off = '\x8';
-			static constexpr auto dash = '\x9';
+			static constexpr auto SPACE = '\x1';
+			static constexpr auto NOT_CONNECTED = '\x2';
+			static constexpr auto DISABLED = '\x2';
+			static constexpr auto CONNECTED = '\x3';
+			static constexpr auto PAUSED = '\x4';
+			static constexpr auto STOP = '\x5';
+			static constexpr auto ON = '\x6';
+			static constexpr auto OFF = '\x7';
+			static constexpr auto ON_OFF = '\x8';
+			static constexpr auto DASH = '\x9';
 		};
 	protected:
-		static constexpr auto __space = ' ';
+		static constexpr auto SPACE = ' ';
 		ROBO_IPS_240x240& _IPS_240x240;
 	public:
 		ROBO_DISPLAY_thread(ROBO_settings& settings, ROBO_IPS_240x240& IPS_240x240):

@@ -23,10 +23,10 @@ class HOME_MQTT_processor: public ROBO_MQTT_processor
 			static ROBO_flag WST_humidity;
 		};
 	private:
-		static constexpr auto __TAG = "HOME_MQTT_processor";
-		static constexpr auto __WST_expiration_seconds = 60;
-		static constexpr auto __WST_temperature_min = -50.0f;
-		static constexpr auto __WST_temperature_max = 80.0f;
+		static constexpr auto TAG = "HOME_MQTT_processor";
+		static constexpr auto WST_EXPIRATION_SECONDS = 60;
+		static constexpr auto WST_TEMPERATURE_MIN = -50.0f;
+		static constexpr auto WST_TEMPERATURE_MAX = 80.0f;
 		HOME_settings& _settings;
 		HOME_MQTT_topics& _HOME_topics;
 		HOME& _home;
@@ -37,11 +37,11 @@ class HOME_MQTT_processor: public ROBO_MQTT_processor
 		ROBO_timer_optional_t _WST_humidity_timestamp{std::nullopt};
 		inline bool WST_temperature_expired() const
 		{
-			return !_WST_temperature_timestamp || ROBO_timer::exceeded(ROBO_timer::seconds(), *_WST_temperature_timestamp, __WST_expiration_seconds);
+			return !_WST_temperature_timestamp || ROBO_timer::exceeded(ROBO_timer::seconds(), *_WST_temperature_timestamp, WST_EXPIRATION_SECONDS);
 		}
 		inline bool WST_humidity_expired() const
 		{
-			return !_WST_humidity_timestamp || ROBO_timer::exceeded(ROBO_timer::seconds(), *_WST_humidity_timestamp, __WST_expiration_seconds);
+			return !_WST_humidity_timestamp || ROBO_timer::exceeded(ROBO_timer::seconds(), *_WST_humidity_timestamp, WST_EXPIRATION_SECONDS);
 		}
 	protected:
 		void subscribe() override;

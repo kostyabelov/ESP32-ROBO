@@ -12,22 +12,22 @@ class WST_CLI: public ROBO_CLI
 		{
 			struct sections
 			{
-				static constexpr auto sensors = "SENSORS";
+				static constexpr auto SENSORS = "SENSORS";
 			};
 			struct variables
 			{
-				static constexpr auto update_interval = "UPDATEINTERVAL";
+				static constexpr auto UPDATE_INTERVAL = "UPDATEINTERVAL";
 			};
 			struct titles
 			{
 				struct NVRAM
 				{
-					static constexpr auto update_interval = "Update interval (s)";
+					static constexpr auto UPDATE_INTERVAL = "Update interval (s)";
 				};
 				struct sensors
 				{
-					static constexpr auto temperature = "Temperature (C)";
-					static constexpr auto humidity = "Humidity (%)";
+					static constexpr auto TEMPERATURE = "Temperature (C)";
+					static constexpr auto HUMIDITY = "Humidity (%)";
 				};
 			};
 		};

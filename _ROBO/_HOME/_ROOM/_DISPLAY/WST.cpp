@@ -53,7 +53,7 @@ void ROOM_DISPLAY_WST::set_values()
 
 esp_err_t ROOM_DISPLAY_WST::initialize()
 {
-	set_interval_millis(__interval_millis);
+	set_interval_millis(INTERVAL_MILLIS);
 	set_values();
 	_T_out.initialize();
 	_H_out.initialize();

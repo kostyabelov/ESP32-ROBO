@@ -18,16 +18,16 @@ esp_err_t ROBO_NVS_SPIFFS::initialize()
 	if (ROBO_SPIFFS::mounted())
 	{
 		DMA_ATTR static struct stat file_stat{};
-		if (stat(__FILE, &file_stat) == 0)
+		if (stat(FILE, &file_stat) == 0)
 		{
-			if (__SIZE == file_stat.st_size)
+			if (SIZE == file_stat.st_size)
 			{
 				_initialized = true;
 				return ESP_OK;
 			}
 			else
 			{
-				if (unlink(__FILE))
+				if (unlink(FILE))
 				{
 					return ESP_FAIL;
 				}
@@ -37,12 +37,12 @@ esp_err_t ROBO_NVS_SPIFFS::initialize()
 		{
 			return ESP_FAIL;
 		}
-		const int fd = open(__FILE, O_CREAT | O_TRUNC | O_WRONLY, 0666);
+		const int fd = open(FILE, O_CREAT | O_TRUNC | O_WRONLY, 0666);
 		if (fd != -1)
 		{
-			DMA_ATTR static uint8_t buffer[__SIZE];
-			memset(buffer, 0, __SIZE);
-			const bool write_fsync = ::write(fd, buffer, __SIZE) == static_cast<ssize_t>(__SIZE) && fsync(fd) == 0;
+			DMA_ATTR static uint8_t buffer[SIZE];
+			memset(buffer, 0, SIZE);
+			const bool write_fsync = ::write(fd, buffer, SIZE) == static_cast<ssize_t>(SIZE) && fsync(fd) == 0;
 			const int ret = close(fd);
 			if (write_fsync && ret == 0)
 			{
@@ -75,7 +75,7 @@ esp_err_t ROBO_NVS_SPIFFS::read(off_t offset, size_t size, uint8_t* data)
 	{
 		return ESP_ERR_INVALID_STATE;
 	}
-	if (offset < 0 || offset > __SIZE || size > static_cast<size_t>(__SIZE - offset))
+	if (offset < 0 || offset > SIZE || size > static_cast<size_t>(SIZE - offset))
 	{
 		return ESP_ERR_INVALID_SIZE;
 	}
@@ -87,7 +87,7 @@ esp_err_t ROBO_NVS_SPIFFS::read(off_t offset, size_t size, uint8_t* data)
 	{
 		return ESP_ERR_INVALID_ARG;
 	}
-	const int fd = open(__FILE, O_RDONLY);
+	const int fd = open(FILE, O_RDONLY);
 	if (fd < 0)
 	{
 		return ESP_FAIL;
@@ -103,7 +103,7 @@ esp_err_t ROBO_NVS_SPIFFS::write(off_t offset, size_t size, const uint8_t* data)
 	{
 		return ESP_ERR_INVALID_STATE;
 	}
-	if (offset < 0 || offset > __SIZE || size > static_cast<size_t>(__SIZE - offset))
+	if (offset < 0 || offset > SIZE || size > static_cast<size_t>(SIZE - offset))
 	{
 		return ESP_ERR_INVALID_SIZE;
 	}
@@ -115,7 +115,7 @@ esp_err_t ROBO_NVS_SPIFFS::write(off_t offset, size_t size, const uint8_t* data)
 	{
 		return ESP_ERR_INVALID_ARG;
 	}
-	const int fd = open(__FILE, O_WRONLY);
+	const int fd = open(FILE, O_WRONLY);
 	if (fd < 0)
 	{
 		return ESP_FAIL;

@@ -51,8 +51,8 @@ void ROBO_NVS_24LC::process_raw()
 	}
 	_offset += block_size;
 	_write_size -= block_size;
-	_page_size = __page_size;
-	_write_deadline = ROBO_timer::millis() + __timeout;
+	_page_size = PAGE_SIZE;
+	_write_deadline = ROBO_timer::millis() + TIMEOUT;
 }
 
 esp_err_t ROBO_NVS_24LC::read(off_t offset, size_t size, uint8_t* data)
@@ -99,8 +99,8 @@ esp_err_t ROBO_NVS_24LC::write(off_t offset, size_t size, const uint8_t* data)
 	_data = data;
 	_write_size = size;
 	_offset = 0;
-	_page_size = __page_size - _address % __page_size;
-	_write_deadline = ROBO_timer::millis() + __timeout;
+	_page_size = PAGE_SIZE - _address % PAGE_SIZE;
+	_write_deadline = ROBO_timer::millis() + TIMEOUT;
 	set_busy();
 	return ESP_OK;
 }

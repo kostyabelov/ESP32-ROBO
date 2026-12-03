@@ -72,7 +72,7 @@ void ROBO_socket::process()
 {
 	if (connected())
 	{
-		const ssize_t bytes_read = read(_buffer, __buffer_size);
+		const ssize_t bytes_read = read(_buffer, BUFFER_SIZE);
 		if (bytes_read > 0)
 		{
 			_buffer_read.append(_buffer, static_cast<size_t>(bytes_read));

@@ -5,9 +5,9 @@
 class ROBO_NVS_SPIFFS: public ROBO_NVS_storage
 {
 	private:
-		static constexpr auto __TAG = "ROBO_NVS_SPIFFS";
-		static constexpr auto __FILE = "/SPIFFS/settings.bin";
-		static constexpr auto __SIZE = 8192;
+		static constexpr auto TAG = "ROBO_NVS_SPIFFS";
+		static constexpr auto FILE = "/SPIFFS/settings.bin";
+		static constexpr auto SIZE = 8192;
 		bool _initialized{false};
 	public:
 		bool detect() const override;

@@ -7,12 +7,12 @@ namespace ROBO_I2C
 	using address_t = uint8_t;
 	struct __address
 	{
-		static constexpr address_t IPS_240x240	= 0x30;
+		static constexpr address_t IPS_240X240	= 0x30;
 		static constexpr address_t AHT21		= 0x38;
 		static constexpr address_t SHT30		= 0x44;
 		static constexpr address_t BMP280		= 0x76;
 		static constexpr address_t NVS24LC		= 0x50;
-		static constexpr address_t OLED_128x64	= 0x3c;
+		static constexpr address_t OLED_128X64	= 0x3c;
 		static constexpr address_t DS3231		= 0x68;
 		static constexpr address_t MPU9250		= 0x68;
 		static constexpr address_t ICM20948_0	= 0x68;

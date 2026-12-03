@@ -12,30 +12,30 @@ class CONTROL_settings: public HOME_settings
 		};
 		struct __V
 		{
-			static constexpr auto channels = 8;
-			static constexpr auto max_value = 4095;
+			static constexpr auto CHANNELS = 8;
+			static constexpr auto MAX_VALUE = 4095;
 		};
 		struct __beeper_frequency
 		{
-			static constexpr auto factory = 1953;
-			static constexpr auto minimal = 1024;
-			static constexpr auto maximal = 4096;
+			static constexpr auto FACTORY = 1953;
+			static constexpr auto MINIMAL = 1024;
+			static constexpr auto MAXIMAL = 4096;
 		};
 		struct __SMS
 		{
-			static constexpr auto phones = 4;
-			static constexpr auto phone_size = 17;
-			static constexpr auto delay_factory = 60;
-			static constexpr auto delay_minimal = 1;
-			static constexpr auto delay_maximal = 3600;
+			static constexpr auto PHONES = 4;
+			static constexpr auto PHONE_SIZE = 17;
+			static constexpr auto DELAY_FACTORY = 60;
+			static constexpr auto DELAY_MINIMAL = 1;
+			static constexpr auto DELAY_MAXIMAL = 3600;
 		};
 	private:
 		struct __data
 		{
-			uint16_t _V_calibration[__V::channels];
+			uint16_t _V_calibration[__V::CHANNELS];
 			uint32_t _beeper_frequency;
 			bool _beeper_disabled;
-			char _SMS_phones[__SMS::phones][__SMS::phone_size];
+			char _SMS_phones[__SMS::PHONES][__SMS::PHONE_SIZE];
 			uint16_t _SMS_delay;
 		} _data{};
 	public:

@@ -14,16 +14,16 @@ class ROBO_SNTP: public ROBO_thread
 		};
 		enum class __states
 		{
-			none,
-			processing,
-			failed
+			NONE,
+			PROCESSING,
+			FAILED
 		};
 	private:
-		static constexpr auto __TAG = "ROBO_SNTP";
+		static constexpr auto TAG = "ROBO_SNTP";
 		ROBO_SNTP_protocol& _SNTP_protocol;
 		ROBO_timer::tick_t _last_request_millis{};
 		ROBO_timer::tick_t _next_request_interval_millis{};
-		__states _state{__states::none};
+		__states _state{__states::NONE};
 		bool _secondary{false};
 		inline void set_state(const __states state)
 		{

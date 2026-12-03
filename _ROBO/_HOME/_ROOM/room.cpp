@@ -8,10 +8,10 @@ void ROOM::update_heating_state()
 	if (_settings.heating_enabled())
 	{
 		const float_optional_t T = _AHT21.temperature();
-		if (T && (_settings.heating_mode() == ROOM_settings::__heating_modes::automatic))
+		if (T && (_settings.heating_mode() == ROOM_settings::__heating_modes::AUTOMATIC))
 		{
 			const float d_T = _settings.automatic_temperature() - *T;
-			if (std::abs(d_T) >= ROOM_settings::__automatic_temperature::hysteresis)
+			if (std::abs(d_T) >= ROOM_settings::__automatic_temperature::HYSTERESIS)
 			{
 				_heating_state = d_T > 0;
 			}
@@ -41,13 +41,13 @@ void ROOM::process_S_connection()
 	if (_S_connection_delayed)
 	{
 		const ROBO_timer::tick_t current_millis = ROBO_timer::millis();
-		if (0 == _last_S_connection_millis || ROBO_timer::exceeded(current_millis, _last_S_connection_millis, _settings.S_connection_change_delay() * __millis_in_second))
+		if (0 == _last_S_connection_millis || ROBO_timer::exceeded(current_millis, _last_S_connection_millis, _settings.S_connection_change_delay() * MILLIS_IN_SECOND))
 		{
 			if (_S_connection != *_S_connection_delayed)
 			{
 				_S_connection = *_S_connection_delayed;
 				_last_S_connection_millis = current_millis;
-				if (__S_connection::line == _S_connection)
+				if (__S_connection::LINE == _S_connection)
 				{
 					set_S_connection_overriden(false);
 				}
@@ -62,19 +62,19 @@ void ROOM::set_S_connection(const int S_connection)
 {
 	switch (static_cast<__S_connection>(S_connection))
 	{
-		case __S_connection::line:
+		case __S_connection::LINE:
 			{
-				set_S_connection(__S_connection::line);
+				set_S_connection(__S_connection::LINE);
 				break;
 			}
-		case __S_connection::generator:
+		case __S_connection::GENERATOR:
 			{
-				set_S_connection(__S_connection::generator);
+				set_S_connection(__S_connection::GENERATOR);
 				break;
 			}
 		default:
 			{
-				set_S_connection(__S_connection::unknown);
+				set_S_connection(__S_connection::UNKNOWN);
 				break;
 			}
 	}
@@ -85,7 +85,7 @@ void ROOM::set_S_connection_overriden(const bool S_connection_overriden)
 	if (S_connection_overriden != _S_connection_overriden)
 	{
 		const bool last = _S_connection_overriden;
-		if (__S_connection::line == _S_connection)
+		if (__S_connection::LINE == _S_connection)
 		{
 			_S_connection_overriden = false;
 		}

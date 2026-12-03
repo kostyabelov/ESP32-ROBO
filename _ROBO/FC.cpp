@@ -19,22 +19,22 @@ void ROBO_FC::Task(void* args)
 	{
 		case 0:
 			{
-				_ICM20948.set_GYRO_FS(ROBO_ICM20948::__GYRO_FS::_250DPS);
+				_ICM20948.set_GYRO_FS(ROBO_ICM20948::__GYRO_FS::VALUE_250DPS);
 				break;
 			}
 		case 1:
 			{
-				_ICM20948.set_GYRO_FS(ROBO_ICM20948::__GYRO_FS::_500DPS);
+				_ICM20948.set_GYRO_FS(ROBO_ICM20948::__GYRO_FS::VALUE_500DPS);
 				break;
 			}
 		case 2:
 			{
-				_ICM20948.set_GYRO_FS(ROBO_ICM20948::__GYRO_FS::_1000DPS);
+				_ICM20948.set_GYRO_FS(ROBO_ICM20948::__GYRO_FS::VALUE_1000DPS);
 				break;
 			}
 		case 3:
 			{
-				_ICM20948.set_GYRO_FS(ROBO_ICM20948::__GYRO_FS::_2000DPS);
+				_ICM20948.set_GYRO_FS(ROBO_ICM20948::__GYRO_FS::VALUE_2000DPS);
 				break;
 			}
 	}
@@ -43,22 +43,22 @@ void ROBO_FC::Task(void* args)
 	{
 		case 0:
 			{
-				_ICM20948.set_ACCEL_FS(ROBO_ICM20948::__ACCEL_FS::_2g);
+				_ICM20948.set_ACCEL_FS(ROBO_ICM20948::__ACCEL_FS::VALUE_2G);
 				break;
 			}
 		case 1:
 			{
-				_ICM20948.set_ACCEL_FS(ROBO_ICM20948::__ACCEL_FS::_4g);
+				_ICM20948.set_ACCEL_FS(ROBO_ICM20948::__ACCEL_FS::VALUE_4G);
 				break;
 			}
 		case 2:
 			{
-				_ICM20948.set_ACCEL_FS(ROBO_ICM20948::__ACCEL_FS::_8g);
+				_ICM20948.set_ACCEL_FS(ROBO_ICM20948::__ACCEL_FS::VALUE_8G);
 				break;
 			}
 		case 3:
 			{
-				_ICM20948.set_ACCEL_FS(ROBO_ICM20948::__ACCEL_FS::_16g);
+				_ICM20948.set_ACCEL_FS(ROBO_ICM20948::__ACCEL_FS::VALUE_16G);
 				break;
 			}
 	}
@@ -69,17 +69,17 @@ void ROBO_FC::Task(void* args)
 	_IMU.set_SOR_counts(_settings._IMU._SOR_counts);
 	_IMU.set_K_gyroscope(_settings._IMU._K_gyroscope_float);
 	_IMU.initialize();
-	ESP_LOGI(__TAG, "calmag: degrees 1: %u", _settings._calmag._degrees_1);
-	ESP_LOGI(__TAG, "calmag: degrees 2: %u", _settings._calmag._degrees_2);
-	ESP_LOGI(__TAG, "calmag: vectors: %u", _settings._calmag._vectors);
-	ESP_LOGI(__TAG, "calmag: offset X: %0.3f", _settings._calmag._offset_x);
-	ESP_LOGI(__TAG, "calmag: offset Y: %0.3f", _settings._calmag._offset_y);
-	ESP_LOGI(__TAG, "calmag: offset Z: %0.3f", _settings._calmag._offset_z);
-	ESP_LOGI(__TAG, "calmag: gain X: %0.3f", _settings._calmag._gain_x);
-	ESP_LOGI(__TAG, "calmag: gain Y: %0.3f", _settings._calmag._gain_y);
-	ESP_LOGI(__TAG, "calmag: gain Z: %0.3f", _settings._calmag._gain_z);
+	ESP_LOGI(TAG, "calmag: degrees 1: %u", _settings._calmag._degrees_1);
+	ESP_LOGI(TAG, "calmag: degrees 2: %u", _settings._calmag._degrees_2);
+	ESP_LOGI(TAG, "calmag: vectors: %u", _settings._calmag._vectors);
+	ESP_LOGI(TAG, "calmag: offset X: %0.3f", _settings._calmag._offset_x);
+	ESP_LOGI(TAG, "calmag: offset Y: %0.3f", _settings._calmag._offset_y);
+	ESP_LOGI(TAG, "calmag: offset Z: %0.3f", _settings._calmag._offset_z);
+	ESP_LOGI(TAG, "calmag: gain X: %0.3f", _settings._calmag._gain_x);
+	ESP_LOGI(TAG, "calmag: gain Y: %0.3f", _settings._calmag._gain_y);
+	ESP_LOGI(TAG, "calmag: gain Z: %0.3f", _settings._calmag._gain_z);
 	_ICM20948.set_Notify_Task_Handle(xTaskGetCurrentTaskHandle());
-	xEventGroupSetBits(_EventGroupHandle, __Event_started);
+	xEventGroupSetBits(_EventGroupHandle, EVENT_STARTED);
 
 	// MAIN LOOP
 	__vectors vectors;
@@ -98,12 +98,12 @@ void ROBO_FC::Task(void* args)
 		_IMU.set_v_DPS(_ICM20948.v_DPS());
 		_IMU.set_v_g(_ICM20948.v_g());
 		_IMU.process();
-		if (__states::SOR == _state && ROBO_IMU::__states::running == _IMU.state())
+		if (__states::SOR == _state && ROBO_IMU::__states::RUNNING == _IMU.state())
 		{
-			_state = __states::idle;
-			xEventGroupSetBits(_EventGroupHandle, __Event_idle);
+			_state = __states::IDLE;
+			xEventGroupSetBits(_EventGroupHandle, EVENT_IDLE);
 		}
-		if (_IMU.state() == ROBO_IMU::__states::running)
+		if (_IMU.state() == ROBO_IMU::__states::RUNNING)
 		{
 			vectors._v_DPS = _ICM20948.v_DPS();
 			vectors._v_g = _ICM20948.v_g();
@@ -137,22 +137,22 @@ void ROBO_FC::Task(void* args)
 			}
 			xQueueSend(_vectors_QueueHandle, &vectors, 0);
 		}
-		if ((xEventGroupClearBits(_EventGroupHandle, __Command_calmag) & __Command_calmag) != 0)
+		if ((xEventGroupClearBits(_EventGroupHandle, COMMAND_CALMAG) & COMMAND_CALMAG) != 0)
 		{
-			if (__states::idle == _state)
+			if (__states::IDLE == _state)
 			{
-				xEventGroupSetBits(_EventGroupHandle, __Event_calmag_started);
-				_state = __states::calmag;
+				xEventGroupSetBits(_EventGroupHandle, EVENT_CALMAG_STARTED);
+				_state = __states::CALMAG;
 				calmag_vector_2 = {0.0, 0.0, 0.0};
 				calmag_vector_1 = {0.0, 0.0, 0.0};
 				calmag_vectors_counter = 0;
 			}
 			else
 			{
-				xEventGroupSetBits(_EventGroupHandle, __Event_calmag_refused);
+				xEventGroupSetBits(_EventGroupHandle, EVENT_CALMAG_REFUSED);
 			}
 		}
-		if (__states::calmag == _state)
+		if (__states::CALMAG == _state)
 		{
 			while (true)
 			{
@@ -167,7 +167,7 @@ void ROBO_FC::Task(void* args)
 					{
 						scalar_product = -1.0;
 					}
-					float degrees = std::acos(scalar_product) / ROBO_math::__degrees_to_radians;
+					float degrees = std::acos(scalar_product) / ROBO_math::DEGREES_TO_RADIANS;
 					if (degrees < _settings._calmag._degrees_2)
 					{
 						break;
@@ -184,13 +184,13 @@ void ROBO_FC::Task(void* args)
 					{
 						scalar_product = -1.0;
 					}
-					float degrees = std::acos(scalar_product) / ROBO_math::__degrees_to_radians;
+					float degrees = std::acos(scalar_product) / ROBO_math::DEGREES_TO_RADIANS;
 					if (degrees >= _settings._calmag._degrees_1)
 					{
 						calmag_vector_2 = calmag_vector_1;
 						calmag_vector_1 = vectors._v_K_g;
-						vectors._v_uT.log(__TAG);
-						ESP_LOGI(__TAG, "%0.3f", sqrt(vectors._v_uT.x() * vectors._v_uT.x() + vectors._v_uT.y() * vectors._v_uT.y() + vectors._v_uT.z() * vectors._v_uT.z()));
+						vectors._v_uT.log(TAG);
+						ESP_LOGI(TAG, "%0.3f", sqrt(vectors._v_uT.x() * vectors._v_uT.x() + vectors._v_uT.y() * vectors._v_uT.y() + vectors._v_uT.z() * vectors._v_uT.z()));
 						calmag_D.set(calmag_vectors_counter, 0, vectors._v_uT.x() * vectors._v_uT.x());
 						calmag_D.set(calmag_vectors_counter, 1, vectors._v_uT.y() * vectors._v_uT.y());
 						calmag_D.set(calmag_vectors_counter, 2, vectors._v_uT.z() * vectors._v_uT.z());
@@ -227,12 +227,12 @@ void ROBO_FC::Task(void* args)
 				_settings._calmag._gain_x = sqrt(calmag_V.at(0, 0) / G);
 				_settings._calmag._gain_y = sqrt(calmag_V.at(1, 0) / G);
 				_settings._calmag._gain_z = sqrt(calmag_V.at(2, 0) / G);
-				ESP_LOGW(__TAG, "ox: %0.5f oy: %0.5f oz: %0.5f", _settings._calmag._offset_x, _settings._calmag._offset_y, _settings._calmag._offset_z);
-				ESP_LOGW(__TAG, "gx: %0.5f gy: %0.5f gz: %0.5f", _settings._calmag._gain_x, _settings._calmag._gain_y, _settings._calmag._gain_z);
+				ESP_LOGW(TAG, "ox: %0.5f oy: %0.5f oz: %0.5f", _settings._calmag._offset_x, _settings._calmag._offset_y, _settings._calmag._offset_z);
+				ESP_LOGW(TAG, "gx: %0.5f gy: %0.5f gz: %0.5f", _settings._calmag._gain_x, _settings._calmag._gain_y, _settings._calmag._gain_z);
 				calmag_offset = {_settings._calmag._offset_x, _settings._calmag._offset_y, _settings._calmag._offset_z};
 				calmag_gain = {_settings._calmag._gain_x, _settings._calmag._gain_y, _settings._calmag._gain_z};
-				_state = __states::idle;
-				xEventGroupSetBits(_EventGroupHandle, __Event_calmag_done);
+				_state = __states::IDLE;
+				xEventGroupSetBits(_EventGroupHandle, EVENT_CALMAG_DONE);
 			}
 		}
 		ROBO_timer::tick_t spent_micros = ROBO_timer::interval(ROBO_timer::micros(), start_micros);
@@ -244,6 +244,6 @@ void ROBO_FC::start()
 {
 	_EventGroupHandle = xEventGroupCreate();
 	_vectors_QueueHandle = xQueueCreate(1, sizeof(__vectors));
-	xTaskCreatePinnedToCore(Task, __Task_name, __Task_stack_size, nullptr, 1, &_TaskHandle, 1);
-	xEventGroupWaitBits(_EventGroupHandle, __Event_started, pdTRUE, pdTRUE, portMAX_DELAY);
+	xTaskCreatePinnedToCore(Task, TASK_NAME, TASK_STACK_SIZE, nullptr, 1, &_TaskHandle, 1);
+	xEventGroupWaitBits(_EventGroupHandle, EVENT_STARTED, pdTRUE, pdTRUE, portMAX_DELAY);
 }

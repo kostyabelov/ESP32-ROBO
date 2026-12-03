@@ -11,18 +11,18 @@ void COPTER_CLI::sh_NVRAM()
 	print_parameter(__COPTER::titles::NVRAM::ICM20948_GYRO_DLPFCFG, _settings.ICM20948_GYRO_DLPFCFG(), true);
 	print_parameter(__COPTER::titles::NVRAM::ICM20948_ACCEL_FS, _settings.ICM20948_ACCEL_FS(), true);
 	print_parameter(__COPTER::titles::NVRAM::ICM20948_ACCEL_DLPFCFG, _settings.ICM20948_ACCEL_DLPFCFG(), true);
-	print_parameter(__COPTER::titles::NVRAM::IMU_SOR_deviation_g, _settings.IMU_SOR_deviation_g(), true);
-	print_parameter(__COPTER::titles::NVRAM::IMU_SOR_counts, _settings.IMU_SOR_counts(), true);
-	print_parameter(__COPTER::titles::NVRAM::IMU_K_gyroscope, _settings.IMU_K_gyroscope(), true);
-	print_parameter(__COPTER::titles::NVRAM::calmag_degrees_1, _settings.calmag_degrees_1(), true);
-	print_parameter(__COPTER::titles::NVRAM::calmag_degrees_2, _settings.calmag_degrees_2(), true);
-	print_parameter(__COPTER::titles::NVRAM::calmag_vectors, _settings.calmag_vectors(), true);
-	print_parameter_precision_5(__COPTER::titles::NVRAM::calmag_offset_x, _settings.calmag_offset_x(), true);
-	print_parameter_precision_5(__COPTER::titles::NVRAM::calmag_offset_y, _settings.calmag_offset_y(), true);
-	print_parameter_precision_5(__COPTER::titles::NVRAM::calmag_offset_z, _settings.calmag_offset_z(), true);
-	print_parameter_precision_5(__COPTER::titles::NVRAM::calmag_gain_x, _settings.calmag_gain_x(), true);
-	print_parameter_precision_5(__COPTER::titles::NVRAM::calmag_gain_y, _settings.calmag_gain_y(), true);
-	print_parameter_precision_5(__COPTER::titles::NVRAM::calmag_gain_z, _settings.calmag_gain_z(), true);
+	print_parameter(__COPTER::titles::NVRAM::IMU_SOR_DEVIATION_G, _settings.IMU_SOR_deviation_g(), true);
+	print_parameter(__COPTER::titles::NVRAM::IMU_SOR_COUNTS, _settings.IMU_SOR_counts(), true);
+	print_parameter(__COPTER::titles::NVRAM::IMU_K_GYROSCOPE, _settings.IMU_K_gyroscope(), true);
+	print_parameter(__COPTER::titles::NVRAM::CALMAG_DEGREES_1, _settings.calmag_degrees_1(), true);
+	print_parameter(__COPTER::titles::NVRAM::CALMAG_DEGREES_2, _settings.calmag_degrees_2(), true);
+	print_parameter(__COPTER::titles::NVRAM::CALMAG_VECTORS, _settings.calmag_vectors(), true);
+	print_parameter_precision_5(__COPTER::titles::NVRAM::CALMAG_OFFSET_X, _settings.calmag_offset_x(), true);
+	print_parameter_precision_5(__COPTER::titles::NVRAM::CALMAG_OFFSET_Y, _settings.calmag_offset_y(), true);
+	print_parameter_precision_5(__COPTER::titles::NVRAM::CALMAG_OFFSET_Z, _settings.calmag_offset_z(), true);
+	print_parameter_precision_5(__COPTER::titles::NVRAM::CALMAG_GAIN_X, _settings.calmag_gain_x(), true);
+	print_parameter_precision_5(__COPTER::titles::NVRAM::CALMAG_GAIN_Y, _settings.calmag_gain_y(), true);
+	print_parameter_precision_5(__COPTER::titles::NVRAM::CALMAG_GAIN_Z, _settings.calmag_gain_z(), true);
 }
 
 void COPTER_CLI::sh_sections_override()
@@ -68,27 +68,27 @@ bool COPTER_CLI::set_parameter(const std::string& name, const std::string& value
 	{
 		set_ICM20948_ACCEL_DLPFCFG(value);
 	}
-	else if (__COPTER::variables::IMU_SOR_deviation_g == name)
+	else if (__COPTER::variables::IMU_SOR_DEVIATION_G == name)
 	{
 		set_IMU_SOR_deviation_g(value);
 	}
-	else if (__COPTER::variables::IMU_SOR_counts == name)
+	else if (__COPTER::variables::IMU_SOR_COUNTS == name)
 	{
 		set_IMU_SOR_counts(value);
 	}
-	else if (__COPTER::variables::IMU_K_gyroscope == name)
+	else if (__COPTER::variables::IMU_K_GYROSCOPE == name)
 	{
 		set_IMU_K_gyroscope(value);
 	}
-	else if (__COPTER::variables::calmag_degrees_1 == name)
+	else if (__COPTER::variables::CALMAG_DEGREES_1 == name)
 	{
 		set_calmag_degrees_1(value);
 	}
-	else if (__COPTER::variables::calmag_degrees_2 == name)
+	else if (__COPTER::variables::CALMAG_DEGREES_2 == name)
 	{
 		set_calmag_degrees_2(value);
 	}
-	else if (__COPTER::variables::calmag_vectors == name)
+	else if (__COPTER::variables::CALMAG_VECTORS == name)
 	{
 		set_calmag_vectors(value);
 	}
@@ -101,7 +101,7 @@ bool COPTER_CLI::set_parameter(const std::string& name, const std::string& value
 
 bool COPTER_CLI::handler_commands(const std::string& command, const std::string& token_1, const std::string& token_2)
 {
-	if (__COPTER::commands::calmag == command)
+	if (__COPTER::commands::CALMAG == command)
 	{
 		if (token_1.length() == 0 && token_2.length() == 0)
 		{
@@ -115,9 +115,9 @@ bool COPTER_CLI::handler_commands(const std::string& command, const std::string&
 void COPTER_CLI::welcome_2()
 {
 	_CLI_device.print("Device name: ");
-	_CLI_device.println(__device_name);
+	_CLI_device.println(DEVICE_NAME);
 	_CLI_device.print("Firmware version: ");
-	_CLI_device.println(__firmware_version);
+	_CLI_device.println(FIRMWARE_VERSION);
 }
 
 void COPTER_CLI::set_ICM20948_FCHOICE(const std::string& value)
@@ -165,41 +165,41 @@ void COPTER_CLI::set_ICM20948_ACCEL_DLPFCFG(const std::string& value)
 void COPTER_CLI::set_IMU_SOR_deviation_g(const std::string& value)
 {
 	_settings.set_IMU_SOR_deviation_g(std::stol(value));
-	print_parameter(__COPTER::titles::NVRAM::IMU_SOR_deviation_g, _settings.IMU_SOR_deviation_g());
+	print_parameter(__COPTER::titles::NVRAM::IMU_SOR_DEVIATION_G, _settings.IMU_SOR_deviation_g());
 	message_need_to_restart();
 }
 
 void COPTER_CLI::set_IMU_SOR_counts(const std::string& value)
 {
 	_settings.set_IMU_SOR_counts(std::stol(value));
-	print_parameter(__COPTER::titles::NVRAM::IMU_SOR_counts, _settings.IMU_SOR_counts());
+	print_parameter(__COPTER::titles::NVRAM::IMU_SOR_COUNTS, _settings.IMU_SOR_counts());
 	message_need_to_restart();
 }
 
 void COPTER_CLI::set_IMU_K_gyroscope(const std::string& value)
 {
 	_settings.set_IMU_K_gyroscope(std::stol(value));
-	print_parameter(__COPTER::titles::NVRAM::IMU_K_gyroscope, _settings.IMU_K_gyroscope());
+	print_parameter(__COPTER::titles::NVRAM::IMU_K_GYROSCOPE, _settings.IMU_K_gyroscope());
 	message_need_to_restart();
 }
 
 void COPTER_CLI::set_calmag_degrees_1(const std::string& value)
 {
 	_settings.set_calmag_degrees_1(std::stol(value));
-	print_parameter(__COPTER::titles::NVRAM::calmag_degrees_1, _settings.calmag_degrees_1());
+	print_parameter(__COPTER::titles::NVRAM::CALMAG_DEGREES_1, _settings.calmag_degrees_1());
 	message_need_to_restart();
 }
 
 void COPTER_CLI::set_calmag_degrees_2(const std::string& value)
 {
 	_settings.set_calmag_degrees_2(std::stol(value));
-	print_parameter(__COPTER::titles::NVRAM::calmag_degrees_2, _settings.calmag_degrees_2());
+	print_parameter(__COPTER::titles::NVRAM::CALMAG_DEGREES_2, _settings.calmag_degrees_2());
 	message_need_to_restart();
 }
 
 void COPTER_CLI::set_calmag_vectors(const std::string& value)
 {
 	_settings.set_calmag_vectors(std::stol(value));
-	print_parameter(__COPTER::titles::NVRAM::calmag_vectors, _settings.calmag_vectors());
+	print_parameter(__COPTER::titles::NVRAM::CALMAG_VECTORS, _settings.calmag_vectors());
 	message_need_to_restart();
 }

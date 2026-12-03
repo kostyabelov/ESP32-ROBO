@@ -4,10 +4,10 @@
 esp_err_t ROBO_IMU::initialize()
 {
 	_d_t = 1.0 / _output_rate;
-	ESP_LOGI(__TAG, "Output rate: %0.3f", _output_rate);
-	ESP_LOGI(__TAG, "SOR deviation g: %0.3f", _SOR_deviation_g);
-	ESP_LOGI(__TAG, "SOR counts: %u", _SOR_counts);
-	ESP_LOGI(__TAG, "K gyroscope: %0.3f", _K_gyroscope);
+	ESP_LOGI(TAG, "Output rate: %0.3f", _output_rate);
+	ESP_LOGI(TAG, "SOR deviation g: %0.3f", _SOR_deviation_g);
+	ESP_LOGI(TAG, "SOR counts: %u", _SOR_counts);
+	ESP_LOGI(TAG, "K gyroscope: %0.3f", _K_gyroscope);
 	return ESP_OK;
 }
 
@@ -17,7 +17,7 @@ void ROBO_IMU::process()
 	{
 		case __states::SOR:
 			{
-				if (abs(_v_g - __SOR_g) <= _SOR_deviation_g)
+				if (abs(_v_g - SOR_G) <= _SOR_deviation_g)
 				{
 					_v_bias_DPS += _v_DPS;
 					++_SOR_counter;
@@ -25,8 +25,8 @@ void ROBO_IMU::process()
 					{
 						_v_K_g = _v_g.normalized();
 						_v_bias_DPS /= float(_SOR_counts);
-						ESP_LOGI(__TAG, "Bias DPS: %07.3f %07.3f %07.3f", _v_bias_DPS.x(), _v_bias_DPS.y(), _v_bias_DPS.z());
-						_state = __states::running;
+						ESP_LOGI(TAG, "Bias DPS: %07.3f %07.3f %07.3f", _v_bias_DPS.x(), _v_bias_DPS.y(), _v_bias_DPS.z());
+						_state = __states::RUNNING;
 						break;
 					}
 				}
@@ -37,9 +37,9 @@ void ROBO_IMU::process()
 				}
 				break;
 			}
-		case __states::running:
+		case __states::RUNNING:
 			{
-				ROBO_math::vector v_dt_RPS = (_v_DPS - _v_bias_DPS) * ROBO_math::__degrees_to_radians * _d_t;
+				ROBO_math::vector v_dt_RPS = (_v_DPS - _v_bias_DPS) * ROBO_math::DEGREES_TO_RADIANS * _d_t;
 				const float tan_ax = std::tan(v_dt_RPS.x());
 				const float tan_ay = std::tan(v_dt_RPS.y());
 				const float z_d_R = 1.0 / sqrt(1.0 + tan_ax * tan_ax + tan_ay * tan_ay);

@@ -21,7 +21,7 @@ void IRAM_ATTR ROOM_button::ISR(const ROBO_timer::tick_t current_millis)
 		}
 		else
 		{
-			if (current_millis - _millis >= __minimal_pressed_millis)
+			if (current_millis - _millis >= MINIMAL_PRESSED_MILLIS)
 			{
 				_level = level;
 				_millis = 0;

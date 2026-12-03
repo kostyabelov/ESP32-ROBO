@@ -45,13 +45,13 @@ bool ROBO_UDP::start(const esp_ip4_addr_t address, const uint16_t port)
 	stop();
 	if ((_server_socket = socket(AF_INET, SOCK_DGRAM, 0)) == -1)
 	{
-		ESP_LOGE(__TAG, "can not create server socket: %d", errno);
+		ESP_LOGE(TAG, "can not create server socket: %d", errno);
 		return false;
 	}
 	int one = 1;
 	if (setsockopt(_server_socket, SOL_SOCKET, SO_REUSEADDR, &one, sizeof(one)) < 0)
 	{
-		ESP_LOGE(__TAG, "can not set socket option: %d", errno);
+		ESP_LOGE(TAG, "can not set socket option: %d", errno);
 		stop();
 		return false;
 	}
@@ -61,7 +61,7 @@ bool ROBO_UDP::start(const esp_ip4_addr_t address, const uint16_t port)
 	addr.sin_addr.s_addr = address.addr;
 	if (bind(_server_socket, reinterpret_cast<const sockaddr*>(&addr), sizeof(addr)) == -1)
 	{
-		ESP_LOGE(__TAG, "can not bind socket: %d", errno);
+		ESP_LOGE(TAG, "can not bind socket: %d", errno);
 		stop();
 		return false;
 	}

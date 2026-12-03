@@ -11,19 +11,19 @@ class ROBO_IMU: public ROBO_base
 		enum class __states
 		{
 			SOR,
-			running
+			RUNNING
 		};
 	private:
-		static constexpr auto __TAG = "ROBO_IMU";
-		static constexpr float __SOR_g = 1.0;
-		static constexpr float __SOR_deviation_g = 0.030;
-		static constexpr unsigned int __SOR_counts = 500;
-		float _SOR_deviation_g{__SOR_deviation_g};
-		unsigned int _SOR_counts{__SOR_counts};
+		static constexpr auto TAG = "ROBO_IMU";
+		static constexpr float SOR_G = 1.0;
+		static constexpr float SOR_DEVIATION_G = 0.030;
+		static constexpr unsigned int SOR_COUNTS = 500;
+		float _SOR_deviation_g{SOR_DEVIATION_G};
+		unsigned int _SOR_counts{SOR_COUNTS};
 		unsigned int _SOR_counter{0};
-		static constexpr float __K_gyroscope = 0.995;
-		float _K_gyroscope{__K_gyroscope};
-		float _K_accelerometer{1.0 - __K_gyroscope};
+		static constexpr float K_GYROSCOPE = 0.995;
+		float _K_gyroscope{K_GYROSCOPE};
+		float _K_accelerometer{1.0 - K_GYROSCOPE};
 		float _output_rate{1};
 		__states _state{__states::SOR};
 		ROBO_math::vector _v_bias_DPS;

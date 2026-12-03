@@ -2,7 +2,7 @@
 
 void ROBO_beeper::reset()
 {
-	ROBO_ESP_PWM::set_duty(_ledc_channel, ROBO_ESP_PWM::__zero_duty);
+	ROBO_ESP_PWM::set_duty(_ledc_channel, ROBO_ESP_PWM::ZERO_DUTY);
 	_millis = 0;
 	_repeats = 0;
 	_cycle = 0;
@@ -33,7 +33,7 @@ void ROBO_beeper::set_sequence(const __sequence* sequence, const int repeats)
 			_sequence = sequence;
 			_repeats = repeats;
 			_millis = ROBO_timer::millis();
-			ROBO_ESP_PWM::set_duty(_ledc_channel, ROBO_ESP_PWM::__half_duty);
+			ROBO_ESP_PWM::set_duty(_ledc_channel, ROBO_ESP_PWM::HALF_DUTY);
 		}
 	}
 }
@@ -75,13 +75,13 @@ void ROBO_beeper::process_raw()
 		if (_sequence != nullptr)
 		{
 			_millis = millis;
-			ROBO_ESP_PWM::set_duty(_ledc_channel, ROBO_ESP_PWM::__half_duty);
+			ROBO_ESP_PWM::set_duty(_ledc_channel, ROBO_ESP_PWM::HALF_DUTY);
 		}
 	}
 	else
 	{
 		_pause = true;
 		_millis = millis;
-		ROBO_ESP_PWM::set_duty(_ledc_channel, ROBO_ESP_PWM::__zero_duty);
+		ROBO_ESP_PWM::set_duty(_ledc_channel, ROBO_ESP_PWM::ZERO_DUTY);
 	}
 }

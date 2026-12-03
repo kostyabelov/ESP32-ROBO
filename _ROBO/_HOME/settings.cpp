@@ -6,33 +6,33 @@ ROBO_flag HOME_settings::__fields::display_delay;
 
 void HOME_settings::correct_display_mode()
 {
-	if (_data._display_mode != __display_modes::off && _data._display_mode != __display_modes::on && _data._display_mode != __display_modes::automatic)
+	if (_data._display_mode != __display_modes::OFF && _data._display_mode != __display_modes::ON && _data._display_mode != __display_modes::AUTOMATIC)
 	{
-		_data._display_mode = __display_modes::off;
+		_data._display_mode = __display_modes::OFF;
 	}
 }
 
 void HOME_settings::correct_display_detect_range()
 {
-	if (_data._display_detect_range < __minimal_display_detect_range)
+	if (_data._display_detect_range < MINIMAL_DISPLAY_DETECT_RANGE)
 	{
-		_data._display_detect_range = __minimal_display_detect_range;
+		_data._display_detect_range = MINIMAL_DISPLAY_DETECT_RANGE;
 	}
-	if (_data._display_detect_range > __maximal_display_detect_range)
+	if (_data._display_detect_range > MAXIMAL_DISPLAY_DETECT_RANGE)
 	{
-		_data._display_detect_range = __maximal_display_detect_range;
+		_data._display_detect_range = MAXIMAL_DISPLAY_DETECT_RANGE;
 	}
 }
 
 void HOME_settings::correct_display_delay()
 {
-	if (_data._display_delay < __minimal_display_delay)
+	if (_data._display_delay < MINIMAL_DISPLAY_DELAY)
 	{
-		_data._display_delay = __minimal_display_delay;
+		_data._display_delay = MINIMAL_DISPLAY_DELAY;
 	}
-	if (_data._display_delay > __maximal_display_delay)
+	if (_data._display_delay > MAXIMAL_DISPLAY_DELAY)
 	{
-		_data._display_delay = __maximal_display_delay;
+		_data._display_delay = MAXIMAL_DISPLAY_DELAY;
 	}
 }
 
@@ -44,7 +44,7 @@ std::string HOME_settings::MQTT_WST_unit()
 void HOME_settings::set_MQTT_WST_unit(const std::string& MQTT_WST_unit)
 {
 	const std::string last = _data._MQTT_WST_unit;
-	zero_strncpy(MQTT_WST_unit, _data._MQTT_WST_unit, __data::sizes::MQTT_WST_unit);
+	zero_strncpy(MQTT_WST_unit, _data._MQTT_WST_unit, __data::sizes::MQTT_WST_UNIT);
 	set_changed(last != _data._MQTT_WST_unit);
 }
 

@@ -1,4 +1,4 @@
 #pragma once
 
-static constexpr auto __device_name = "COPTER";
-extern const char* __firmware_version;
+static constexpr auto DEVICE_NAME = "COPTER";
+extern const char* FIRMWARE_VERSION;

@@ -14,7 +14,7 @@ class CONTROL_MQTT_processor final: public HOME_MQTT_processor
 			static ROBO_flag S_connection;
 		};
 	private:
-		static constexpr auto __TAG = "CONTROL_MQTT_processor";
+		static constexpr auto TAG = "CONTROL_MQTT_processor";
 		CONTROL_settings& _settings;
 		CONTROL_MQTT_topics& _CONTROL_topics;
 		CONTROL& _control;

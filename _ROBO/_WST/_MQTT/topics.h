@@ -11,8 +11,8 @@ class WST_MQTT_topics final: public ROBO_MQTT_topics
 		void set() override
 		{
 			ROBO_MQTT_topics::set();
-			_SITE_UNIT_TMP = concatenate({SITE_UNIT(), __TMP});
-			_SITE_UNIT_HMD = concatenate({SITE_UNIT(), __HMD});
+			_SITE_UNIT_TMP = concatenate({SITE_UNIT(), TMP});
+			_SITE_UNIT_HMD = concatenate({SITE_UNIT(), HMD});
 		}
 	public:
 		static WST_MQTT_topics& instance()

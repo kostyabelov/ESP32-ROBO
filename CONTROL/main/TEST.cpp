@@ -1,6 +1,6 @@
 #include "_ROBO/common.h"
 
-static constexpr TickType_t __app_main_iteration_delay_ms = 100;
+static constexpr TickType_t APP_MAIN_ITERATION_DELAY_MS = 100;
 static constexpr auto TAG = "TEST";
 
 extern "C" void app_main()
@@ -10,6 +10,6 @@ extern "C" void app_main()
 	for (;;)
 	{
         ESP_LOGI(TAG, "USB");
-		vTaskDelay(__app_main_iteration_delay_ms / portTICK_PERIOD_MS );
+		vTaskDelay(APP_MAIN_ITERATION_DELAY_MS / portTICK_PERIOD_MS );
 	}
 }

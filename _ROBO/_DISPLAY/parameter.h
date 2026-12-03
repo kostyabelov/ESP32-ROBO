@@ -12,9 +12,9 @@ class ROBO_DISPLAY_parameter: public ROBO_DISPLAY_thread
 			{
 				ROBO_IPS_240x240::position_t _position_X{0};
 				ROBO_IPS_240x240::position_t _position_Y{0};
-				ROBO_IPS_240x240::font_t _font{ROBO_IPS_240x240::_font_6x8};
+				ROBO_IPS_240x240::font_t _font{ROBO_IPS_240x240::FONT_6X8};
 				uint8_t _font_scale{2};
-				ROBO_IPS_240x240::color_t _color{ROBO_IPS_240x240::__color_MAIN};
+				ROBO_IPS_240x240::color_t _color{ROBO_IPS_240x240::COLOR_MAIN};
 				int _length{0};
 				char _character_zero{'\0'};
 				std::string _text{};
@@ -23,10 +23,10 @@ class ROBO_DISPLAY_parameter: public ROBO_DISPLAY_thread
 			{
 				ROBO_IPS_240x240::position_t _position_X{-1};
 				ROBO_IPS_240x240::position_t _position_Y{-1};
-				ROBO_IPS_240x240::font_t _font{ROBO_IPS_240x240::_font_6x8};
+				ROBO_IPS_240x240::font_t _font{ROBO_IPS_240x240::FONT_6X8};
 				uint8_t _font_scale{2};
-				ROBO_IPS_240x240::color_t _color{ROBO_IPS_240x240::__color_MAIN};
-				ROBO_IPS_240x240::color_t _color_none{ROBO_IPS_240x240::__color_RED};
+				ROBO_IPS_240x240::color_t _color{ROBO_IPS_240x240::COLOR_MAIN};
+				ROBO_IPS_240x240::color_t _color_none{ROBO_IPS_240x240::COLOR_RED};
 				int _length{0};
 				char _character_zero{'\0'};
 				char _character_none{'-'};
@@ -36,7 +36,7 @@ class ROBO_DISPLAY_parameter: public ROBO_DISPLAY_thread
 			bool _disabled{false};
 		};
 	private:
-		static constexpr auto __TAG = "ROBO_DISPLAY_parameter";
+		static constexpr auto TAG = "ROBO_DISPLAY_parameter";
 		__configuration _configuration;
 		bool _header_changed{true};
 		bool _value_changed{true};

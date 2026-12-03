@@ -14,23 +14,23 @@ class HOME_settings: public ROBO_settings
 		};
 		struct __display_modes
 		{
-			static constexpr auto off = 0;
-			static constexpr auto on = 1;
-			static constexpr auto automatic = 2;
+			static constexpr auto OFF = 0;
+			static constexpr auto ON = 1;
+			static constexpr auto AUTOMATIC = 2;
 		};
-		static constexpr auto __minimal_display_detect_range = 20;
-		static constexpr auto __maximal_display_detect_range = 900;
-		static constexpr auto __minimal_display_delay = 3;
-		static constexpr auto __maximal_display_delay = 60;
+		static constexpr auto MINIMAL_DISPLAY_DETECT_RANGE = 20;
+		static constexpr auto MAXIMAL_DISPLAY_DETECT_RANGE = 900;
+		static constexpr auto MINIMAL_DISPLAY_DELAY = 3;
+		static constexpr auto MAXIMAL_DISPLAY_DELAY = 60;
 	private:
-		static constexpr auto __TAG = "HOME_settings";
+		static constexpr auto TAG = "HOME_settings";
 		struct __data
 		{
 			struct sizes
 			{
-                static constexpr auto MQTT_WST_unit = 16;
+                static constexpr auto MQTT_WST_UNIT = 16;
 			};
-            char _MQTT_WST_unit[sizes::MQTT_WST_unit];
+            char _MQTT_WST_unit[sizes::MQTT_WST_UNIT];
 			uint8_t _display_mode;
 			uint16_t _display_detect_range;
 			uint8_t _display_delay;

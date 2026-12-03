@@ -9,128 +9,128 @@
 class ROBO_CLI: public ROBO_thread
 {
 	public:
-		static constexpr auto __telnet_port = 23;
+		static constexpr auto TELNET_PORT = 23;
 	private:
-		static constexpr auto __TAG = "ROBO_CLI";
-		static constexpr auto __telnet_timeout = 0;
-		static constexpr auto __parameter_title_length = 30;
+		static constexpr auto TAG = "ROBO_CLI";
+		static constexpr auto TELNET_TIMEOUT = 0;
+		static constexpr auto PARAMETER_TITLE_LENGTH = 30;
 		struct __ROBO
 		{
 			struct messages
 			{
-				static constexpr auto need_to_restart = "Warning: need to restart for changes to take affect";
-				static constexpr auto NTP_synchronization_forced = "NTP sychronization forced";
+				static constexpr auto NEED_TO_RESTART = "Warning: need to restart for changes to take affect";
+				static constexpr auto NTP_SYNCHRONIZATION_FORCED = "NTP sychronization forced";
 			};
 			struct commands
 			{
 				static constexpr auto NTP = "NTP";
-				static constexpr auto restart = "RESTART";
-				static constexpr auto sh = "SH";
-				static constexpr auto set = "SET";
-				static constexpr auto update = "UPDATE";
-				static constexpr auto exit = "EXIT";
-				static constexpr auto quit = "QUIT";
+				static constexpr auto RESTART = "RESTART";
+				static constexpr auto SH = "SH";
+				static constexpr auto SET = "SET";
+				static constexpr auto UPDATE = "UPDATE";
+				static constexpr auto EXIT = "EXIT";
+				static constexpr auto QUIT = "QUIT";
 				static constexpr auto MSC = "MSC";
 			};
 			struct sections
 			{
-				static constexpr auto system = "SYSTEM";
-				static constexpr auto memory = "MEMORY";
+				static constexpr auto SYSTEM = "SYSTEM";
+				static constexpr auto MEMORY = "MEMORY";
 				static constexpr auto NVRAM = "NVRAM";
 				static constexpr auto WIFI = "WIFI";
-				static constexpr auto date_time = "DATETIME";
-				static constexpr auto runtime = "RUNTIME";
+				static constexpr auto DATE_TIME = "DATETIME";
+				static constexpr auto RUNTIME = "RUNTIME";
 			};
 			struct variables
 			{
-				static constexpr auto device_name = "DEVICENAME";
-				static constexpr auto device_password = "DEVICEPASSWORD";
+				static constexpr auto DEVICE_NAME = "DEVICENAME";
+				static constexpr auto DEVICE_PASSWORD = "DEVICEPASSWORD";
 				static constexpr auto WIFI_SSID = "WIFISSID";
-				static constexpr auto WIFI_password = "WIFIPASSWORD";
-				static constexpr auto update_host = "UPDATEHOST";
-				static constexpr auto update_port = "UPDATEPORT";
-				static constexpr auto update_binary = "UPDATEBINARY";
-				static constexpr auto MQTT_host = "MQTTHOST";
-				static constexpr auto MQTT_port = "MQTTPORT";
-				static constexpr auto MQTT_login = "MQTTLOGIN";
-				static constexpr auto MQTT_password = "MQTTPASSWORD";
+				static constexpr auto WIFI_PASSWORD = "WIFIPASSWORD";
+				static constexpr auto UPDATE_HOST = "UPDATEHOST";
+				static constexpr auto UPDATE_PORT = "UPDATEPORT";
+				static constexpr auto UPDATE_BINARY = "UPDATEBINARY";
+				static constexpr auto MQTT_HOST = "MQTTHOST";
+				static constexpr auto MQTT_PORT = "MQTTPORT";
+				static constexpr auto MQTT_LOGIN = "MQTTLOGIN";
+				static constexpr auto MQTT_PASSWORD = "MQTTPASSWORD";
 				static constexpr auto MQTT_ID = "MQTTID";
-				static constexpr auto MQTT_site = "MQTTSITE";
-				static constexpr auto MQTT_unit = "MQTTUNIT";
-				static constexpr auto NTP_host = "NTPHOST";
-				static constexpr auto NTP_secondary_host = "NTPSECONDARYHOST";
-				static constexpr auto NTP_request_interval = "NTPREQUESTINTERVAL";
-				static constexpr auto NTP_retry_interval = "NTPRETRYINTERVAL";
+				static constexpr auto MQTT_SITE = "MQTTSITE";
+				static constexpr auto MQTT_UNIT = "MQTTUNIT";
+				static constexpr auto NTP_HOST = "NTPHOST";
+				static constexpr auto NTP_SECONDARY_HOST = "NTPSECONDARYHOST";
+				static constexpr auto NTP_REQUEST_INTERVAL = "NTPREQUESTINTERVAL";
+				static constexpr auto NTP_RETRY_INTERVAL = "NTPRETRYINTERVAL";
 				static constexpr auto TZ = "TZ";
-				static constexpr auto tabulation = "TABULATION";
+				static constexpr auto TABULATION = "TABULATION";
 			};
 			struct titles
 			{
 				struct system
 				{
-					static constexpr auto model = "Model";
-					static constexpr auto revision = "Revision";
-					static constexpr auto cores = "Cores";
-					static constexpr auto embedded_flash = "Embedded flash";
-					static constexpr auto embedded_PSRAM = "Embedded PSRAM";
-					static constexpr auto WiFi_2_4_GHz = "WiFi 2.4GHz";
+					static constexpr auto MODEL = "Model";
+					static constexpr auto REVISION = "Revision";
+					static constexpr auto CORES = "Cores";
+					static constexpr auto EMBEDDED_FLASH = "Embedded flash";
+					static constexpr auto EMBEDDED_PSRAM = "Embedded PSRAM";
+					static constexpr auto WI_FI_2_4_G_HZ = "WiFi 2.4GHz";
 					static constexpr auto BT = "Bluetooth classic";
 					static constexpr auto BLE = "Bluetooth LE";
 					static constexpr auto IEEE_802_15_4 = "IEEE 802.15.4";
-					static constexpr auto reset_reason = "Reset reason";
-					static constexpr auto backtrace = "Backtrace";
+					static constexpr auto RESET_REASON = "Reset reason";
+					static constexpr auto BACKTRACE = "Backtrace";
 				};
 				struct memory
 				{
-					static constexpr auto PSRAM_size = "PSRAM size";
-					static constexpr auto PSRAM_heap_size = "PSRAM heap size";
-					static constexpr auto DRAM_heap_size = "DRAM heap size";
-					static constexpr auto stack_high_water_mark = "Stack high water mark";
+					static constexpr auto PSRAM_SIZE = "PSRAM size";
+					static constexpr auto PSRAM_HEAP_SIZE = "PSRAM heap size";
+					static constexpr auto DRAM_HEAP_SIZE = "DRAM heap size";
+					static constexpr auto STACK_HIGH_WATER_MARK = "Stack high water mark";
 				};
 				struct NVRAM
 				{
-					static constexpr auto device_name = "Device name";
-					static constexpr auto device_password = "Device password";
+					static constexpr auto DEVICE_NAME = "Device name";
+					static constexpr auto DEVICE_PASSWORD = "Device password";
 					static constexpr auto WIFI_SSID = "WIFI SSID";
-					static constexpr auto WIFI_password = "WIFI password";
-					static constexpr auto update_host = "Update host";
-					static constexpr auto update_port = "Update port";
-					static constexpr auto update_binary = "Update binary";
-					static constexpr auto MQTT_host = "MQTT host";
-					static constexpr auto MQTT_port = "MQTT port";
-					static constexpr auto MQTT_login = "MQTT login";
-					static constexpr auto MQTT_password = "MQTT password";
+					static constexpr auto WIFI_PASSWORD = "WIFI password";
+					static constexpr auto UPDATE_HOST = "Update host";
+					static constexpr auto UPDATE_PORT = "Update port";
+					static constexpr auto UPDATE_BINARY = "Update binary";
+					static constexpr auto MQTT_HOST = "MQTT host";
+					static constexpr auto MQTT_PORT = "MQTT port";
+					static constexpr auto MQTT_LOGIN = "MQTT login";
+					static constexpr auto MQTT_PASSWORD = "MQTT password";
 					static constexpr auto MQTT_ID = "MQTT ID";
-					static constexpr auto MQTT_site = "MQTT site";
-					static constexpr auto MQTT_unit = "MQTT unit";
-					static constexpr auto NTP_host = "NTP host";
-					static constexpr auto NTP_secondary_host = "NTP secondary host";
-					static constexpr auto NTP_request_interval = "NTP request interval";
-					static constexpr auto NTP_retry_interval = "NTP retry interval";
+					static constexpr auto MQTT_SITE = "MQTT site";
+					static constexpr auto MQTT_UNIT = "MQTT unit";
+					static constexpr auto NTP_HOST = "NTP host";
+					static constexpr auto NTP_SECONDARY_HOST = "NTP secondary host";
+					static constexpr auto NTP_REQUEST_INTERVAL = "NTP request interval";
+					static constexpr auto NTP_RETRY_INTERVAL = "NTP retry interval";
 					static constexpr auto TZ = "TZ";
-					static constexpr auto tabulation = "Tabulation";
+					static constexpr auto TABULATION = "Tabulation";
 				};
 				struct WIFI
 				{
-					static constexpr auto status = "Status";
+					static constexpr auto STATUS = "Status";
 					static constexpr auto SSID = "SSID";
 					static constexpr auto RSSI = "RSSI (dBm)";
-					static constexpr auto MAC_address = "MAC address";
-					static constexpr auto IP_address = "IP adrress";
-					static constexpr auto netmask = "Netmask";
-					static constexpr auto gateway = "Gateway";
+					static constexpr auto MAC_ADDRESS = "MAC address";
+					static constexpr auto IP_ADDRESS = "IP adrress";
+					static constexpr auto NETMASK = "Netmask";
+					static constexpr auto GATEWAY = "Gateway";
 					static constexpr auto DNS = "DNS";
 				};
 				struct date_time
 				{
-					static constexpr auto date = "Date";
-					static constexpr auto time = "Time";
+					static constexpr auto DATE = "Date";
+					static constexpr auto TIME = "Time";
 				};
 				struct runtime
 				{
-					static constexpr auto uptime = "Uptime (sec)";
-					static constexpr auto loop = "Loop (us)";
-					static constexpr auto debug_value = "Debug value #";
+					static constexpr auto UPTIME = "Uptime (sec)";
+					static constexpr auto LOOP = "Loop (us)";
+					static constexpr auto DEBUG_VALUE = "Debug value #";
 				};
 			};
 		};
@@ -138,11 +138,11 @@ class ROBO_CLI: public ROBO_thread
 	protected:
 		struct __values
 		{
-			static constexpr std::string connected = "connected";
-			static constexpr std::string not_connected = "not connected";
-			static constexpr std::string no_data = "no data";
-			static constexpr std::string bool_true = "1 (true)";
-			static constexpr std::string bool_false = "0 (false)";
+			static constexpr std::string CONNECTED = "connected";
+			static constexpr std::string NOT_CONNECTED = "not connected";
+			static constexpr std::string NO_DATA = "no data";
+			static constexpr std::string BOOL_TRUE = "1 (true)";
+			static constexpr std::string BOOL_FALSE = "0 (false)";
 		};
 		ROBO_CLI_device _CLI_device;
 		static ROBO_server _telnet_server;

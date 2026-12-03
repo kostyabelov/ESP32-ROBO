@@ -5,18 +5,18 @@
 #include <esp_netif.h>
 #include "timer.h"
 
-static constexpr auto __bit_0 = 0x01;
-static constexpr auto __bit_1 = 0x02;
-static constexpr auto __bit_2 = 0x04;
-static constexpr auto __bit_3 = 0x08;
-static constexpr auto __bit_4 = 0x10;
-static constexpr auto __bit_5 = 0x20;
-static constexpr auto __bit_6 = 0x40;
-static constexpr auto __bit_7 = 0x80;
-static constexpr auto __millis_in_second = 1000;
-static constexpr auto __unconditionally = true;
-static constexpr auto __char_0 = '0';
-static constexpr auto __char_1 = '1';
+static constexpr auto BIT_0 = 0x01;
+static constexpr auto BIT_1 = 0x02;
+static constexpr auto BIT_2 = 0x04;
+static constexpr auto BIT_3 = 0x08;
+static constexpr auto BIT_4 = 0x10;
+static constexpr auto BIT_5 = 0x20;
+static constexpr auto BIT_6 = 0x40;
+static constexpr auto BIT_7 = 0x80;
+static constexpr auto MILLIS_IN_SECOND = 1000;
+static constexpr auto UNCONDITIONALLY = true;
+static constexpr auto CHAR_0 = '0';
+static constexpr auto CHAR_1 = '1';
 
 using byte_optional_t = std::optional<uint8_t>;
 using int_optional_t = std::optional<int>;
@@ -26,7 +26,7 @@ using ROBO_timer_optional_t = std::optional<ROBO_timer::tick_t>;
 
 namespace ROBO_std
 {
-	static constexpr auto __white_spaces = " \t\n\r\f\v";
+	static constexpr auto WHITE_SPACES = " \t\n\r\f\v";
 	uint8_t CRC8(const uint8_t initialization, const uint8_t polynomial, const uint8_t* data, const uint16_t size);
 	bool toggle(const bool b, const long l);
 	std::string to_string(const esp_ip4_addr_t esp_ip4_addr);
