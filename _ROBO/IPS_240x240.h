@@ -17,9 +17,9 @@ class ROBO_IPS_240x240: public ROBO_thread
 			static constexpr auto end_character = 3;
 			static constexpr auto data = 4;
 		};
-		typedef const uint8_t* __type_font;
-		typedef uint16_t __type_color;
-		typedef int __type_position;
+		using __type_font = const uint8_t*;
+		using __type_color = uint16_t;
+		using __type_position = int;
 		static constexpr auto __color_MAIN_LIGHT = RGBto565(255, 255, 255);
 		static constexpr auto __color_MAIN = RGBto565(208, 208, 208);
 		static constexpr auto __color_MAIN_DARK = RGBto565(144, 144, 144);

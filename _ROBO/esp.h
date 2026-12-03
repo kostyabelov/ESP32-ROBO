@@ -11,7 +11,7 @@ namespace ROBO_esp
 	{
 		uint32_t _frames[__backtrace_depth];
 	};
-	typedef std::optional<__backtrace> __type_backtrace_optional;
+	using __type_backtrace_optional = std::optional<__backtrace>;
 	__type_backtrace_optional backtrace();
 	void reset_backtrace();
 	void save_backtrace();

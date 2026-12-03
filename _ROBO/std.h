@@ -18,11 +18,11 @@ static constexpr auto __unconditionally = true;
 static constexpr auto __char_0 = '0';
 static constexpr auto __char_1 = '1';
 
-typedef std::optional<uint8_t> __type_byte_optional;
-typedef std::optional<int> __type_int_optional;
-typedef std::optional<float> __type_float_optional;
-typedef std::optional<std::string> __type_string_optional;
-typedef std::optional<ROBO_timer::__type> __type_ROBO_timer_optional;
+using __type_byte_optional = std::optional<uint8_t>;
+using __type_int_optional = std::optional<int>;
+using __type_float_optional = std::optional<float>;
+using __type_string_optional = std::optional<std::string>;
+using __type_ROBO_timer_optional = std::optional<ROBO_timer::__type>;
 
 namespace ROBO_std
 {

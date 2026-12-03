@@ -16,7 +16,7 @@ class ROBO_IR: public ROBO_thread
 			uint8_t _address{};
 			uint8_t _command{};
 		};
-		typedef std::optional<__packet> __type_packet_optional;
+		using __type_packet_optional = std::optional<__packet>;
 	private:
 		static constexpr auto __queue_size = 5;
 		static QueueHandle_t _QueueHandle;

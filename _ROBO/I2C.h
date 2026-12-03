@@ -4,7 +4,7 @@
 
 namespace ROBO_I2C
 {
-	typedef uint8_t __type_address;
+	using __type_address = uint8_t;
 	struct __address
 	{
 		static constexpr __type_address IPS_240x240	= 0x30;
@@ -19,7 +19,7 @@ namespace ROBO_I2C
 		static constexpr __type_address ICM20948_1	= 0x69;
 		static constexpr __type_address AK8963		= 0x0c;
 	};
-	typedef i2c_master_dev_handle_t __type_device;
+	using __type_device = i2c_master_dev_handle_t;
 	esp_err_t probe(const __type_address address);
 	bool detect(const __type_address address);
 	esp_err_t device(const __type_address address, __type_device& i2c_master_dev_handle, const uint32_t frequency = 400000);

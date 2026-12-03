@@ -13,7 +13,7 @@ class HOME
 			line,
 			generator
 		};
-		typedef std::optional<__S_connection> __type_S_connection_optional;
+		using __type_S_connection_optional = std::optional<__S_connection>;
 		struct __DISPLAY
 		{
 			struct S_connection

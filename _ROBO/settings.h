@@ -20,7 +20,7 @@ class ROBO_settings: public ROBO_base_thread
 			static constexpr auto maximal_retry_interval = 60;
 		};
 	protected:
-		typedef uint16_t __type_checksum;
+		using __type_checksum = uint16_t;
 		struct __data_item
 		{
 			int _size;

@@ -5,7 +5,7 @@
 
 namespace ROBO_timer
 {
-	typedef int64_t __type;
+	using __type = int64_t;
 	static constexpr auto __max = std::numeric_limits<__type>::max();
 	inline __type interval(const __type current, const __type last)
 	{
