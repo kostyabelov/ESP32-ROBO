@@ -2,7 +2,7 @@
 
 #include "_ROBO/_MQTT/topics.h"
 
-class WST_MQTT_topics: public ROBO_MQTT_topics
+class WST_MQTT_topics final: public ROBO_MQTT_topics
 {
 	private:
 		std::string _SITE_UNIT_TMP;
@@ -15,6 +15,12 @@ class WST_MQTT_topics: public ROBO_MQTT_topics
 			_SITE_UNIT_HMD = concatenate({SITE_UNIT(), __HMD});
 		}
 	public:
+		static WST_MQTT_topics& instance()
+		{
+			static WST_MQTT_topics topics;
+			return topics;
+		}
+
 		const std::string& SITE_UNIT_TMP() const
 		{
 			return _SITE_UNIT_TMP;
@@ -23,4 +29,6 @@ class WST_MQTT_topics: public ROBO_MQTT_topics
 		{
 			return _SITE_UNIT_HMD;
 		}
+	private:
+		WST_MQTT_topics() = default;
 };

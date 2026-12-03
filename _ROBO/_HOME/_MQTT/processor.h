@@ -30,7 +30,7 @@ class HOME_MQTT_processor: public ROBO_MQTT_processor
 		HOME_settings& _settings;
 		HOME_MQTT_topics& _HOME_topics;
 		HOME& _home;
-		WST_MQTT_topics _WST_topics;
+		WST_MQTT_topics& _WST_topics{WST_MQTT_topics::instance()};
 		__type_float_optional _WST_temperature{std::nullopt};
 		__type_float_optional _WST_humidity{std::nullopt};
 		__type_ROBO_timer_optional _WST_temperature_timestamp{std::nullopt};

@@ -6,6 +6,7 @@
 class ROBO_MQTT_topics
 {
 	protected:
+		ROBO_MQTT_topics() = default;
 		static constexpr auto __REQ = "REQ";
 		static constexpr auto __TMP = "TMP";
 		static constexpr auto __HMD = "HMD";
@@ -33,6 +34,11 @@ class ROBO_MQTT_topics
 			_SITE_UNIT_ONL = concatenate({SITE_UNIT(), __ONL});
 		}
 	public:
+		ROBO_MQTT_topics(const ROBO_MQTT_topics&) = delete;
+		ROBO_MQTT_topics& operator=(const ROBO_MQTT_topics&) = delete;
+		ROBO_MQTT_topics(ROBO_MQTT_topics&&) = delete;
+		ROBO_MQTT_topics& operator=(ROBO_MQTT_topics&&) = delete;
+
 		const std::string& SITE_REQ() const
 		{
 			return _SITE_REQ;

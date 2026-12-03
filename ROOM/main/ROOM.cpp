@@ -91,7 +91,7 @@ static ROBO_gptimer _SYSTEM_gptimer(__TIMER_frequency_hz, __TIMER_alarm_count, _
 static ROOM_buttons _SYSTEM_buttons(_BASE_settings);
 static ROOM _SYSTEM_room(_BASE_settings, _SYSTEM_AHT21, _SYSTEM_BMP280);
 static ROOM_CLI _SYSTEM_CLI(_BASE_settings, _SYSTEM_room);
-static ROOM_MQTT_topics _SYSTEM_MQTT_topics;
+static auto& _SYSTEM_MQTT_topics = ROOM_MQTT_topics::instance();
 static auto& _SYSTEM_MQTT_processor = ROOM_MQTT_processor::instance(_BASE_settings, _SYSTEM_MQTT_topics, _SYSTEM_room);
 
 namespace __SYSTEM

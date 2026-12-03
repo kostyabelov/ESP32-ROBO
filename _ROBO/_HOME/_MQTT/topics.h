@@ -5,6 +5,7 @@
 class HOME_MQTT_topics: public ROBO_MQTT_topics
 {
 	protected:
+		HOME_MQTT_topics() = default;
 		static constexpr auto __PWR = "PWR";
 		static constexpr auto __SRC = "SRC";
 		static constexpr auto __DSM = "DSM";

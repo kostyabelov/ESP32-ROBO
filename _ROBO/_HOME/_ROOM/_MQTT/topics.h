@@ -2,7 +2,7 @@
 
 #include "_ROBO/_HOME/_MQTT/topics.h"
 
-class ROOM_MQTT_topics: public HOME_MQTT_topics
+class ROOM_MQTT_topics final: public HOME_MQTT_topics
 {
 	private:
 		static constexpr auto __OVR = "OVR";
@@ -68,6 +68,12 @@ class ROOM_MQTT_topics: public HOME_MQTT_topics
 			}
 		}
 	public:
+		static ROOM_MQTT_topics& instance()
+		{
+			static ROOM_MQTT_topics topics;
+			return topics;
+		}
+
 		const std::string& SITE_HTN_MOD_CTL() const
 		{
 			return _SITE_HTN_MOD_CTL;
@@ -152,4 +158,6 @@ class ROOM_MQTT_topics: public HOME_MQTT_topics
 		{
 			return _SITE_UNIT_LGT_CTL[light >= __max_lights ? __max_lights - 1 : light];
 		}
+	private:
+		ROOM_MQTT_topics() = default;
 };

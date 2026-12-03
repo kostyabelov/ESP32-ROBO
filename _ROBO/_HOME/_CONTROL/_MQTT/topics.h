@@ -2,7 +2,7 @@
 
 #include "_ROBO/_HOME/_MQTT/topics.h"
 
-class CONTROL_MQTT_topics: public HOME_MQTT_topics
+class CONTROL_MQTT_topics final: public HOME_MQTT_topics
 {
 	private:
 		static constexpr auto __VL1 = "VL1";
@@ -35,6 +35,12 @@ class CONTROL_MQTT_topics: public HOME_MQTT_topics
 			_SITE_UNIT_VAU = concatenate({SITE_UNIT(), __VAU});
 		}
 	public:
+		static CONTROL_MQTT_topics& instance()
+		{
+			static CONTROL_MQTT_topics topics;
+			return topics;
+		}
+
 		const std::string& SITE_UNIT_VL1() const
 		{
 			return _SITE_UNIT_VL1;
@@ -67,4 +73,6 @@ class CONTROL_MQTT_topics: public HOME_MQTT_topics
 		{
 			return _SITE_UNIT_VAU;
 		}
+	private:
+		CONTROL_MQTT_topics() = default;
 };
