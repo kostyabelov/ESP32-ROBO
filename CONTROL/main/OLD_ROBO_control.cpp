@@ -1038,7 +1038,7 @@ namespace ROBOHOME
 		class date_time: public area
 	{
 		private:
-			struct cursors
+			struct CURSORS
 			{
 				static constexpr auto HOUR_MINUTES_X = 0;
 				static constexpr auto HOUR_MINUTES_Y = 1;
@@ -1055,7 +1055,7 @@ namespace ROBOHOME
 			void update_hour_minutes()
 			{
 				_ST7789.set_font(ROBO_ST7789::_font_12x16);
-				_ST7789.set_cursor(cursors::HOUR_MINUTES_X, cursors::HOUR_MINUTES_Y);
+				_ST7789.set_cursor(CURSORS::HOUR_MINUTES_X, CURSORS::HOUR_MINUTES_Y);
 				snprintf(_text, TEXT_SIZE, "%02d:%02d", SYSTEM::DATE_TIME::_RTC.get_hour(), SYSTEM::DATE_TIME::_RTC.get_minutes());
 				_ST7789.print(_text);
 			}
@@ -1063,7 +1063,7 @@ namespace ROBOHOME
 			void update_seconds()
 			{
 				_ST7789.set_font(ROBO_ST7789::_font_6x8);
-				_ST7789.set_cursor(cursors::SECONDS_X, cursors::SECONDS_Y);
+				_ST7789.set_cursor(CURSORS::SECONDS_X, CURSORS::SECONDS_Y);
 				snprintf(_text, TEXT_SIZE, "%02d", SYSTEM::DATE_TIME::_RTC.get_seconds());
 				_ST7789.print(_text);
 			}
@@ -1071,7 +1071,7 @@ namespace ROBOHOME
 			void update_date_month_year()
 			{
 				_ST7789.set_font(ROBO_ST7789::_font_6x8);
-				_ST7789.set_cursor(cursors::DATE_X, cursors::DATE_Y);
+				_ST7789.set_cursor(CURSORS::DATE_X, CURSORS::DATE_Y);
 				snprintf(_text, TEXT_SIZE, "%02d.%02d.%02d", SYSTEM::DATE_TIME::_RTC.get_date(), SYSTEM::DATE_TIME::_RTC.get_month(), SYSTEM::DATE_TIME::_RTC.get_year());
 				_ST7789.print(_text);
 			}
@@ -1079,7 +1079,7 @@ namespace ROBOHOME
 			void update_day()
 			{
 				_ST7789.set_font(ROBO_ST7789::_font_6x8);
-				_ST7789.set_cursor(cursors::DAY_X, cursors::DAY_Y);
+				_ST7789.set_cursor(CURSORS::DAY_X, CURSORS::DAY_Y);
 				_ST7789.print(SYSTEM::DATE_TIME::_RTC.get_day_cstr());
 			}
 		public:
@@ -1220,7 +1220,7 @@ namespace ROBOHOME
 				static constexpr auto GATEWAY = "Gateway";
 				static constexpr auto DNS = "DNS";
 			};
-			struct sensors
+			struct SENSORS
 			{
 				static constexpr auto OREGON_ID = "Oregon ID";
 				static constexpr auto CHANNEL = "Channel";
@@ -1229,12 +1229,12 @@ namespace ROBOHOME
 				static constexpr auto TEMPERATURE = "Temperature (C)";
 				static constexpr auto HUMIDITY = "Humidity (%)";
 			};
-			struct date_time
+			struct DATE_TIME
 			{
 				static constexpr auto DATE = "Date";
 				static constexpr auto TIME = "Time";
 			};
-			struct runtime
+			struct RUNTIME
 			{
 				static constexpr auto DEBUG_VALUE = "Debug value";
 			};
@@ -1377,9 +1377,9 @@ namespace ROBOHOME
 				static void sensors(const bool header_flag = false)
 				{
 					print_section(SECTIONS::SENSORS, header_flag);
-					print_parameter(TITLES::sensors::TEMPERATURE, SYSTEM::_Oregon.get_temperature());
-					print_parameter(TITLES::sensors::HUMIDITY, SYSTEM::_Oregon.get_humidity());
-					print_parameter(TITLES::sensors::BATTERY_LOW, SYSTEM::_Oregon.get_battery_low());
+					print_parameter(TITLES::SENSORS::TEMPERATURE, SYSTEM::_Oregon.get_temperature());
+					print_parameter(TITLES::SENSORS::HUMIDITY, SYSTEM::_Oregon.get_humidity());
+					print_parameter(TITLES::SENSORS::BATTERY_LOW, SYSTEM::_Oregon.get_battery_low());
 				}
 				static void date_time(const bool header_flag = false)
 				{
@@ -1387,14 +1387,14 @@ namespace ROBOHOME
 					char text[TEXT_SIZE];
 					print_section(SECTIONS::DATE_TIME, header_flag);
 					snprintf(text, TEXT_SIZE, "%02d.%02d.%02d, %s", SYSTEM::DATE_TIME::_RTC.get_date(), SYSTEM::DATE_TIME::_RTC.get_month(), SYSTEM::DATE_TIME::_RTC.get_year(), SYSTEM::DATE_TIME::_RTC.get_day_cstr());
-					print_parameter(TITLES::date_time::DATE, text);
+					print_parameter(TITLES::DATE_TIME::DATE, text);
 					snprintf(text, TEXT_SIZE, "%02d:%02d.%02d", SYSTEM::DATE_TIME::_RTC.get_hour(), SYSTEM::DATE_TIME::_RTC.get_minutes(), SYSTEM::DATE_TIME::_RTC.get_seconds());
-					print_parameter(TITLES::date_time::TIME, text);
+					print_parameter(TITLES::DATE_TIME::TIME, text);
 				}
 				static void runtime(const bool header_flag = false)
 				{
 					print_section(SECTIONS::RUNTIME, header_flag);
-					print_parameter(TITLES::runtime::DEBUG_VALUE, isnan(_debug_value) ? VALUES::NO_DATA : String(_debug_value));
+					print_parameter(TITLES::RUNTIME::DEBUG_VALUE, isnan(_debug_value) ? VALUES::NO_DATA : String(_debug_value));
 				}
 				static void process()
 				{

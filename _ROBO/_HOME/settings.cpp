@@ -44,7 +44,7 @@ std::string HOME_settings::MQTT_WST_unit()
 void HOME_settings::set_MQTT_WST_unit(const std::string& MQTT_WST_unit)
 {
 	const std::string last = _data._MQTT_WST_unit;
-	zero_strncpy(MQTT_WST_unit, _data._MQTT_WST_unit, __data::sizes::MQTT_WST_UNIT);
+	zero_strncpy(MQTT_WST_unit, _data._MQTT_WST_unit, __data::SIZES::MQTT_WST_UNIT);
 	set_changed(last != _data._MQTT_WST_unit);
 }
 

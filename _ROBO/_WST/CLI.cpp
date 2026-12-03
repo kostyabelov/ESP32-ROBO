@@ -5,11 +5,11 @@ namespace CLI
 {
 	struct WST
 	{
-		struct sections
+		struct SECTIONS
 		{
 			static constexpr auto SENSORS = "SENSORS";
 		};
-		struct variables
+		struct VARIABLES
 		{
 			static constexpr auto UPDATE_INTERVAL = "UPDATEINTERVAL";
 		};
@@ -19,7 +19,7 @@ namespace CLI
 			{
 				static constexpr auto UPDATE_INTERVAL = "Update interval (s)";
 			};
-			struct sensors
+			struct SENSORS
 			{
 				static constexpr auto TEMPERATURE = "Temperature (C)";
 				static constexpr auto HUMIDITY = "Humidity (%)";
@@ -36,9 +36,9 @@ void WST_CLI::sh_NVRAM()
 
 void WST_CLI::sh_sensors()
 {
-	print_section(CLI::WST::sections::SENSORS);
-	print_parameter(CLI::WST::titles::sensors::TEMPERATURE, _WST.SHT30().temperature(), true);
-	print_parameter(CLI::WST::titles::sensors::HUMIDITY, _WST.SHT30().humidity(), true);
+	print_section(CLI::WST::SECTIONS::SENSORS);
+	print_parameter(CLI::WST::titles::SENSORS::TEMPERATURE, _WST.SHT30().temperature(), true);
+	print_parameter(CLI::WST::titles::SENSORS::HUMIDITY, _WST.SHT30().humidity(), true);
 }
 
 bool WST_CLI::sh_section(const std::string& name)
@@ -47,7 +47,7 @@ bool WST_CLI::sh_section(const std::string& name)
 	{
 		return true;
 	}
-	if (CLI::WST::sections::SENSORS == name)
+	if (CLI::WST::SECTIONS::SENSORS == name)
 	{
 		sh_sensors();
 		return true;
@@ -66,7 +66,7 @@ bool WST_CLI::set_parameter(const std::string& name, const std::string& value)
 	{
 		return true;
 	}
-	if (CLI::WST::variables::UPDATE_INTERVAL == name)
+	if (CLI::WST::VARIABLES::UPDATE_INTERVAL == name)
 	{
 		return set_update_interval(value);
 	}

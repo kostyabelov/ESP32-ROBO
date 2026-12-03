@@ -4,12 +4,12 @@ namespace CLI
 {
 	struct ROOM
 	{
-		struct sections
+		struct SECTIONS
 		{
 			static constexpr auto POWER = "POWER";
 			static constexpr auto SENSORS = "SENSORS";
 		};
-		struct variables
+		struct VARIABLES
 		{
 			static constexpr auto AUTOMATIC_TEMPERATURE = "AUTOMATICTEMPERATURE";
 			static constexpr auto POWER_RELAY_MODE = "POWERRELAYMODE";
@@ -58,12 +58,12 @@ namespace CLI
 				static constexpr auto LIGHT_STATE_STATE = " state";
 				static constexpr auto S_CONNECTION_CHANGE_DELAY = "S connection change delay";
 			};
-			struct power
+			struct POWER
 			{
 				static constexpr auto SOURCE = "Power source";
 				static constexpr auto OVERRIDEN = "Power overriden";
 			};
-			struct sensors
+			struct SENSORS
 			{
 				static constexpr auto TEMPERATURE = "Temperature (C)";
 				static constexpr auto HUMIDITY = "Humidity (%)";
@@ -105,17 +105,17 @@ void ROOM_CLI::sh_NVRAM()
 
 void ROOM_CLI::sh_power()
 {
-	print_section(CLI::ROOM::sections::POWER);
-	print_parameter(CLI::ROOM::titles::power::SOURCE, static_cast<int>(_room.S_connection()), true);
-	print_parameter(CLI::ROOM::titles::power::OVERRIDEN, _room.S_connection_overriden(), true);
+	print_section(CLI::ROOM::SECTIONS::POWER);
+	print_parameter(CLI::ROOM::titles::POWER::SOURCE, static_cast<int>(_room.S_connection()), true);
+	print_parameter(CLI::ROOM::titles::POWER::OVERRIDEN, _room.S_connection_overriden(), true);
 }
 
 void ROOM_CLI::sh_sensors()
 {
-	print_section(CLI::ROOM::sections::SENSORS);
-	print_parameter(CLI::ROOM::titles::sensors::TEMPERATURE, _room.AHT21().temperature(), true);
-	print_parameter(CLI::ROOM::titles::sensors::HUMIDITY, _room.AHT21().humidity(), true);
-	print_parameter(CLI::ROOM::titles::sensors::PRESSURE, _room.BMP280().pressure_mmHg(), true);
+	print_section(CLI::ROOM::SECTIONS::SENSORS);
+	print_parameter(CLI::ROOM::titles::SENSORS::TEMPERATURE, _room.AHT21().temperature(), true);
+	print_parameter(CLI::ROOM::titles::SENSORS::HUMIDITY, _room.AHT21().humidity(), true);
+	print_parameter(CLI::ROOM::titles::SENSORS::PRESSURE, _room.BMP280().pressure_mmHg(), true);
 }
 
 bool ROOM_CLI::sh_section(const std::string& section)
@@ -124,11 +124,11 @@ bool ROOM_CLI::sh_section(const std::string& section)
 	{
 		return true;
 	}
-	if (CLI::ROOM::sections::POWER == section)
+	if (CLI::ROOM::SECTIONS::POWER == section)
 	{
 		sh_power();
 	}
-	else if (CLI::ROOM::sections::SENSORS == section)
+	else if (CLI::ROOM::SECTIONS::SENSORS == section)
 	{
 		sh_sensors();
 	}
@@ -152,67 +152,67 @@ bool ROOM_CLI::set_parameter(const std::string& name, const std::string& value)
 	{
 		return true;
 	}
-	if (name == CLI::ROOM::variables::AUTOMATIC_TEMPERATURE)
+	if (name == CLI::ROOM::VARIABLES::AUTOMATIC_TEMPERATURE)
 	{
 		return set_automatic_temperature(value);
 	}
-	else if (name == CLI::ROOM::variables::POWER_RELAY_MODE)
+	else if (name == CLI::ROOM::VARIABLES::POWER_RELAY_MODE)
 	{
 		return set_power_relay_mode(value);
 	}
-	else if (name == CLI::ROOM::variables::MAX_HEATERS)
+	else if (name == CLI::ROOM::VARIABLES::MAX_HEATERS)
 	{
 		return set_max_heaters(value);
 	}
-	else if (name == CLI::ROOM::variables::LIGHTS_12_MODE)
+	else if (name == CLI::ROOM::VARIABLES::LIGHTS_12_MODE)
 	{
 		return set_lights_12_mode(value);
 	}
-	else if (name == CLI::ROOM::variables::LIGHTS_23_MODE)
+	else if (name == CLI::ROOM::VARIABLES::LIGHTS_23_MODE)
 	{
 		return set_lights_23_mode(value);
 	}
-	else if (name == CLI::ROOM::variables::LIGHTS_34_MODE)
+	else if (name == CLI::ROOM::VARIABLES::LIGHTS_34_MODE)
 	{
 		return set_lights_34_mode(value);
 	}
-	else if (name == CLI::ROOM::variables::LIGHTS_TIMEOUT)
+	else if (name == CLI::ROOM::VARIABLES::LIGHTS_TIMEOUT)
 	{
 		return set_lights_timeout(value);
 	}
-	else if (name == CLI::ROOM::variables::MAX_LIGHTS)
+	else if (name == CLI::ROOM::VARIABLES::MAX_LIGHTS)
 	{
 		return set_max_lights(value);
 	}
-	else if (name == CLI::ROOM::variables::HEATING_MODE)
+	else if (name == CLI::ROOM::VARIABLES::HEATING_MODE)
 	{
 		return set_heating_mode(value);
 	}
-	else if (name == CLI::ROOM::variables::RS_NAME)
+	else if (name == CLI::ROOM::VARIABLES::RS_NAME)
 	{
 		set_RS_name(value);
 	}
-	else if (name == CLI::ROOM::variables::RS_STATE)
+	else if (name == CLI::ROOM::VARIABLES::RS_STATE)
 	{
 		return set_RS_state(value);
 	}
-	else if (name == CLI::ROOM::variables::RS_TIMER_ENABLED)
+	else if (name == CLI::ROOM::VARIABLES::RS_TIMER_ENABLED)
 	{
 		return set_RS_timer_enabled(value);
 	}
-	else if (name == CLI::ROOM::variables::RS_TIMER_HOUR_ON)
+	else if (name == CLI::ROOM::VARIABLES::RS_TIMER_HOUR_ON)
 	{
 		return set_RS_timer_hour_on(value);
 	}
-	else if (name == CLI::ROOM::variables::RS_TIMER_HOUR_OFF)
+	else if (name == CLI::ROOM::VARIABLES::RS_TIMER_HOUR_OFF)
 	{
 		return set_RS_timer_hour_off(value);
 	}
-	else if (name == CLI::ROOM::variables::POWER_OVERRIDEN)
+	else if (name == CLI::ROOM::VARIABLES::POWER_OVERRIDEN)
 	{
 		return set_power_overriden(value);
 	}
-	else if (name == CLI::ROOM::variables::S_CONNECTION_CHANGE_DELAY)
+	else if (name == CLI::ROOM::VARIABLES::S_CONNECTION_CHANGE_DELAY)
 	{
 		return set_S_connection_change_delay(value);
 	}
@@ -220,11 +220,11 @@ bool ROOM_CLI::set_parameter(const std::string& name, const std::string& value)
 	{
 		for (uint8_t light = 0; light < MAX_LIGHTS; ++light)
 		{
-			if (std::string(CLI::ROOM::variables::BUTTON_MODE_BUTTON) + char(CHAR_1 + light) + CLI::ROOM::variables::BUTTON_MODE_MODE == name)
+			if (std::string(CLI::ROOM::VARIABLES::BUTTON_MODE_BUTTON) + char(CHAR_1 + light) + CLI::ROOM::VARIABLES::BUTTON_MODE_MODE == name)
 			{
 				return set_button_mode(light, value);
 			}
-			if (std::string(CLI::ROOM::variables::LIGHT_STATE_LIGHT) + char(CHAR_1 + light) + CLI::ROOM::variables::LIGHT_STATE_STATE == name)
+			if (std::string(CLI::ROOM::VARIABLES::LIGHT_STATE_LIGHT) + char(CHAR_1 + light) + CLI::ROOM::VARIABLES::LIGHT_STATE_STATE == name)
 			{
 				return set_light_state(light, value);
 			}
@@ -429,7 +429,7 @@ bool ROOM_CLI::set_power_overriden(const std::string& value)
 		return false;
 	}
 	_room.set_S_connection_overriden(*overriden == 1);
-	print_parameter(CLI::ROOM::titles::power::OVERRIDEN, _room.S_connection_overriden());
+	print_parameter(CLI::ROOM::titles::POWER::OVERRIDEN, _room.S_connection_overriden());
 	return true;
 }
 

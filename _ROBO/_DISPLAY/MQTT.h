@@ -24,12 +24,12 @@ class ROBO_DISPLAY_MQTT: public ROBO_DISPLAY_parameter
 		};
 		struct STATUS
 		{
-			struct colors
+			struct COLORS
 			{
 				static constexpr auto CONNECTED = ROBO_IPS_240x240::COLOR_GREEN;
 				static constexpr auto NOT_CONNECTED = ROBO_IPS_240x240::COLOR_RED;
 			};
-			struct characters
+			struct CHARACTERS
 			{
 				static constexpr auto CONNECTED = SPECIAL_CHARACTERS::CONNECTED;
 				static constexpr auto NOT_CONNECTED = SPECIAL_CHARACTERS::NOT_CONNECTED;

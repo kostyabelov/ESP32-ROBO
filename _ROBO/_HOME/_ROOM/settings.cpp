@@ -39,7 +39,7 @@ void ROOM_settings::correct_max_heaters()
 	{
 		_data_3._max_heaters = MAX_HEATERS;
 	}
-	if (POWER_RELAY::modes::HEATING == _data_3._power_relay_mode && 0 == _data_3._max_heaters)
+	if (POWER_RELAY::MODES::HEATING == _data_3._power_relay_mode && 0 == _data_3._max_heaters)
 	{
 		_data_3._max_heaters = MAX_HEATERS;
 	}
@@ -54,7 +54,7 @@ void ROOM_settings::correct_heating_mode()
 		{
 			_data_3._heating_mode = HEATING_MODES::OFF;
 		}
-		if (HEATING_MODES::OFF == _data_3._heating_mode && _data_3._power_relay_mode != POWER_RELAY::modes::HEATING)
+		if (HEATING_MODES::OFF == _data_3._heating_mode && _data_3._power_relay_mode != POWER_RELAY::MODES::HEATING)
 		{
 			_data_3._heating_mode = HEATING_MODES::MANUAL;
 		}
@@ -69,13 +69,13 @@ void ROOM_settings::correct_RS_name()
 {
 	if ('\0' == _data_3._RS_name[0])
 	{
-		zero_strncpy(__data_3::defaults::RS_NAME, _data_3._RS_name, __data_3::sizes::RS_NAME);
+		zero_strncpy(__data_3::DEFAULTS::RS_NAME, _data_3._RS_name, __data_3::SIZES::RS_NAME);
 	}
 }
 
 void ROOM_settings::correct_RS_state()
 {
-	_data_3._RS_state = _data_3._RS_state && (POWER_RELAY::modes::RS == _data_3._power_relay_mode);
+	_data_3._RS_state = _data_3._RS_state && (POWER_RELAY::MODES::RS == _data_3._power_relay_mode);
 }
 
 void ROOM_settings::correct_RS_timer_hour_on()
@@ -213,7 +213,7 @@ void ROOM_settings::set_power_relay_mode(const uint8_t power_relay_mode)
 	const bool RS_state_changed = last_RS_state != _data_3._RS_state;
 	set_changed(changed, __fields::power_relay_mode);
 	set_changed(RS_state_changed, __fields::RS_state);
-	if (changed && POWER_RELAY::modes::HEATING == _data_3._power_relay_mode)
+	if (changed && POWER_RELAY::MODES::HEATING == _data_3._power_relay_mode)
 	{
 		_data_3._heating_mode = HEATING_MODES::OFF;
 		correct_heating_mode();
@@ -342,7 +342,7 @@ std::string ROOM_settings::RS_name()
 void ROOM_settings::set_RS_name(const std::string& RS_name)
 {
 	const std::string last = _data_3._RS_name;
-	zero_strncpy(RS_name, _data_3._RS_name, __data_3::sizes::RS_NAME);
+	zero_strncpy(RS_name, _data_3._RS_name, __data_3::SIZES::RS_NAME);
 	correct_RS_name();
 	const bool changed = last != _data_3._RS_name;
 	set_changed(changed);
@@ -350,7 +350,7 @@ void ROOM_settings::set_RS_name(const std::string& RS_name)
 
 bool ROOM_settings::RS_enabled()
 {
-	return POWER_RELAY::modes::RS == _data_3._power_relay_mode;
+	return POWER_RELAY::MODES::RS == _data_3._power_relay_mode;
 }
 
 bool ROOM_settings::RS_state()

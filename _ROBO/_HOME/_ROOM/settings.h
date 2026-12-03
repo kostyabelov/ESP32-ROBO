@@ -28,7 +28,7 @@ class ROOM_settings: public HOME_settings
 		struct POWER_RELAY
 		{
 			static constexpr auto MAX_MODE = 1;
-			struct modes
+			struct MODES
 			{
 				static constexpr auto HEATING = 0;
 				static constexpr auto RS = 1;
@@ -63,11 +63,11 @@ class ROOM_settings: public HOME_settings
 		static constexpr auto MAX_BUTTON_MODE = 2;
 		struct __data_3
 		{
-			struct defaults
+			struct DEFAULTS
 			{
 				static constexpr auto RS_NAME = "RS";
 			};
-			struct sizes
+			struct SIZES
 			{
 				static constexpr auto RS_NAME = 3;
 			};
@@ -75,7 +75,7 @@ class ROOM_settings: public HOME_settings
 			uint8_t _power_relay_mode;
 			uint8_t _max_heaters;
 			uint8_t _heating_mode;
-			char _RS_name[sizes::RS_NAME];
+			char _RS_name[SIZES::RS_NAME];
 			bool _RS_state;
 			bool _RS_timer_enabled;
 			uint8_t _RS_timer_hour_on;

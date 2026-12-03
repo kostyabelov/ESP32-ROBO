@@ -18,13 +18,13 @@ class ROBO_MQTT_processor: public ROBO_thread
 		ROBO_MQTT_topics& _ROBO_topics;
 		struct __message_queue_item
 		{
-			struct sizes
+			struct SIZES
 			{
 				static constexpr auto TOPIC = 64;
 				static constexpr auto DATA = 256;
 			};
-			char topic[sizes::TOPIC]{};
-			char data[sizes::DATA]{};
+			char topic[SIZES::TOPIC]{};
+			char data[SIZES::DATA]{};
 		};
 		struct __message_assembly
 		{

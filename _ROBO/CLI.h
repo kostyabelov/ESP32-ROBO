@@ -16,12 +16,12 @@ class ROBO_CLI: public ROBO_thread
 		static constexpr auto PARAMETER_TITLE_LENGTH = 30;
 		struct ROBO
 		{
-			struct messages
+			struct MESSAGES
 			{
 				static constexpr auto NEED_TO_RESTART = "Warning: need to restart for changes to take affect";
 				static constexpr auto NTP_SYNCHRONIZATION_FORCED = "NTP sychronization forced";
 			};
-			struct commands
+			struct COMMANDS
 			{
 				static constexpr auto NTP = "NTP";
 				static constexpr auto RESTART = "RESTART";
@@ -32,7 +32,7 @@ class ROBO_CLI: public ROBO_thread
 				static constexpr auto QUIT = "QUIT";
 				static constexpr auto MSC = "MSC";
 			};
-			struct sections
+			struct SECTIONS
 			{
 				static constexpr auto SYSTEM = "SYSTEM";
 				static constexpr auto MEMORY = "MEMORY";
@@ -41,7 +41,7 @@ class ROBO_CLI: public ROBO_thread
 				static constexpr auto DATE_TIME = "DATETIME";
 				static constexpr auto RUNTIME = "RUNTIME";
 			};
-			struct variables
+			struct VARIABLES
 			{
 				static constexpr auto DEVICE_NAME = "DEVICENAME";
 				static constexpr auto DEVICE_PASSWORD = "DEVICEPASSWORD";
@@ -66,7 +66,7 @@ class ROBO_CLI: public ROBO_thread
 			};
 			struct titles
 			{
-				struct system
+				struct SYSTEM
 				{
 					static constexpr auto MODEL = "Model";
 					static constexpr auto REVISION = "Revision";
@@ -80,7 +80,7 @@ class ROBO_CLI: public ROBO_thread
 					static constexpr auto RESET_REASON = "Reset reason";
 					static constexpr auto BACKTRACE = "Backtrace";
 				};
-				struct memory
+				struct MEMORY
 				{
 					static constexpr auto PSRAM_SIZE = "PSRAM size";
 					static constexpr auto PSRAM_HEAP_SIZE = "PSRAM heap size";
@@ -121,12 +121,12 @@ class ROBO_CLI: public ROBO_thread
 					static constexpr auto GATEWAY = "Gateway";
 					static constexpr auto DNS = "DNS";
 				};
-				struct date_time
+				struct DATE_TIME
 				{
 					static constexpr auto DATE = "Date";
 					static constexpr auto TIME = "Time";
 				};
-				struct runtime
+				struct RUNTIME
 				{
 					static constexpr auto UPTIME = "Uptime (sec)";
 					static constexpr auto LOOP = "Loop (us)";

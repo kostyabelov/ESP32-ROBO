@@ -55,16 +55,16 @@ class ROBO_OLED_128x64: public ROBO_display
 				static constexpr const auto PAGE_0 = 0xb0;
 				static constexpr const auto END = 0xee;
 			};
-			struct fundamental
+			struct FUNDAMENTAL
 			{
 				static constexpr const auto ENTIRE_DISPLAY_ON = 0xa5;
 			};
-			struct addressing
+			struct ADDRESSING
 			{
 				static constexpr const auto COLUMN_ADDRESS = 0x21;
 				static constexpr const auto PAGE_ADDRESS = 0x22;
 			};
-			struct hardware_configuration
+			struct HARDWARE_CONFIGURATION
 			{
 				static constexpr const auto SEGMENT_REMAP_RL = 0xa1;
 				static constexpr const auto COM_PINS_HARDWARE_CONFIGURATION = 0xa1;

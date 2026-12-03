@@ -19,8 +19,8 @@ void ROBO_OLED_128x64::clear_area(const uint8_t start_column, const uint8_t star
 	}
 	else
 	{
-		write_command(_commands::addressing::COLUMN_ADDRESS, start_column, end_column);
-		write_command(_commands::addressing::PAGE_ADDRESS, start_page, end_page);
+		write_command(_commands::ADDRESSING::COLUMN_ADDRESS, start_column, end_column);
+		write_command(_commands::ADDRESSING::PAGE_ADDRESS, start_page, end_page);
 		for (uint16_t i = 0; i < (end_column - start_column + 1) * (end_page - start_page + 1); ++i)
 		{
 			write_data(mask);
@@ -179,8 +179,8 @@ void ROBO_OLED_128x64::draw_character(const char character)
 	}
 	else
 	{
-		write_command(_commands::addressing::COLUMN_ADDRESS, position_X() * font_width(), position_X() * font_width() + font_width() - 1);
-		write_command(_commands::addressing::PAGE_ADDRESS, position_Y(), position_Y() + font_height_bytes() - 1);
+		write_command(_commands::ADDRESSING::COLUMN_ADDRESS, position_X() * font_width(), position_X() * font_width() + font_width() - 1);
+		write_command(_commands::ADDRESSING::PAGE_ADDRESS, position_Y(), position_Y() + font_height_bytes() - 1);
 		uint8_t data[font_width() * font_height_bytes()];
 		for (int i = 0; i < font_width() * font_height_bytes(); ++i)
 		{

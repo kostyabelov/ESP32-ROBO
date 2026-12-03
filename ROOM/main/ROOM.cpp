@@ -238,12 +238,12 @@ namespace __SYSTEM
 		bool K1_state = false;
 		switch (_BASE_settings.power_relay_mode())
 		{
-			case ROOM_settings::POWER_RELAY::modes::HEATING:
+			case ROOM_settings::POWER_RELAY::MODES::HEATING:
 				{
 					K1_state = (_BASE_settings.heating_mode() != ROOM_settings::HEATING_MODES::OFF) && power_status;
 					break;
 				}
-			case ROOM_settings::POWER_RELAY::modes::RS:
+			case ROOM_settings::POWER_RELAY::MODES::RS:
 				{
 					K1_state = _BASE_settings.RS_state() && power_status;
 					break;
@@ -614,8 +614,8 @@ namespace __DISPLAY
 	{
 		if (_SYSTEM_room.S_connection_overriden())
 		{
-			_DISPLAY_PS.set_value_color(HOME::DISPLAY::S_connection::colors::OVERRIDEN);
-			_DISPLAY_PS.set_value(HOME::DISPLAY::S_connection::headers::OVERRIDEN);
+			_DISPLAY_PS.set_value_color(HOME::DISPLAY::S_connection::COLORS::OVERRIDEN);
+			_DISPLAY_PS.set_value(HOME::DISPLAY::S_connection::HEADERS::OVERRIDEN);
 		}
 		else
 		{
@@ -623,20 +623,20 @@ namespace __DISPLAY
 			{
 				case HOME::__S_connection::UNKNOWN:
 					{
-						_DISPLAY_PS.set_value_color(HOME::DISPLAY::S_connection::colors::UNKNOWN);
-						_DISPLAY_PS.set_value(HOME::DISPLAY::S_connection::headers::UNKNOWN);
+						_DISPLAY_PS.set_value_color(HOME::DISPLAY::S_connection::COLORS::UNKNOWN);
+						_DISPLAY_PS.set_value(HOME::DISPLAY::S_connection::HEADERS::UNKNOWN);
 						break;
 					}
 				case HOME::__S_connection::LINE:
 					{
-						_DISPLAY_PS.set_value_color(HOME::DISPLAY::S_connection::colors::LINE);
-						_DISPLAY_PS.set_value(HOME::DISPLAY::S_connection::headers::LINE);
+						_DISPLAY_PS.set_value_color(HOME::DISPLAY::S_connection::COLORS::LINE);
+						_DISPLAY_PS.set_value(HOME::DISPLAY::S_connection::HEADERS::LINE);
 						break;
 					}
 				case HOME::__S_connection::GENERATOR:
 					{
-						_DISPLAY_PS.set_value_color(HOME::DISPLAY::S_connection::colors::GENERATOR);
-						_DISPLAY_PS.set_value(HOME::DISPLAY::S_connection::headers::GENERATOR);
+						_DISPLAY_PS.set_value_color(HOME::DISPLAY::S_connection::COLORS::GENERATOR);
+						_DISPLAY_PS.set_value(HOME::DISPLAY::S_connection::HEADERS::GENERATOR);
 						break;
 					}
 			}

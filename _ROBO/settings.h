@@ -57,7 +57,7 @@ class ROBO_settings: public ROBO_base_thread
 		void clear();
 		struct __data
 		{
-			struct defaults
+			struct DEFAULTS
 			{
 				static constexpr auto DEVICE_NAME = "ROBOINIT";
 				static constexpr auto WIFI_SSID = "ROBOINIT";
@@ -71,7 +71,7 @@ class ROBO_settings: public ROBO_base_thread
 				static constexpr auto NTP_SECONDARY_HOST = "time.google.com";
 				static constexpr auto TZ = "MSK-3";
 			};
-			struct sizes
+			struct SIZES
 			{
 				static constexpr auto DEVICE_NAME = 32;
 				static constexpr auto DEVICE_PASSWORD = 16;
@@ -88,23 +88,23 @@ class ROBO_settings: public ROBO_base_thread
 				static constexpr auto NTP_HOST = 64;
 				static constexpr auto TZ = 32;
 			};
-			char _device_name[sizes::DEVICE_NAME];
-			char _device_password[sizes::DEVICE_PASSWORD];
-			char _WIFI_SSID[sizes::WIFI_SSID];
-			char _WIFI_password[sizes::WIFI_PASSWORD];
-			char _update_host[sizes::UPDATE_HOST];
+			char _device_name[SIZES::DEVICE_NAME];
+			char _device_password[SIZES::DEVICE_PASSWORD];
+			char _WIFI_SSID[SIZES::WIFI_SSID];
+			char _WIFI_password[SIZES::WIFI_PASSWORD];
+			char _update_host[SIZES::UPDATE_HOST];
 			uint16_t _update_port;
-			char _update_binary[sizes::UPDATE_BINARY];
-			char _MQTT_host[sizes::MQTT_HOST];
+			char _update_binary[SIZES::UPDATE_BINARY];
+			char _MQTT_host[SIZES::MQTT_HOST];
 			uint16_t _MQTT_port;
-			char _MQTT_login[sizes::MQTT_LOGIN];
-			char _MQTT_password[sizes::MQTT_PASSWORD];
-			char _MQTT_ID[sizes::MQTT_ID];
-			char _MQTT_site[sizes::MQTT_SITE];
-			char _MQTT_unit[sizes::MQTT_UNIT];
-			char _NTP_host[sizes::NTP_HOST];
-			char _NTP_secondary_host[sizes::NTP_HOST];
-			char _TZ[sizes::TZ];
+			char _MQTT_login[SIZES::MQTT_LOGIN];
+			char _MQTT_password[SIZES::MQTT_PASSWORD];
+			char _MQTT_ID[SIZES::MQTT_ID];
+			char _MQTT_site[SIZES::MQTT_SITE];
+			char _MQTT_unit[SIZES::MQTT_UNIT];
+			char _NTP_host[SIZES::NTP_HOST];
+			char _NTP_secondary_host[SIZES::NTP_HOST];
+			char _TZ[SIZES::TZ];
 			uint16_t _NTP_request_interval;
 			uint8_t _NTP_retry_interval;
 			bool _tabulation;
@@ -126,12 +126,12 @@ class ROBO_settings: public ROBO_base_thread
 	public:
 		std::string device_name();
 		void set_device_name(const std::string& device_name);
-		static constexpr auto DEVICE_PASSWORD_MAX_LENGTH = __data::sizes::DEVICE_PASSWORD - 1;
+		static constexpr auto DEVICE_PASSWORD_MAX_LENGTH = __data::SIZES::DEVICE_PASSWORD - 1;
 		std::string device_password();
 		void set_device_password(const std::string& device_password);
-		static constexpr auto WIFI_SSID_MAX_LENGTH = __data::sizes::WIFI_SSID - 1;
+		static constexpr auto WIFI_SSID_MAX_LENGTH = __data::SIZES::WIFI_SSID - 1;
 		static constexpr auto WIFI_PASSWORD_MIN_LENGTH = 8;
-		static constexpr auto WIFI_PASSWORD_MAX_LENGTH = __data::sizes::WIFI_PASSWORD - 1;
+		static constexpr auto WIFI_PASSWORD_MAX_LENGTH = __data::SIZES::WIFI_PASSWORD - 1;
 		std::string WIFI_SSID();
 		void set_WIFI_SSID(const std::string& WIFI_SSID);
 		std::string WIFI_password();
@@ -142,11 +142,11 @@ class ROBO_settings: public ROBO_base_thread
 		void set_update_port(const uint16_t update_port);
 		std::string update_binary();
 		void set_update_binary(const std::string& update_binary);
-		static constexpr auto MQTT_ID_MAX_LENGTH = __data::sizes::MQTT_ID - 1;
-		static constexpr auto MQTT_SITE_MAX_LENGTH = __data::sizes::MQTT_SITE - 1;
-		static constexpr auto MQTT_UNIT_MAX_LENGTH = __data::sizes::MQTT_UNIT - 1;
-		static constexpr auto MQTT_PASSWORD_MAX_LENGTH = __data::sizes::MQTT_PASSWORD - 1;
-		static constexpr auto MQTT_LOGIN_MAX_LENGTH = __data::sizes::MQTT_LOGIN - 1;
+		static constexpr auto MQTT_ID_MAX_LENGTH = __data::SIZES::MQTT_ID - 1;
+		static constexpr auto MQTT_SITE_MAX_LENGTH = __data::SIZES::MQTT_SITE - 1;
+		static constexpr auto MQTT_UNIT_MAX_LENGTH = __data::SIZES::MQTT_UNIT - 1;
+		static constexpr auto MQTT_PASSWORD_MAX_LENGTH = __data::SIZES::MQTT_PASSWORD - 1;
+		static constexpr auto MQTT_LOGIN_MAX_LENGTH = __data::SIZES::MQTT_LOGIN - 1;
 		const char* MQTT_host();
 		void set_MQTT_host(const std::string& MQTT_host);
 		uint16_t MQTT_port();

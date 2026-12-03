@@ -4,11 +4,11 @@ namespace CLI
 {
 	struct COPTER
 	{
-		struct commands
+		struct COMMANDS
 		{
 			static constexpr auto CALMAG = "CALMAG";
 		};
-		struct variables
+		struct VARIABLES
 		{
 			static constexpr auto ICM20948_FCHOICE = "ICM20948FCHOICE";
 			static constexpr auto ICM20948_SMPLRT_DIV = "ICM20948SMPLRTDIV";
@@ -94,51 +94,51 @@ bool COPTER_CLI::set_parameter(const std::string& name, const std::string& value
 	{
 		return true;
 	}
-	if (CLI::COPTER::variables::ICM20948_FCHOICE == name)
+	if (CLI::COPTER::VARIABLES::ICM20948_FCHOICE == name)
 	{
 		set_ICM20948_FCHOICE(value);
 	}
-	else if (CLI::COPTER::variables::ICM20948_SMPLRT_DIV == name)
+	else if (CLI::COPTER::VARIABLES::ICM20948_SMPLRT_DIV == name)
 	{
 		set_ICM20948_SMPLRT_DIV(value);
 	}
-	else if (CLI::COPTER::variables::ICM20948_GYRO_FS == name)
+	else if (CLI::COPTER::VARIABLES::ICM20948_GYRO_FS == name)
 	{
 		set_ICM20948_GYRO_FS(value);
 	}
-	else if (CLI::COPTER::variables::ICM20948_GYRO_DLPFCFG == name)
+	else if (CLI::COPTER::VARIABLES::ICM20948_GYRO_DLPFCFG == name)
 	{
 		set_ICM20948_GYRO_DLPFCFG(value);
 	}
-	else if (CLI::COPTER::variables::ICM20948_ACCEL_FS == name)
+	else if (CLI::COPTER::VARIABLES::ICM20948_ACCEL_FS == name)
 	{
 		set_ICM20948_ACCEL_FS(value);
 	}
-	else if (CLI::COPTER::variables::ICM20948_ACCEL_DLPFCFG == name)
+	else if (CLI::COPTER::VARIABLES::ICM20948_ACCEL_DLPFCFG == name)
 	{
 		set_ICM20948_ACCEL_DLPFCFG(value);
 	}
-	else if (CLI::COPTER::variables::IMU_SOR_DEVIATION_G == name)
+	else if (CLI::COPTER::VARIABLES::IMU_SOR_DEVIATION_G == name)
 	{
 		set_IMU_SOR_deviation_g(value);
 	}
-	else if (CLI::COPTER::variables::IMU_SOR_COUNTS == name)
+	else if (CLI::COPTER::VARIABLES::IMU_SOR_COUNTS == name)
 	{
 		set_IMU_SOR_counts(value);
 	}
-	else if (CLI::COPTER::variables::IMU_K_GYROSCOPE == name)
+	else if (CLI::COPTER::VARIABLES::IMU_K_GYROSCOPE == name)
 	{
 		set_IMU_K_gyroscope(value);
 	}
-	else if (CLI::COPTER::variables::CALMAG_DEGREES_1 == name)
+	else if (CLI::COPTER::VARIABLES::CALMAG_DEGREES_1 == name)
 	{
 		set_calmag_degrees_1(value);
 	}
-	else if (CLI::COPTER::variables::CALMAG_DEGREES_2 == name)
+	else if (CLI::COPTER::VARIABLES::CALMAG_DEGREES_2 == name)
 	{
 		set_calmag_degrees_2(value);
 	}
-	else if (CLI::COPTER::variables::CALMAG_VECTORS == name)
+	else if (CLI::COPTER::VARIABLES::CALMAG_VECTORS == name)
 	{
 		set_calmag_vectors(value);
 	}
@@ -151,7 +151,7 @@ bool COPTER_CLI::set_parameter(const std::string& name, const std::string& value
 
 bool COPTER_CLI::handler_commands(const std::string& command, const std::string& token_1, const std::string& token_2)
 {
-	if (CLI::COPTER::commands::CALMAG == command)
+	if (CLI::COPTER::COMMANDS::CALMAG == command)
 	{
 		if (token_1.length() == 0 && token_2.length() == 0)
 		{

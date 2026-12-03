@@ -242,9 +242,9 @@ static ROBO_DISPLAY_parameter _DISPLAY_header_S(_BASE_settings, _IPS_240x240,
 			._position_X = 93,
 			._position_Y = 120,
 			._font_scale = 3,
-			._color = HOME::DISPLAY::S_connection::colors::UNKNOWN,
+			._color = HOME::DISPLAY::S_connection::COLORS::UNKNOWN,
 			._length = 3,
-			._text = HOME::DISPLAY::S_connection::headers::UNKNOWN
+			._text = HOME::DISPLAY::S_connection::HEADERS::UNKNOWN
 		}
 	}
 );
@@ -707,24 +707,24 @@ extern "C" void app_main()
 			{
 				case CONTROL::__S_connection::UNKNOWN:
 					{
-						_DISPLAY_header_S.set_header_color(HOME::DISPLAY::S_connection::colors::UNKNOWN);
-						_DISPLAY_header_S.set_header(HOME::DISPLAY::S_connection::headers::UNKNOWN);
+						_DISPLAY_header_S.set_header_color(HOME::DISPLAY::S_connection::COLORS::UNKNOWN);
+						_DISPLAY_header_S.set_header(HOME::DISPLAY::S_connection::HEADERS::UNKNOWN);
 						_DISPLAY_header_S_L.set_visible(false);
 						_DISPLAY_header_S_G.set_visible(false);
 						break;
 					}
 				case CONTROL::__S_connection::LINE:
 					{
-						_DISPLAY_header_S.set_header_color(HOME::DISPLAY::S_connection::colors::LINE);
-						_DISPLAY_header_S.set_header(HOME::DISPLAY::S_connection::headers::LINE);
+						_DISPLAY_header_S.set_header_color(HOME::DISPLAY::S_connection::COLORS::LINE);
+						_DISPLAY_header_S.set_header(HOME::DISPLAY::S_connection::HEADERS::LINE);
 						_DISPLAY_header_S_L.set_visible();
 						_DISPLAY_header_S_G.set_visible(false);
 						break;
 					}
 				case CONTROL::__S_connection::GENERATOR:
 					{
-						_DISPLAY_header_S.set_header_color(HOME::DISPLAY::S_connection::colors::GENERATOR);
-						_DISPLAY_header_S.set_header(HOME::DISPLAY::S_connection::headers::GENERATOR);
+						_DISPLAY_header_S.set_header_color(HOME::DISPLAY::S_connection::COLORS::GENERATOR);
+						_DISPLAY_header_S.set_header(HOME::DISPLAY::S_connection::HEADERS::GENERATOR);
 						_DISPLAY_header_S_L.set_visible(false);
 						_DISPLAY_header_S_G.set_visible();
 						break;

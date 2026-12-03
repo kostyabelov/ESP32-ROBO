@@ -22,13 +22,13 @@ class ROBO_DISPLAY_SNTP: public ROBO_DISPLAY_parameter
 		};
 		struct STATUS
 		{
-			struct colors
+			struct COLORS
 			{
 				static constexpr auto PROCESSING = ROBO_IPS_240x240::COLOR_GREEN;
 				static constexpr auto FAILED = ROBO_IPS_240x240::COLOR_RED;
 				static constexpr auto NONE = ROBO_IPS_240x240::COLOR_MAIN;
 			};
-			struct characters
+			struct CHARACTERS
 			{
 				static constexpr auto PROCESSING = SPECIAL_CHARACTERS::CONNECTED;
 				static constexpr auto FAILED = SPECIAL_CHARACTERS::NOT_CONNECTED;

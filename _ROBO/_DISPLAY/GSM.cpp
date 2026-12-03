@@ -12,7 +12,7 @@ void ROBO_DISPLAY_GSM::process_event()
 	std::string text;
 	if (_SIM800L.connected())
 	{
-		set_value_color(SCALE::colors::CONNECTED);
+		set_value_color(SCALE::COLORS::CONNECTED);
 		int scale_level = 0;
 		int_optional_t RSSI = _SIM800L.get_RSSI_dBm();
 		scale_level += RSSI >= SCALE::RSSI::LEVEL_1;
@@ -23,15 +23,15 @@ void ROBO_DISPLAY_GSM::process_event()
 		scale_level += RSSI >= SCALE::RSSI::LEVEL_6;
 		for (int i = 0; i < SCALE::SIZE; ++i)
 		{
-			text += i < scale_level ? char(SCALE::characters::SCALE + i) : SCALE::characters::EMPTY;
+			text += i < scale_level ? char(SCALE::CHARACTERS::SCALE + i) : SCALE::CHARACTERS::EMPTY;
 		}
 	}
 	else
 	{
-		set_value_color(SCALE::colors::NOT_CONNECTED);
+		set_value_color(SCALE::COLORS::NOT_CONNECTED);
 		for (int i = 0; i < SCALE::SIZE; ++i)
 		{
-			text += char(SCALE::characters::NOT_CONNECTED + i);
+			text += char(SCALE::CHARACTERS::NOT_CONNECTED + i);
 		}
 	}
 	set_value(text);

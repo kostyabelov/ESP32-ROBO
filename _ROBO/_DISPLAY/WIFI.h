@@ -34,12 +34,12 @@ class ROBO_DISPLAY_WIFI: public ROBO_DISPLAY_parameter
 				static constexpr auto LEVEL_5 = -60;
 				static constexpr auto LEVEL_6 = -50;
 			};
-			struct colors
+			struct COLORS
 			{
 				static constexpr auto CONNECTED = ROBO_IPS_240x240::COLOR_GREEN;
 				static constexpr auto NOT_CONNECTED = ROBO_IPS_240x240::COLOR_RED;
 			};
-			struct characters
+			struct CHARACTERS
 			{
 				static constexpr auto EMPTY = 1;
 				static constexpr auto SCALE = 2;

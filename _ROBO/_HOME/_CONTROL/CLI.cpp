@@ -7,24 +7,24 @@ namespace CLI
 {
 	struct CONTROL
 	{
-		struct messages
+		struct MESSAGES
 		{
 			static constexpr auto V_CALIBRATION_SAVED = "V calibration saved";
 			static constexpr auto V_CALIBRATION_FAILED = "V calibration failed";
 		};
-		struct sections
+		struct SECTIONS
 		{
 			static constexpr auto GSM = "GSM";
 			static constexpr auto FREQUENCY = "FREQUENCY";
 		};
-		struct commands
+		struct COMMANDS
 		{
 			static constexpr auto GSM_RESET = "GSMRESET";
 			static constexpr auto V_CALIBRATE = "VCALIBRATE";
 			static constexpr auto BEEPER_TEST = "BEEPERTEST";
 			static constexpr auto SMS_TEST = "SMSTEST";
 		};
-		struct variables
+		struct VARIABLES
 		{
 			static constexpr auto V_CALIBRATION = "VCALIBRATION";
 			static constexpr auto BEEPER_FREQUENCY = "BEEPERFREQUENCY";
@@ -49,7 +49,7 @@ namespace CLI
 				static constexpr auto OPERATOR_NAME = "Operator";
 				static constexpr auto IMEI = "IMEI";
 			};
-			struct frequency
+			struct FREQUENCY
 			{
 				static constexpr auto L1 = "L1 (Hz)";
 				static constexpr auto L2 = "L2 (Hz)";
@@ -84,7 +84,7 @@ void CONTROL_CLI::sh_NVRAM()
 
 void CONTROL_CLI::sh_GSM()
 {
-	print_section(CLI::CONTROL::sections::GSM);
+	print_section(CLI::CONTROL::SECTIONS::GSM);
 	const bool connected = _control.SIM800L().connected();
 	print_parameter(CLI::CONTROL::titles::GSM::STATUS, connected ? VALUES::CONNECTED : VALUES::NOT_CONNECTED, true);
 	if (connected)
@@ -98,8 +98,8 @@ void CONTROL_CLI::sh_GSM()
 void CONTROL_CLI::sh_frequency()
 {
 	using channels = CONTROL::ADC_CHANNELS;
-	using titles = CLI::CONTROL::titles::frequency;
-	print_section(CLI::CONTROL::sections::FREQUENCY);
+	using titles = CLI::CONTROL::titles::FREQUENCY;
+	print_section(CLI::CONTROL::SECTIONS::FREQUENCY);
 	print_parameter(titles::L1, _control.frequency(channels::L1), true);
 	print_parameter(titles::L2, _control.frequency(channels::L2), true);
 	print_parameter(titles::L3, _control.frequency(channels::L3), true);
@@ -123,12 +123,12 @@ bool CONTROL_CLI::sh_section(const std::string& section)
 	{
 		return true;
 	}
-	if (section == CLI::CONTROL::sections::GSM)
+	if (section == CLI::CONTROL::SECTIONS::GSM)
 	{
 		sh_GSM();
 		return true;
 	}
-	if (section == CLI::CONTROL::sections::FREQUENCY)
+	if (section == CLI::CONTROL::SECTIONS::FREQUENCY)
 	{
 		sh_frequency();
 		return true;
@@ -144,27 +144,27 @@ bool CONTROL_CLI::set_parameter(const std::string& name, const std::string& valu
 	}
 	for (int channel = 0; channel < CONTROL_settings::V::CHANNELS; ++channel)
 	{
-		if (std::format("{}{}", CLI::CONTROL::variables::V_CALIBRATION, channel) == name)
+		if (std::format("{}{}", CLI::CONTROL::VARIABLES::V_CALIBRATION, channel) == name)
 		{
 			return set_V_calibration(channel, value);
 		}
 	}
-	if (CLI::CONTROL::variables::BEEPER_FREQUENCY == name)
+	if (CLI::CONTROL::VARIABLES::BEEPER_FREQUENCY == name)
 	{
 		return set_beeper_frequency(value);
 	}
-	if (CLI::CONTROL::variables::BEEPER_DISABLED == name)
+	if (CLI::CONTROL::VARIABLES::BEEPER_DISABLED == name)
 	{
 		return set_beeper_disabled(value);
 	}
 	for (int index = 0; index < CONTROL_settings::SMS::PHONES; ++index)
 	{
-		if (std::format("{}{}", CLI::CONTROL::variables::SMS_PHONE, index) == name)
+		if (std::format("{}{}", CLI::CONTROL::VARIABLES::SMS_PHONE, index) == name)
 		{
 			return set_SMS_phone(index, value);
 		}
 	}
-	if (CLI::CONTROL::variables::SMS_DELAY == name)
+	if (CLI::CONTROL::VARIABLES::SMS_DELAY == name)
 	{
 		return set_SMS_delay(value);
 	}
@@ -173,7 +173,7 @@ bool CONTROL_CLI::set_parameter(const std::string& name, const std::string& valu
 
 bool CONTROL_CLI::handler_commands(const std::string& command, const std::string& token_1, const std::string& token_2)
 {
-	if (CLI::CONTROL::commands::GSM_RESET == command)
+	if (CLI::CONTROL::COMMANDS::GSM_RESET == command)
 	{
 		if (token_1.empty() && token_2.empty())
 		{
@@ -181,7 +181,7 @@ bool CONTROL_CLI::handler_commands(const std::string& command, const std::string
 			return true;
 		}
 	}
-	else if (CLI::CONTROL::commands::V_CALIBRATE == command)
+	else if (CLI::CONTROL::COMMANDS::V_CALIBRATE == command)
 	{
 		if (token_1.empty() && token_2.empty())
 		{
@@ -200,16 +200,16 @@ bool CONTROL_CLI::handler_commands(const std::string& command, const std::string
 				{
 					_settings.set_V_calibration(channel, _control.amplitude(channel));
 				}
-				message(CLI::CONTROL::messages::V_CALIBRATION_SAVED);
+				message(CLI::CONTROL::MESSAGES::V_CALIBRATION_SAVED);
 			}
 			else
 			{
-				message(CLI::CONTROL::messages::V_CALIBRATION_FAILED);
+				message(CLI::CONTROL::MESSAGES::V_CALIBRATION_FAILED);
 			}
 			return true;
 		}
 	}
-	else if (CLI::CONTROL::commands::BEEPER_TEST == command)
+	else if (CLI::CONTROL::COMMANDS::BEEPER_TEST == command)
 	{
 		if (token_1.empty() && token_2.empty())
 		{
@@ -217,7 +217,7 @@ bool CONTROL_CLI::handler_commands(const std::string& command, const std::string
 			return true;
 		}
 	}
-	else if (CLI::CONTROL::commands::SMS_TEST == command)
+	else if (CLI::CONTROL::COMMANDS::SMS_TEST == command)
 	{
 		const auto quantity = _CLI_device._command_line.tokens_quantity();
 		if (quantity == 1)

@@ -4,7 +4,7 @@ namespace CLI
 {
 	struct HOME
 	{
-		struct variables
+		struct VARIABLES
 		{
 			static constexpr auto MQTT_WST_UNIT = "MQTTWSTUNIT";
 			static constexpr auto DISPLAY_MODE = "DISPLAYMODE";
@@ -39,19 +39,19 @@ bool HOME_CLI::set_parameter(const std::string& name, const std::string& value)
 	{
 		return true;
 	}
-	if (name == CLI::HOME::variables::MQTT_WST_UNIT)
+	if (name == CLI::HOME::VARIABLES::MQTT_WST_UNIT)
 	{
 		set_MQTT_WST_unit(value);
 	}
-	else if (name == CLI::HOME::variables::DISPLAY_MODE)
+	else if (name == CLI::HOME::VARIABLES::DISPLAY_MODE)
 	{
 		return set_display_mode(value);
 	}
-	else if (name == CLI::HOME::variables::DISPLAY_DETECT_RANGE)
+	else if (name == CLI::HOME::VARIABLES::DISPLAY_DETECT_RANGE)
 	{
 		return set_display_detect_range(value);
 	}
-	else if (name == CLI::HOME::variables::DISPLAY_DELAY)
+	else if (name == CLI::HOME::VARIABLES::DISPLAY_DELAY)
 	{
 		return set_display_delay(value);
 	}

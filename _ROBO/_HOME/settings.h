@@ -26,11 +26,11 @@ class HOME_settings: public ROBO_settings
 		static constexpr auto TAG = "HOME_settings";
 		struct __data
 		{
-			struct sizes
+			struct SIZES
 			{
                 static constexpr auto MQTT_WST_UNIT = 16;
 			};
-            char _MQTT_WST_unit[sizes::MQTT_WST_UNIT];
+            char _MQTT_WST_unit[SIZES::MQTT_WST_UNIT];
 			uint8_t _display_mode;
 			uint16_t _display_detect_range;
 			uint8_t _display_delay;
