@@ -1,5 +1,15 @@
 #include "I2C.h"
 
+#include <mutex>
+
+namespace
+{
+	constexpr i2c_port_t __master_port = I2C_NUM_0;
+	constexpr auto __master_timeout_ms = 50;
+	i2c_master_bus_handle_t _i2c_master_bus_handle{};
+	std::mutex _mutex;
+}
+
 esp_err_t ROBO_I2C::device(const __type_address address, __type_device& device, const uint32_t frequency)
 {
 	i2c_device_config_t i2c_device_config{
@@ -148,6 +158,3 @@ esp_err_t ROBO_I2C::write_read_data(__type_device device, const uint8_t* write_d
 	std::lock_guard lock(_mutex);
 	return i2c_master_transmit_receive(device, write_data, write_size, read_data, read_size, __master_timeout_ms);
 }
-
-i2c_master_bus_handle_t ROBO_I2C::_i2c_master_bus_handle{};
-std::mutex ROBO_I2C::_mutex;
