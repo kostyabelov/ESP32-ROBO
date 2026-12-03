@@ -7,7 +7,7 @@
 class ROOM_settings: public HOME_settings
 {
 	public:
-		struct fields_t
+		struct __fields
 		{
 			static ROBO_flag automatic_temperature;
 			static ROBO_flag power_relay_mode;
@@ -18,14 +18,14 @@ class ROOM_settings: public HOME_settings
 			static ROBO_flag RS_timer_hour_off;
 			static ROBO_flag light_state[];
 		};
-		struct automatic_temperature_t
+		struct __automatic_temperature
 		{
 			static constexpr auto HYSTERESIS = 0.2;
 			static constexpr auto MINIMAL = 7;
 			static constexpr auto MAXIMAL = 27;
 			static constexpr auto STEP = 0.5;
 		};
-		struct power_relay_t
+		struct __power_relay
 		{
 			static constexpr auto MAX_MODE = 1;
 			struct modes
@@ -34,19 +34,19 @@ class ROOM_settings: public HOME_settings
 				static constexpr auto RS = 1;
 			};
 		};
-		struct heating_modes_t
+		struct __heating_modes
 		{
 			static constexpr auto OFF = 0;
 			static constexpr auto MANUAL = 1;
 			static constexpr auto AUTOMATIC = 2;
 		};
-		struct button_modes_t
+		struct __button_modes
 		{
 			static constexpr auto LOW = 0;
 			static constexpr auto HIGH = 1;
 			static constexpr auto CHANGE = 2;
 		};
-		struct lights_t
+		struct __lights
 		{
 			static constexpr auto VALUE_1 = 0;
 			static constexpr auto VALUE_2 = 1;
@@ -61,7 +61,7 @@ class ROOM_settings: public HOME_settings
 	private:
 		static constexpr auto TAG = "ROOM_settings";
 		static constexpr auto MAX_BUTTON_MODE = 2;
-		struct data_3_t
+		struct __data_3
 		{
 			struct defaults
 			{

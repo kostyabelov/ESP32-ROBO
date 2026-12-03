@@ -12,26 +12,26 @@ void ROBO_DISPLAY_WIFI::process_event()
 	std::string text;
 	if (ROBO_WIFI_device::connected())
 	{
-		set_value_color(scale_t::colors::CONNECTED);
+		set_value_color(__scale::colors::CONNECTED);
 		int scale_level = 0;
 		const int RSSI = ROBO_WIFI_device::RSSI();
-		scale_level += RSSI >= scale_t::RSSI::LEVEL_1;
-		scale_level += RSSI >= scale_t::RSSI::LEVEL_2;
-		scale_level += RSSI >= scale_t::RSSI::LEVEL_3;
-		scale_level += RSSI >= scale_t::RSSI::LEVEL_4;
-		scale_level += RSSI >= scale_t::RSSI::LEVEL_5;
-		scale_level += RSSI >= scale_t::RSSI::LEVEL_6;
-		for (int i = 0; i < scale_t::SIZE; ++i)
+		scale_level += RSSI >= __scale::RSSI::LEVEL_1;
+		scale_level += RSSI >= __scale::RSSI::LEVEL_2;
+		scale_level += RSSI >= __scale::RSSI::LEVEL_3;
+		scale_level += RSSI >= __scale::RSSI::LEVEL_4;
+		scale_level += RSSI >= __scale::RSSI::LEVEL_5;
+		scale_level += RSSI >= __scale::RSSI::LEVEL_6;
+		for (int i = 0; i < __scale::SIZE; ++i)
 		{
-			text += i < scale_level ? char(scale_t::characters::SCALE + i) : scale_t::characters::EMPTY;
+			text += i < scale_level ? char(__scale::characters::SCALE + i) : __scale::characters::EMPTY;
 		}
 	}
 	else
 	{
-		set_value_color(scale_t::colors::NOT_CONNECTED);
-		for (int i = 0; i < scale_t::SIZE; ++i)
+		set_value_color(__scale::colors::NOT_CONNECTED);
+		for (int i = 0; i < __scale::SIZE; ++i)
 		{
-			text += char(scale_t::characters::NOT_CONNECTED + i);
+			text += char(__scale::characters::NOT_CONNECTED + i);
 		}
 	}
 	set_value(text);

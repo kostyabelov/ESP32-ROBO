@@ -9,7 +9,7 @@
 class ROBO_IPS_240x240: public ROBO_thread
 {
 	public:
-		struct font_style_t
+		struct __font
 		{
 			static constexpr auto WIDTH = 0;
 			static constexpr auto HEIGHT_BYTES = 1;
@@ -50,16 +50,16 @@ class ROBO_IPS_240x240: public ROBO_thread
 		bool _striked_out{false};
 		uint8_t font_start_character() const
 		{
-			return *(font() + font_style_t::START_CHARACTER);
+			return *(font() + __font::START_CHARACTER);
 		}
 		uint8_t font_end_character() const
 		{
-			return *(font() + font_style_t::END_CHARACTER);
+			return *(font() + __font::END_CHARACTER);
 		}
 	protected:
 		const uint8_t* font_character_offset(const uint8_t character) const
 		{
-			return character >= font_start_character() && character <= font_end_character() ? font() + font_style_t::DATA + (character - font_start_character()) * font_width() * font_height_bytes() : nullptr;
+			return character >= font_start_character() && character <= font_end_character() ? font() + __font::DATA + (character - font_start_character()) * font_width() * font_height_bytes() : nullptr;
 		}
 		inline uint8_t font_scale() const
 		{
@@ -67,7 +67,7 @@ class ROBO_IPS_240x240: public ROBO_thread
 		}
 		inline uint8_t font_width() const
 		{
-			return font()[font_style_t::WIDTH];
+			return font()[__font::WIDTH];
 		}
 		inline uint8_t font_height() const
 		{
@@ -75,7 +75,7 @@ class ROBO_IPS_240x240: public ROBO_thread
 		}
 		inline uint8_t font_height_bytes() const
 		{
-			return *(font() + font_style_t::HEIGHT_BYTES);
+			return *(font() + __font::HEIGHT_BYTES);
 		}
 		inline position_t position_X() const
 		{
@@ -116,7 +116,7 @@ class ROBO_IPS_240x240: public ROBO_thread
 		}
 		static position_t font_width_scaled(const font_t font, const uint8_t font_scale)
 		{
-			return font[font_style_t::WIDTH] * font_scale;
+			return font[__font::WIDTH] * font_scale;
 		}
 		inline position_t font_height_scaled() const
 		{

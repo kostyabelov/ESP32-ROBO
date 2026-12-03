@@ -7,7 +7,7 @@
 class HOME_DISPLAY_thread: public HOME_thread
 {
 	protected:
-		struct special_characters_t
+		struct __special_characters
 		{
 			static constexpr auto SPACE = '\x1';
 			static constexpr auto DISCONNECTED = '\x2';

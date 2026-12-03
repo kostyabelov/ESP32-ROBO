@@ -9,7 +9,7 @@ class ROBO_CLI_device
 	private:
 		static constexpr auto TAG = "ROBO_CLI_device";
 	public:
-		struct special_characters_t
+		struct __special_characters
 		{
 			static constexpr auto SPACE = ' ';
 			static constexpr auto CR = '\r';
@@ -22,7 +22,7 @@ class ROBO_CLI_device
 			static constexpr auto ASTERISK = '*';
 			static constexpr auto TAB = '\t';
 		};
-		struct esc_t
+		struct __ESC
 		{
 			static constexpr auto CLEAR_WINDOW = "\x1b[2J";
 			static constexpr auto CURSOR_TO_1X1 = "\x1b[H";
@@ -38,7 +38,7 @@ class ROBO_CLI_device
 		static constexpr auto CHAR_SPACE = ' ';
 		static constexpr auto ERROR_MESSAGE = "Bad command line";
 		static constexpr ROBO_timer::tick_t FLUSH_TIMEOUT_MILLIS = 250;
-		struct allowed_characters_t
+		struct __allowed_characters
 		{
 			static constexpr auto MIN_CHARACTER = 0x1;
 			static constexpr auto LOWERCASE_A = 'a';
@@ -55,7 +55,7 @@ class ROBO_CLI_device
 			static constexpr auto SLASH = '/';
 			static constexpr auto MAX_CHARACTER = 0x7f;
 		};
-		struct character_types_t
+		struct __character_types
 		{
 			static constexpr auto UNKNOWN = 0;
 			static constexpr auto ESCAPE = 1;
@@ -65,7 +65,7 @@ class ROBO_CLI_device
 			static constexpr auto CHARACTER = 5;
 			static constexpr auto SPECIAL = 6;
 		};
-		struct escape_characters_t
+		struct __escape_characters
 		{
 			static constexpr auto ESCAPE = 0x1B;
 			static constexpr auto OPENING_BRASKET = 0x5B;
@@ -78,7 +78,7 @@ class ROBO_CLI_device
 			CHARACTER
 		};
 		__escape_states _escape_state{__escape_states::NONE};
-		struct commands_t
+		struct __commands
 		{
 			static constexpr auto IAC = 0xff;
 			static constexpr auto WILL = 0xfb;
@@ -97,7 +97,7 @@ class ROBO_CLI_device
 			SUBNEGOTIATION_IAC,
 			COMPLETE
 		};
-		struct options_t
+		struct __options
 		{
 			static constexpr auto ECHO = 1;
 			static constexpr auto SUPPRESS_GO_AHEAD = 3;
@@ -123,7 +123,7 @@ class ROBO_CLI_device
 		void prompt();
 		void print_tabs(const bool is_tabs, const uint8_t quantity);
 	public:
-		struct command_line_t
+		struct __command_line
 		{
 			static constexpr auto TOKEN_0 = 0;
 			static constexpr auto TOKEN_1 = 1;

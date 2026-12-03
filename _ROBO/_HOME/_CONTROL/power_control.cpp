@@ -13,12 +13,12 @@ namespace CONTROL_voltage_measure
 	static constexpr auto BUFFER_SIZE = 2048;
 	static constexpr auto MEASURE_TIMEOUT_MICROS = 500000;
 	static constexpr auto RESULT_TIMEOUT_MICROS = 1000000;
-	struct measure_snapshot_t
+	struct __measure_snapshot
 	{
 		ROBO_timer::tick_t _timestamp_micros{};
-		measure_result_t _results[CHANNELS]{};
+		__measure_result _results[CHANNELS]{};
 	};
-	struct channel_data_t
+	struct __channel_data
 	{
 		int _samples;
 		uint16_t _D_filtered;
@@ -34,20 +34,20 @@ namespace CONTROL_voltage_measure
 		EVALUATION
 	};
 	DMA_ATTR static uint8_t buffer[BUFFER_SIZE];
-	static channel_data_t* _channels_data{nullptr};
-	static measure_result_t _measure_results[CHANNELS]{};
+	static __channel_data* _channels_data{nullptr};
+	static __measure_result _measure_results[CHANNELS]{};
 	static QueueHandle_t _queue_handle{};
 	static int _completed_channels_counter{};
 	static uint32_t _results{};
 	static bool _reset{true};
 	esp_err_t initialize()
 	{
-		_channels_data = static_cast<channel_data_t*>(heap_caps_malloc(sizeof(channel_data_t) * CHANNELS, MALLOC_CAP_SPIRAM));
+		_channels_data = static_cast<__channel_data*>(heap_caps_malloc(sizeof(__channel_data) * CHANNELS, MALLOC_CAP_SPIRAM));
 		if (nullptr == _channels_data)
 		{
 			return ESP_FAIL;
 		}
-		_queue_handle = xQueueCreate(QUEUE_SIZE, sizeof(measure_snapshot_t));
+		_queue_handle = xQueueCreate(QUEUE_SIZE, sizeof(__measure_snapshot));
 		if (nullptr == _queue_handle)
 		{
 			heap_caps_free(_channels_data);
@@ -60,7 +60,7 @@ namespace CONTROL_voltage_measure
 	}
 	static void publish_results()
 	{
-		measure_snapshot_t snapshot{};
+		__measure_snapshot snapshot{};
 		std::memcpy(snapshot._results, _measure_results, sizeof(_measure_results));
 		snapshot._timestamp_micros = ROBO_timer::micros();
 		xQueueOverwrite(_queue_handle, &snapshot);
@@ -83,7 +83,7 @@ namespace CONTROL_voltage_measure
 		ROBO_ADC::stop();
 		ROBO_ADC::flush();
 		_reset = true;
-		std::fill_n(_measure_results, CHANNELS, measure_result_t{});
+		std::fill_n(_measure_results, CHANNELS, __measure_result{});
 		publish_results();
 		return false;
 	}
@@ -133,7 +133,7 @@ namespace CONTROL_voltage_measure
 				{
 					continue;
 				}
-				channel_data_t& channel_data = _channels_data[channel];
+				__channel_data& channel_data = _channels_data[channel];
 				if (!channel_data._completed)
 				{
 					channel_data._D_filtered = channel_data._samples ? (1.0f - DIGITAL_FILTER_COEFFICIENT) * static_cast<float>(raw) + DIGITAL_FILTER_COEFFICIENT * static_cast<float>(channel_data._D_filtered) : raw;
@@ -156,7 +156,7 @@ namespace CONTROL_voltage_measure
 		ROBO_ADC::stop();
 		for (int channel = 0; channel < CHANNELS; ++channel)
 		{
-			const channel_data_t& channel_data = _channels_data[channel];
+			const __channel_data& channel_data = _channels_data[channel];
 			__states state = __states::MINIMAL_DEVIATION;
 			int count_maximum = 0;
 			int count_minimum = 0;
@@ -255,9 +255,9 @@ namespace CONTROL_voltage_measure
 	}
 }
 
-const CONTROL_voltage_measure::measure_result_t& CONTROL_power_control::measure_result(const int channel)
+const CONTROL_voltage_measure::__measure_result& CONTROL_power_control::measure_result(const int channel)
 {
-	static constexpr CONTROL_voltage_measure::measure_result_t INVALID{false, -1, -1};
+	static constexpr CONTROL_voltage_measure::__measure_result INVALID{false, -1, -1};
 	if (channel < 0 || channel >= CONTROL_voltage_measure::CHANNELS)
 	{
 		return INVALID;
@@ -268,7 +268,7 @@ const CONTROL_voltage_measure::measure_result_t& CONTROL_power_control::measure_
 void CONTROL_power_control::process_raw()
 {
     namespace measure = CONTROL_voltage_measure;
-    measure::measure_snapshot_t snapshot{};
+    measure::__measure_snapshot snapshot{};
     const bool received = xQueueReceive(measure::_queue_handle, &snapshot, 0) == pdTRUE;
     const auto now = ROBO_timer::micros();
     if (received && !ROBO_timer::exceeded(now, snapshot._timestamp_micros, measure::RESULT_TIMEOUT_MICROS))
@@ -284,7 +284,7 @@ void CONTROL_power_control::process_raw()
     }
     if (now >= _next_measure_deadline_micros)
     {
-        std::fill_n(_measure_results, measure::CHANNELS, measure::measure_result_t{});
+        std::fill_n(_measure_results, measure::CHANNELS, measure::__measure_result{});
         _next_measure_deadline_micros = now + measure::MEASURE_TIMEOUT_MICROS;
         set_ready();
     }

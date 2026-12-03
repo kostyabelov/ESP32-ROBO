@@ -10,7 +10,7 @@
 class ROOM_CLI: public HOME_CLI
 {
 	private:
-		struct room_t
+		struct __ROOM
 		{
 			struct sections
 			{

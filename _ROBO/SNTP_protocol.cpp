@@ -26,12 +26,12 @@ void ROBO_SNTP_protocol::process_raw()
 		}
 		if (DNS_state == ROBO_DNS::__resolve_state::RESOLVED)
 		{
-			memset(_packet, 0, packet_t::SIZE);
+			memset(_packet, 0, __packet::SIZE);
 			esp_fill_random(_request_stamp, sizeof(_request_stamp));
 			_request_stamp[0] |= 0x01;
-			memcpy(&_packet[packet_t::TRANSMIT_TIMESTAMP_0], _request_stamp, sizeof(_request_stamp));
-			_packet[packet_t::LI_VN_MODE] = 0b00100000 | 0b00000011;
-			if (_UDP.send(esp_ip4_addr_t{.addr = _ip_addr.u_addr.ip4.addr}, NTP_PORT, _packet, packet_t::SIZE) == packet_t::SIZE)
+			memcpy(&_packet[__packet::TRANSMIT_TIMESTAMP_0], _request_stamp, sizeof(_request_stamp));
+			_packet[__packet::LI_VN_MODE] = 0b00100000 | 0b00000011;
+			if (_UDP.send(esp_ip4_addr_t{.addr = _ip_addr.u_addr.ip4.addr}, NTP_PORT, _packet, __packet::SIZE) == __packet::SIZE)
 			{
 				_last_millis = ROBO_timer::millis();
 				_state = __states::WAITING;
@@ -52,7 +52,7 @@ void ROBO_SNTP_protocol::process_raw()
 		_state = __states::TIMEOUT;
 		return;
 	}
-	memset(_packet, 0, packet_t::SIZE);
+	memset(_packet, 0, __packet::SIZE);
 	const ssize_t bytes_received = _UDP.receive(_packet, sizeof(_packet));
 	if (bytes_received)
 	{
@@ -65,30 +65,30 @@ void ROBO_SNTP_protocol::process_raw()
 		{
 			return;
 		}
-		if (bytes_received != packet_t::SIZE)
+		if (bytes_received != __packet::SIZE)
 		{
 			_state = __states::ERROR;
 			return;
 		}
-		if (memcmp(&_packet[packet_t::ORIGIN_TIMESTAMP_0], _request_stamp, sizeof(_request_stamp)) != 0)
+		if (memcmp(&_packet[__packet::ORIGIN_TIMESTAMP_0], _request_stamp, sizeof(_request_stamp)) != 0)
 		{
 			return;
 		}
-		const uint8_t flags = _packet[packet_t::LI_VN_MODE];
+		const uint8_t flags = _packet[__packet::LI_VN_MODE];
 		const uint8_t li = flags >> 6;
 		const uint8_t vn = (flags >> 3) & 0x07;
 		const uint8_t mode = flags & 0x07;
-		const uint8_t stratum = _packet[packet_t::STRATUM];
+		const uint8_t stratum = _packet[__packet::STRATUM];
 		if (li == 3 || (vn != 3 && vn != 4) || mode != 4 || stratum == 0 || stratum > 15 || (_packet[40] == 0 && _packet[41] == 0 && _packet[42] == 0 && _packet[43] == 0 && _packet[44] == 0 && _packet[45] == 0 && _packet[46] == 0 && _packet[47] == 0))
 		{
 			_state = __states::ERROR;
 			return;
 		}
 		const uint32_t ntp_seconds =
-			(static_cast<uint32_t>(_packet[packet_t::TRANSMIT_TIMESTAMP_0]) << 24) |
-			(static_cast<uint32_t>(_packet[packet_t::TRANSMIT_TIMESTAMP_1]) << 16) |
-			(static_cast<uint32_t>(_packet[packet_t::TRANSMIT_TIMESTAMP_2]) << 8) |
-			static_cast<uint32_t>(_packet[packet_t::TRANSMIT_TIMESTAMP_3]);
+			(static_cast<uint32_t>(_packet[__packet::TRANSMIT_TIMESTAMP_0]) << 24) |
+			(static_cast<uint32_t>(_packet[__packet::TRANSMIT_TIMESTAMP_1]) << 16) |
+			(static_cast<uint32_t>(_packet[__packet::TRANSMIT_TIMESTAMP_2]) << 8) |
+			static_cast<uint32_t>(_packet[__packet::TRANSMIT_TIMESTAMP_3]);
 		int64_t timestamp = static_cast<int64_t>(ntp_seconds) - SECONDS_NTP_EPOCH;
 		if (timestamp < MINIMAL_VALID_TIMESTAMP)
 		{

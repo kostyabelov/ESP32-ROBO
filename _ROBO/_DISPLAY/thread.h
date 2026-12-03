@@ -6,7 +6,7 @@
 class ROBO_DISPLAY_thread: public ROBO_thread
 {
 	public:
-		struct special_characters_t
+		struct __special_characters
 		{
 			static constexpr auto SPACE = '\x1';
 			static constexpr auto NOT_CONNECTED = '\x2';

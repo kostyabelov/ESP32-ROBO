@@ -39,7 +39,7 @@ void ROBO_ICM20948::SPI_register_write(const uint8_t ID, const uint8_t value)
 
 uint8_t ROBO_ICM20948::register_read(const uint8_t REG_BANK_SEL, const uint8_t ID)
 {
-	SPI_register_write(registers_t::REG_BANK_SEL::ID, REG_BANK_SEL);
+	SPI_register_write(__REGISTERS::REG_BANK_SEL::ID, REG_BANK_SEL);
 	uint8_t value = SPI_register_read(ID);
 //	ESP_LOGW(__TAG, "RDR: B: %x R: %x B<: %x", REG_BANK_SEL, ID, value);
 	return value;
@@ -48,13 +48,13 @@ uint8_t ROBO_ICM20948::register_read(const uint8_t REG_BANK_SEL, const uint8_t I
 void ROBO_ICM20948::register_write(const uint8_t REG_BANK_SEL, const uint8_t ID, const uint8_t value)
 {
 //	ESP_LOGW(__TAG, "WRT: B: %x R: %x B>: %x", REG_BANK_SEL, ID, value);
-	SPI_register_write(registers_t::REG_BANK_SEL::ID, REG_BANK_SEL);
+	SPI_register_write(__REGISTERS::REG_BANK_SEL::ID, REG_BANK_SEL);
 	SPI_register_write(ID, value);
 }
 
 void ROBO_ICM20948::register_set(const uint8_t REG_BANK_SEL, const uint8_t ID, const uint8_t mask, const uint8_t value)
 {
-	SPI_register_write(registers_t::REG_BANK_SEL::ID, REG_BANK_SEL);
+	SPI_register_write(__REGISTERS::REG_BANK_SEL::ID, REG_BANK_SEL);
 	uint8_t byte = SPI_register_read(ID);
 //	uint8_t b_read = byte;
 	byte &= ~mask;
@@ -86,32 +86,32 @@ void ROBO_ICM20948::register_unset(const uint8_t REG_BANK_SEL, const uint8_t ID,
 byte_optional_t ROBO_ICM20948::SLV4_register_read(const uint8_t address, const uint8_t ID)
 {
 //	ESP_LOGW(__TAG, "RD:REG:%x", ID);
-	register_write(registers_t::REG_BANK_SEL::USER_BANK_3, registers_t::USER_BANK_3::I2C_SLV4_ADDR::ID, registers_t::USER_BANK_3::I2C_SLV4_ADDR::I2C_SLV4_RNW | (address & registers_t::USER_BANK_3::I2C_SLV4_ADDR::I2C_ID_4_MASK));
-	register_write(registers_t::REG_BANK_SEL::USER_BANK_3, registers_t::USER_BANK_3::I2C_SLV4_REG::ID, ID);
-	register_set(registers_t::REG_BANK_SEL::USER_BANK_3, registers_t::USER_BANK_3::I2C_SLV4_CTRL::ID, registers_t::USER_BANK_3::I2C_SLV4_CTRL::I2C_SLV4_EN);
+	register_write(__REGISTERS::REG_BANK_SEL::USER_BANK_3, __REGISTERS::USER_BANK_3::I2C_SLV4_ADDR::ID, __REGISTERS::USER_BANK_3::I2C_SLV4_ADDR::I2C_SLV4_RNW | (address & __REGISTERS::USER_BANK_3::I2C_SLV4_ADDR::I2C_ID_4_MASK));
+	register_write(__REGISTERS::REG_BANK_SEL::USER_BANK_3, __REGISTERS::USER_BANK_3::I2C_SLV4_REG::ID, ID);
+	register_set(__REGISTERS::REG_BANK_SEL::USER_BANK_3, __REGISTERS::USER_BANK_3::I2C_SLV4_CTRL::ID, __REGISTERS::USER_BANK_3::I2C_SLV4_CTRL::I2C_SLV4_EN);
 	int attempts = I2C_SLV_ATTEMPTS;
 	bool I2C_SLV4_DONE = false;
 	while (!I2C_SLV4_DONE && attempts)
 	{
-		I2C_SLV4_DONE = (register_read(registers_t::REG_BANK_SEL::USER_BANK_0, registers_t::USER_BANK_0::I2C_MST_STATUS::ID) & registers_t::USER_BANK_0::I2C_MST_STATUS::I2C_SLV4_DONE) != 0;
+		I2C_SLV4_DONE = (register_read(__REGISTERS::REG_BANK_SEL::USER_BANK_0, __REGISTERS::USER_BANK_0::I2C_MST_STATUS::ID) & __REGISTERS::USER_BANK_0::I2C_MST_STATUS::I2C_SLV4_DONE) != 0;
 		--attempts;
 	}
 //	ESP_LOGW(__TAG, "RD:DON:%d:ATT:%d", I2C_SLV4_DONE, attempts);
-	return I2C_SLV4_DONE ? byte_optional_t(register_read(registers_t::REG_BANK_SEL::USER_BANK_3, registers_t::USER_BANK_3::I2C_SLV4_DI::ID)) : std::nullopt;
+	return I2C_SLV4_DONE ? byte_optional_t(register_read(__REGISTERS::REG_BANK_SEL::USER_BANK_3, __REGISTERS::USER_BANK_3::I2C_SLV4_DI::ID)) : std::nullopt;
 }
 
 bool ROBO_ICM20948::SLV4_register_write(const uint8_t address, const uint8_t ID, const uint8_t value)
 {
 //	ESP_LOGW(__TAG, "WR:REG:%x:VAL:%x", ID, value);
-	register_write(registers_t::REG_BANK_SEL::USER_BANK_3, registers_t::USER_BANK_3::I2C_SLV4_ADDR::ID, address & registers_t::USER_BANK_3::I2C_SLV4_ADDR::I2C_ID_4_MASK);
-	register_write(registers_t::REG_BANK_SEL::USER_BANK_3, registers_t::USER_BANK_3::I2C_SLV4_REG::ID, ID);
-	register_write(registers_t::REG_BANK_SEL::USER_BANK_3, registers_t::USER_BANK_3::I2C_SLV4_DO::ID, value);
-	register_set(registers_t::REG_BANK_SEL::USER_BANK_3, registers_t::USER_BANK_3::I2C_SLV4_CTRL::ID, registers_t::USER_BANK_3::I2C_SLV4_CTRL::I2C_SLV4_EN);
+	register_write(__REGISTERS::REG_BANK_SEL::USER_BANK_3, __REGISTERS::USER_BANK_3::I2C_SLV4_ADDR::ID, address & __REGISTERS::USER_BANK_3::I2C_SLV4_ADDR::I2C_ID_4_MASK);
+	register_write(__REGISTERS::REG_BANK_SEL::USER_BANK_3, __REGISTERS::USER_BANK_3::I2C_SLV4_REG::ID, ID);
+	register_write(__REGISTERS::REG_BANK_SEL::USER_BANK_3, __REGISTERS::USER_BANK_3::I2C_SLV4_DO::ID, value);
+	register_set(__REGISTERS::REG_BANK_SEL::USER_BANK_3, __REGISTERS::USER_BANK_3::I2C_SLV4_CTRL::ID, __REGISTERS::USER_BANK_3::I2C_SLV4_CTRL::I2C_SLV4_EN);
 	int attempts = I2C_SLV_ATTEMPTS;
 	bool I2C_SLV4_DONE = false;
 	while (!I2C_SLV4_DONE && attempts)
 	{
-		I2C_SLV4_DONE = (register_read(registers_t::REG_BANK_SEL::USER_BANK_0, registers_t::USER_BANK_0::I2C_MST_STATUS::ID) & registers_t::USER_BANK_0::I2C_MST_STATUS::I2C_SLV4_DONE) != 0;
+		I2C_SLV4_DONE = (register_read(__REGISTERS::REG_BANK_SEL::USER_BANK_0, __REGISTERS::USER_BANK_0::I2C_MST_STATUS::ID) & __REGISTERS::USER_BANK_0::I2C_MST_STATUS::I2C_SLV4_DONE) != 0;
 		--attempts;
 	}
 //	ESP_LOGW(__TAG, "WR:DON:%d:ATT:%d", I2C_SLV4_DONE, attempts);
@@ -128,39 +128,39 @@ esp_err_t ROBO_ICM20948::initialize()
 		ROBO_GPIO::set_input_pulldown(_INT_gpio_num);
 	}
 	// WHOAMI request
-	if (register_read(registers_t::REG_BANK_SEL::USER_BANK_0, registers_t::USER_BANK_0::WHO_AM_I::ID) != registers_t::USER_BANK_0::WHO_AM_I::VALUE)
+	if (register_read(__REGISTERS::REG_BANK_SEL::USER_BANK_0, __REGISTERS::USER_BANK_0::WHO_AM_I::ID) != __REGISTERS::USER_BANK_0::WHO_AM_I::VALUE)
 	{
 		ESP_LOGE(TAG, "BAD ICM20948 WHOAMI");
 		return ESP_FAIL;
 	}
 	// Device reset
-	register_set(registers_t::REG_BANK_SEL::USER_BANK_0, registers_t::USER_BANK_0::PWR_MGMT_1::ID, registers_t::USER_BANK_0::PWR_MGMT_1::DEVICE_RESET);
+	register_set(__REGISTERS::REG_BANK_SEL::USER_BANK_0, __REGISTERS::USER_BANK_0::PWR_MGMT_1::ID, __REGISTERS::USER_BANK_0::PWR_MGMT_1::DEVICE_RESET);
 	vTaskDelay(pdMS_TO_TICKS(DEVICE_STARTUP_DELAY));
 	// I2C slave disable
-	register_set(registers_t::REG_BANK_SEL::USER_BANK_0, registers_t::USER_BANK_0::USER_CTRL::ID, registers_t::USER_BANK_0::USER_CTRL::I2C_IF_DIS);
+	register_set(__REGISTERS::REG_BANK_SEL::USER_BANK_0, __REGISTERS::USER_BANK_0::USER_CTRL::ID, __REGISTERS::USER_BANK_0::USER_CTRL::I2C_IF_DIS);
 	// Disable sleep mode
-	register_unset(registers_t::REG_BANK_SEL::USER_BANK_0, registers_t::USER_BANK_0::PWR_MGMT_1::ID, registers_t::USER_BANK_0::PWR_MGMT_1::SLEEP);
+	register_unset(__REGISTERS::REG_BANK_SEL::USER_BANK_0, __REGISTERS::USER_BANK_0::PWR_MGMT_1::ID, __REGISTERS::USER_BANK_0::PWR_MGMT_1::SLEEP);
 	// Disable low power
-	register_unset(registers_t::REG_BANK_SEL::USER_BANK_0, registers_t::USER_BANK_0::PWR_MGMT_1::ID, registers_t::USER_BANK_0::PWR_MGMT_1::LP_EN);
+	register_unset(__REGISTERS::REG_BANK_SEL::USER_BANK_0, __REGISTERS::USER_BANK_0::PWR_MGMT_1::ID, __REGISTERS::USER_BANK_0::PWR_MGMT_1::LP_EN);
 	// Clock source
-	register_set(registers_t::REG_BANK_SEL::USER_BANK_0, registers_t::USER_BANK_0::PWR_MGMT_1::ID, registers_t::USER_BANK_0::PWR_MGMT_1::CLKSEL_MASK, registers_t::USER_BANK_0::PWR_MGMT_1::CLKSEL_1);
+	register_set(__REGISTERS::REG_BANK_SEL::USER_BANK_0, __REGISTERS::USER_BANK_0::PWR_MGMT_1::ID, __REGISTERS::USER_BANK_0::PWR_MGMT_1::CLKSEL_MASK, __REGISTERS::USER_BANK_0::PWR_MGMT_1::CLKSEL_1);
 	// I2C master setup
-	register_unset(registers_t::REG_BANK_SEL::USER_BANK_0, registers_t::USER_BANK_0::INT_PIN_CFG::ID, registers_t::USER_BANK_0::INT_PIN_CFG::BYPASS_EN);
-	register_set(registers_t::REG_BANK_SEL::USER_BANK_3, registers_t::USER_BANK_3::I2C_MST_CTRL::ID, registers_t::USER_BANK_3::I2C_MST_CTRL::I2C_MST_P_NSR);
-	register_set(registers_t::REG_BANK_SEL::USER_BANK_3, registers_t::USER_BANK_3::I2C_MST_CTRL::ID, registers_t::USER_BANK_3::I2C_MST_CTRL::I2C_MST_CLK_MASK, registers_t::USER_BANK_3::I2C_MST_CTRL::I2C_MST_CLK_7);
-	register_set(registers_t::REG_BANK_SEL::USER_BANK_0, registers_t::USER_BANK_0::USER_CTRL::ID, registers_t::USER_BANK_0::USER_CTRL::I2C_MST_EN);
+	register_unset(__REGISTERS::REG_BANK_SEL::USER_BANK_0, __REGISTERS::USER_BANK_0::INT_PIN_CFG::ID, __REGISTERS::USER_BANK_0::INT_PIN_CFG::BYPASS_EN);
+	register_set(__REGISTERS::REG_BANK_SEL::USER_BANK_3, __REGISTERS::USER_BANK_3::I2C_MST_CTRL::ID, __REGISTERS::USER_BANK_3::I2C_MST_CTRL::I2C_MST_P_NSR);
+	register_set(__REGISTERS::REG_BANK_SEL::USER_BANK_3, __REGISTERS::USER_BANK_3::I2C_MST_CTRL::ID, __REGISTERS::USER_BANK_3::I2C_MST_CTRL::I2C_MST_CLK_MASK, __REGISTERS::USER_BANK_3::I2C_MST_CTRL::I2C_MST_CLK_7);
+	register_set(__REGISTERS::REG_BANK_SEL::USER_BANK_0, __REGISTERS::USER_BANK_0::USER_CTRL::ID, __REGISTERS::USER_BANK_0::USER_CTRL::I2C_MST_EN);
 	// MAG setup
-	register_set(registers_t::REG_BANK_SEL::USER_BANK_0, registers_t::USER_BANK_0::USER_CTRL::ID, registers_t::USER_BANK_0::USER_CTRL::I2C_MST_RST);
+	register_set(__REGISTERS::REG_BANK_SEL::USER_BANK_0, __REGISTERS::USER_BANK_0::USER_CTRL::ID, __REGISTERS::USER_BANK_0::USER_CTRL::I2C_MST_RST);
 	int RST_attempts = MAG_RST_ATTEMPTS;
 	bool RST_success = false;
 	while (RST_attempts && !RST_success)
 	{
-		if (SLV4_register_write(AK09916_I2C_ADDRESS, ak09916_registers_t::CNTL3::ID, ak09916_registers_t::CNTL3::SRST))
+		if (SLV4_register_write(AK09916_I2C_ADDRESS, __AK09916_REGISTERS::CNTL3::ID, __AK09916_REGISTERS::CNTL3::SRST))
 		{
 			RST_success = true;
 			break;
 		}
-		register_set(registers_t::REG_BANK_SEL::USER_BANK_0, registers_t::USER_BANK_0::USER_CTRL::ID, registers_t::USER_BANK_0::USER_CTRL::I2C_MST_RST);
+		register_set(__REGISTERS::REG_BANK_SEL::USER_BANK_0, __REGISTERS::USER_BANK_0::USER_CTRL::ID, __REGISTERS::USER_BANK_0::USER_CTRL::I2C_MST_RST);
 		--RST_attempts;
 	}
 	if (!RST_success)
@@ -172,7 +172,7 @@ esp_err_t ROBO_ICM20948::initialize()
 	bool WIA_success = false;
 	while (WIA_attempts && !WIA_success)
 	{
-		if (ak09916_registers_t::WIA::VALUE == SLV4_register_read(AK09916_I2C_ADDRESS, ak09916_registers_t::WIA::ID))
+		if (__AK09916_REGISTERS::WIA::VALUE == SLV4_register_read(AK09916_I2C_ADDRESS, __AK09916_REGISTERS::WIA::ID))
 		{
 			WIA_success = true;
 			break;
@@ -187,80 +187,80 @@ esp_err_t ROBO_ICM20948::initialize()
 	// GYRO setup
 	ESP_LOGI(TAG, "FCHOICE: %d", _FCHOICE);
 	ESP_LOGI(TAG, "SMPLRT_DIV: %d", _SMPLRT_DIV);
-	register_set(registers_t::REG_BANK_SEL::USER_BANK_2, registers_t::USER_BANK_2::GYRO_CONFIG_1::ID, registers_t::USER_BANK_2::GYRO_CONFIG_1::GYRO_FCHOICE, _FCHOICE);
-	register_write(registers_t::REG_BANK_SEL::USER_BANK_2, registers_t::USER_BANK_2::GYRO_SMPLRT_DIV::ID, _SMPLRT_DIV);
+	register_set(__REGISTERS::REG_BANK_SEL::USER_BANK_2, __REGISTERS::USER_BANK_2::GYRO_CONFIG_1::ID, __REGISTERS::USER_BANK_2::GYRO_CONFIG_1::GYRO_FCHOICE, _FCHOICE);
+	register_write(__REGISTERS::REG_BANK_SEL::USER_BANK_2, __REGISTERS::USER_BANK_2::GYRO_SMPLRT_DIV::ID, _SMPLRT_DIV);
 	uint8_t GYRO_FS_SEL{};
 	switch (_GYRO_FS)
 	{
 		case __GYRO_FS::VALUE_250DPS:
 			{
 				_GYRO_DPS_resolution = 1.0 / 131.0;
-				GYRO_FS_SEL = registers_t::USER_BANK_2::GYRO_CONFIG_1::GYRO_FS_SEL_250DPS;
+				GYRO_FS_SEL = __REGISTERS::USER_BANK_2::GYRO_CONFIG_1::GYRO_FS_SEL_250DPS;
 				ESP_LOGI(TAG, "GYRO_FS_SEL: 250dps");
 				break;
 			}
 		case __GYRO_FS::VALUE_500DPS:
 			{
 				_GYRO_DPS_resolution = 1.0 / 65.5;
-				GYRO_FS_SEL = registers_t::USER_BANK_2::GYRO_CONFIG_1::GYRO_FS_SEL_500DPS;
+				GYRO_FS_SEL = __REGISTERS::USER_BANK_2::GYRO_CONFIG_1::GYRO_FS_SEL_500DPS;
 				ESP_LOGI(TAG, "GYRO_FS_SEL: 500dps");
 				break;
 			}
 		case __GYRO_FS::VALUE_1000DPS:
 			{
 				_GYRO_DPS_resolution = 1.0 / 32.8;
-				GYRO_FS_SEL = registers_t::USER_BANK_2::GYRO_CONFIG_1::GYRO_FS_SEL_1000DPS;
+				GYRO_FS_SEL = __REGISTERS::USER_BANK_2::GYRO_CONFIG_1::GYRO_FS_SEL_1000DPS;
 				ESP_LOGI(TAG, "GYRO_FS_SEL: 1000dps");
 				break;
 			}
 		case __GYRO_FS::VALUE_2000DPS:
 			{
 				_GYRO_DPS_resolution = 1.0 / 16.4;
-				GYRO_FS_SEL = registers_t::USER_BANK_2::GYRO_CONFIG_1::GYRO_FS_SEL_2000DPS;
+				GYRO_FS_SEL = __REGISTERS::USER_BANK_2::GYRO_CONFIG_1::GYRO_FS_SEL_2000DPS;
 				ESP_LOGI(TAG, "GYRO_FS_SEL: 2000dps");
 				break;
 			}
 	}
-	register_set(registers_t::REG_BANK_SEL::USER_BANK_2, registers_t::USER_BANK_2::GYRO_CONFIG_1::ID, registers_t::USER_BANK_2::GYRO_CONFIG_1::GYRO_FS_SEL_MASK, GYRO_FS_SEL);
-	register_set(registers_t::REG_BANK_SEL::USER_BANK_2, registers_t::USER_BANK_2::GYRO_CONFIG_1::ID, registers_t::USER_BANK_2::GYRO_CONFIG_1::GYRO_DLPFCFG_MASK, uint8_t(_GYRO_DLPFCFG << 3));
+	register_set(__REGISTERS::REG_BANK_SEL::USER_BANK_2, __REGISTERS::USER_BANK_2::GYRO_CONFIG_1::ID, __REGISTERS::USER_BANK_2::GYRO_CONFIG_1::GYRO_FS_SEL_MASK, GYRO_FS_SEL);
+	register_set(__REGISTERS::REG_BANK_SEL::USER_BANK_2, __REGISTERS::USER_BANK_2::GYRO_CONFIG_1::ID, __REGISTERS::USER_BANK_2::GYRO_CONFIG_1::GYRO_DLPFCFG_MASK, uint8_t(_GYRO_DLPFCFG << 3));
 	ESP_LOGI(TAG, "GYRO_DLPFCFG: %d", _GYRO_DLPFCFG);
 	// ACCEL setup
-	register_set(registers_t::REG_BANK_SEL::USER_BANK_2, registers_t::USER_BANK_2::ACCEL_CONFIG::ID, registers_t::USER_BANK_2::ACCEL_CONFIG::ACCEL_FCHOICE, _FCHOICE);
-	register_write(registers_t::REG_BANK_SEL::USER_BANK_2, registers_t::USER_BANK_2::ACCEL_SMPLRT_DIV_2::ID, _SMPLRT_DIV);
+	register_set(__REGISTERS::REG_BANK_SEL::USER_BANK_2, __REGISTERS::USER_BANK_2::ACCEL_CONFIG::ID, __REGISTERS::USER_BANK_2::ACCEL_CONFIG::ACCEL_FCHOICE, _FCHOICE);
+	register_write(__REGISTERS::REG_BANK_SEL::USER_BANK_2, __REGISTERS::USER_BANK_2::ACCEL_SMPLRT_DIV_2::ID, _SMPLRT_DIV);
 	uint8_t ACCEL_FS_SEL{};
 	switch (_ACCEL_FS)
 	{
 		case __ACCEL_FS::VALUE_2G:
 			{
 				_ACCEL_g_resolution = 1.0 / 16384.0;
-				ACCEL_FS_SEL = registers_t::USER_BANK_2::ACCEL_CONFIG::ACCEL_FS_SEL_2G;
+				ACCEL_FS_SEL = __REGISTERS::USER_BANK_2::ACCEL_CONFIG::ACCEL_FS_SEL_2G;
 				ESP_LOGI(TAG, "ACCEL_FS_SEL: 2g");
 				break;
 			}
 		case __ACCEL_FS::VALUE_4G:
 			{
 				_ACCEL_g_resolution = 1.0 / 8192.0;
-				ACCEL_FS_SEL = registers_t::USER_BANK_2::ACCEL_CONFIG::ACCEL_FS_SEL_4G;
+				ACCEL_FS_SEL = __REGISTERS::USER_BANK_2::ACCEL_CONFIG::ACCEL_FS_SEL_4G;
 				ESP_LOGI(TAG, "ACCEL_FS_SEL: 4g");
 				break;
 			}
 		case __ACCEL_FS::VALUE_8G:
 			{
 				_ACCEL_g_resolution = 1.0 / 4096.0;
-				ACCEL_FS_SEL = registers_t::USER_BANK_2::ACCEL_CONFIG::ACCEL_FS_SEL_8G;
+				ACCEL_FS_SEL = __REGISTERS::USER_BANK_2::ACCEL_CONFIG::ACCEL_FS_SEL_8G;
 				ESP_LOGI(TAG, "ACCEL_FS_SEL: 8g");
 				break;
 			}
 		case __ACCEL_FS::VALUE_16G:
 			{
 				_ACCEL_g_resolution = 1.0 / 2048.0;
-				ACCEL_FS_SEL = registers_t::USER_BANK_2::ACCEL_CONFIG::ACCEL_FS_SEL_16G;
+				ACCEL_FS_SEL = __REGISTERS::USER_BANK_2::ACCEL_CONFIG::ACCEL_FS_SEL_16G;
 				ESP_LOGI(TAG, "ACCEL_FS_SEL: 16g");
 				break;
 			}
 	}
-	register_set(registers_t::REG_BANK_SEL::USER_BANK_2, registers_t::USER_BANK_2::ACCEL_CONFIG::ID, registers_t::USER_BANK_2::ACCEL_CONFIG::ACCEL_FS_SEL_MASK, ACCEL_FS_SEL);
-	register_set(registers_t::REG_BANK_SEL::USER_BANK_2, registers_t::USER_BANK_2::ACCEL_CONFIG::ID, registers_t::USER_BANK_2::ACCEL_CONFIG::ACCEL_DLPFCFG_MASK, uint8_t(_ACCEL_DLPFCFG << 3));
+	register_set(__REGISTERS::REG_BANK_SEL::USER_BANK_2, __REGISTERS::USER_BANK_2::ACCEL_CONFIG::ID, __REGISTERS::USER_BANK_2::ACCEL_CONFIG::ACCEL_FS_SEL_MASK, ACCEL_FS_SEL);
+	register_set(__REGISTERS::REG_BANK_SEL::USER_BANK_2, __REGISTERS::USER_BANK_2::ACCEL_CONFIG::ID, __REGISTERS::USER_BANK_2::ACCEL_CONFIG::ACCEL_DLPFCFG_MASK, uint8_t(_ACCEL_DLPFCFG << 3));
 	ESP_LOGI(TAG, "ACCEL_DLPFCFG: %d", _ACCEL_DLPFCFG);
 	if (_FCHOICE)
 	{
@@ -268,13 +268,13 @@ esp_err_t ROBO_ICM20948::initialize()
 	}
 	ESP_LOGI(TAG, "Output rate: %0.3f", _output_rate);
 	// MAG startup
-	SLV4_register_write(AK09916_I2C_ADDRESS, ak09916_registers_t::CNTL2::ID, ak09916_registers_t::CNTL2::MODE_100HZ);
-	register_write(registers_t::REG_BANK_SEL::USER_BANK_3, registers_t::USER_BANK_3::I2C_SLV0_ADDR::ID, registers_t::USER_BANK_3::I2C_SLV0_ADDR::I2C_SLV0_RNW | (AK09916_I2C_ADDRESS & registers_t::USER_BANK_3::I2C_SLV0_ADDR::I2C_ID_0_MASK));
-	register_write(registers_t::REG_BANK_SEL::USER_BANK_3, registers_t::USER_BANK_3::I2C_SLV0_REG::ID, ak09916_registers_t::ST1::ID);
-	uint8_t I2C_SLV0_CTRL =  registers_t::USER_BANK_3::I2C_SLV0_CTRL::I2C_SLV0_EN;
-	I2C_SLV0_CTRL |= MAG_DATA_LENGTH & registers_t::USER_BANK_3::I2C_SLV0_CTRL::I2C_SLV0_LENG_MASK;
-	register_set(registers_t::REG_BANK_SEL::USER_BANK_3, registers_t::USER_BANK_3::I2C_SLV0_CTRL::ID, I2C_SLV0_CTRL);
-	SPI_register_write(registers_t::REG_BANK_SEL::ID, registers_t::REG_BANK_SEL::USER_BANK_0);
+	SLV4_register_write(AK09916_I2C_ADDRESS, __AK09916_REGISTERS::CNTL2::ID, __AK09916_REGISTERS::CNTL2::MODE_100HZ);
+	register_write(__REGISTERS::REG_BANK_SEL::USER_BANK_3, __REGISTERS::USER_BANK_3::I2C_SLV0_ADDR::ID, __REGISTERS::USER_BANK_3::I2C_SLV0_ADDR::I2C_SLV0_RNW | (AK09916_I2C_ADDRESS & __REGISTERS::USER_BANK_3::I2C_SLV0_ADDR::I2C_ID_0_MASK));
+	register_write(__REGISTERS::REG_BANK_SEL::USER_BANK_3, __REGISTERS::USER_BANK_3::I2C_SLV0_REG::ID, __AK09916_REGISTERS::ST1::ID);
+	uint8_t I2C_SLV0_CTRL =  __REGISTERS::USER_BANK_3::I2C_SLV0_CTRL::I2C_SLV0_EN;
+	I2C_SLV0_CTRL |= MAG_DATA_LENGTH & __REGISTERS::USER_BANK_3::I2C_SLV0_CTRL::I2C_SLV0_LENG_MASK;
+	register_set(__REGISTERS::REG_BANK_SEL::USER_BANK_3, __REGISTERS::USER_BANK_3::I2C_SLV0_CTRL::ID, I2C_SLV0_CTRL);
+	SPI_register_write(__REGISTERS::REG_BANK_SEL::ID, __REGISTERS::REG_BANK_SEL::USER_BANK_0);
 	return ESP_OK;
 }
 
@@ -283,7 +283,7 @@ void ROBO_ICM20948::process()
 	static constexpr const auto BUFFER_SIZE = 12 + 2 + 9 + 1;
 	uint8_t tx_buffer[BUFFER_SIZE]{};
 	uint8_t rx_buffer[BUFFER_SIZE]{};
-	tx_buffer[0] = registers_t::USER_BANK_0::ACCEL_XOUT_H | 0x80;
+	tx_buffer[0] = __REGISTERS::USER_BANK_0::ACCEL_XOUT_H | 0x80;
 	spi_transaction_t spi_transaction{};
 	spi_transaction.length = BUFFER_SIZE * 8;
 	spi_transaction.tx_buffer = tx_buffer;
@@ -305,36 +305,36 @@ void ROBO_ICM20948::process()
 	{
 		_v_g =
 		{
-			float(raw_ACCEL_y) * _ACCEL_g_resolution * accelerometer_mirror_t::X,
-			float(raw_ACCEL_x) * _ACCEL_g_resolution * accelerometer_mirror_t::Y,
-			float(raw_ACCEL_z) * _ACCEL_g_resolution * accelerometer_mirror_t::Z
+			float(raw_ACCEL_y) * _ACCEL_g_resolution * __accelerometer_mirror::X,
+			float(raw_ACCEL_x) * _ACCEL_g_resolution * __accelerometer_mirror::Y,
+			float(raw_ACCEL_z) * _ACCEL_g_resolution * __accelerometer_mirror::Z
 		};
 	}
 	else
 	{
 		_v_g =
 		{
-			float(raw_ACCEL_x) * _ACCEL_g_resolution * accelerometer_mirror_t::X,
-			float(raw_ACCEL_y) * _ACCEL_g_resolution * accelerometer_mirror_t::Y,
-			float(raw_ACCEL_z) * _ACCEL_g_resolution * accelerometer_mirror_t::Z
+			float(raw_ACCEL_x) * _ACCEL_g_resolution * __accelerometer_mirror::X,
+			float(raw_ACCEL_y) * _ACCEL_g_resolution * __accelerometer_mirror::Y,
+			float(raw_ACCEL_z) * _ACCEL_g_resolution * __accelerometer_mirror::Z
 		};
 	}
 	if (GYROSCOPE_SWAP_XY)
 	{
 		_v_DPS =
 		{
-			float(raw_GYRO_y) * _GYRO_DPS_resolution * gyroscope_mirror_t::X,
-			float(raw_GYRO_x) * _GYRO_DPS_resolution * gyroscope_mirror_t::Y,
-			float(raw_GYRO_z) * _GYRO_DPS_resolution * gyroscope_mirror_t::Z
+			float(raw_GYRO_y) * _GYRO_DPS_resolution * __gyroscope_mirror::X,
+			float(raw_GYRO_x) * _GYRO_DPS_resolution * __gyroscope_mirror::Y,
+			float(raw_GYRO_z) * _GYRO_DPS_resolution * __gyroscope_mirror::Z
 		};
 	}
 	else
 	{
 		_v_DPS =
 		{
-			float(raw_GYRO_x) * _GYRO_DPS_resolution * gyroscope_mirror_t::X,
-			float(raw_GYRO_y) * _GYRO_DPS_resolution * gyroscope_mirror_t::Y,
-			float(raw_GYRO_z) * _GYRO_DPS_resolution * gyroscope_mirror_t::Z
+			float(raw_GYRO_x) * _GYRO_DPS_resolution * __gyroscope_mirror::X,
+			float(raw_GYRO_y) * _GYRO_DPS_resolution * __gyroscope_mirror::Y,
+			float(raw_GYRO_z) * _GYRO_DPS_resolution * __gyroscope_mirror::Z
 		};
 	}
 	_v_uT =
@@ -353,5 +353,5 @@ void ROBO_ICM20948::set_Notify_Task_Handle(const TaskHandle_t Notify_Task_Handle
 	}
 	_Notify_Task_Handle = Notify_Task_Handle;
 	ROBO_GPIO::attach_ISR_POSEDGE(_INT_gpio_num, ISR);
-	SPI_register_write(registers_t::USER_BANK_0::INT_ENABLE_1::ID, registers_t::USER_BANK_0::INT_ENABLE_1::RAW_DATA_0_RDY_EN);
+	SPI_register_write(__REGISTERS::USER_BANK_0::INT_ENABLE_1::ID, __REGISTERS::USER_BANK_0::INT_ENABLE_1::RAW_DATA_0_RDY_EN);
 }

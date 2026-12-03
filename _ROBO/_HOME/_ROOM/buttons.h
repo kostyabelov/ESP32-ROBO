@@ -7,14 +7,14 @@ class ROOM_buttons: public ROOM_thread
 {
 	private:
 		static constexpr auto TAG = "ROBO_buttons";
-		struct gpio_t
+		struct __GPIO
 		{
 			static constexpr gpio_num_t L1 = GPIO_NUM_35;
 			static constexpr gpio_num_t L2 = GPIO_NUM_34;
 			static constexpr gpio_num_t L3 = GPIO_NUM_39;
 			static constexpr gpio_num_t L4 = GPIO_NUM_36;
 		};
-		struct bits_t
+		struct __BITS
 		{
 			static constexpr EventBits_t L1 = BIT1;
 			static constexpr EventBits_t L2 = BIT2;

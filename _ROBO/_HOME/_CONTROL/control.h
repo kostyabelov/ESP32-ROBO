@@ -10,7 +10,7 @@ class CONTROL: public HOME
 		// TODO (possibly)
 		static constexpr auto MAXIMAL_MEASURE_FAILS = 3;
 		static constexpr auto PHASE_SHIFT_COUNTER = 5;
-		struct adc_channels_t
+		struct __ADC_channels
 		{
 #if CONFIG_IDF_TARGET_ESP32S2
 			static constexpr auto L1 = ADC_CHANNEL_1;
@@ -60,7 +60,7 @@ class CONTROL: public HOME
 		ROBO_SIM800L& _SIM800L;
 		CONTROL_settings& _settings;
 		CONTROL_power_control& _power_control;
-		struct amplitude_t
+		struct __amplitude
 		{
 			private:
 				static constexpr auto BUFFER_SIZE = 20;
@@ -117,8 +117,8 @@ class CONTROL: public HOME
 					}
 				}
 		};
-		amplitude_t _amplitude[CONTROL_voltage_measure::CHANNELS]{};
-		CONTROL_voltage_measure::measure_result_t _measure_results[CONTROL_voltage_measure::CHANNELS]{};
+		__amplitude _amplitude[CONTROL_voltage_measure::CHANNELS]{};
+		CONTROL_voltage_measure::__measure_result _measure_results[CONTROL_voltage_measure::CHANNELS]{};
 		__L_states _L_state{__L_states::POWER_ON};
 		__L_states _L_state_previous{__L_states::POWER_ON};
 		ROBO_flag _L_state_changed;

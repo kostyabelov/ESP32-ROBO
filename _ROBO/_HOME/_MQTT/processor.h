@@ -10,14 +10,14 @@
 class HOME_MQTT_processor: public ROBO_MQTT_processor
 {
 	public:
-		struct publish_t
+		struct __publish
 		{
 			static ROBO_flag display_mode;
 			static ROBO_flag temperature;
 			static ROBO_flag humidity;
 			static ROBO_flag pressure;
 		};
-		struct received_t
+		struct __received
 		{
 			static ROBO_flag WST_temperature;
 			static ROBO_flag WST_humidity;

@@ -21,7 +21,7 @@ class ROBO_NVS_24LC: public ROBO_NVS_storage
 	public:
 		inline bool detect() const override
 		{
-			return ROBO_I2C::detect(ROBO_I2C::addresses_t::NVS24LC);
+			return ROBO_I2C::detect(ROBO_I2C::__address::NVS24LC);
 		}
 		esp_err_t initialize() override;
 		void process_raw() override;

@@ -2,7 +2,7 @@
 #include <cstdlib>
 #include <cmath>
 
-static_assert(CONTROL_voltage_measure::CHANNELS == CONTROL_settings::v_t::CHANNELS);
+static_assert(CONTROL_voltage_measure::CHANNELS == CONTROL_settings::__V::CHANNELS);
 
 int CONTROL::amplitude(const int channel)
 {
@@ -69,9 +69,9 @@ void CONTROL::set_power_states()
 		}
 		return __phase_shifts::UNKNOWN;
 	};
-	const bool L_A_up = amplitude(CONTROL::adc_channels_t::L1) != 0;
-	const bool L_B_up = amplitude(CONTROL::adc_channels_t::L2) != 0;
-	const bool L_C_up = amplitude(CONTROL::adc_channels_t::L3) != 0;
+	const bool L_A_up = amplitude(CONTROL::__ADC_channels::L1) != 0;
+	const bool L_B_up = amplitude(CONTROL::__ADC_channels::L2) != 0;
+	const bool L_C_up = amplitude(CONTROL::__ADC_channels::L3) != 0;
 	const int L_up = static_cast<int>(L_A_up) + static_cast<int>(L_B_up) + static_cast<int>(L_C_up);
 	__L_states L_state = __L_states::DOWN;
 	switch (L_up)
@@ -120,12 +120,12 @@ void CONTROL::set_power_states()
 		_L_state = L_state;
 		_L_state_changed.set();
 	}
-	const auto &S_A = _measure_results[CONTROL::adc_channels_t::S1];
-	const auto &S_B = _measure_results[CONTROL::adc_channels_t::S2];
-	const auto &S_C = _measure_results[CONTROL::adc_channels_t::S3];
-	const bool S_A_up = amplitude(CONTROL::adc_channels_t::S1) != 0;
-	const bool S_B_up = amplitude(CONTROL::adc_channels_t::S2) != 0;
-	const bool S_C_up = amplitude(CONTROL::adc_channels_t::S3) != 0;
+	const auto &S_A = _measure_results[CONTROL::__ADC_channels::S1];
+	const auto &S_B = _measure_results[CONTROL::__ADC_channels::S2];
+	const auto &S_C = _measure_results[CONTROL::__ADC_channels::S3];
+	const bool S_A_up = amplitude(CONTROL::__ADC_channels::S1) != 0;
+	const bool S_B_up = amplitude(CONTROL::__ADC_channels::S2) != 0;
+	const bool S_C_up = amplitude(CONTROL::__ADC_channels::S3) != 0;
 	const int S_up = static_cast<int>(S_A_up) + static_cast<int>(S_B_up) + static_cast<int>(S_C_up);
 	__L_states S_state = __L_states::DOWN;
 	__phase_shifts S_phase_shift = __phase_shifts::UNKNOWN;

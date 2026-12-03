@@ -12,7 +12,7 @@ class ROBO_SHT30: public ROBO_thread
 		static constexpr auto TRIGGER_1 = 0x24;
 		static constexpr auto TRIGGER_2 = 0x00;
 		static constexpr auto READ_DELAY_MILLIS = 20;
-		static constexpr ROBO_I2C::address_t ADDRESS = ROBO_I2C::addresses_t::SHT30;
+		static constexpr ROBO_I2C::address_t ADDRESS = ROBO_I2C::__address::SHT30;
 		enum class __states
 		{
 			IDLE,

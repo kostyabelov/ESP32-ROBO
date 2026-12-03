@@ -6,7 +6,7 @@
 class ROBO_DISPLAY_parameter: public ROBO_DISPLAY_thread
 {
 	public:
-		struct configuration_t
+		struct __configuration
 		{
 			struct
 			{
@@ -37,7 +37,7 @@ class ROBO_DISPLAY_parameter: public ROBO_DISPLAY_thread
 		};
 	private:
 		static constexpr auto TAG = "ROBO_DISPLAY_parameter";
-		configuration_t _configuration;
+		__configuration _configuration;
 		bool _header_changed{true};
 		bool _value_changed{true};
 		bool _update{false};
@@ -78,7 +78,7 @@ class ROBO_DISPLAY_parameter: public ROBO_DISPLAY_thread
 			return ESP_OK;
 		}
 		void process_raw() override;
-		ROBO_DISPLAY_parameter(ROBO_settings& settings, ROBO_IPS_240x240& IPS_240x240, const configuration_t& configuration):
+		ROBO_DISPLAY_parameter(ROBO_settings& settings, ROBO_IPS_240x240& IPS_240x240, const __configuration& configuration):
 			ROBO_DISPLAY_thread(settings, IPS_240x240),
 			_configuration(configuration)
 		{

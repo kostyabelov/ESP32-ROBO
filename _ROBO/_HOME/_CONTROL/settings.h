@@ -5,23 +5,23 @@
 class CONTROL_settings: public HOME_settings
 {
 	public:
-		struct fields_t
+		struct __fields
 		{
 			static ROBO_flag beeper_frequency;
 			static ROBO_flag beeper_disabled;
 		};
-		struct v_t
+		struct __V
 		{
 			static constexpr auto CHANNELS = 8;
 			static constexpr auto MAX_VALUE = 4095;
 		};
-		struct beeper_frequency_t
+		struct __beeper_frequency
 		{
 			static constexpr auto FACTORY = 1953;
 			static constexpr auto MINIMAL = 1024;
 			static constexpr auto MAXIMAL = 4096;
 		};
-		struct sms_t
+		struct __SMS
 		{
 			static constexpr auto PHONES = 4;
 			static constexpr auto PHONE_SIZE = 17;
@@ -30,12 +30,12 @@ class CONTROL_settings: public HOME_settings
 			static constexpr auto DELAY_MAXIMAL = 3600;
 		};
 	private:
-		struct data_t
+		struct __data
 		{
-			uint16_t _V_calibration[v_t::CHANNELS];
+			uint16_t _V_calibration[__V::CHANNELS];
 			uint32_t _beeper_frequency;
 			bool _beeper_disabled;
-			char _SMS_phones[sms_t::PHONES][sms_t::PHONE_SIZE];
+			char _SMS_phones[__SMS::PHONES][__SMS::PHONE_SIZE];
 			uint16_t _SMS_delay;
 		} _data{};
 	public:

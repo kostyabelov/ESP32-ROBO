@@ -4,7 +4,7 @@
 
 ROBO_DNS::ROBO_DNS()
 {
-	_resolve_queue_handle = xQueueCreate(1, sizeof(resolve_data_t));
+	_resolve_queue_handle = xQueueCreate(1, sizeof(__resolve_data));
 }
 
 void ROBO_DNS::callback(const char*, const ip_addr_t* ip_addr, void* arg)
@@ -14,7 +14,7 @@ void ROBO_DNS::callback(const char*, const ip_addr_t* ip_addr, void* arg)
 	{
 		return;
 	}
-	resolve_data_t resolve_data{};
+	__resolve_data resolve_data{};
 	resolve_data._state = __resolve_state::FAILED;
 	if (ip_addr != nullptr)
 	{

@@ -6,7 +6,7 @@
 class WST_settings: public ROBO_settings
 {
 	public:
-		struct update_interval_t
+		struct __update_interval
 		{
 			static constexpr auto MINIMAL = 1;
 			static constexpr auto MAXIMAL = 30;

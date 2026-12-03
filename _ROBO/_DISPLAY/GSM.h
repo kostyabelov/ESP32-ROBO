@@ -8,7 +8,7 @@ class ROBO_DISPLAY_GSM: public ROBO_DISPLAY_parameter
 	private:
 		static constexpr auto TAG = "ROBO_DISPLAY_GSM";
 		static constexpr auto INTERVAL_MILLIS = 1000;
-		static constexpr ROBO_DISPLAY_parameter::configuration_t CONFIGURATION{
+		static constexpr ROBO_DISPLAY_parameter::__configuration CONFIGURATION{
 			._header
 			{
 				._position_X = 96,
@@ -22,7 +22,7 @@ class ROBO_DISPLAY_GSM: public ROBO_DISPLAY_parameter
 				._length = 6
 			}
 		};
-		struct scale_t
+		struct __scale
 		{
 			static constexpr auto SIZE = 6;
 			struct RSSI

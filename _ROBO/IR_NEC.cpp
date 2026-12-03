@@ -5,7 +5,7 @@
 
 void IRAM_ATTR ROBO_IR_NEC::ISR(void* args)
 {
-	isr_event_t ISR_event;
+	__ISR_event ISR_event;
 	ISR_event._micros = esp_timer_get_time();
 	ISR_event._pulse_width = ISR_event._micros - _micros;
 	_micros = ISR_event._micros;
@@ -15,7 +15,7 @@ void IRAM_ATTR ROBO_IR_NEC::ISR(void* args)
 
 esp_err_t ROBO_IR_NEC::initialize()
 {
-	if (_QueueHandle = xQueueCreate(QUEUE_SIZE, sizeof(isr_event_t)); _QueueHandle == nullptr)
+	if (_QueueHandle = xQueueCreate(QUEUE_SIZE, sizeof(__ISR_event)); _QueueHandle == nullptr)
 	{
 		ESP_LOGE(TAG, "Failed to create Queue");
 		return ESP_FAIL;
@@ -33,7 +33,7 @@ esp_err_t ROBO_IR_NEC::initialize()
 
 void ROBO_IR_NEC::process_raw()
 {
-	isr_event_t ISR_event;
+	__ISR_event ISR_event;
 	for (int i = 0; i < QUEUE_SIZE; ++i)
 	{
 		if (xQueueReceive(_QueueHandle, &ISR_event, 0) != pdTRUE)

@@ -14,7 +14,7 @@ class HOME
 			GENERATOR
 		};
 		using S_connection_optional_t = std::optional<__S_connection>;
-		struct display_t
+		struct __DISPLAY
 		{
 			struct S_connection
 			{

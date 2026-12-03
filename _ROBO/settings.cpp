@@ -62,7 +62,7 @@ void ROBO_settings::correct_device_name()
 {
 	if ('\0' == _data._device_name[0])
 	{
-		zero_strncpy(data_t::defaults::DEVICE_NAME, _data._device_name, data_t::sizes::DEVICE_NAME);
+		zero_strncpy(__data::defaults::DEVICE_NAME, _data._device_name, __data::sizes::DEVICE_NAME);
 	}
 }
 
@@ -70,7 +70,7 @@ void ROBO_settings::correct_WIFI_SSID()
 {
 	if ('\0' == _data._WIFI_SSID[0])
 	{
-		zero_strncpy(data_t::defaults::WIFI_SSID, _data._WIFI_SSID, data_t::sizes::WIFI_SSID);
+		zero_strncpy(__data::defaults::WIFI_SSID, _data._WIFI_SSID, __data::sizes::WIFI_SSID);
 	}
 }
 
@@ -78,7 +78,7 @@ void ROBO_settings::correct_WIFI_password()
 {
 	if ('\0' == _data._WIFI_password[0])
 	{
-		zero_strncpy(data_t::defaults::WIFI_PASSWORD, _data._WIFI_password, data_t::sizes::WIFI_PASSWORD);
+		zero_strncpy(__data::defaults::WIFI_PASSWORD, _data._WIFI_password, __data::sizes::WIFI_PASSWORD);
 	}
 }
 
@@ -86,7 +86,7 @@ void ROBO_settings::correct_update_host()
 {
 	if ('\0' == _data._update_host[0])
 	{
-		zero_strncpy(data_t::defaults::UPDATE_HOST, _data._update_host, data_t::sizes::UPDATE_HOST);
+		zero_strncpy(__data::defaults::UPDATE_HOST, _data._update_host, __data::sizes::UPDATE_HOST);
 	}
 }
 
@@ -94,7 +94,7 @@ void ROBO_settings::correct_update_port()
 {
 	if (0 == _data._update_port)
 	{
-		_data._update_port = data_t::defaults::UPDATE_PORT;
+		_data._update_port = __data::defaults::UPDATE_PORT;
 	}
 }
 
@@ -102,7 +102,7 @@ void ROBO_settings::correct_update_binary()
 {
 	if ('\0' == _data._update_binary[0])
 	{
-		zero_strncpy(data_t::defaults::UPDATE_BINARY, _data._update_binary, data_t::sizes::UPDATE_BINARY);
+		zero_strncpy(__data::defaults::UPDATE_BINARY, _data._update_binary, __data::sizes::UPDATE_BINARY);
 	}
 }
 
@@ -110,7 +110,7 @@ void ROBO_settings::correct_MQTT_host()
 {
 	if ('\0' == _data._MQTT_host[0])
 	{
-		zero_strncpy(data_t::defaults::MQTT_HOST, _data._MQTT_host, data_t::sizes::MQTT_HOST);
+		zero_strncpy(__data::defaults::MQTT_HOST, _data._MQTT_host, __data::sizes::MQTT_HOST);
 	}
 }
 
@@ -118,7 +118,7 @@ void ROBO_settings::correct_MQTT_port()
 {
 	if (0 == _data._MQTT_port)
 	{
-		_data._MQTT_port = data_t::defaults::MQTT_PORT;
+		_data._MQTT_port = __data::defaults::MQTT_PORT;
 	}
 }
 
@@ -126,7 +126,7 @@ void ROBO_settings::correct_NTP_host()
 {
 	if ('\0' == _data._NTP_host[0])
 	{
-		zero_strncpy(data_t::defaults::NTP_HOST, _data._NTP_host, data_t::sizes::NTP_HOST);
+		zero_strncpy(__data::defaults::NTP_HOST, _data._NTP_host, __data::sizes::NTP_HOST);
 	}
 }
 
@@ -134,7 +134,7 @@ void ROBO_settings::correct_NTP_secondary_host()
 {
 	if ('\0' == _data._NTP_secondary_host[0])
 	{
-		zero_strncpy(data_t::defaults::NTP_SECONDARY_HOST, _data._NTP_secondary_host, data_t::sizes::NTP_HOST);
+		zero_strncpy(__data::defaults::NTP_SECONDARY_HOST, _data._NTP_secondary_host, __data::sizes::NTP_HOST);
 	}
 }
 
@@ -142,25 +142,25 @@ void ROBO_settings::correct_NTP_request_interval()
 {
 	if (0 == _data._NTP_request_interval)
 	{
-		_data._NTP_request_interval = ntp_t::DEFAULT_REQUEST_INTERVAL;
+		_data._NTP_request_interval = __NTP::DEFAULT_REQUEST_INTERVAL;
 		return;
 	}
-	if (_data._NTP_request_interval > ntp_t::MAXIMAL_REQUEST_INTERVAL)
+	if (_data._NTP_request_interval > __NTP::MAXIMAL_REQUEST_INTERVAL)
 	{
-		_data._NTP_request_interval = ntp_t::MAXIMAL_REQUEST_INTERVAL;
+		_data._NTP_request_interval = __NTP::MAXIMAL_REQUEST_INTERVAL;
 	}
 }
 
 void ROBO_settings::correct_NTP_retry_interval()
 {
-	if (_data._NTP_retry_interval < ntp_t::MINIMAL_RETRY_INTERVAL)
+	if (_data._NTP_retry_interval < __NTP::MINIMAL_RETRY_INTERVAL)
 	{
-		_data._NTP_retry_interval = ntp_t::MINIMAL_RETRY_INTERVAL;
+		_data._NTP_retry_interval = __NTP::MINIMAL_RETRY_INTERVAL;
 		return;
 	}
-	if (_data._NTP_retry_interval > ntp_t::MAXIMAL_RETRY_INTERVAL)
+	if (_data._NTP_retry_interval > __NTP::MAXIMAL_RETRY_INTERVAL)
 	{
-		_data._NTP_retry_interval = ntp_t::MAXIMAL_RETRY_INTERVAL;
+		_data._NTP_retry_interval = __NTP::MAXIMAL_RETRY_INTERVAL;
 	}
 }
 
@@ -168,7 +168,7 @@ void ROBO_settings::correct_TZ()
 {
 	if ('\0' == _data._TZ[0])
 	{
-		zero_strncpy(data_t::defaults::TZ, _data._TZ, data_t::sizes::TZ);
+		zero_strncpy(__data::defaults::TZ, _data._TZ, __data::sizes::TZ);
 	}
 }
 
@@ -180,7 +180,7 @@ std::string ROBO_settings::device_name()
 void ROBO_settings::set_device_name(const std::string& device_name)
 {
 	const std::string last = _data._device_name;
-	zero_strncpy(device_name, _data._device_name, data_t::sizes::DEVICE_NAME);
+	zero_strncpy(device_name, _data._device_name, __data::sizes::DEVICE_NAME);
 	correct_device_name();
 	set_changed(last != _data._device_name);
 }
@@ -193,7 +193,7 @@ std::string ROBO_settings::device_password()
 void ROBO_settings::set_device_password(const std::string& device_password)
 {
 	const std::string last = _data._device_password;
-	zero_strncpy(device_password, _data._device_password, data_t::sizes::DEVICE_PASSWORD);
+	zero_strncpy(device_password, _data._device_password, __data::sizes::DEVICE_PASSWORD);
 	set_changed(last != _data._device_password);
 }
 
@@ -205,7 +205,7 @@ std::string ROBO_settings::WIFI_SSID()
 void ROBO_settings::set_WIFI_SSID(const std::string& WIFI_SSID)
 {
 	const std::string last = _data._WIFI_SSID;
-	zero_strncpy(WIFI_SSID, _data._WIFI_SSID, data_t::sizes::WIFI_SSID);
+	zero_strncpy(WIFI_SSID, _data._WIFI_SSID, __data::sizes::WIFI_SSID);
 	correct_WIFI_SSID();
 	set_changed(last != _data._WIFI_SSID);
 }
@@ -218,7 +218,7 @@ std::string ROBO_settings::WIFI_password()
 void ROBO_settings::set_WIFI_password(const std::string& WIFI_password)
 {
 	const std::string last = _data._WIFI_password;
-	zero_strncpy(WIFI_password, _data._WIFI_password, data_t::sizes::WIFI_PASSWORD);
+	zero_strncpy(WIFI_password, _data._WIFI_password, __data::sizes::WIFI_PASSWORD);
 	correct_WIFI_password();
 	set_changed(last != _data._WIFI_password);
 }
@@ -231,7 +231,7 @@ std::string ROBO_settings::update_host()
 void ROBO_settings::set_update_host(const std::string& update_host)
 {
 	const std::string last = _data._update_host;
-	zero_strncpy(update_host, _data._update_host, data_t::sizes::UPDATE_HOST);
+	zero_strncpy(update_host, _data._update_host, __data::sizes::UPDATE_HOST);
 	set_changed(last != _data._update_host);
 }
 
@@ -256,7 +256,7 @@ std::string ROBO_settings::update_binary()
 void ROBO_settings::set_update_binary(const std::string& update_binary)
 {
 	const std::string last = _data._update_binary;
-	zero_strncpy(update_binary, _data._update_binary, data_t::sizes::UPDATE_BINARY);
+	zero_strncpy(update_binary, _data._update_binary, __data::sizes::UPDATE_BINARY);
 	set_changed(last != _data._update_binary);
 }
 
@@ -268,7 +268,7 @@ const char* ROBO_settings::MQTT_host()
 void ROBO_settings::set_MQTT_host(const std::string& MQTT_host)
 {
 	const std::string last = _data._MQTT_host;
-	zero_strncpy(MQTT_host, _data._MQTT_host, data_t::sizes::MQTT_HOST);
+	zero_strncpy(MQTT_host, _data._MQTT_host, __data::sizes::MQTT_HOST);
 	correct_MQTT_host();
 	set_changed(last != _data._MQTT_host);
 }
@@ -294,7 +294,7 @@ const char* ROBO_settings::MQTT_login()
 void ROBO_settings::set_MQTT_login(const std::string& MQTT_login)
 {
 	const std::string last = _data._MQTT_login;
-	zero_strncpy(MQTT_login, _data._MQTT_login, data_t::sizes::MQTT_LOGIN);
+	zero_strncpy(MQTT_login, _data._MQTT_login, __data::sizes::MQTT_LOGIN);
 	set_changed(last != _data._MQTT_login);
 }
 
@@ -306,7 +306,7 @@ const char* ROBO_settings::MQTT_password()
 void ROBO_settings::set_MQTT_password(const std::string& MQTT_password)
 {
 	const std::string last = _data._MQTT_password;
-	zero_strncpy(MQTT_password, _data._MQTT_password, data_t::sizes::MQTT_PASSWORD);
+	zero_strncpy(MQTT_password, _data._MQTT_password, __data::sizes::MQTT_PASSWORD);
 	set_changed(last != _data._MQTT_password);
 }
 
@@ -318,7 +318,7 @@ const char* ROBO_settings::MQTT_ID()
 void ROBO_settings::set_MQTT_ID(const std::string& MQTT_ID)
 {
 	const std::string last = _data._MQTT_ID;
-	zero_strncpy(MQTT_ID, _data._MQTT_ID, data_t::sizes::MQTT_ID);
+	zero_strncpy(MQTT_ID, _data._MQTT_ID, __data::sizes::MQTT_ID);
 	set_changed(last != _data._MQTT_ID);
 }
 
@@ -330,7 +330,7 @@ std::string ROBO_settings::MQTT_site()
 void ROBO_settings::set_MQTT_site(const std::string& MQTT_site)
 {
 	const std::string last = _data._MQTT_site;
-	zero_strncpy(MQTT_site, _data._MQTT_site, data_t::sizes::MQTT_SITE);
+	zero_strncpy(MQTT_site, _data._MQTT_site, __data::sizes::MQTT_SITE);
 	set_changed(last != _data._MQTT_site);
 }
 
@@ -342,7 +342,7 @@ std::string ROBO_settings::MQTT_unit()
 void ROBO_settings::set_MQTT_unit(const std::string& MQTT_unit)
 {
 	const std::string last = _data._MQTT_unit;
-	zero_strncpy(MQTT_unit, _data._MQTT_unit, data_t::sizes::MQTT_UNIT);
+	zero_strncpy(MQTT_unit, _data._MQTT_unit, __data::sizes::MQTT_UNIT);
 	set_changed(last != _data._MQTT_unit);
 }
 
@@ -354,7 +354,7 @@ std::string ROBO_settings::NTP_host()
 void ROBO_settings::set_NTP_host(const std::string& NTP_host)
 {
 	const std::string last = _data._NTP_host;
-	zero_strncpy(NTP_host, _data._NTP_host, data_t::sizes::NTP_HOST);
+	zero_strncpy(NTP_host, _data._NTP_host, __data::sizes::NTP_HOST);
 	correct_NTP_host();
 	set_changed(last != _data._NTP_host);
 }
@@ -367,7 +367,7 @@ std::string ROBO_settings::NTP_secondary_host()
 void ROBO_settings::set_NTP_secondary_host(const std::string& NTP_secondary_host)
 {
 	const std::string last = _data._NTP_secondary_host;
-	zero_strncpy(NTP_secondary_host, _data._NTP_secondary_host, data_t::sizes::NTP_HOST);
+	zero_strncpy(NTP_secondary_host, _data._NTP_secondary_host, __data::sizes::NTP_HOST);
 	correct_NTP_secondary_host();
 	set_changed(last != _data._NTP_secondary_host);
 }
@@ -406,7 +406,7 @@ std::string ROBO_settings::TZ()
 void ROBO_settings::set_TZ(const std::string& TZ)
 {
 	const std::string last = _data._TZ;
-	zero_strncpy(TZ, _data._TZ, data_t::sizes::TZ);
+	zero_strncpy(TZ, _data._TZ, __data::sizes::TZ);
 	correct_TZ();
 	set_changed(last != _data._TZ);
 }

@@ -75,7 +75,7 @@ esp_err_t ROBO_IPS_240x240_I2C::initialize()
 	_online = false;
 	if (_device == nullptr)
 	{
-		const esp_err_t err = ROBO_I2C::device(ROBO_I2C::addresses_t::IPS_240X240, _device);
+		const esp_err_t err = ROBO_I2C::device(ROBO_I2C::__address::IPS_240X240, _device);
 		if (err != ESP_OK)
 		{
 			return err;

@@ -7,13 +7,13 @@
 class COPTER_CLI: public ROBO_CLI
 {
 	public:
-		struct commands_t
+		struct __commands
 		{
 			static ROBO_flag calmag;
 		};
 	private:
 		static constexpr auto TAG = "COPTER_CLI";
-		struct copter_t
+		struct __COPTER
 		{
 			struct commands
 			{

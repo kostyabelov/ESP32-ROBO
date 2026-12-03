@@ -9,7 +9,7 @@
 class ROBO_FC
 {
 	public:
-		struct settings_t
+		struct __settings
 		{
 			struct SPI
 			{
@@ -51,8 +51,8 @@ class ROBO_FC
 			} _calmag;
 			float _K_magnetometer{0.01};
 		};
-		static settings_t _settings;
-		struct vectors_t
+		static __settings _settings;
+		struct __vectors
 		{
 			ROBO_math::vector _v_DPS;
 			ROBO_math::vector _v_g;
@@ -104,7 +104,7 @@ class ROBO_FC
 		{
 			return (xEventGroupClearBits(_EventGroupHandle, EVENT_CALMAG_DONE) & EVENT_CALMAG_DONE) != 0;
 		}
-		inline bool vectors(vectors_t& vectors)
+		inline bool vectors(__vectors& vectors)
 		{
 			return xQueueReceive(_vectors_QueueHandle, &vectors, 0) == pdPASS;
 		}

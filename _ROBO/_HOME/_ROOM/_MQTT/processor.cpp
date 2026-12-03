@@ -1,41 +1,41 @@
 #include "processor.h"
 
-ROBO_flag ROOM_MQTT_processor::publish_t::request;
-ROBO_flag ROOM_MQTT_processor::publish_t::power_status;
-ROBO_flag ROOM_MQTT_processor::publish_t::heating_state;
-ROBO_flag ROOM_MQTT_processor::publish_t::RS_state;
+ROBO_flag ROOM_MQTT_processor::__publish::request;
+ROBO_flag ROOM_MQTT_processor::__publish::power_status;
+ROBO_flag ROOM_MQTT_processor::__publish::heating_state;
+ROBO_flag ROOM_MQTT_processor::__publish::RS_state;
 
 void ROOM_MQTT_processor::publish(const bool on_connected)
 {
-	const bool on_connected_request = publish_t::request.is_set_reset() || on_connected;
+	const bool on_connected_request = __publish::request.is_set_reset() || on_connected;
 	HOME_MQTT_processor::publish(on_connected_request);
-	const bool power_status = publish_t::power_status.is_set_reset();
+	const bool power_status = __publish::power_status.is_set_reset();
 	publish_topic(on_connected_request, power_status, _ROOM_topics.SITE_UNIT_PWR_SRC(), static_cast<int>(_room.S_connection()));
 	publish_topic(on_connected_request, power_status, _ROOM_topics.SITE_UNIT_PWR_OVR(), _room.S_connection_overriden());
 	if (_settings.heating_enabled())
 	{
-		publish_topic(on_connected_request, ROOM_settings::fields_t::automatic_temperature.is_set_reset(), _ROOM_topics.SITE_UNIT_HTN_TMP(), _settings.automatic_temperature());
+		publish_topic(on_connected_request, ROOM_settings::__fields::automatic_temperature.is_set_reset(), _ROOM_topics.SITE_UNIT_HTN_TMP(), _settings.automatic_temperature());
 	}
-	const bool heating_state_changed = publish_t::heating_state.is_set_reset();
+	const bool heating_state_changed = __publish::heating_state.is_set_reset();
 	if (on_connected_request || heating_state_changed)
 	{
 		std::string heating_state = std::to_string(_settings.heating_mode());
-		if (ROOM_settings::heating_modes_t::AUTOMATIC == _settings.heating_mode())
+		if (ROOM_settings::__heating_modes::AUTOMATIC == _settings.heating_mode())
 		{
 			heating_state += std::to_string(_room.heating_state());
 		}
 		publish_topic(on_connected_request, heating_state_changed, _ROOM_topics.SITE_UNIT_HTN_MOD(), heating_state);
 	}
-	publish_topic(on_connected_request, publish_t::RS_state.is_set_reset(), _ROOM_topics.SITE_UNIT_RMS(), _settings.RS_state());
+	publish_topic(on_connected_request, __publish::RS_state.is_set_reset(), _ROOM_topics.SITE_UNIT_RMS(), _settings.RS_state());
 	if (_settings.RS_enabled())
 	{
-		publish_topic(on_connected_request, ROOM_settings::fields_t::RS_timer_enabled.is_set_reset(), _ROOM_topics.SITE_UNIT_RMS_TMR(), _settings.RS_timer_enabled());
-		publish_topic(on_connected_request, ROOM_settings::fields_t::RS_timer_hour_on.is_set_reset(), _ROOM_topics.SITE_UNIT_RMS_TMR_HON(), _settings.RS_timer_hour_on());
-		publish_topic(on_connected_request, ROOM_settings::fields_t::RS_timer_hour_off.is_set_reset(), _ROOM_topics.SITE_UNIT_RMS_TMR_HOF(), _settings.RS_timer_hour_off());
+		publish_topic(on_connected_request, ROOM_settings::__fields::RS_timer_enabled.is_set_reset(), _ROOM_topics.SITE_UNIT_RMS_TMR(), _settings.RS_timer_enabled());
+		publish_topic(on_connected_request, ROOM_settings::__fields::RS_timer_hour_on.is_set_reset(), _ROOM_topics.SITE_UNIT_RMS_TMR_HON(), _settings.RS_timer_hour_on());
+		publish_topic(on_connected_request, ROOM_settings::__fields::RS_timer_hour_off.is_set_reset(), _ROOM_topics.SITE_UNIT_RMS_TMR_HOF(), _settings.RS_timer_hour_off());
 	}
 	for (int i = 0; i < MAX_LIGHTS; ++i)
 	{
-		publish_topic(on_connected_request, ROOM_settings::fields_t::light_state[i].is_set_reset(), _ROOM_topics.SITE_UNIT_LGT(i), _settings.light_state(i));
+		publish_topic(on_connected_request, ROOM_settings::__fields::light_state[i].is_set_reset(), _ROOM_topics.SITE_UNIT_LGT(i), _settings.light_state(i));
 	}
 }
 
@@ -66,7 +66,7 @@ void ROOM_MQTT_processor::on_DATA(const std::string& topic, const std::string& p
 	HOME_MQTT_processor::on_DATA(topic, payload);
 	if (_ROOM_topics.SITE_REQ() == topic)
 	{
-		publish_t::request.set();
+		__publish::request.set();
 	}
 	if (_ROOM_topics.SITE_PWR_SRC() == topic)
 	{
@@ -86,7 +86,7 @@ void ROOM_MQTT_processor::on_DATA(const std::string& topic, const std::string& p
 	{
 		if (_ROOM_topics.SITE_HTN_MOD_CTL() == topic || _ROOM_topics.SITE_UNIT_HTN_MOD_CTL() == topic)
 		{
-			if (const auto value = ROBO_std::stoi_optional(payload, ROOM_settings::heating_modes_t::OFF, ROOM_settings::heating_modes_t::AUTOMATIC))
+			if (const auto value = ROBO_std::stoi_optional(payload, ROOM_settings::__heating_modes::OFF, ROOM_settings::__heating_modes::AUTOMATIC))
 			{
 				_settings.set_heating_mode(static_cast<uint8_t>(*value));
 			}
