@@ -9,66 +9,66 @@ ROBO_FC::__states ROBO_FC::state_{ROBO_FC::__states::SOR};
 
 void ROBO_FC::Task(void* args)
 {
-	ROBO_ICM20948 _ICM20948(settings_.SPI_.SCLK_gpio_num_, settings_.SPI_.SDO_gpio_num_, settings_.SPI_.SDI_gpio_num_, settings_.SPI_ICM20948_.NCS_gpio_num_, settings_.SPI_ICM20948_.INT_gpio_num_);
-	ROBO_IMU _IMU;
+	ROBO_ICM20948 ICM20948(settings_.SPI_.SCLK_gpio_num_, settings_.SPI_.SDO_gpio_num_, settings_.SPI_.SDI_gpio_num_, settings_.SPI_ICM20948_.NCS_gpio_num_, settings_.SPI_ICM20948_.INT_gpio_num_);
+	ROBO_IMU IMU;
 
 	// SETTINGS
-	_ICM20948.set_FCHOICE(settings_.ICM20948_.FCHOICE_);
-	_ICM20948.set_SMPLRT_DIV(settings_.ICM20948_.SMPLRT_DIV_);
+	ICM20948.set_FCHOICE(settings_.ICM20948_.FCHOICE_);
+	ICM20948.set_SMPLRT_DIV(settings_.ICM20948_.SMPLRT_DIV_);
 	switch (settings_.ICM20948_.GYRO_FS_)
 	{
 		case 0:
 			{
-				_ICM20948.set_GYRO_FS(ROBO_ICM20948::__GYRO_FS::VALUE_250DPS);
+				ICM20948.set_GYRO_FS(ROBO_ICM20948::__GYRO_FS::VALUE_250DPS);
 				break;
 			}
 		case 1:
 			{
-				_ICM20948.set_GYRO_FS(ROBO_ICM20948::__GYRO_FS::VALUE_500DPS);
+				ICM20948.set_GYRO_FS(ROBO_ICM20948::__GYRO_FS::VALUE_500DPS);
 				break;
 			}
 		case 2:
 			{
-				_ICM20948.set_GYRO_FS(ROBO_ICM20948::__GYRO_FS::VALUE_1000DPS);
+				ICM20948.set_GYRO_FS(ROBO_ICM20948::__GYRO_FS::VALUE_1000DPS);
 				break;
 			}
 		case 3:
 			{
-				_ICM20948.set_GYRO_FS(ROBO_ICM20948::__GYRO_FS::VALUE_2000DPS);
+				ICM20948.set_GYRO_FS(ROBO_ICM20948::__GYRO_FS::VALUE_2000DPS);
 				break;
 			}
 	}
-	_ICM20948.set_GYRO_DLPFCFG(settings_.ICM20948_.GYRO_DLPFCFG_);
+	ICM20948.set_GYRO_DLPFCFG(settings_.ICM20948_.GYRO_DLPFCFG_);
 	switch (settings_.ICM20948_.ACCEL_FS_)
 	{
 		case 0:
 			{
-				_ICM20948.set_ACCEL_FS(ROBO_ICM20948::__ACCEL_FS::VALUE_2G);
+				ICM20948.set_ACCEL_FS(ROBO_ICM20948::__ACCEL_FS::VALUE_2G);
 				break;
 			}
 		case 1:
 			{
-				_ICM20948.set_ACCEL_FS(ROBO_ICM20948::__ACCEL_FS::VALUE_4G);
+				ICM20948.set_ACCEL_FS(ROBO_ICM20948::__ACCEL_FS::VALUE_4G);
 				break;
 			}
 		case 2:
 			{
-				_ICM20948.set_ACCEL_FS(ROBO_ICM20948::__ACCEL_FS::VALUE_8G);
+				ICM20948.set_ACCEL_FS(ROBO_ICM20948::__ACCEL_FS::VALUE_8G);
 				break;
 			}
 		case 3:
 			{
-				_ICM20948.set_ACCEL_FS(ROBO_ICM20948::__ACCEL_FS::VALUE_16G);
+				ICM20948.set_ACCEL_FS(ROBO_ICM20948::__ACCEL_FS::VALUE_16G);
 				break;
 			}
 	}
-	_ICM20948.set_ACCEL_DLPFCFG(settings_.ICM20948_.ACCEL_DLPFCFG_);
-	_ICM20948.initialize();
-	_IMU.set_output_rate(_ICM20948.output_rate());
-	_IMU.set_SOR_deviation_g(settings_.IMU_.SOR_deviation_g_float_);
-	_IMU.set_SOR_counts(settings_.IMU_.SOR_counts_);
-	_IMU.set_K_gyroscope(settings_.IMU_.K_gyroscope_float_);
-	_IMU.initialize();
+	ICM20948.set_ACCEL_DLPFCFG(settings_.ICM20948_.ACCEL_DLPFCFG_);
+	ICM20948.initialize();
+	IMU.set_output_rate(ICM20948.output_rate());
+	IMU.set_SOR_deviation_g(settings_.IMU_.SOR_deviation_g_float_);
+	IMU.set_SOR_counts(settings_.IMU_.SOR_counts_);
+	IMU.set_K_gyroscope(settings_.IMU_.K_gyroscope_float_);
+	IMU.initialize();
 	ESP_LOGI(TAG, "calmag: degrees 1: %u", settings_.calmag_.degrees_1_);
 	ESP_LOGI(TAG, "calmag: degrees 2: %u", settings_.calmag_.degrees_2_);
 	ESP_LOGI(TAG, "calmag: vectors: %u", settings_.calmag_.vectors_);
@@ -78,7 +78,7 @@ void ROBO_FC::Task(void* args)
 	ESP_LOGI(TAG, "calmag: gain X: %0.3f", settings_.calmag_.gain_x_);
 	ESP_LOGI(TAG, "calmag: gain Y: %0.3f", settings_.calmag_.gain_y_);
 	ESP_LOGI(TAG, "calmag: gain Z: %0.3f", settings_.calmag_.gain_z_);
-	_ICM20948.set_Notify_Task_Handle(xTaskGetCurrentTaskHandle());
+	ICM20948.set_Notify_Task_Handle(xTaskGetCurrentTaskHandle());
 	xEventGroupSetBits(EventGroupHandle_, EVENT_STARTED);
 
 	// MAIN LOOP
@@ -94,21 +94,21 @@ void ROBO_FC::Task(void* args)
 	{
 		ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
 		ROBO_timer::tick_t start_micros = ROBO_timer::micros();
-		_ICM20948.process();
-		_IMU.set_v_DPS(_ICM20948.v_DPS());
-		_IMU.set_v_g(_ICM20948.v_g());
-		_IMU.process();
-		if (__states::SOR == state_ && ROBO_IMU::__states::RUNNING == _IMU.state())
+		ICM20948.process();
+		IMU.set_v_DPS(ICM20948.v_DPS());
+		IMU.set_v_g(ICM20948.v_g());
+		IMU.process();
+		if (__states::SOR == state_ && ROBO_IMU::__states::RUNNING == IMU.state())
 		{
 			state_ = __states::IDLE;
 			xEventGroupSetBits(EventGroupHandle_, EVENT_IDLE);
 		}
-		if (_IMU.state() == ROBO_IMU::__states::RUNNING)
+		if (IMU.state() == ROBO_IMU::__states::RUNNING)
 		{
-			vectors.v_DPS_ = _ICM20948.v_DPS();
-			vectors.v_g_ = _ICM20948.v_g();
-			vectors.v_uT_ = _ICM20948.v_uT();
-			vectors.v_K_g_ = _IMU.v_K_g();
+			vectors.v_DPS_ = ICM20948.v_DPS();
+			vectors.v_g_ = ICM20948.v_g();
+			vectors.v_uT_ = ICM20948.v_uT();
+			vectors.v_K_g_ = IMU.v_K_g();
 			// AZIMUTH
 			ROBO_math::vector v_uT_calibrated = vectors.v_uT_ + calmag_offset;
 			v_uT_calibrated *= calmag_gain;

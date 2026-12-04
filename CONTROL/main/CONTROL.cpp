@@ -407,9 +407,9 @@ extern "C" void app_main()
 	ROBO_date_time::set();
 
 	// SYSTEM
-	int _voltage_measures = 0;
-	ROBO_timer_optional_t _last_change_connection_seconds = std::nullopt;
-	std::optional<CONTROL::__S_connection> _last_S_connection;
+	int voltage_measures = 0;
+	ROBO_timer_optional_t last_change_connection_seconds = std::nullopt;
+	std::optional<CONTROL::__S_connection> last_S_connection;
 	if (const esp_err_t err = SYSTEM_DS3231.initialize(); err != ESP_OK)
 	{
 		ESP_LOGW(TAG, "DS3231 init failed: %s", esp_err_to_name(err));
@@ -526,7 +526,7 @@ extern "C" void app_main()
 		if (SYSTEM_timer_1_second.ready())
 		{
 			CONTROL_MQTT_processor::__publish::S_connection.set();
-			if (VOLTAGE_MEASURES_MINIMAL == _voltage_measures)
+			if (VOLTAGE_MEASURES_MINIMAL == voltage_measures)
 			{
 				CONTROL_MQTT_processor::__publish::voltage.set();
 			}
@@ -613,9 +613,9 @@ extern "C" void app_main()
 		}
 		if (SYSTEM_power_control.ready())
 		{
-			if (_voltage_measures < VOLTAGE_MEASURES_MINIMAL)
+			if (voltage_measures < VOLTAGE_MEASURES_MINIMAL)
 			{
-				++_voltage_measures;
+				++voltage_measures;
 			}
 			else
 			{
@@ -667,36 +667,36 @@ extern "C" void app_main()
 						if (SYSTEM_control.S_connection() != CONTROL::__S_connection::LINE)
 						{
 							const auto current_seconds = ROBO_timer::seconds();
-							if (std::nullopt == _last_change_connection_seconds)
+							if (std::nullopt == last_change_connection_seconds)
 							{
-								_last_change_connection_seconds = current_seconds;
+								last_change_connection_seconds = current_seconds;
 							}
 							else
 							{
-								if (ROBO_timer::exceeded(current_seconds, *_last_change_connection_seconds, BEEPER_CHANGE_CONNECTION_INTERVAL_SECONDS))
+								if (ROBO_timer::exceeded(current_seconds, *last_change_connection_seconds, BEEPER_CHANGE_CONNECTION_INTERVAL_SECONDS))
 								{
-									_last_change_connection_seconds = current_seconds;
+									last_change_connection_seconds = current_seconds;
 									SYSTEM_beeper.set_sequence(&L_UP_SEQUENCE, BEEPER_REPEATS_LONG);
 								}
 							}
 						}
 						else
 						{
-							_last_change_connection_seconds = std::nullopt;
+							last_change_connection_seconds = std::nullopt;
 						}
 						break;
 					}
 				case CONTROL::__L_states::POWER_ON:
 				case CONTROL::__L_states::DOWN:
 					{
-						_last_change_connection_seconds = std::nullopt;
+						last_change_connection_seconds = std::nullopt;
 						break;
 					}
 		}
 		const auto S_connection = SYSTEM_control.S_connection();
-		if (_last_S_connection != S_connection)
+		if (last_S_connection != S_connection)
 		{
-			_last_S_connection = S_connection;
+			last_S_connection = S_connection;
 			switch (S_connection)
 			{
 				case CONTROL::__S_connection::UNKNOWN:
