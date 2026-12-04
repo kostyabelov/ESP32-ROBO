@@ -56,13 +56,13 @@ void ROBO_IR_NEC::process_raw()
 			{
 				m_micros_interval = m_micros_high - m_micros_preamble;
 				m_micros_preamble = m_micros_high;
-				m_state = states::PREAMBLE;
+				m_state = e_states::PREAMBLE;
 			}
 			else
 			{
 				switch (m_state)
 				{
-					case states::PREAMBLE_REPEAT:
+					case e_states::PREAMBLE_REPEAT:
 						{
 							if (compare_pulse_width(ISR_event.m_pulse_width, BIT_START))
 							{
@@ -75,25 +75,25 @@ void ROBO_IR_NEC::process_raw()
 							{
 								m_received = false;
 							}
-							m_state = states::WAITING_PREAMBLE;
+							m_state = e_states::WAITING_PREAMBLE;
 							break;
 						}
-					case states::PACKET_END:
+					case e_states::PACKET_END:
 						{
 							if (compare_pulse_width(ISR_event.m_pulse_width, BIT_START))
 							{
 								m_received = true;
 								queue_packet({false, address(), command()});
 							}
-							m_state = states::WAITING_PREAMBLE;
+							m_state = e_states::WAITING_PREAMBLE;
 							break;
 						}
-					case states::PACKET:
+					case e_states::PACKET:
 						{
 							if (!compare_pulse_width(ISR_event.m_pulse_width, BIT_START))
 							{
 								m_received = false;
-								m_state = states::WAITING_PREAMBLE;
+								m_state = e_states::WAITING_PREAMBLE;
 							}
 							break;
 						}
@@ -109,17 +109,17 @@ void ROBO_IR_NEC::process_raw()
 			m_micros_high = ISR_event.m_micros;
 			switch (m_state)
 			{
-				case states::PREAMBLE:
+				case e_states::PREAMBLE:
 					{
 						if (compare_pulse_width(ISR_event.m_pulse_width, PREAMBLE_LOW_PACKET))
 						{
 							m_bit_micros = ISR_event.m_micros;
-							m_state = states::PACKET;
+							m_state = e_states::PACKET;
 							clear();
 						}
 						else if (compare_pulse_width(ISR_event.m_pulse_width, PREAMBLE_LOW_REPEAT))
 						{
-							m_state = states::PREAMBLE_REPEAT;
+							m_state = e_states::PREAMBLE_REPEAT;
 							if (m_micros_interval > MAX_INTERVAL)
 							{
 								clear();
@@ -128,11 +128,11 @@ void ROBO_IR_NEC::process_raw()
 						else
 						{
 							m_received = false;
-							m_state = states::WAITING_PREAMBLE;
+							m_state = e_states::WAITING_PREAMBLE;
 						}
 						break;
 					}
-				case states::PACKET:
+				case e_states::PACKET:
 					{
 						const ROBO_timer::tick_t bit_width = ISR_event.m_micros - m_bit_micros;
 						m_bit_micros = ISR_event.m_micros;
@@ -147,7 +147,7 @@ void ROBO_IR_NEC::process_raw()
 						}
 						else
 						{
-							m_state = states::WAITING_PREAMBLE;
+							m_state = e_states::WAITING_PREAMBLE;
 							break;
 						}
 						m_data |= bit;
@@ -156,11 +156,11 @@ void ROBO_IR_NEC::process_raw()
 						{
 							if (address() == static_cast<uint8_t>(~address_inverse()) && command() == static_cast<uint8_t>(~command_inverse()))
 							{
-								m_state = states::PACKET_END;
+								m_state = e_states::PACKET_END;
 							}
 							else
 							{
-								m_state = states::WAITING_PREAMBLE;
+								m_state = e_states::WAITING_PREAMBLE;
 							}
 						}
 						break;
@@ -176,7 +176,7 @@ void ROBO_IR_NEC::process_raw()
 
 uint32_t ROBO_IR_NEC::m_data{};
 QueueHandle_t ROBO_IR_NEC::m_QueueHandle{};
-ROBO_IR_NEC::states ROBO_IR_NEC::m_state{states::WAITING_PREAMBLE};
+ROBO_IR_NEC::e_states ROBO_IR_NEC::m_state{e_states::WAITING_PREAMBLE};
 ROBO_timer::tick_t ROBO_IR_NEC::m_bit_micros{};
 ROBO_timer::tick_t ROBO_IR_NEC::m_micros{};
 ROBO_timer::tick_t ROBO_IR_NEC::m_micros_high{};

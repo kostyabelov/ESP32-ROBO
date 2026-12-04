@@ -12,19 +12,19 @@ void ROBO_DISPLAY_SNTP::process_event()
 	std::string text;
 	switch (m_SNTP.get_state())
 	{
-		case ROBO_SNTP::states::PROCESSING:
+		case ROBO_SNTP::e_states::PROCESSING:
 			{
 				set_value_color(STATUS::COLORS::PROCESSING);
 				text.assign(2, STATUS::CHARACTERS::PROCESSING);
 				break;
 			}
-		case ROBO_SNTP::states::FAILED:
+		case ROBO_SNTP::e_states::FAILED:
 			{
 				set_value_color(STATUS::COLORS::FAILED);
 				text.assign(2, STATUS::CHARACTERS::FAILED);
 				break;
 			}
-		case ROBO_SNTP::states::NONE:
+		case ROBO_SNTP::e_states::NONE:
 			{
 				set_value_color(STATUS::COLORS::NONE);
 				text.assign(2, STATUS::CHARACTERS::NONE);

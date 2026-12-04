@@ -74,14 +74,14 @@ class ROBO_FC
 		static void Task(void* args);
 		static QueueHandle_t m_vectors_QueueHandle;
 		static constexpr EventBits_t EVENT_STARTED = BIT_0;
-		enum class states
+		enum class e_states
 		{
 			SOR,
 			IDLE,
 			CALMAG,
 			RUNNING
 		};
-		static states m_state;
+		static e_states m_state;
 	public:
 		void start();
 		bool idle()

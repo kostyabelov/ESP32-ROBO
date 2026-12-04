@@ -621,19 +621,19 @@ namespace __DISPLAY
 		{
 			switch (SYSTEM_room.S_connection())
 			{
-				case HOME::S_connection_states::UNKNOWN:
+				case HOME::e_S_connection_states::UNKNOWN:
 					{
 						DISPLAY_PS.set_value_color(HOME::DISPLAY::S_CONNECTION::COLORS::UNKNOWN);
 						DISPLAY_PS.set_value(HOME::DISPLAY::S_CONNECTION::HEADERS::UNKNOWN);
 						break;
 					}
-				case HOME::S_connection_states::LINE:
+				case HOME::e_S_connection_states::LINE:
 					{
 						DISPLAY_PS.set_value_color(HOME::DISPLAY::S_CONNECTION::COLORS::LINE);
 						DISPLAY_PS.set_value(HOME::DISPLAY::S_CONNECTION::HEADERS::LINE);
 						break;
 					}
-				case HOME::S_connection_states::GENERATOR:
+				case HOME::e_S_connection_states::GENERATOR:
 					{
 						DISPLAY_PS.set_value_color(HOME::DISPLAY::S_CONNECTION::COLORS::GENERATOR);
 						DISPLAY_PS.set_value(HOME::DISPLAY::S_CONNECTION::HEADERS::GENERATOR);
@@ -663,7 +663,7 @@ extern "C" void app_main()
 	ROBO_SPIFFS::mount();
 	ESP_ERROR_CHECK(ROBO_I2C::initialize(I2C_SDA_GPIO_NUM, I2C_SCL_GPIO_NUM));
 	ESP_ERROR_CHECK(BASE_NVS.initialize());
-	BASE_settings.set_RESET(ROBO_GPIO::get_level(RESET_GPIO_NUM) == ROBO_GPIO::level::LOW);
+	BASE_settings.set_RESET(ROBO_GPIO::get_level(RESET_GPIO_NUM) == ROBO_GPIO::e_level::LOW);
 	ESP_ERROR_CHECK(BASE_settings.initialize());
 	ROBO_flags::settings_changed.set();
 	ROBO_date_time::TZ_set(BASE_settings.TZ());

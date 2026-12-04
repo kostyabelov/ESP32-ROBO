@@ -276,25 +276,25 @@ bool ROBO_CLI_device::process()
 	while (m_socket.connected() && processed < m_buffer_read.size())
 	{
 		const uint8_t character = static_cast<uint8_t>(m_buffer_read[processed++]);
-		if (command_states::COMPLETE == m_command_state)
+		if (e_command_states::COMPLETE == m_command_state)
 		{
-			m_command_state = command_states::NONE;
+			m_command_state = e_command_states::NONE;
 		}
 		switch (m_command_state)
 		{
-			case command_states::NONE:
+			case e_command_states::NONE:
 				{
 					if (COMMANDS::IAC == character)
 					{
-						m_command_state = command_states::IAC;
+						m_command_state = e_command_states::IAC;
 					}
 					break;
 				}
-			case command_states::IAC:
+			case e_command_states::IAC:
 				{
 					if (COMMANDS::IAC == character)
 					{
-						m_command_state = command_states::NONE;
+						m_command_state = e_command_states::NONE;
 						break;
 					}
 					m_command = character;
@@ -305,77 +305,77 @@ bool ROBO_CLI_device::process()
 						case COMMANDS::DO:
 						case COMMANDS::DONT:
 							{
-								m_command_state = command_states::OPTION;
+								m_command_state = e_command_states::OPTION;
 								break;
 							}
 						case COMMANDS::SB:
 							{
-								m_command_state = command_states::SUBNEGOTIATION;
+								m_command_state = e_command_states::SUBNEGOTIATION;
 								break;
 							}
 						default:
 							{
-								m_command_state = command_states::NONE;
+								m_command_state = e_command_states::NONE;
 							}
 					}
 					break;
 				}
-			case command_states::OPTION:
+			case e_command_states::OPTION:
 				{
 					m_option = character;
-					m_command_state = command_states::COMPLETE;
+					m_command_state = e_command_states::COMPLETE;
 					break;
 				}
-			case command_states::SUBNEGOTIATION:
+			case e_command_states::SUBNEGOTIATION:
 				{
 					if (COMMANDS::IAC == character)
 					{
-						m_command_state = command_states::SUBNEGOTIATION_IAC;
+						m_command_state = e_command_states::SUBNEGOTIATION_IAC;
 					}
 					break;
 				}
-			case command_states::SUBNEGOTIATION_IAC:
+			case e_command_states::SUBNEGOTIATION_IAC:
 				{
-					m_command_state = character == COMMANDS::SE ? command_states::COMPLETE : command_states::SUBNEGOTIATION;
+					m_command_state = character == COMMANDS::SE ? e_command_states::COMPLETE : e_command_states::SUBNEGOTIATION;
 					break;
 				}
-			case command_states::COMPLETE:
+			case e_command_states::COMPLETE:
 				{
 					break;
 				}
 		}
-		if (command_states::NONE == m_command_state)
+		if (e_command_states::NONE == m_command_state)
 		{
 			if (character >= ALLOWED_CHARACTERS::MIN_CHARACTER && character <= ALLOWED_CHARACTERS::MAX_CHARACTER)
 			{
 				int character_type = CHARACTER_TYPES::UNKNOWN;
 				switch (m_escape_state)
 				{
-					case escape_states::NONE:
+					case e_escape_states::NONE:
 						if (character == ESCAPE_CHARACTERS::ESCAPE)
 						{
 							character_type = CHARACTER_TYPES::ESCAPE;
-							m_escape_state = escape_states::BRASKET;
+							m_escape_state = e_escape_states::BRASKET;
 						}
 						break;
-					case escape_states::BRASKET:
+					case e_escape_states::BRASKET:
 						character_type = CHARACTER_TYPES::ESCAPE;
 						if (character == ESCAPE_CHARACTERS::OPENING_BRASKET)
 						{
-							m_escape_state = escape_states::CHARACTER;
+							m_escape_state = e_escape_states::CHARACTER;
 						}
 						else
 						{
-							m_escape_state = escape_states::NONE;
+							m_escape_state = e_escape_states::NONE;
 						}
 						break;
-					case escape_states::CHARACTER:
+					case e_escape_states::CHARACTER:
 						character_type = CHARACTER_TYPES::ESCAPE;
 						if (character >= 0x20 && character <= 0x3F)
 						{
 							break;
 						}
-						m_escape_state = escape_states::NONE;
+						m_escape_state = e_escape_states::NONE;
 						if (character == ESCAPE_CHARACTERS::CURSOR_UP)
 						{
 							if (!m_authorization && m_command_line.previous_length() && !m_previous)
@@ -476,7 +476,7 @@ bool ROBO_CLI_device::process()
 							{
 								case ESCAPE_CHARACTERS::ESCAPE:
 									{
-										m_escape_state = escape_states::BRASKET;
+										m_escape_state = e_escape_states::BRASKET;
 										break;
 									}
 								case SPECIAL_CHARACTERS::SPACE:
@@ -588,8 +588,8 @@ void ROBO_CLI_device::set_socket_fd(int socket_fd)
 {
 	quit();
 	m_command_line = {};
-	m_command_state = command_states::NONE;
-	m_escape_state = escape_states::NONE;
+	m_command_state = e_command_states::NONE;
+	m_escape_state = e_escape_states::NONE;
 	m_command = 0;
 	m_option = 0;
 	m_previous = false;

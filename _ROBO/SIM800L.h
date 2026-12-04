@@ -28,7 +28,7 @@ class ROBO_SIM800L: public ROBO_thread
 		{
 			friend ROBO_SIM800L;
 			public:
-				enum class states
+				enum class e_states
 				{
 					NONE,
 					QUEUED,
@@ -59,19 +59,19 @@ class ROBO_SIM800L: public ROBO_thread
 					}
 					return std::nullopt;
 				}
-				inline states get_state() const
+				inline e_states get_state() const
 				{
 					return m_state;
 				}
 				inline bool busy() const
 				{
-					return m_state == states::QUEUED || m_state == states::EXECUTING || m_state == states::PROMPT;
+					return m_state == e_states::QUEUED || m_state == e_states::EXECUTING || m_state == e_states::PROMPT;
 				}
 				void reset()
 				{
 					m_timeout_millis = TIMEOUT_MILLIS;
 					m_start_millis = {};
-					m_state = {states::NONE};
+					m_state = {e_states::NONE};
 					for (; !m_response_queue.empty(); m_response_queue.pop());
 					m_SMS = false;
 					m_SMS_reference.reset();
@@ -102,7 +102,7 @@ class ROBO_SIM800L: public ROBO_thread
 				bool m_SMS{false};
 				int_optional_t m_SMS_reference;
 				ROBO_timer::tick_t m_start_millis{};
-				states m_state{states::NONE};
+				e_states m_state{e_states::NONE};
 				std::queue<std::string> m_response_queue;
 				ROBO_timer::tick_t m_timeout_millis{TIMEOUT_MILLIS};
 			public:
@@ -129,8 +129,8 @@ class ROBO_SIM800L: public ROBO_thread
 		static constexpr auto DOUBLE_QUOTES = '"';
 		static constexpr auto COMMA = ',';
 		static constexpr auto RSSI_MAX = 31;
-		static constexpr const ROBO_GPIO::level RST_SET = ROBO_GPIO::level::LOW;
-		static constexpr const ROBO_GPIO::level RST_UNSET = ROBO_GPIO::level::HIGH;
+		static constexpr const ROBO_GPIO::e_level RST_SET = ROBO_GPIO::e_level::LOW;
+		static constexpr const ROBO_GPIO::e_level RST_UNSET = ROBO_GPIO::e_level::HIGH;
 		static constexpr auto RST_DELAY = 10;
 		uart_port_t m_uart_port{UART_NUM_0};
 		gpio_num_t m_TX_gpio_num{GPIO_NUM_NC};
@@ -184,7 +184,7 @@ class ROBO_SIM800L: public ROBO_thread
 		void process_SMS_scan();
 		int_optional_t read_SMS_scan_capacity();
 		static constexpr auto SMS_READ_TIMEOUT_MILLIS = 10000;
-		enum class SMS_read_states
+		enum class e_SMS_read_states
 		{
 			AT_CPMS,
 			AT_CMGF_0,
@@ -196,19 +196,19 @@ class ROBO_SIM800L: public ROBO_thread
 			AT_CMGD,
 			AT_SCAN_CPMS
 		};
-		SMS_read_states m_SMS_read_state{SMS_read_states::AT_CPMS};
+		e_SMS_read_states m_SMS_read_state{e_SMS_read_states::AT_CPMS};
 		__command m_command_SMS_read;
 		string_optional_t m_SMS_PDU;
-		enum class SMS_PDU_states
+		enum class e_SMS_PDU_states
 		{
 			READY,
 			DELIVERED,
 			DELETE_PENDING,
 			DELETE_FAILED
 		};
-		SMS_PDU_states m_SMS_PDU_state{SMS_PDU_states::READY};
+		e_SMS_PDU_states m_SMS_PDU_state{e_SMS_PDU_states::READY};
 		void finish_SMS_delete(const bool success);
-		void execute_SMS_read_command(const SMS_read_states state, const std::string& command);
+		void execute_SMS_read_command(const e_SMS_read_states state, const std::string& command);
 		void process_SMS_read();
 		string_optional_t read_SMS_PDU();
 		void execute_command(__command& command);
@@ -217,7 +217,7 @@ class ROBO_SIM800L: public ROBO_thread
 		void process_SMS_recovery();
 		void fail_SMS_recovery();
 		bool m_SMS_recovery_CMGF{false};
-		enum class states
+		enum class e_states
 		{
 			RESET_DELAY,
 			INITIALIZATION,
@@ -228,8 +228,8 @@ class ROBO_SIM800L: public ROBO_thread
 			SMS_RECOVERY_PROBE,
 			SMS_RECOVERY_FAILED
 		};
-		states m_state{states::RESET_DELAY};
-		enum class initialization_states
+		e_states m_state{e_states::RESET_DELAY};
+		enum class e_initialization_states
 		{
 			NONE,
 			AT,
@@ -240,7 +240,7 @@ class ROBO_SIM800L: public ROBO_thread
 			SUCCESS,
 			FAILED
 		};
-		initialization_states m_initialization_state{initialization_states::NONE};
+		e_initialization_states m_initialization_state{e_initialization_states::NONE};
 		bool m_SMS_Ready{false};
 		std::string m_GSN;
 		std::string m_COPS;
@@ -276,11 +276,11 @@ class ROBO_SIM800L: public ROBO_thread
 		}
 		void push_command(__command* command)
 		{
-			if (nullptr == command || command->busy() || m_state != states::IDLE)
+			if (nullptr == command || command->busy() || m_state != e_states::IDLE)
 			{
 				return;
 			}
-			command->m_state = __command::states::QUEUED;
+			command->m_state = __command::e_states::QUEUED;
 			m_commands_queue.push(command);
 		}
 		bool push_SMS(__command& command, const std::string& phone, const std::string& message);

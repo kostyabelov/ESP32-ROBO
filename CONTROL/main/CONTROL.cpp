@@ -400,7 +400,7 @@ extern "C" void app_main()
 	ROBO_SPIFFS::mount();
 	ESP_ERROR_CHECK(ROBO_I2C::initialize(I2C_SDA_GPIO_NUM, I2C_SCL_GPIO_NUM));
 	ESP_ERROR_CHECK(BASE_NVS.initialize());
-	BASE_settings.set_RESET(ROBO_GPIO::get_level(RESET_GPIO_NUM) == ROBO_GPIO::level::LOW);
+	BASE_settings.set_RESET(ROBO_GPIO::get_level(RESET_GPIO_NUM) == ROBO_GPIO::e_level::LOW);
 	ESP_ERROR_CHECK(BASE_settings.initialize());
 	ROBO_flags::settings_changed.set();
 	ROBO_date_time::TZ_set(BASE_settings.TZ());
@@ -409,7 +409,7 @@ extern "C" void app_main()
 	// SYSTEM
 	int voltage_measures = 0;
 	ROBO_timer_optional_t last_change_connection_seconds = std::nullopt;
-	std::optional<CONTROL::S_connection_states> last_S_connection;
+	std::optional<CONTROL::e_S_connection_states> last_S_connection;
 	if (const esp_err_t err = SYSTEM_DS3231.initialize(); err != ESP_OK)
 	{
 		ESP_LOGW(TAG, "DS3231 init failed: %s", esp_err_to_name(err));
@@ -625,29 +625,29 @@ extern "C" void app_main()
 		SYSTEM_SMS.process();
 		if (SYSTEM_control.L_state_changed())
 		{
-			const int repeats = CONTROL::L_states::POWER_ON == SYSTEM_control.L_state_previous() ? BEEPER_REPEATS_SHORT : BEEPER_REPEATS_LONG;
+			const int repeats = CONTROL::e_L_states::POWER_ON == SYSTEM_control.L_state_previous() ? BEEPER_REPEATS_SHORT : BEEPER_REPEATS_LONG;
 			switch (SYSTEM_control.L_state())
 			{
-				case CONTROL::L_states::POWER_ON:
+				case CONTROL::e_L_states::POWER_ON:
 					{
 						break;
 					}
-				case CONTROL::L_states::UP_1_2_3:
+				case CONTROL::e_L_states::UP_1_2_3:
 					{
 						SYSTEM_beeper.set_sequence(&L_UP_SEQUENCE, repeats);
 						break;
 					}
-				case CONTROL::L_states::UP_1:
-				case CONTROL::L_states::UP_2:
-				case CONTROL::L_states::UP_3:
-				case CONTROL::L_states::UP_1_2:
-				case CONTROL::L_states::UP_1_3:
-				case CONTROL::L_states::UP_2_3:
+				case CONTROL::e_L_states::UP_1:
+				case CONTROL::e_L_states::UP_2:
+				case CONTROL::e_L_states::UP_3:
+				case CONTROL::e_L_states::UP_1_2:
+				case CONTROL::e_L_states::UP_1_3:
+				case CONTROL::e_L_states::UP_2_3:
 					{
 						SYSTEM_beeper.set_sequence(&L_UP_PARTIAL_SEQUENCE, repeats);
 						break;
 					}
-				case CONTROL::L_states::DOWN:
+				case CONTROL::e_L_states::DOWN:
 					{
 						SYSTEM_beeper.set_sequence(&L_DOWN_SEQUENCE, repeats);
 						break;
@@ -656,15 +656,15 @@ extern "C" void app_main()
 		}
 		switch (SYSTEM_control.L_state())
 		{
-				case CONTROL::L_states::UP_1:
-				case CONTROL::L_states::UP_2:
-				case CONTROL::L_states::UP_3:
-				case CONTROL::L_states::UP_1_2:
-				case CONTROL::L_states::UP_1_3:
-				case CONTROL::L_states::UP_2_3:
-				case CONTROL::L_states::UP_1_2_3:
+				case CONTROL::e_L_states::UP_1:
+				case CONTROL::e_L_states::UP_2:
+				case CONTROL::e_L_states::UP_3:
+				case CONTROL::e_L_states::UP_1_2:
+				case CONTROL::e_L_states::UP_1_3:
+				case CONTROL::e_L_states::UP_2_3:
+				case CONTROL::e_L_states::UP_1_2_3:
 					{
-						if (SYSTEM_control.S_connection() != CONTROL::S_connection_states::LINE)
+						if (SYSTEM_control.S_connection() != CONTROL::e_S_connection_states::LINE)
 						{
 							const auto current_seconds = ROBO_timer::seconds();
 							if (std::nullopt == last_change_connection_seconds)
@@ -686,8 +686,8 @@ extern "C" void app_main()
 						}
 						break;
 					}
-				case CONTROL::L_states::POWER_ON:
-				case CONTROL::L_states::DOWN:
+				case CONTROL::e_L_states::POWER_ON:
+				case CONTROL::e_L_states::DOWN:
 					{
 						last_change_connection_seconds = std::nullopt;
 						break;
@@ -699,7 +699,7 @@ extern "C" void app_main()
 			last_S_connection = S_connection;
 			switch (S_connection)
 			{
-				case CONTROL::S_connection_states::UNKNOWN:
+				case CONTROL::e_S_connection_states::UNKNOWN:
 					{
 						DISPLAY_header_S.set_header_color(HOME::DISPLAY::S_CONNECTION::COLORS::UNKNOWN);
 						DISPLAY_header_S.set_header(HOME::DISPLAY::S_CONNECTION::HEADERS::UNKNOWN);
@@ -707,7 +707,7 @@ extern "C" void app_main()
 						DISPLAY_header_S_G.set_visible(false);
 						break;
 					}
-				case CONTROL::S_connection_states::LINE:
+				case CONTROL::e_S_connection_states::LINE:
 					{
 						DISPLAY_header_S.set_header_color(HOME::DISPLAY::S_CONNECTION::COLORS::LINE);
 						DISPLAY_header_S.set_header(HOME::DISPLAY::S_CONNECTION::HEADERS::LINE);
@@ -715,7 +715,7 @@ extern "C" void app_main()
 						DISPLAY_header_S_G.set_visible(false);
 						break;
 					}
-				case CONTROL::S_connection_states::GENERATOR:
+				case CONTROL::e_S_connection_states::GENERATOR:
 					{
 						DISPLAY_header_S.set_header_color(HOME::DISPLAY::S_CONNECTION::COLORS::GENERATOR);
 						DISPLAY_header_S.set_header(HOME::DISPLAY::S_CONNECTION::HEADERS::GENERATOR);

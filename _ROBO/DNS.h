@@ -8,7 +8,7 @@
 class ROBO_DNS
 {
 	public:
-		enum class resolve_state
+		enum class e_resolve_state
 		{
 			PENDING,
 			RESOLVED,
@@ -18,7 +18,7 @@ class ROBO_DNS
 		struct __resolve_data
 		{
 			ip_addr_t m_ip_addr{};
-			resolve_state m_state{resolve_state::FAILED};
+			e_resolve_state m_state{e_resolve_state::FAILED};
 		} m_resolve_data;
 		std::string m_hostname;
 		QueueHandle_t m_resolve_queue_handle{};
@@ -28,6 +28,6 @@ class ROBO_DNS
 		ROBO_DNS(const ROBO_DNS&) = delete;
 		ROBO_DNS& operator=(const ROBO_DNS&) = delete;
 		ROBO_DNS();
-		resolve_state state(ip_addr_t &ip_addr);
+		e_resolve_state state(ip_addr_t &ip_addr);
 		void resolve(const std::string &name);
 };

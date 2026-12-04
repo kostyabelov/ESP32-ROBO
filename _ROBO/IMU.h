@@ -8,7 +8,7 @@
 class ROBO_IMU: public ROBO_base
 {
 	public:
-		enum class states
+		enum class e_states
 		{
 			SOR,
 			RUNNING
@@ -25,7 +25,7 @@ class ROBO_IMU: public ROBO_base
 		float m_K_gyroscope{K_GYROSCOPE};
 		float m_K_accelerometer{1.0 - K_GYROSCOPE};
 		float m_output_rate{1};
-		states m_state{states::SOR};
+		e_states m_state{e_states::SOR};
 		ROBO_math::vector m_v_bias_DPS;
 		float m_d_t{};
 		ROBO_math::vector m_v_DPS;
@@ -52,7 +52,7 @@ class ROBO_IMU: public ROBO_base
 		{
 			return m_v_K_g;
 		}
-		inline states state() const
+		inline e_states state() const
 		{
 			return m_state;
 		}

@@ -15,7 +15,7 @@ void ROBO_IMU::process()
 {
 	switch (m_state)
 	{
-		case states::SOR:
+		case e_states::SOR:
 			{
 				if (abs(m_v_g - SOR_G) <= m_SOR_deviation_g)
 				{
@@ -26,7 +26,7 @@ void ROBO_IMU::process()
 						m_v_K_g = m_v_g.normalized();
 						m_v_bias_DPS /= float(m_SOR_counts);
 						ESP_LOGI(TAG, "Bias DPS: %07.3f %07.3f %07.3f", m_v_bias_DPS.x(), m_v_bias_DPS.y(), m_v_bias_DPS.z());
-						m_state = states::RUNNING;
+						m_state = e_states::RUNNING;
 						break;
 					}
 				}
@@ -37,7 +37,7 @@ void ROBO_IMU::process()
 				}
 				break;
 			}
-		case states::RUNNING:
+		case e_states::RUNNING:
 			{
 				ROBO_math::vector v_dt_RPS = (m_v_DPS - m_v_bias_DPS) * ROBO_math::DEGREES_TO_RADIANS * m_d_t;
 				const float tan_ax = std::tan(v_dt_RPS.x());

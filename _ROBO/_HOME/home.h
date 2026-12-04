@@ -7,13 +7,13 @@
 class HOME
 {
 	public:
-		enum class S_connection_states
+		enum class e_S_connection_states
 		{
 			UNKNOWN,
 			LINE,
 			GENERATOR
 		};
-		using S_connection_optional_t = std::optional<S_connection_states>;
+		using S_connection_optional_t = std::optional<e_S_connection_states>;
 		struct DISPLAY
 		{
 			struct S_CONNECTION

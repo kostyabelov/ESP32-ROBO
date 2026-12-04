@@ -15,7 +15,7 @@ class ROOM_button
 		EventBits_t m_EventBit{};
 		ROBO_timer::tick_t m_millis{};
 		uint8_t m_mode{ROOM_settings::BUTTON_MODES::LOW};
-		ROBO_GPIO::level m_level{ROBO_GPIO::level::HIGH};
+		ROBO_GPIO::e_level m_level{ROBO_GPIO::e_level::HIGH};
 	public:
 		void initialize(const gpio_num_t gpio_num, const uint8_t mode, EventGroupHandle_t EventGroupHandle, EventBits_t EventBit);
 		void ISR(const ROBO_timer::tick_t current_millis);

@@ -473,7 +473,7 @@ void ROBO_settings::process_raw()
 	{
 		return;
 	}
-	const bool first = m_task == tasks::BANK_1;
+	const bool first = m_task == e_tasks::BANK_1;
 	const off_t offset = first ? NVRAM_OFFSET : NVRAM_OFFSET + m_bank_size;
 	esp_err_t err = ESP_OK;
 	if (!m_write_started)
@@ -497,7 +497,7 @@ void ROBO_settings::process_raw()
 		return;
 	}
 	m_write_retry_at = 0;
-	m_task = first ? tasks::BANK_2 : tasks::IDLE;
+	m_task = first ? e_tasks::BANK_2 : e_tasks::IDLE;
 }
 
 esp_err_t ROBO_settings::read_bank(const int bank, uint8_t* data)
@@ -561,5 +561,5 @@ void ROBO_settings::write()
 	}
 	const checksum_t checksum = calculate_checksum(m_bank.data());
 	std::memcpy(bank, &checksum, sizeof(checksum));
-	m_task = tasks::BANK_1;
+	m_task = e_tasks::BANK_1;
 }

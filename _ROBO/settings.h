@@ -45,13 +45,13 @@ class ROBO_settings: public ROBO_base_thread
 		std::vector<uint8_t> m_bank;
 		bool m_write_started{false};
 		ROBO_timer::tick_t m_write_retry_at{};
-		enum class tasks
+		enum class e_tasks
 		{
 			IDLE,
 			BANK_1,
 			BANK_2
 		};
-		tasks m_task{tasks::IDLE};
+		e_tasks m_task{e_tasks::IDLE};
 		bool m_RESET{false};
 		checksum_t calculate_checksum(const uint8_t* bank) const;
 		void clear();
@@ -175,7 +175,7 @@ class ROBO_settings: public ROBO_base_thread
 		void set_tabulation(const bool tabulation);
 		inline bool idle() const
 		{
-			return tasks::IDLE == m_task;
+			return e_tasks::IDLE == m_task;
 		}
 		esp_err_t initialize() override;
 		void process_raw() override;

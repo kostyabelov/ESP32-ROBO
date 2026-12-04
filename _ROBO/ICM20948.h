@@ -27,14 +27,14 @@ class ROBO_ICM20948: public ROBO_base
 	public:
 		static constexpr float DEFAULT_OUTPUT_RATE = 9000.0;
 		static constexpr float DLPF_OUTPUT_RATE = 1125.0;
-		enum class ACCEL_FS
+		enum class e_ACCEL_FS
 		{
 			VALUE_2G,
 			VALUE_4G,
 			VALUE_8G,
 			VALUE_16G
 		};
-		enum class GYRO_FS
+		enum class e_GYRO_FS
 		{
 			VALUE_250DPS,
 			VALUE_500DPS,
@@ -329,9 +329,9 @@ class ROBO_ICM20948: public ROBO_base
 		ROBO_math::vector m_v_uT;
 		bool m_FCHOICE{false};
 		uint8_t m_SMPLRT_DIV{};
-		GYRO_FS m_GYRO_FS{GYRO_FS::VALUE_250DPS};
+		e_GYRO_FS m_GYRO_FS{e_GYRO_FS::VALUE_250DPS};
 		uint8_t m_GYRO_DLPFCFG{};
-		ACCEL_FS m_ACCEL_FS{ACCEL_FS::VALUE_2G};
+		e_ACCEL_FS m_ACCEL_FS{e_ACCEL_FS::VALUE_2G};
 		uint8_t m_ACCEL_DLPFCFG{};
 		float m_ACCEL_g_resolution{};
 		float m_GYRO_DPS_resolution{};
@@ -373,14 +373,14 @@ class ROBO_ICM20948: public ROBO_base
 		{
 			m_SMPLRT_DIV = SMPLRT_DIV;
 		}
-		void set_GYRO_FS(const GYRO_FS GYRO_FS)
+		void set_GYRO_FS(const e_GYRO_FS GYRO_FS)
 		{
 			m_GYRO_FS = GYRO_FS;
 		}
 		void set_GYRO_DLPFCFG(const uint8_t GYRO_DLPFCFG)
 		{
 		}
-		void set_ACCEL_FS(const ACCEL_FS ACCEL_FS)
+		void set_ACCEL_FS(const e_ACCEL_FS ACCEL_FS)
 		{
 			m_ACCEL_FS = ACCEL_FS;
 		}

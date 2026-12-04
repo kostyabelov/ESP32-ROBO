@@ -32,7 +32,7 @@ class CONTROL: public HOME
 			static constexpr auto A = ADC_CHANNEL_7;
 #endif
 		};
-		enum class L_states
+		enum class e_L_states
 		{
 			POWER_ON,
 			UP_1,
@@ -44,13 +44,13 @@ class CONTROL: public HOME
 			UP_1_2_3,
 			DOWN
 		};
-		enum class phase_shifts
+		enum class e_phase_shifts
 		{
 			UNKNOWN,
 			VALUE_0,
 			VALUE_120
 		};
-		enum class S_connection_states
+		enum class e_S_connection_states
 		{
 			UNKNOWN,
 			LINE,
@@ -119,14 +119,14 @@ class CONTROL: public HOME
 		};
 		__amplitude m_amplitude[CONTROL_voltage_measure::CHANNELS]{};
 		CONTROL_voltage_measure::__measure_result m_measure_results[CONTROL_voltage_measure::CHANNELS]{};
-		L_states m_L_state{L_states::POWER_ON};
-		L_states m_L_state_previous{L_states::POWER_ON};
+		e_L_states m_L_state{e_L_states::POWER_ON};
+		e_L_states m_L_state_previous{e_L_states::POWER_ON};
 		ROBO_flag m_L_state_changed;
-		L_states m_S_state{L_states::POWER_ON};
-		phase_shifts m_S_phase_shift{phase_shifts::UNKNOWN};
-		phase_shifts m_S_phase_shift_current{phase_shifts::UNKNOWN};
+		e_L_states m_S_state{e_L_states::POWER_ON};
+		e_phase_shifts m_S_phase_shift{e_phase_shifts::UNKNOWN};
+		e_phase_shifts m_S_phase_shift_current{e_phase_shifts::UNKNOWN};
 		int m_S_phase_shift_counter{0};
-		S_connection_states m_S_connection{S_connection_states::UNKNOWN};
+		e_S_connection_states m_S_connection{e_S_connection_states::UNKNOWN};
 	public:
 		inline ROBO_SIM800L& SIM800L()
 		{
@@ -136,11 +136,11 @@ class CONTROL: public HOME
 		{
 			return m_power_control;
 		}
-		inline L_states L_state()
+		inline e_L_states L_state()
 		{
 			return m_L_state;
 		}
-		inline L_states L_state_previous()
+		inline e_L_states L_state_previous()
 		{
 			return m_L_state_previous;
 		}
@@ -148,15 +148,15 @@ class CONTROL: public HOME
 		{
 			return m_L_state_changed.is_set_reset();
 		}
-		inline L_states S_state()
+		inline e_L_states S_state()
 		{
 			return m_S_state;
 		}
-		inline phase_shifts S_phase_shift()
+		inline e_phase_shifts S_phase_shift()
 		{
 			return m_S_phase_shift;
 		}
-		inline S_connection_states S_connection()
+		inline e_S_connection_states S_connection()
 		{
 			return m_S_connection;
 		}

@@ -5,7 +5,7 @@
 
 void ROBO_SNTP_protocol::clear()
 {
-	m_state = states::NONE;
+	m_state = e_states::NONE;
 	m_last_millis = 0;
 }
 
@@ -16,15 +16,15 @@ esp_err_t ROBO_SNTP_protocol::initialize()
 
 void ROBO_SNTP_protocol::process_raw()
 {
-	if (states::RESOLVING == m_state)
+	if (e_states::RESOLVING == m_state)
 	{
 		const auto DNS_state = m_ROBO_DNS.state(m_ip_addr);
-		if (DNS_state == ROBO_DNS::resolve_state::FAILED)
+		if (DNS_state == ROBO_DNS::e_resolve_state::FAILED)
 		{
-			m_state = states::ERROR;
+			m_state = e_states::ERROR;
 			return;
 		}
-		if (DNS_state == ROBO_DNS::resolve_state::RESOLVED)
+		if (DNS_state == ROBO_DNS::e_resolve_state::RESOLVED)
 		{
 			memset(m_packet, 0, PACKET::SIZE);
 			esp_fill_random(m_request_stamp, sizeof(m_request_stamp));
@@ -34,22 +34,22 @@ void ROBO_SNTP_protocol::process_raw()
 			if (m_UDP.send(esp_ip4_addr_t{.addr = m_ip_addr.u_addr.ip4.addr}, NTP_PORT, m_packet, PACKET::SIZE) == PACKET::SIZE)
 			{
 				m_last_millis = ROBO_timer::millis();
-				m_state = states::WAITING;
+				m_state = e_states::WAITING;
 			}
 			else
 			{
-				m_state = states::ERROR;
+				m_state = e_states::ERROR;
 			}
 		}
 		return;
 	}
-	if (states::WAITING != m_state)
+	if (e_states::WAITING != m_state)
 	{
 		return;
 	}
 	if (ROBO_timer::exceeded(ROBO_timer::millis(), m_last_millis, RESPONSE_TIMEOUT))
 	{
-		m_state = states::TIMEOUT;
+		m_state = e_states::TIMEOUT;
 		return;
 	}
 	memset(m_packet, 0, PACKET::SIZE);
@@ -58,7 +58,7 @@ void ROBO_SNTP_protocol::process_raw()
 	{
 		if (-1 == bytes_received)
 		{
-			m_state = states::ERROR;
+			m_state = e_states::ERROR;
 			return;
 		}
 		if (m_UDP.remote_IP().addr != m_ip_addr.u_addr.ip4.addr || m_UDP.remote_port() != NTP_PORT)
@@ -67,7 +67,7 @@ void ROBO_SNTP_protocol::process_raw()
 		}
 		if (bytes_received != PACKET::SIZE)
 		{
-			m_state = states::ERROR;
+			m_state = e_states::ERROR;
 			return;
 		}
 		if (memcmp(&m_packet[PACKET::ORIGIN_TIMESTAMP_0], m_request_stamp, sizeof(m_request_stamp)) != 0)
@@ -81,7 +81,7 @@ void ROBO_SNTP_protocol::process_raw()
 		const uint8_t stratum = m_packet[PACKET::STRATUM];
 		if (li == 3 || (vn != 3 && vn != 4) || mode != 4 || stratum == 0 || stratum > 15 || (m_packet[40] == 0 && m_packet[41] == 0 && m_packet[42] == 0 && m_packet[43] == 0 && m_packet[44] == 0 && m_packet[45] == 0 && m_packet[46] == 0 && m_packet[47] == 0))
 		{
-			m_state = states::ERROR;
+			m_state = e_states::ERROR;
 			return;
 		}
 		const uint32_t ntp_seconds =
@@ -96,7 +96,7 @@ void ROBO_SNTP_protocol::process_raw()
 		}
 		if (timestamp < MINIMAL_VALID_TIMESTAMP || timestamp >= MAXIMAL_VALID_TIMESTAMP)
 		{
-			m_state = states::ERROR;
+			m_state = e_states::ERROR;
 			return;
 		}
 		struct timeval tv{
@@ -105,10 +105,10 @@ void ROBO_SNTP_protocol::process_raw()
 		};
 		if (settimeofday(&tv, nullptr) != 0)
 		{
-			m_state = states::ERROR;
+			m_state = e_states::ERROR;
 			return;
 		}
-		m_state = states::SUCCESS;
+		m_state = e_states::SUCCESS;
 	}
 }
 
@@ -120,12 +120,12 @@ void ROBO_SNTP_protocol::request(const std::string& host_name)
 		start(m_local_port);
 		if (!m_UDP_started)
 		{
-			m_state = states::ERROR;
+			m_state = e_states::ERROR;
 			return;
 		}
 	}
 	m_ROBO_DNS.resolve(host_name);
-	m_state = states::RESOLVING;
+	m_state = e_states::RESOLVING;
 }
 
 void ROBO_SNTP_protocol::start(const int port)

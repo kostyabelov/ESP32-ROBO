@@ -4,7 +4,7 @@
 
 namespace ROBO_GPIO
 {
-	enum class level
+	enum class e_level
 	{
 		LOW,
 		HIGH
@@ -20,8 +20,8 @@ namespace ROBO_GPIO
 	void set_input(const gpio_num_t GPIO_num);
 	void set_input_pulldown(const gpio_num_t GPIO_num);
 	void set_input_pullup(const gpio_num_t GPIO_num);
-	void set_output(const gpio_num_t GPIO_num, const level level = level::LOW);
-	level get_level(const gpio_num_t GPIO_num);
-	void set_level(const gpio_num_t GPIO_num, const level level);
-	level to_level(const bool level);
+	void set_output(const gpio_num_t GPIO_num, const e_level level = e_level::LOW);
+	e_level get_level(const gpio_num_t GPIO_num);
+	void set_level(const gpio_num_t GPIO_num, const e_level level);
+	e_level to_level(const bool level);
 }

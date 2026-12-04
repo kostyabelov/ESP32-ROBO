@@ -4,7 +4,7 @@ void ROBO_SHT30::reset()
 {
 	m_humidity = std::nullopt;
 	m_temperature = std::nullopt;
-	m_state = states::IDLE;
+	m_state = e_states::IDLE;
 	set_ready();
 }
 
@@ -29,14 +29,14 @@ void ROBO_SHT30::process_event()
 		reset_event();
 		return;
 	}
-	if (states::IDLE == m_state)
+	if (e_states::IDLE == m_state)
 	{
 		static constexpr auto BUFFER_SIZE = 2;
 		static constexpr uint8_t BUFFER[BUFFER_SIZE]{TRIGGER_1, TRIGGER_2};
 		if (ROBO_I2C::write_data(m_device, BUFFER, sizeof(BUFFER)) == ESP_OK)
 		{
 			m_delay_millis = ROBO_timer::millis();
-			m_state = states::DELAY;
+			m_state = e_states::DELAY;
 		}
 		else
 		{
@@ -48,7 +48,7 @@ void ROBO_SHT30::process_event()
 
 void ROBO_SHT30::process_raw()
 {
-	if (m_state == states::IDLE)
+	if (m_state == e_states::IDLE)
 	{
 		return;
 	}
@@ -67,7 +67,7 @@ void ROBO_SHT30::process_raw()
 	const uint16_t raw_humidity = (buffer[3] << 8) | buffer[4];
 	m_temperature = raw_temperature / 65535.0f * 175.0f - 45.0f;
 	m_humidity = raw_humidity / 65535.0f * 100.0f;
-	m_state = states::IDLE;
+	m_state = e_states::IDLE;
 	set_ready();
 	reset_event();
 }

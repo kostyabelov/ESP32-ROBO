@@ -52,7 +52,7 @@ class ROBO_IPS_240x240_SPI: public ROBO_IPS_240x240
 		void SPI_transmit_byte(const uint8_t byte) const;
 		void SPI_transmit_word(const uint16_t word) const;
 		void SPI_transmit(const uint8_t* data, const int size) const;
-		void set_BLK(const ROBO_GPIO::level level);
+		void set_BLK(const ROBO_GPIO::e_level level);
 	protected:
 		void draw_character(const char character) override;
 		std::vector<color_t> m_buffer;

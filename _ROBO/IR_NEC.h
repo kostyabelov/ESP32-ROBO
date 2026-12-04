@@ -32,7 +32,7 @@ class ROBO_IR_NEC: public ROBO_IR
 		{
 			return static_cast<uint8_t>(m_data >> 24);
 		}
-		enum class states
+		enum class e_states
 		{
 			WAITING_PREAMBLE,
 			PREAMBLE,
@@ -48,7 +48,7 @@ class ROBO_IR_NEC: public ROBO_IR
 		};
 		static constexpr auto QUEUE_SIZE = 200;
 		static QueueHandle_t m_QueueHandle;
-		static states m_state;
+		static e_states m_state;
 		static ROBO_timer::tick_t m_bit_micros;
 		static ROBO_timer::tick_t m_micros;
 		static ROBO_timer::tick_t m_micros_high;
