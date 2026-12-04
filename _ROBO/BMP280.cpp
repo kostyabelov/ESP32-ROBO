@@ -23,7 +23,7 @@ esp_err_t ROBO_BMP280::read_calibration()
 			return err;
 		}
 		/*
-		if (chip_id != __chip_id)
+		if (chip_id != CHIP_ID)
 		{
 			return ESP_ERR_INVALID_RESPONSE;
 		}

@@ -82,7 +82,7 @@ extern "C" void app_main()
 	ROBO_GPIO::initialize();
 	ROBO_NVS::initialize();
 	ROBO_SPIFFS::mount();
-//	ROBO_I2C::initialize(__I2C_SDA_gpio_num, __I2C_SCL_gpio_num);
+//	ROBO_I2C::initialize(I2C_SDA_gpio_num, I2C_SCL_gpio_num);
 	ESP_ERROR_CHECK(BASE_NVS.initialize());
 	ESP_ERROR_CHECK(BASE_settings.initialize());
 	ROBO_flags::settings_changed.set();
@@ -95,7 +95,7 @@ extern "C" void app_main()
 	SYSTEM_MQTT_topics.set_SITE_UNIT(BASE_settings.MQTT_site(), BASE_settings.MQTT_unit());
 	SYSTEM_MQTT_processor.initialize();
 	/*
-	SYSTEM_BMP280.set_interval_millis(__BMP280_update_interval_millis);
+	SYSTEM_BMP280.set_interval_millis(BMP280_update_interval_millis);
 	SYSTEM_BMP280.set_CONFIG(ROBO_BMP280::CONFIG::T_SB_0_5 | ROBO_BMP280::CONFIG::FILTER_x4);
 	SYSTEM_BMP280.set_CTRL_MEAS(ROBO_BMP280::CTRL_MEAS::OSRS_T_16 | ROBO_BMP280::CTRL_MEAS::OSRS_P_16 | ROBO_BMP280::CTRL_MEAS::MODE_NORMAL);
 	SYSTEM_BMP280.initialize();

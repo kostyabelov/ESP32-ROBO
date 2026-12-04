@@ -123,7 +123,7 @@ void ROBO_FC::Task(void* args)
 			float a_x = std::acos(e_z.scalar_product(v_x.normalized()));
 			ROBO_math::vector v_y = {0.0, vectors._v_K_g.y(), vectors._v_K_g.z()};
 			float a_y = std::acos(e_z.scalar_product(v_y.normalized()));
-//			ESP_LOGW(__TAG, "%05.2f:%05.2f", a_x / ROBO_math::__degrees_to_radians, a_y / ROBO_math::__degrees_to_radians);
+//			ESP_LOGW(TAG, "%05.2f:%05.2f", a_x / ROBO_math::degrees_to_radians, a_y / ROBO_math::degrees_to_radians);
 			*/
 //			ROBO_math::vector v_azimuth_current = ROBO_math::vector(v_uT_calibrated.x(), v_uT_calibrated.y(), 0).normalized();
 			if (v_azimuth_first)
