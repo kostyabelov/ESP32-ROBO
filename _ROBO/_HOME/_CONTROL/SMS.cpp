@@ -3,35 +3,35 @@
 #include <format>
 #include <cmath>
 
-void CONTROL_SMS::notify(const CONTROL::__L_states L_state)
+void CONTROL_SMS::notify(const CONTROL::L_states L_state)
 {
 	const char* message = nullptr;
 	switch (L_state)
 	{
-		case CONTROL::__L_states::POWER_ON:
+		case CONTROL::L_states::POWER_ON:
 			return;
-		case CONTROL::__L_states::UP_1:
+		case CONTROL::L_states::UP_1:
 			message = "LINE FAILURE: L2 L3";
 			break;
-		case CONTROL::__L_states::UP_2:
+		case CONTROL::L_states::UP_2:
 			message = "LINE FAILURE: L1 L3";
 			break;
-		case CONTROL::__L_states::UP_3:
+		case CONTROL::L_states::UP_3:
 			message = "LINE FAILURE: L1 L2";
 			break;
-		case CONTROL::__L_states::UP_1_2:
+		case CONTROL::L_states::UP_1_2:
 			message = "LINE FAILURE: L3";
 			break;
-		case CONTROL::__L_states::UP_1_3:
+		case CONTROL::L_states::UP_1_3:
 			message = "LINE FAILURE: L2";
 			break;
-		case CONTROL::__L_states::UP_2_3:
+		case CONTROL::L_states::UP_2_3:
 			message = "LINE FAILURE: L1";
 			break;
-		case CONTROL::__L_states::UP_1_2_3:
+		case CONTROL::L_states::UP_1_2_3:
 			message = "LINE RESTORED";
 			break;
-		case CONTROL::__L_states::DOWN:
+		case CONTROL::L_states::DOWN:
 			message = "LINE FAILURE: ALL PHASES";
 			break;
 	}
@@ -69,7 +69,7 @@ void CONTROL_SMS::process_SMS()
 	auto& notification = m_SMS_queue.front();
 	if (m_SMS_active)
 	{
-		using states = ROBO_SIM800L::__command::__states;
+		using states = ROBO_SIM800L::__command::states;
 		const auto state = m_command_SMS.get_state();
 		bool modem_error = false;
 		bool SMS_reference = false;
@@ -144,7 +144,7 @@ bool CONTROL_SMS::SMS_authorized(const std::string& phone) const
 
 std::string CONTROL_SMS::SMS_status()
 {
-	if (m_control.L_state() == CONTROL::__L_states::POWER_ON)
+	if (m_control.L_state() == CONTROL::L_states::POWER_ON)
 	{
 		return "POWER ON";
 	}
@@ -186,7 +186,7 @@ std::string CONTROL_SMS::SMS_float(const float_optional_t value)
 
 std::string CONTROL_SMS::SMS_frequency()
 {
-	if (m_control.L_state() == CONTROL::__L_states::POWER_ON)
+	if (m_control.L_state() == CONTROL::L_states::POWER_ON)
 	{
 		return "POWER ON";
 	}
@@ -290,38 +290,38 @@ void CONTROL_SMS::process_raw()
 {
 	process_SMS_receive();
 	const auto L_state = m_control.L_state();
-	if (CONTROL::__L_states::POWER_ON == L_state)
+	if (CONTROL::L_states::POWER_ON == L_state)
 	{
 		process_SMS();
 		return;
 	}
-	const bool L_up = CONTROL::__L_states::UP_1_2_3 == L_state;
+	const bool L_up = CONTROL::L_states::UP_1_2_3 == L_state;
 	switch (m_state)
 	{
-		case __states::NORMAL:
+		case states::NORMAL:
 			if (!L_up)
 			{
 				m_failure_millis = ROBO_timer::millis();
-				m_state = __states::WAITING;
+				m_state = states::WAITING;
 			}
 			break;
 
-		case __states::WAITING:
+		case states::WAITING:
 			if (L_up)
 			{
-				m_state = __states::NORMAL;
+				m_state = states::NORMAL;
 			}
 			else if (ROBO_timer::exceeded(ROBO_timer::millis(), m_failure_millis, static_cast<ROBO_timer::tick_t>(m_settings.SMS_delay()) * 1000))
 			{
-				m_state = __states::FAILURE;
+				m_state = states::FAILURE;
 				notify(L_state);
 			}
 			break;
 
-		case __states::FAILURE:
+		case states::FAILURE:
 			if (L_up)
 			{
-				m_state = __states::NORMAL;
+				m_state = states::NORMAL;
 				notify(L_state);
 			}
 			break;

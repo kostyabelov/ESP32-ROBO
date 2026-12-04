@@ -13,7 +13,7 @@ class ROBO_SHT30: public ROBO_thread
 		static constexpr auto TRIGGER_2 = 0x00;
 		static constexpr auto READ_DELAY_MILLIS = 20;
 		static constexpr ROBO_I2C::address_t ADDRESS = ROBO_I2C::ADDRESS::SHT30;
-		enum class __states
+		enum class states
 		{
 			IDLE,
 			DELAY
@@ -22,7 +22,7 @@ class ROBO_SHT30: public ROBO_thread
 		float_optional_t m_humidity{std::nullopt};
 		float_optional_t m_temperature{std::nullopt};
 		ROBO_timer::tick_t m_delay_millis{};
-		__states m_state{__states::IDLE};
+		states m_state{states::IDLE};
 		void reset();
 	public:
 		inline float_optional_t humidity() const

@@ -9,7 +9,7 @@ class CONTROL_SMS: public CONTROL_thread
 {
 	private:
 		static constexpr auto TAG = "CONTROL_SMS";
-		enum class __states
+		enum class states
 		{
 			NORMAL,
 			WAITING,
@@ -17,9 +17,9 @@ class CONTROL_SMS: public CONTROL_thread
 		};
 		CONTROL& m_control;
 		CONTROL_MQTT_processor& m_MQTT_processor;
-		__states m_state{__states::NORMAL};
+		states m_state{states::NORMAL};
 		ROBO_timer::tick_t m_failure_millis{};
-		void notify(const CONTROL::__L_states L_state);
+		void notify(const CONTROL::L_states L_state);
 		static constexpr auto SMS_QUEUE_MAX_SIZE = 8;
 		struct __notification
 		{

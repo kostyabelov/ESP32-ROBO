@@ -23,7 +23,7 @@ class ROBO_AHT21: public ROBO_thread
 		static constexpr auto STATUS_READY = 0x18;
 		static constexpr auto DELAY_80_MILLIS = 80;
 		static constexpr uint8_t BUSY_MASK = 0x80;
-		enum class __tasks
+		enum class tasks
 		{
 			IDLE,
 			WAITING_80,
@@ -33,7 +33,7 @@ class ROBO_AHT21: public ROBO_thread
 		float_optional_t m_humidity{std::nullopt};
 		float_optional_t m_temperature{std::nullopt};
 		ROBO_timer::tick_t m_last_millis{};
-		__tasks m_task{__tasks::IDLE};
+		tasks m_task{tasks::IDLE};
 		bool m_initialized{false};
 		inline void set_temperature(const float_optional_t temperature)
 		{

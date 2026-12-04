@@ -56,22 +56,22 @@ namespace ROBO_GPIO
 	{
 		set(GPIO_num, GPIO_MODE_INPUT, GPIO_PULLUP_ENABLE, GPIO_PULLDOWN_DISABLE);
 	}
-	void set_output(const gpio_num_t GPIO_num, const __level level)
+	void set_output(const gpio_num_t GPIO_num, const level level)
 	{
 		set(GPIO_num, GPIO_MODE_OUTPUT, GPIO_PULLUP_DISABLE, GPIO_PULLDOWN_DISABLE);
 		set_level(GPIO_num, level);
 	}
-	__level IRAM_ATTR get_level(const gpio_num_t GPIO_num)
+	level IRAM_ATTR get_level(const gpio_num_t GPIO_num)
 	{
 		ESP_ERROR_CHECK(GPIO_IS_VALID_GPIO(GPIO_num) ? ESP_OK : ESP_ERR_INVALID_ARG);
-		return gpio_get_level(GPIO_num) == 0 ? __level::LOW : __level::HIGH;
+		return gpio_get_level(GPIO_num) == 0 ? level::LOW : level::HIGH;
 	}
-	void IRAM_ATTR set_level(const gpio_num_t GPIO_num, const __level level)
+	void IRAM_ATTR set_level(const gpio_num_t GPIO_num, const level level)
 	{
-		ESP_ERROR_CHECK(gpio_set_level(GPIO_num, level == __level::LOW ? 0 : 1));
+		ESP_ERROR_CHECK(gpio_set_level(GPIO_num, level == level::LOW ? 0 : 1));
 	}
-	__level to_level(const bool level)
+	level to_level(const bool level)
 	{
-		return level ? __level::HIGH : __level::LOW;
+		return level ? level::HIGH : level::LOW;
 	}
 }

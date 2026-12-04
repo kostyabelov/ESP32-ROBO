@@ -32,7 +32,7 @@ class CONTROL: public HOME
 			static constexpr auto A = ADC_CHANNEL_7;
 #endif
 		};
-		enum class __L_states
+		enum class L_states
 		{
 			POWER_ON,
 			UP_1,
@@ -44,7 +44,7 @@ class CONTROL: public HOME
 			UP_1_2_3,
 			DOWN
 		};
-		enum class __phase_shifts
+		enum class phase_shifts
 		{
 			UNKNOWN,
 			VALUE_0,
@@ -119,12 +119,12 @@ class CONTROL: public HOME
 		};
 		__amplitude m_amplitude[CONTROL_voltage_measure::CHANNELS]{};
 		CONTROL_voltage_measure::__measure_result m_measure_results[CONTROL_voltage_measure::CHANNELS]{};
-		__L_states m_L_state{__L_states::POWER_ON};
-		__L_states m_L_state_previous{__L_states::POWER_ON};
+		L_states m_L_state{L_states::POWER_ON};
+		L_states m_L_state_previous{L_states::POWER_ON};
 		ROBO_flag m_L_state_changed;
-		__L_states m_S_state{__L_states::POWER_ON};
-		__phase_shifts m_S_phase_shift{__phase_shifts::UNKNOWN};
-		__phase_shifts m_S_phase_shift_current{__phase_shifts::UNKNOWN};
+		L_states m_S_state{L_states::POWER_ON};
+		phase_shifts m_S_phase_shift{phase_shifts::UNKNOWN};
+		phase_shifts m_S_phase_shift_current{phase_shifts::UNKNOWN};
 		int m_S_phase_shift_counter{0};
 		S_connection_states m_S_connection{S_connection_states::UNKNOWN};
 	public:
@@ -136,11 +136,11 @@ class CONTROL: public HOME
 		{
 			return m_power_control;
 		}
-		inline __L_states L_state()
+		inline L_states L_state()
 		{
 			return m_L_state;
 		}
-		inline __L_states L_state_previous()
+		inline L_states L_state_previous()
 		{
 			return m_L_state_previous;
 		}
@@ -148,11 +148,11 @@ class CONTROL: public HOME
 		{
 			return m_L_state_changed.is_set_reset();
 		}
-		inline __L_states S_state()
+		inline L_states S_state()
 		{
 			return m_S_state;
 		}
-		inline __phase_shifts S_phase_shift()
+		inline phase_shifts S_phase_shift()
 		{
 			return m_S_phase_shift;
 		}

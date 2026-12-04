@@ -322,7 +322,7 @@ bool CONTROL_CLI::SMS_test(const std::string& value)
 
 void CONTROL_CLI::sh_SMS_test()
 {
-	using states = ROBO_SIM800L::__command::__states;
+	using states = ROBO_SIM800L::__command::states;
 	switch (m_command_SMS_test.get_state())
 	{
 		case states::NONE:

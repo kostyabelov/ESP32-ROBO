@@ -4,7 +4,7 @@ void ROBO_IPS_240x240_SPI::set_DC_command() const
 {
 	if (m_DC_GPIO_num != GPIO_NUM_NC)
 	{
-		ROBO_GPIO::set_level(m_DC_GPIO_num, ROBO_GPIO::__level::LOW);
+		ROBO_GPIO::set_level(m_DC_GPIO_num, ROBO_GPIO::level::LOW);
 	}
 }
 
@@ -12,7 +12,7 @@ void ROBO_IPS_240x240_SPI::set_DC_data() const
 {
 	if (m_DC_GPIO_num != GPIO_NUM_NC)
 	{
-		ROBO_GPIO::set_level(m_DC_GPIO_num, ROBO_GPIO::__level::HIGH);
+		ROBO_GPIO::set_level(m_DC_GPIO_num, ROBO_GPIO::level::HIGH);
 	}
 }
 
@@ -32,7 +32,7 @@ void ROBO_IPS_240x240_SPI::SPI_transmit(const uint8_t* data, const int size) con
 	ROBO_SPI::send(m_spi_device_handle, data, size);
 }
 
-void ROBO_IPS_240x240_SPI::set_BLK(const ROBO_GPIO::__level level)
+void ROBO_IPS_240x240_SPI::set_BLK(const ROBO_GPIO::level level)
 {
 	if (m_BLK_GPIO_num != GPIO_NUM_NC)
 	{
@@ -81,15 +81,15 @@ esp_err_t ROBO_IPS_240x240_SPI::initialize()
 	{
 		ROBO_GPIO::set_output(m_BLK_GPIO_num);
 	}
-	set_BLK(ROBO_GPIO::__level::LOW);
+	set_BLK(ROBO_GPIO::level::LOW);
 	if (m_RES_GPIO_num != GPIO_NUM_NC)
 	{
 		ROBO_GPIO::set_output(m_RES_GPIO_num);
-		ROBO_GPIO::set_level(m_RES_GPIO_num, ROBO_GPIO::__level::HIGH);
+		ROBO_GPIO::set_level(m_RES_GPIO_num, ROBO_GPIO::level::HIGH);
 		vTaskDelay(RESET_DELAY / portTICK_PERIOD_MS );
-		ROBO_GPIO::set_level(m_RES_GPIO_num, ROBO_GPIO::__level::LOW);
+		ROBO_GPIO::set_level(m_RES_GPIO_num, ROBO_GPIO::level::LOW);
 		vTaskDelay(RESET_DELAY / portTICK_PERIOD_MS );
-		ROBO_GPIO::set_level(m_RES_GPIO_num, ROBO_GPIO::__level::HIGH);
+		ROBO_GPIO::set_level(m_RES_GPIO_num, ROBO_GPIO::level::HIGH);
 		vTaskDelay(RESET_DELAY / portTICK_PERIOD_MS );
 	}
 	m_row_start = 80;
@@ -185,14 +185,14 @@ void ROBO_IPS_240x240_SPI::off()
 {
 	set_DC_command();
 	SPI_transmit_byte(COMMAND_DISPOFF);
-	set_BLK(ROBO_GPIO::__level::LOW);
+	set_BLK(ROBO_GPIO::level::LOW);
 }
 
 void ROBO_IPS_240x240_SPI::on()
 {
 	set_DC_command();
 	SPI_transmit_byte(COMMAND_DISPON);
-	set_BLK(ROBO_GPIO::__level::HIGH);
+	set_BLK(ROBO_GPIO::level::HIGH);
 }
 
 void ROBO_IPS_240x240_SPI::start_window(const position_t x_start, const position_t y_start, const position_t x_end, const position_t y_end)

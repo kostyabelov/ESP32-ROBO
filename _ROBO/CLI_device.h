@@ -71,13 +71,13 @@ class ROBO_CLI_device
 			static constexpr auto OPENING_BRASKET = 0x5B;
 			static constexpr auto CURSOR_UP = 0x41;
 		};
-		enum class __escape_states
+		enum class escape_states
 		{
 			NONE,
 			BRASKET,
 			CHARACTER
 		};
-		__escape_states m_escape_state{__escape_states::NONE};
+		escape_states m_escape_state{escape_states::NONE};
 		struct COMMANDS
 		{
 			static constexpr auto IAC = 0xff;
@@ -88,7 +88,7 @@ class ROBO_CLI_device
 			static constexpr auto SB = 0xfa;
 			static constexpr auto SE = 0xf0;
 		};
-		enum class __command_states
+		enum class command_states
 		{
 			NONE,
 			IAC,
@@ -102,7 +102,7 @@ class ROBO_CLI_device
 			static constexpr auto ECHO = 1;
 			static constexpr auto SUPPRESS_GO_AHEAD = 3;
 		};
-		__command_states m_command_state{__command_states::NONE};
+		command_states m_command_state{command_states::NONE};
 		uint8_t m_command{};
 		uint8_t m_option{};
 		ROBO_socket m_socket{};

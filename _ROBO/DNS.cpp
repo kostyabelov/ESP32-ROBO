@@ -15,11 +15,11 @@ void ROBO_DNS::callback(const char*, const ip_addr_t* ip_addr, void* arg)
 		return;
 	}
 	__resolve_data resolve_data{};
-	resolve_data.m_state = __resolve_state::FAILED;
+	resolve_data.m_state = resolve_state::FAILED;
 	if (ip_addr != nullptr)
 	{
 		resolve_data.m_ip_addr = *ip_addr;
-		resolve_data.m_state = __resolve_state::RESOLVED;
+		resolve_data.m_state = resolve_state::RESOLVED;
 	}
 	xQueueOverwrite(DNS->m_resolve_queue_handle, &resolve_data);
 }
@@ -52,17 +52,17 @@ void ROBO_DNS::resolve(const std::string &name)
 	}
 }
 
-ROBO_DNS::__resolve_state ROBO_DNS::state(ip_addr_t &ip_addr)
+ROBO_DNS::resolve_state ROBO_DNS::state(ip_addr_t &ip_addr)
 {
 	if (m_resolve_queue_handle == nullptr)
 	{
-		return __resolve_state::FAILED;
+		return resolve_state::FAILED;
 	}
 	if (xQueueReceive(m_resolve_queue_handle, &m_resolve_data, 0) != pdTRUE)
 	{
-		return __resolve_state::PENDING;
+		return resolve_state::PENDING;
 	}
-	if (m_resolve_data.m_state == __resolve_state::RESOLVED)
+	if (m_resolve_data.m_state == resolve_state::RESOLVED)
 	{
 		ip_addr = m_resolve_data.m_ip_addr;
 	}

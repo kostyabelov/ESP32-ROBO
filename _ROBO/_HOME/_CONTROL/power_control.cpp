@@ -27,7 +27,7 @@ namespace CONTROL_voltage_measure
 		bool m_completed;
 		uint16_t m_D_samples[SAMPLES_PER_MEASURE];
 	};
-	enum class __states
+	enum class states
 	{
 		MINIMAL_DEVIATION,
 		ZERO_CROSS,
@@ -157,7 +157,7 @@ namespace CONTROL_voltage_measure
 		for (int channel = 0; channel < CHANNELS; ++channel)
 		{
 			const __channel_data& channel_data = channels_data[channel];
-			__states state = __states::MINIMAL_DEVIATION;
+			states state = states::MINIMAL_DEVIATION;
 			int count_maximum = 0;
 			int count_minimum = 0;
 			int phase = -1;
@@ -179,13 +179,13 @@ namespace CONTROL_voltage_measure
 				{
 					switch (state)
 					{
-						case __states::MINIMAL_DEVIATION:
+						case states::MINIMAL_DEVIATION:
 							{
 								current_sign = sign;
-								state = __states::ZERO_CROSS;
+								state = states::ZERO_CROSS;
 								break;
 							}
-						case __states::ZERO_CROSS:
+						case states::ZERO_CROSS:
 							{
 								if (sign == current_sign)
 								{
@@ -196,10 +196,10 @@ namespace CONTROL_voltage_measure
 								{
 									phase = positive_zero_cross;
 								}
-								state = __states::EVALUATION;
+								state = states::EVALUATION;
 								break;
 							}
-						case __states::EVALUATION:
+						case states::EVALUATION:
 							{
 								if (sign != current_sign)
 								{

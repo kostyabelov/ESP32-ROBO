@@ -400,7 +400,7 @@ extern "C" void app_main()
 	ROBO_SPIFFS::mount();
 	ESP_ERROR_CHECK(ROBO_I2C::initialize(I2C_SDA_GPIO_NUM, I2C_SCL_GPIO_NUM));
 	ESP_ERROR_CHECK(BASE_NVS.initialize());
-	BASE_settings.set_RESET(ROBO_GPIO::get_level(RESET_GPIO_NUM) == ROBO_GPIO::__level::LOW);
+	BASE_settings.set_RESET(ROBO_GPIO::get_level(RESET_GPIO_NUM) == ROBO_GPIO::level::LOW);
 	ESP_ERROR_CHECK(BASE_settings.initialize());
 	ROBO_flags::settings_changed.set();
 	ROBO_date_time::TZ_set(BASE_settings.TZ());
@@ -625,29 +625,29 @@ extern "C" void app_main()
 		SYSTEM_SMS.process();
 		if (SYSTEM_control.L_state_changed())
 		{
-			const int repeats = CONTROL::__L_states::POWER_ON == SYSTEM_control.L_state_previous() ? BEEPER_REPEATS_SHORT : BEEPER_REPEATS_LONG;
+			const int repeats = CONTROL::L_states::POWER_ON == SYSTEM_control.L_state_previous() ? BEEPER_REPEATS_SHORT : BEEPER_REPEATS_LONG;
 			switch (SYSTEM_control.L_state())
 			{
-				case CONTROL::__L_states::POWER_ON:
+				case CONTROL::L_states::POWER_ON:
 					{
 						break;
 					}
-				case CONTROL::__L_states::UP_1_2_3:
+				case CONTROL::L_states::UP_1_2_3:
 					{
 						SYSTEM_beeper.set_sequence(&L_UP_SEQUENCE, repeats);
 						break;
 					}
-				case CONTROL::__L_states::UP_1:
-				case CONTROL::__L_states::UP_2:
-				case CONTROL::__L_states::UP_3:
-				case CONTROL::__L_states::UP_1_2:
-				case CONTROL::__L_states::UP_1_3:
-				case CONTROL::__L_states::UP_2_3:
+				case CONTROL::L_states::UP_1:
+				case CONTROL::L_states::UP_2:
+				case CONTROL::L_states::UP_3:
+				case CONTROL::L_states::UP_1_2:
+				case CONTROL::L_states::UP_1_3:
+				case CONTROL::L_states::UP_2_3:
 					{
 						SYSTEM_beeper.set_sequence(&L_UP_PARTIAL_SEQUENCE, repeats);
 						break;
 					}
-				case CONTROL::__L_states::DOWN:
+				case CONTROL::L_states::DOWN:
 					{
 						SYSTEM_beeper.set_sequence(&L_DOWN_SEQUENCE, repeats);
 						break;
@@ -656,13 +656,13 @@ extern "C" void app_main()
 		}
 		switch (SYSTEM_control.L_state())
 		{
-				case CONTROL::__L_states::UP_1:
-				case CONTROL::__L_states::UP_2:
-				case CONTROL::__L_states::UP_3:
-				case CONTROL::__L_states::UP_1_2:
-				case CONTROL::__L_states::UP_1_3:
-				case CONTROL::__L_states::UP_2_3:
-				case CONTROL::__L_states::UP_1_2_3:
+				case CONTROL::L_states::UP_1:
+				case CONTROL::L_states::UP_2:
+				case CONTROL::L_states::UP_3:
+				case CONTROL::L_states::UP_1_2:
+				case CONTROL::L_states::UP_1_3:
+				case CONTROL::L_states::UP_2_3:
+				case CONTROL::L_states::UP_1_2_3:
 					{
 						if (SYSTEM_control.S_connection() != CONTROL::S_connection_states::LINE)
 						{
@@ -686,8 +686,8 @@ extern "C" void app_main()
 						}
 						break;
 					}
-				case CONTROL::__L_states::POWER_ON:
-				case CONTROL::__L_states::DOWN:
+				case CONTROL::L_states::POWER_ON:
+				case CONTROL::L_states::DOWN:
 					{
 						last_change_connection_seconds = std::nullopt;
 						break;

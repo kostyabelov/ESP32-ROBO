@@ -12,7 +12,7 @@ class ROBO_SNTP: public ROBO_thread
 			static ROBO_flag time_request;
 			static ROBO_flag time_updated;
 		};
-		enum class __states
+		enum class states
 		{
 			NONE,
 			PROCESSING,
@@ -23,15 +23,15 @@ class ROBO_SNTP: public ROBO_thread
 		ROBO_SNTP_protocol& m_SNTP_protocol;
 		ROBO_timer::tick_t m_last_request_millis{};
 		ROBO_timer::tick_t m_next_request_interval_millis{};
-		__states m_state{__states::NONE};
+		states m_state{states::NONE};
 		bool m_secondary{false};
-		inline void set_state(const __states state)
+		inline void set_state(const states state)
 		{
 			m_state = state;
 		}
 	public:
 		esp_err_t initialize() override;
-		inline __states get_state() const
+		inline states get_state() const
 		{
 			return m_state;
 		}

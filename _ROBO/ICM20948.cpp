@@ -192,28 +192,28 @@ esp_err_t ROBO_ICM20948::initialize()
 	uint8_t GYRO_FS_SEL{};
 	switch (m_GYRO_FS)
 	{
-		case __GYRO_FS::VALUE_250DPS:
+		case GYRO_FS::VALUE_250DPS:
 			{
 				m_GYRO_DPS_resolution = 1.0 / 131.0;
 				GYRO_FS_SEL = REGISTERS::USER_BANK_2::GYRO_CONFIG_1::GYRO_FS_SEL_250DPS;
 				ESP_LOGI(TAG, "GYRO_FS_SEL: 250dps");
 				break;
 			}
-		case __GYRO_FS::VALUE_500DPS:
+		case GYRO_FS::VALUE_500DPS:
 			{
 				m_GYRO_DPS_resolution = 1.0 / 65.5;
 				GYRO_FS_SEL = REGISTERS::USER_BANK_2::GYRO_CONFIG_1::GYRO_FS_SEL_500DPS;
 				ESP_LOGI(TAG, "GYRO_FS_SEL: 500dps");
 				break;
 			}
-		case __GYRO_FS::VALUE_1000DPS:
+		case GYRO_FS::VALUE_1000DPS:
 			{
 				m_GYRO_DPS_resolution = 1.0 / 32.8;
 				GYRO_FS_SEL = REGISTERS::USER_BANK_2::GYRO_CONFIG_1::GYRO_FS_SEL_1000DPS;
 				ESP_LOGI(TAG, "GYRO_FS_SEL: 1000dps");
 				break;
 			}
-		case __GYRO_FS::VALUE_2000DPS:
+		case GYRO_FS::VALUE_2000DPS:
 			{
 				m_GYRO_DPS_resolution = 1.0 / 16.4;
 				GYRO_FS_SEL = REGISTERS::USER_BANK_2::GYRO_CONFIG_1::GYRO_FS_SEL_2000DPS;
@@ -230,28 +230,28 @@ esp_err_t ROBO_ICM20948::initialize()
 	uint8_t ACCEL_FS_SEL{};
 	switch (m_ACCEL_FS)
 	{
-		case __ACCEL_FS::VALUE_2G:
+		case ACCEL_FS::VALUE_2G:
 			{
 				m_ACCEL_g_resolution = 1.0 / 16384.0;
 				ACCEL_FS_SEL = REGISTERS::USER_BANK_2::ACCEL_CONFIG::ACCEL_FS_SEL_2G;
 				ESP_LOGI(TAG, "ACCEL_FS_SEL: 2g");
 				break;
 			}
-		case __ACCEL_FS::VALUE_4G:
+		case ACCEL_FS::VALUE_4G:
 			{
 				m_ACCEL_g_resolution = 1.0 / 8192.0;
 				ACCEL_FS_SEL = REGISTERS::USER_BANK_2::ACCEL_CONFIG::ACCEL_FS_SEL_4G;
 				ESP_LOGI(TAG, "ACCEL_FS_SEL: 4g");
 				break;
 			}
-		case __ACCEL_FS::VALUE_8G:
+		case ACCEL_FS::VALUE_8G:
 			{
 				m_ACCEL_g_resolution = 1.0 / 4096.0;
 				ACCEL_FS_SEL = REGISTERS::USER_BANK_2::ACCEL_CONFIG::ACCEL_FS_SEL_8G;
 				ESP_LOGI(TAG, "ACCEL_FS_SEL: 8g");
 				break;
 			}
-		case __ACCEL_FS::VALUE_16G:
+		case ACCEL_FS::VALUE_16G:
 			{
 				m_ACCEL_g_resolution = 1.0 / 2048.0;
 				ACCEL_FS_SEL = REGISTERS::USER_BANK_2::ACCEL_CONFIG::ACCEL_FS_SEL_16G;

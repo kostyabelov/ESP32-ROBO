@@ -7,7 +7,7 @@
 class ROBO_SNTP_protocol: public ROBO_thread
 {
 	public:
-		enum class __states
+		enum class states
 		{
 			NONE,
 			RESOLVING,
@@ -63,7 +63,7 @@ class ROBO_SNTP_protocol: public ROBO_thread
 		ip_addr_t m_ip_addr{};
 		ROBO_DNS m_ROBO_DNS;
 		ROBO_UDP m_UDP;
-		__states m_state{__states::NONE};
+		states m_state{states::NONE};
 		uint8_t m_packet[PACKET::SIZE + 1]{};
 		uint8_t m_request_stamp[8]{};
 		ROBO_timer::tick_t m_last_millis{};
@@ -71,7 +71,7 @@ class ROBO_SNTP_protocol: public ROBO_thread
 		bool m_UDP_started = false;
 	public:
 		void clear();
-		inline __states get_state() const
+		inline states get_state() const
 		{
 			return m_state;
 		}
