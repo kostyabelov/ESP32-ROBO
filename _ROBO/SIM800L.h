@@ -24,7 +24,7 @@ class ROBO_SIM800L: public ROBO_thread
 			std::string m_phone;
 			std::string m_text;
 		};
-		class __command
+		class command
 		{
 			friend ROBO_SIM800L;
 			public:
@@ -106,9 +106,9 @@ class ROBO_SIM800L: public ROBO_thread
 				std::queue<std::string> m_response_queue;
 				ROBO_timer::tick_t m_timeout_millis{TIMEOUT_MILLIS};
 			public:
-				__command()
+				command()
 				{}
-				__command(const std::string& command, const std::string& eol = EOL):
+				command(const std::string& command, const std::string& eol = EOL):
 					m_command(command),
 					m_EOL(eol)
 				{}
@@ -159,12 +159,12 @@ class ROBO_SIM800L: public ROBO_thread
 		static constexpr auto COMMAND_AT_CMGF_QUERY = "AT+CMGF?";
 		static constexpr auto USM_SMS_READY = "SMS Ready";
 		static constexpr auto USM_CMTI = "+CMTI:";
-		__command* m_command_executing{};
-		__command m_command_AT_GSN;
-		__command m_command_AT_COPS;
-		__command m_command_AT_CSQ;
-		__command m_command;
-		std::queue<__command*> m_commands_queue;
+		command* m_command_executing{};
+		command m_command_AT_GSN;
+		command m_command_AT_COPS;
+		command m_command_AT_CSQ;
+		command m_command;
+		std::queue<command*> m_commands_queue;
 		static constexpr auto SMS_LOCATIONS_MAX_SIZE = 16;
 		struct s_SMS_location
 		{
@@ -197,7 +197,7 @@ class ROBO_SIM800L: public ROBO_thread
 			AT_SCAN_CPMS
 		};
 		e_SMS_read_states m_SMS_read_state{e_SMS_read_states::AT_CPMS};
-		__command m_command_SMS_read;
+		command m_command_SMS_read;
 		string_optional_t m_SMS_PDU;
 		enum class e_SMS_PDU_states
 		{
@@ -211,8 +211,8 @@ class ROBO_SIM800L: public ROBO_thread
 		void execute_SMS_read_command(const e_SMS_read_states state, const std::string& command);
 		void process_SMS_read();
 		string_optional_t read_SMS_PDU();
-		void execute_command(__command& command);
-		void execute_command(__command* command);
+		void execute_command(command& command);
+		void execute_command(command* command);
 		void begin_SMS_recovery();
 		void process_SMS_recovery();
 		void fail_SMS_recovery();
@@ -270,20 +270,20 @@ class ROBO_SIM800L: public ROBO_thread
 		{
 			return m_RSSI_dBm;
 		}
-		void push_command(__command& command)
+		void push_command(command& command)
 		{
 			push_command(&command);
 		}
-		void push_command(__command* command)
+		void push_command(command* command)
 		{
 			if (nullptr == command || command->busy() || m_state != e_states::IDLE)
 			{
 				return;
 			}
-			command->m_state = __command::e_states::QUEUED;
+			command->m_state = command::e_states::QUEUED;
 			m_commands_queue.push(command);
 		}
-		bool push_SMS(__command& command, const std::string& phone, const std::string& message);
+		bool push_SMS(command& command, const std::string& phone, const std::string& message);
 		std::optional<s_SMS_PDU> get_SMS_PDU();
 		bool acknowledge_SMS_PDU();
 		static std::optional<s_SMS_message> decode_SMS_PDU(const s_SMS_PDU& PDU);

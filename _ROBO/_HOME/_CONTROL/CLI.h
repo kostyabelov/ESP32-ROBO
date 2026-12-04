@@ -32,7 +32,7 @@ class CONTROL_CLI: public HOME_CLI
 		void sh_SMS_test();
 		bool SMS_test(const std::string& value);
 		void welcome_2() override;
-		ROBO_SIM800L::__command m_command_SMS_test;
+		ROBO_SIM800L::command m_command_SMS_test;
 	public:
 		CONTROL_CLI(CONTROL_settings& settings, CONTROL& control):
 			HOME_CLI(settings, control),

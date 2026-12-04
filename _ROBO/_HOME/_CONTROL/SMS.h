@@ -28,7 +28,7 @@ class CONTROL_SMS: public CONTROL_thread
 			int index{0};
 		};
 		std::queue<s_notification> m_SMS_queue;
-		ROBO_SIM800L::__command m_command_SMS;
+		ROBO_SIM800L::command m_command_SMS;
 		bool m_SMS_active{false};
 		static constexpr auto SMS_MAX_RETRIES = 2;
 		static constexpr auto SMS_RETRY_INTERVAL_MILLIS = 30000;

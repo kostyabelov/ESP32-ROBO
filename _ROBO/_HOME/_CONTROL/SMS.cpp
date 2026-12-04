@@ -69,7 +69,7 @@ void CONTROL_SMS::process_SMS()
 	auto& notification = m_SMS_queue.front();
 	if (m_SMS_active)
 	{
-		using states = ROBO_SIM800L::__command::e_states;
+		using states = ROBO_SIM800L::command::e_states;
 		const auto state = m_command_SMS.get_state();
 		bool modem_error = false;
 		bool SMS_reference = false;
