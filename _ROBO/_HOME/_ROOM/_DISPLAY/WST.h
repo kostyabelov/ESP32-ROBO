@@ -10,103 +10,103 @@ class ROOM_DISPLAY_WST: public ROOM_DISPLAY_thread
 		static constexpr auto TAG = "ROBO_DISPLAY_WST";
 		static constexpr auto INTERVAL_MILLIS = 1000;
 		static constexpr ROBO_DISPLAY_parameter::__configuration CONFIGURATION_T_OUT{
-			._header
+			.header_
 			{
-				._position_X = 120,
-				._position_Y = 112,
-				._length = 1,
-				._text = "C"
+				.position_X_ = 120,
+				.position_Y_ = 112,
+				.length_ = 1,
+				.text_ = "C"
 			},
-			._value
+			.value_
 			{
-				._position_X = 0,
-				._position_Y = 112,
-				._font = ROBO_IPS_240x240::FONT_12X16,
-				._color = ROBO_IPS_240x240::COLOR_WHITE,
-				._color_none = ROBO_IPS_240x240::COLOR_WHITE,
-				._length = 5
+				.position_X_ = 0,
+				.position_Y_ = 112,
+				.font_ = ROBO_IPS_240x240::FONT_12X16,
+				.color_ = ROBO_IPS_240x240::COLOR_WHITE,
+				.color_none_ = ROBO_IPS_240x240::COLOR_WHITE,
+				.length_ = 5
 			}
 		};
 		static constexpr ROBO_DISPLAY_parameter::__configuration CONFIGURATION_H_OUT{
-			._header
+			.header_
 			{
-				._position_X = 228,
-				._position_Y = 112,
-				._length = 1,
-				._text = "%"
+				.position_X_ = 228,
+				.position_Y_ = 112,
+				.length_ = 1,
+				.text_ = "%"
 			},
-			._value
+			.value_
 			{
-				._position_X = 156,
-				._position_Y = 112,
-				._font = ROBO_IPS_240x240::FONT_12X16,
-				._color = ROBO_IPS_240x240::COLOR_WHITE,
-				._color_none = ROBO_IPS_240x240::COLOR_WHITE,
-				._length = 3
+				.position_X_ = 156,
+				.position_Y_ = 112,
+				.font_ = ROBO_IPS_240x240::FONT_12X16,
+				.color_ = ROBO_IPS_240x240::COLOR_WHITE,
+				.color_none_ = ROBO_IPS_240x240::COLOR_WHITE,
+				.length_ = 3
 			}
 		};
 		static constexpr ROBO_DISPLAY_parameter::__configuration CONFIGURATION_T_IN{
-			._header
+			.header_
 			{
-				._position_X = 120,
-				._position_Y = 144,
-				._length = 1,
-				._text = "C"
+				.position_X_ = 120,
+				.position_Y_ = 144,
+				.length_ = 1,
+				.text_ = "C"
 			},
-			._value
+			.value_
 			{
-				._position_X = 0,
-				._position_Y = 144,
-				._font = ROBO_IPS_240x240::FONT_12X16,
-				._color = ROBO_IPS_240x240::COLOR_MAIN,
-				._color_none = ROBO_IPS_240x240::COLOR_MAIN,
-				._length = 5
+				.position_X_ = 0,
+				.position_Y_ = 144,
+				.font_ = ROBO_IPS_240x240::FONT_12X16,
+				.color_ = ROBO_IPS_240x240::COLOR_MAIN,
+				.color_none_ = ROBO_IPS_240x240::COLOR_MAIN,
+				.length_ = 5
 			}
 		};
 		static constexpr ROBO_DISPLAY_parameter::__configuration CONFIGURATION_H_IN{
-			._header
+			.header_
 			{
-				._position_X = 228,
-				._position_Y = 144,
-				._length = 1,
-				._text = "%"
+				.position_X_ = 228,
+				.position_Y_ = 144,
+				.length_ = 1,
+				.text_ = "%"
 			},
-			._value
+			.value_
 			{
-				._position_X = 156,
-				._position_Y = 144,
-				._font = ROBO_IPS_240x240::FONT_12X16,
-				._color = ROBO_IPS_240x240::COLOR_MAIN,
-				._color_none = ROBO_IPS_240x240::COLOR_MAIN,
-				._length = 3
+				.position_X_ = 156,
+				.position_Y_ = 144,
+				.font_ = ROBO_IPS_240x240::FONT_12X16,
+				.color_ = ROBO_IPS_240x240::COLOR_MAIN,
+				.color_none_ = ROBO_IPS_240x240::COLOR_MAIN,
+				.length_ = 3
 			}
 		};
 		static constexpr ROBO_DISPLAY_parameter::__configuration CONFIGURATION_P_IN{
-			._header
+			.header_
 			{
-				._position_X = 120,
-				._position_Y = 176,
-				._length = 4,
-				._text = "mmHg"
+				.position_X_ = 120,
+				.position_Y_ = 176,
+				.length_ = 4,
+				.text_ = "mmHg"
 			},
-			._value
+			.value_
 			{
-				._position_X = 0,
-				._position_Y = 176,
-				._font = ROBO_IPS_240x240::FONT_12X16,
-				._color = ROBO_IPS_240x240::COLOR_MAIN,
-				._color_none = ROBO_IPS_240x240::COLOR_MAIN,
-				._length = 5
+				.position_X_ = 0,
+				.position_Y_ = 176,
+				.font_ = ROBO_IPS_240x240::FONT_12X16,
+				.color_ = ROBO_IPS_240x240::COLOR_MAIN,
+				.color_none_ = ROBO_IPS_240x240::COLOR_MAIN,
+				.length_ = 5
 			}
 		};
-		ROOM_MQTT_processor& _MQTT_processor;
-		ROBO_AHT21& _AHT21;
-		ROBO_BMP280& _BMP280;
-		ROBO_DISPLAY_parameter _T_out;
-		ROBO_DISPLAY_parameter _H_out;
-		ROBO_DISPLAY_parameter _T_in;
-		ROBO_DISPLAY_parameter _H_in;
-		ROBO_DISPLAY_parameter _P_in;
+		ROOM_MQTT_processor& MQTT_processor_;
+		ROBO_AHT21& AHT21_;
+		ROBO_BMP280& BMP280_;
+		ROBO_DISPLAY_parameter T_out_;
+		ROBO_DISPLAY_parameter H_out_;
+		ROBO_DISPLAY_parameter T_in_;
+		ROBO_DISPLAY_parameter H_in_;
+		ROBO_DISPLAY_parameter P_in_;
 		void set_values();
 	public:
 		esp_err_t initialize() override;
@@ -114,13 +114,13 @@ class ROOM_DISPLAY_WST: public ROOM_DISPLAY_thread
 		void process_raw() override;
 		ROOM_DISPLAY_WST(ROOM_settings& settings, ROBO_IPS_240x240& IPS_240x240, ROOM_MQTT_processor& MQTT_processor, ROBO_AHT21& AHT21, ROBO_BMP280& BMP280):
 			ROOM_DISPLAY_thread(settings, IPS_240x240),
-			_MQTT_processor(MQTT_processor),
-			_AHT21(AHT21),
-			_BMP280(BMP280),
-			_T_out(settings, IPS_240x240, CONFIGURATION_T_OUT),
-			_H_out(settings, IPS_240x240, CONFIGURATION_H_OUT),
-			_T_in(settings, IPS_240x240, CONFIGURATION_T_IN),
-			_H_in(settings, IPS_240x240, CONFIGURATION_H_IN),
-			_P_in(settings, IPS_240x240, CONFIGURATION_P_IN)
+			MQTT_processor_(MQTT_processor),
+			AHT21_(AHT21),
+			BMP280_(BMP280),
+			T_out_(settings, IPS_240x240, CONFIGURATION_T_OUT),
+			H_out_(settings, IPS_240x240, CONFIGURATION_H_OUT),
+			T_in_(settings, IPS_240x240, CONFIGURATION_T_IN),
+			H_in_(settings, IPS_240x240, CONFIGURATION_H_IN),
+			P_in_(settings, IPS_240x240, CONFIGURATION_P_IN)
 		{}
 };

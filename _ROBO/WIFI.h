@@ -26,12 +26,12 @@ namespace ROBO_WIFI_device
 class ROBO_WIFI: public ROBO_thread
 {
 	private:
-		bool _connected{false};
+		bool connected_{false};
 		void set_connected(const bool connected);
 	public:
 		bool get_connected() const
 		{
-			return _connected;
+			return connected_;
 		}
 		esp_err_t initialize() override;
 		void process_raw() override;

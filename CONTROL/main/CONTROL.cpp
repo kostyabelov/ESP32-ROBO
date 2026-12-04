@@ -126,252 +126,252 @@ static ROBO_DISPLAY_date_time _DISPLAY_date_time(_BASE_settings, _IPS_240x240);
 static ROBO_DISPLAY_GSM _DISPLAY_GSM(_BASE_settings, _IPS_240x240, _SYSTEM_SIM800L);
 static ROBO_DISPLAY_parameter _DISPLAY_Ti(_BASE_settings, _IPS_240x240,
 	{
-		._header
+		.header_
 		{
-			._position_X = 156,
-			._position_Y = 64,
-			._color = ROBO_IPS_240x240::COLOR_MAIN_DARK,
-			._length = 2,
-			._text = "T "
+			.position_X_ = 156,
+			.position_Y_ = 64,
+			.color_ = ROBO_IPS_240x240::COLOR_MAIN_DARK,
+			.length_ = 2,
+			.text_ = "T "
 		},
-		._value
+		.value_
 		{
-			._color = ROBO_IPS_240x240::COLOR_MAIN_DARK,
-			._length = 5
+			.color_ = ROBO_IPS_240x240::COLOR_MAIN_DARK,
+			.length_ = 5
 		}
 	}
 );
 static ROBO_DISPLAY_parameter _DISPLAY_Hi(_BASE_settings, _IPS_240x240,
 	{
-		._header
+		.header_
 		{
-			._position_X = 156,
-			._position_Y = 80,
-			._color = ROBO_IPS_240x240::COLOR_MAIN_DARK,
-			._length = 2,
-			._text = "H "
+			.position_X_ = 156,
+			.position_Y_ = 80,
+			.color_ = ROBO_IPS_240x240::COLOR_MAIN_DARK,
+			.length_ = 2,
+			.text_ = "H "
 		},
-		._value
+		.value_
 		{
-			._color = ROBO_IPS_240x240::COLOR_MAIN_DARK,
-			._length = 5
+			.color_ = ROBO_IPS_240x240::COLOR_MAIN_DARK,
+			.length_ = 5
 		}
 	}
 );
 static ROBO_DISPLAY_parameter _DISPLAY_To(_BASE_settings, _IPS_240x240,
 	{
-		._header
+		.header_
 		{
-			._position_X = 156,
-			._position_Y = 32,
-			._color = ROBO_IPS_240x240::COLOR_MAIN_LIGHT,
-			._length = 2,
-			._text = "T "
+			.position_X_ = 156,
+			.position_Y_ = 32,
+			.color_ = ROBO_IPS_240x240::COLOR_MAIN_LIGHT,
+			.length_ = 2,
+			.text_ = "T "
 		},
-		._value
+		.value_
 		{
-			._color = ROBO_IPS_240x240::COLOR_MAIN_LIGHT,
-			._length = 5
+			.color_ = ROBO_IPS_240x240::COLOR_MAIN_LIGHT,
+			.length_ = 5
 		}
 	}
 );
 static ROBO_DISPLAY_parameter _DISPLAY_Ho(_BASE_settings, _IPS_240x240,
 	{
-		._header
+		.header_
 		{
-			._position_X = 156,
-			._position_Y = 48,
-			._color = ROBO_IPS_240x240::COLOR_MAIN_LIGHT,
-			._length = 2,
-			._text = "H "
+			.position_X_ = 156,
+			.position_Y_ = 48,
+			.color_ = ROBO_IPS_240x240::COLOR_MAIN_LIGHT,
+			.length_ = 2,
+			.text_ = "H "
 		},
-		._value
+		.value_
 		{
-			._color = ROBO_IPS_240x240::COLOR_MAIN_LIGHT,
-			._length = 5
+			.color_ = ROBO_IPS_240x240::COLOR_MAIN_LIGHT,
+			.length_ = 5
 		}
 	}
 );
 static ROBO_DISPLAY_parameter _DISPLAY_P(_BASE_settings, _IPS_240x240,
 	{
-		._header
+		.header_
 		{
-			._position_X = 156,
-			._position_Y = 96,
-			._color = ROBO_IPS_240x240::COLOR_MAIN_DARK,
-			._length = 2,
-			._text = "P "
+			.position_X_ = 156,
+			.position_Y_ = 96,
+			.color_ = ROBO_IPS_240x240::COLOR_MAIN_DARK,
+			.length_ = 2,
+			.text_ = "P "
 		},
-		._value
+		.value_
 		{
-			._color = ROBO_IPS_240x240::COLOR_MAIN_DARK,
-			._length = 5
+			.color_ = ROBO_IPS_240x240::COLOR_MAIN_DARK,
+			.length_ = 5
 		}
 	}
 );
 static ROBO_DISPLAY_parameter _DISPLAY_header_L(_BASE_settings, _IPS_240x240,
 	{
-		._header
+		.header_
 		{
-			._position_X = 18,
-			._position_Y = 120,
-			._font_scale = 3,
-			._length = 1,
-			._text = "L"
+			.position_X_ = 18,
+			.position_Y_ = 120,
+			.font_scale_ = 3,
+			.length_ = 1,
+			.text_ = "L"
 		}
 	}
 );
 static ROBO_DISPLAY_parameter _DISPLAY_header_S_L(_BASE_settings, _IPS_240x240,
 	{
-		._header
+		.header_
 		{
-			._position_X = 57,
-			._position_Y = 124,
-			._font_scale = 2,
-			._color = ROBO_IPS_240x240::COLOR_MAIN,
-			._length = 3,
-			._text = "<<<"
+			.position_X_ = 57,
+			.position_Y_ = 124,
+			.font_scale_ = 2,
+			.color_ = ROBO_IPS_240x240::COLOR_MAIN,
+			.length_ = 3,
+			.text_ = "<<<"
 		},
-		._visible = false
+		.visible_ = false
 	}
 );
 static ROBO_DISPLAY_parameter _DISPLAY_header_S(_BASE_settings, _IPS_240x240,
 	{
-		._header
+		.header_
 		{
-			._position_X = 93,
-			._position_Y = 120,
-			._font_scale = 3,
-			._color = HOME::DISPLAY::S_CONNECTION::COLORS::UNKNOWN,
-			._length = 3,
-			._text = HOME::DISPLAY::S_CONNECTION::HEADERS::UNKNOWN
+			.position_X_ = 93,
+			.position_Y_ = 120,
+			.font_scale_ = 3,
+			.color_ = HOME::DISPLAY::S_CONNECTION::COLORS::UNKNOWN,
+			.length_ = 3,
+			.text_ = HOME::DISPLAY::S_CONNECTION::HEADERS::UNKNOWN
 		}
 	}
 );
 static ROBO_DISPLAY_parameter _DISPLAY_header_S_G(_BASE_settings, _IPS_240x240,
 	{
-		._header
+		.header_
 		{
-			._position_X = 147,
-			._position_Y = 124,
-			._font_scale = 2,
-			._color = ROBO_IPS_240x240::COLOR_MAIN,
-			._length = 3,
-			._text = ">>>"
+			.position_X_ = 147,
+			.position_Y_ = 124,
+			.font_scale_ = 2,
+			.color_ = ROBO_IPS_240x240::COLOR_MAIN,
+			.length_ = 3,
+			.text_ = ">>>"
 		},
-		._visible = false
+		.visible_ = false
 	}
 );
 static ROBO_DISPLAY_parameter _DISPLAY_header_G(_BASE_settings, _IPS_240x240,
 	{
-		._header
+		.header_
 		{
-			._position_X = 204,
-			._position_Y = 120,
-			._font_scale = 3,
-			._length = 1,
-			._text = "G"
+			.position_X_ = 204,
+			.position_Y_ = 120,
+			.font_scale_ = 3,
+			.length_ = 1,
+			.text_ = "G"
 		}
 	}
 );
 static ROBO_DISPLAY_parameter _DISPLAY_L1(_BASE_settings, _IPS_240x240,
 	{
-		._header
+		.header_
 		{
-			._position_X = 0,
-			._position_Y = 152
+			.position_X_ = 0,
+			.position_Y_ = 152
 		},
-		._value
+		.value_
 		{
-			._font_scale = 3,
-			._length = 3
+			.font_scale_ = 3,
+			.length_ = 3
 		}
 	}
 );
 static ROBO_DISPLAY_parameter _DISPLAY_L2(_BASE_settings, _IPS_240x240,
 	{
-		._header
+		.header_
 		{
-			._position_X = 0,
-			._position_Y = 184
+			.position_X_ = 0,
+			.position_Y_ = 184
 		},
-		._value
+		.value_
 		{
-			._font_scale = 3,
-			._length = 3
+			.font_scale_ = 3,
+			.length_ = 3
 		}
 	}
 );
 static ROBO_DISPLAY_parameter _DISPLAY_L3(_BASE_settings, _IPS_240x240,
 	{
-		._header
+		.header_
 		{
-			._position_X = 0,
-			._position_Y = 216
+			.position_X_ = 0,
+			.position_Y_ = 216
 		},
-		._value
+		.value_
 		{
-			._font_scale = 3,
-			._length = 3
+			.font_scale_ = 3,
+			.length_ = 3
 		}
 	}
 );
 static ROBO_DISPLAY_parameter _DISPLAY_G(_BASE_settings, _IPS_240x240,
 	{
-		._header
+		.header_
 		{
-			._position_X = 186,
-			._position_Y = 152
+			.position_X_ = 186,
+			.position_Y_ = 152
 		},
-		._value
+		.value_
 		{
-			._font_scale = 3,
-			._length = 3
+			.font_scale_ = 3,
+			.length_ = 3
 		}
 	}
 );
 static ROBO_DISPLAY_parameter _DISPLAY_S1(_BASE_settings, _IPS_240x240,
 	{
-		._header
+		.header_
 		{
-			._position_X = 93,
-			._position_Y = 152
+			.position_X_ = 93,
+			.position_Y_ = 152
 		},
-		._value
+		.value_
 		{
-			._font_scale = 3,
-			._color = ROBO_IPS_240x240::COLOR_MAIN_DARK,
-			._length = 3
+			.font_scale_ = 3,
+			.color_ = ROBO_IPS_240x240::COLOR_MAIN_DARK,
+			.length_ = 3
 		}
 	}
 );
 static ROBO_DISPLAY_parameter _DISPLAY_S2(_BASE_settings, _IPS_240x240,
 	{
-		._header
+		.header_
 		{
-			._position_X = 93,
-			._position_Y = 184
+			.position_X_ = 93,
+			.position_Y_ = 184
 		},
-		._value
+		.value_
 		{
-			._font_scale = 3,
-			._color = ROBO_IPS_240x240::COLOR_MAIN_DARK,
-			._length = 3
+			.font_scale_ = 3,
+			.color_ = ROBO_IPS_240x240::COLOR_MAIN_DARK,
+			.length_ = 3
 		}
 	}
 );
 static ROBO_DISPLAY_parameter _DISPLAY_S3(_BASE_settings, _IPS_240x240,
 	{
-		._header
+		.header_
 		{
-			._position_X = 93,
-			._position_Y = 216
+			.position_X_ = 93,
+			.position_Y_ = 216
 		},
-		._value
+		.value_
 		{
-			._font_scale = 3,
-			._color = ROBO_IPS_240x240::COLOR_MAIN_DARK,
-			._length = 3
+			.font_scale_ = 3,
+			.color_ = ROBO_IPS_240x240::COLOR_MAIN_DARK,
+			.length_ = 3
 		}
 	}
 );

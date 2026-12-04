@@ -3,21 +3,21 @@
 
 uint16_t WST_settings::update_interval() const
 {
-	return _data._update_interval;
+	return data_.update_interval_;
 }
 
 void WST_settings::set_update_interval(const uint16_t update_interval)
 {
-	const uint16_t last = _data._update_interval;
-	_data._update_interval = update_interval;
+	const uint16_t last = data_.update_interval_;
+	data_.update_interval_ = update_interval;
 	correct_update_interval();
-	const bool changed = last != _data._update_interval;
+	const bool changed = last != data_.update_interval_;
 	set_changed(changed);
 }
 
 void WST_settings::correct_update_interval()
 {
-	_data._update_interval = std::clamp<uint16_t>(_data._update_interval, UPDATE_INTERVAL::MINIMAL, UPDATE_INTERVAL::MAXIMAL);
+	data_.update_interval_ = std::clamp<uint16_t>(data_.update_interval_, UPDATE_INTERVAL::MINIMAL, UPDATE_INTERVAL::MAXIMAL);
 }
 
 void WST_settings::correct_data()

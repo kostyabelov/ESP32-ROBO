@@ -41,13 +41,13 @@ class ROBO_IPS_240x240: public ROBO_thread
 		static constexpr auto SCREEN_HEIGHT = 240;
 		static constexpr auto MAX_FONT_SCALE = 3;
 	private:
-		font_t _font = FONT_6X8;
-		color_t _color{COLOR_WHITE};
-		color_t _striked_out_color{COLOR_RED};
-		position_t _position_X{0};
-		position_t _position_Y{0};
-		uint8_t _font_scale{1};
-		bool _striked_out{false};
+		font_t font_ = FONT_6X8;
+		color_t color_{COLOR_WHITE};
+		color_t striked_out_color_{COLOR_RED};
+		position_t position_X_{0};
+		position_t position_Y_{0};
+		uint8_t font_scale_{1};
+		bool striked_out_{false};
 		uint8_t font_start_character() const
 		{
 			return *(font() + FONT::START_CHARACTER);
@@ -63,7 +63,7 @@ class ROBO_IPS_240x240: public ROBO_thread
 		}
 		inline uint8_t font_scale() const
 		{
-			return _font_scale;
+			return font_scale_;
 		}
 		inline uint8_t font_width() const
 		{
@@ -79,11 +79,11 @@ class ROBO_IPS_240x240: public ROBO_thread
 		}
 		inline position_t position_X() const
 		{
-			return _position_X;
+			return position_X_;
 		}
 		inline position_t position_Y() const
 		{
-			return _position_Y;
+			return position_Y_;
 		}
 		virtual void set_next_position() 
 		{
@@ -96,19 +96,19 @@ class ROBO_IPS_240x240: public ROBO_thread
 		virtual void clear() = 0;
 		inline font_t font() const
 		{
-			return _font;
+			return font_;
 		}
 		inline color_t color() const
 		{
-			return _color;
+			return color_;
 		}
 		inline bool striked_out() const
 		{
-			return _striked_out;
+			return striked_out_;
 		}
 		inline color_t striked_out_color() const
 		{
-			return _striked_out_color;
+			return striked_out_color_;
 		}
 		inline position_t font_width_scaled() const
 		{
@@ -124,28 +124,28 @@ class ROBO_IPS_240x240: public ROBO_thread
 		}
 		virtual void set_font(const font_t font, const bool striked_out = false)
 		{
-			_font = font;
-			_striked_out = striked_out;
+			font_ = font;
+			striked_out_ = striked_out;
 		}
 		virtual void set_color(const color_t color)
 		{
-			_color = color;
+			color_ = color;
 		}
 		virtual void set_font_scale(const uint8_t font_scale)
 		{
 			if (font_scale >= 1 && font_scale <= MAX_FONT_SCALE)
 			{
-				_font_scale = font_scale;
+				font_scale_ = font_scale;
 			}
 		}
 		virtual void set_striked_out_color(const color_t striked_out_color)
 		{
-			_striked_out_color = striked_out_color;
+			striked_out_color_ = striked_out_color;
 		}
 		virtual void set_position(const position_t position_X = 0, const position_t position_Y = 0)
 		{
-			_position_X = position_X;
-			_position_Y = position_Y;
+			position_X_ = position_X;
+			position_Y_ = position_Y;
 		}
 		virtual void set_rotation(const uint8_t rotation) = 0;
 		void print(const char character);

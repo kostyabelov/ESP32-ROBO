@@ -32,12 +32,12 @@ class CONTROL_settings: public HOME_settings
 	private:
 		struct __data
 		{
-			uint16_t _V_calibration[V::CHANNELS];
-			uint32_t _beeper_frequency;
-			bool _beeper_disabled;
-			char _SMS_phones[SMS::PHONES][SMS::PHONE_SIZE];
-			uint16_t _SMS_delay;
-		} _data{};
+			uint16_t V_calibration_[V::CHANNELS];
+			uint32_t beeper_frequency_;
+			bool beeper_disabled_;
+			char SMS_phones_[SMS::PHONES][SMS::PHONE_SIZE];
+			uint16_t SMS_delay_;
+		} data_{};
 	public:
 		uint16_t V_calibration(const int channel) const;
 		void set_V_calibration(const int channel, const uint16_t V_calibration);
@@ -61,6 +61,6 @@ class CONTROL_settings: public HOME_settings
 		CONTROL_settings(ROBO_NVS_storage& NVS_storage):
 			HOME_settings(NVS_storage)
 		{
-			add_data_item({sizeof(_data), reinterpret_cast<uint8_t*>(&_data)});
+			add_data_item({sizeof(data_), reinterpret_cast<uint8_t*>(&data_)});
 		}
 };

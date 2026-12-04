@@ -96,7 +96,7 @@ extern "C" void app_main()
 		// EVENTS
 		if (_SYSTEM_SHT30.ready())
 		{
-			WST_MQTT_processor::_publish.set();
+			WST_MQTT_processor::publish_.set();
 		}
 		if (ROBO_flags::restart.is_set_reset())
 		{

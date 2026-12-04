@@ -5,18 +5,18 @@
 
 esp_err_t ROBO_IPS_240x240_I2C::write_command(const uint8_t command, const uint8_t data_1, const uint8_t data_2)
 {
-	if (!_online)
+	if (!online_)
 	{
 		return ESP_ERR_INVALID_STATE;
 	}
-	const bool long_wait = command == COMMAND_RESET || _last_accepted_command == COMMAND_RESET || _last_accepted_command == COMMAND_CLEAR;
+	const bool long_wait = command == COMMAND_RESET || last_accepted_command_ == COMMAND_RESET || last_accepted_command_ == COMMAND_CLEAR;
 	const ROBO_timer::tick_t deadline = ROBO_timer::millis() + (long_wait ? LONGWAIT_TIMEOUT_MILLIS : TIMEOUT_MILLIS);
 	const uint8_t request[]{command, data_1, data_2};
 	uint8_t response[3]{};
 	esp_err_t err{};
 	for (;;)
 	{
-		err = ROBO_I2C::write_read_data(_device, request, sizeof(request), response, sizeof(response));
+		err = ROBO_I2C::write_read_data(device_, request, sizeof(request), response, sizeof(response));
 		if (err != ESP_OK)
 		{
 			break;
@@ -24,9 +24,9 @@ esp_err_t ROBO_IPS_240x240_I2C::write_command(const uint8_t command, const uint8
 		if (response[0] == STATUS_OK)
 		{
 			const uint16_t range = response[1] | (uint16_t(response[2]) << 8);
-			_range_changed |= _range != range;
-			_range = range;
-			_last_accepted_command = command;
+			range_changed_ |= range_ != range;
+			range_ = range;
+			last_accepted_command_ = command;
 			return ESP_OK;
 		}
 		if (response[0] != STATUS_BUSY)
@@ -41,7 +41,7 @@ esp_err_t ROBO_IPS_240x240_I2C::write_command(const uint8_t command, const uint8
 			break;
 		}
 	}
-	_online = false;
+	online_ = false;
 	ESP_LOGW(TAG, "Command 0x%02x failed: %s", static_cast<unsigned>(command), esp_err_to_name(err));
 	return err;
 }
@@ -58,31 +58,31 @@ void ROBO_IPS_240x240_I2C::NOP()
 
 bool ROBO_IPS_240x240_I2C::range_changed()
 {
-	const bool result = _range_changed;
-	_range_changed = false;
+	const bool result = range_changed_;
+	range_changed_ = false;
 	return result;
 }
 
 uint16_t ROBO_IPS_240x240_I2C::range() const
 {
-	return _range;
+	return range_;
 }
 
 esp_err_t ROBO_IPS_240x240_I2C::initialize()
 {
 	ROBO_IPS_240x240::set_font(FONT_6X8);
 	ROBO_IPS_240x240::set_font_scale(2);
-	_online = false;
-	if (_device == nullptr)
+	online_ = false;
+	if (device_ == nullptr)
 	{
-		const esp_err_t err = ROBO_I2C::device(ROBO_I2C::ADDRESS::IPS_240X240, _device);
+		const esp_err_t err = ROBO_I2C::device(ROBO_I2C::ADDRESS::IPS_240X240, device_);
 		if (err != ESP_OK)
 		{
 			return err;
 		}
 	}
-	_online = true;
-	_last_accepted_command = COMMAND_NOP;
+	online_ = true;
+	last_accepted_command_ = COMMAND_NOP;
 	esp_err_t err = write_command(COMMAND_RESET, 0, 0);
 	if (err != ESP_OK)
 	{

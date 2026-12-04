@@ -15,17 +15,17 @@ namespace CONTROL_voltage_measure
 	static constexpr auto RESULT_TIMEOUT_MICROS = 1000000;
 	struct __measure_snapshot
 	{
-		ROBO_timer::tick_t _timestamp_micros{};
-		__measure_result _results[CHANNELS]{};
+		ROBO_timer::tick_t timestamp_micros_{};
+		__measure_result results_[CHANNELS]{};
 	};
 	struct __channel_data
 	{
-		int _samples;
-		uint16_t _D_filtered;
-		uint32_t _D_sum;
-		uint16_t _D_average;
-		bool _completed;
-		uint16_t _D_samples[SAMPLES_PER_MEASURE];
+		int samples_;
+		uint16_t D_filtered_;
+		uint32_t D_sum_;
+		uint16_t D_average_;
+		bool completed_;
+		uint16_t D_samples_[SAMPLES_PER_MEASURE];
 	};
 	enum class __states
 	{
@@ -61,8 +61,8 @@ namespace CONTROL_voltage_measure
 	static void publish_results()
 	{
 		__measure_snapshot snapshot{};
-		std::memcpy(snapshot._results, _measure_results, sizeof(_measure_results));
-		snapshot._timestamp_micros = ROBO_timer::micros();
+		std::memcpy(snapshot.results_, _measure_results, sizeof(_measure_results));
+		snapshot.timestamp_micros_ = ROBO_timer::micros();
 		xQueueOverwrite(_queue_handle, &snapshot);
 	}
 	static bool read_ADC(const ROBO_timer::tick_t start_micros)
@@ -95,11 +95,11 @@ namespace CONTROL_voltage_measure
 			_completed_channels_counter = 0;
 			for (int channel = 0; channel < CHANNELS; ++channel)
 			{
-				_channels_data[channel]._samples = 0;
-				_channels_data[channel]._D_filtered = 0;
-				_channels_data[channel]._D_sum = 0;
-				_channels_data[channel]._D_average = 0;
-				_channels_data[channel]._completed = false;
+				_channels_data[channel].samples_ = 0;
+				_channels_data[channel].D_filtered_ = 0;
+				_channels_data[channel].D_sum_ = 0;
+				_channels_data[channel].D_average_ = 0;
+				_channels_data[channel].completed_ = false;
 			}
 			ROBO_ADC::start();
 			int idle_samples = 0;
@@ -134,16 +134,16 @@ namespace CONTROL_voltage_measure
 					continue;
 				}
 				__channel_data& channel_data = _channels_data[channel];
-				if (!channel_data._completed)
+				if (!channel_data.completed_)
 				{
-					channel_data._D_filtered = channel_data._samples ? (1.0f - DIGITAL_FILTER_COEFFICIENT) * static_cast<float>(raw) + DIGITAL_FILTER_COEFFICIENT * static_cast<float>(channel_data._D_filtered) : raw;
-					channel_data._D_samples[channel_data._samples] = channel_data._D_filtered;
-					channel_data._D_sum += channel_data._D_filtered;
-					++channel_data._samples;
-					if (SAMPLES_PER_MEASURE == channel_data._samples)
+					channel_data.D_filtered_ = channel_data.samples_ ? (1.0f - DIGITAL_FILTER_COEFFICIENT) * static_cast<float>(raw) + DIGITAL_FILTER_COEFFICIENT * static_cast<float>(channel_data.D_filtered_) : raw;
+					channel_data.D_samples_[channel_data.samples_] = channel_data.D_filtered_;
+					channel_data.D_sum_ += channel_data.D_filtered_;
+					++channel_data.samples_;
+					if (SAMPLES_PER_MEASURE == channel_data.samples_)
 					{
-						channel_data._D_average = channel_data._D_sum / SAMPLES_PER_MEASURE;
-						channel_data._completed = true;
+						channel_data.D_average_ = channel_data.D_sum_ / SAMPLES_PER_MEASURE;
+						channel_data.completed_ = true;
 						++_completed_channels_counter;
 					}
 				}
@@ -168,7 +168,7 @@ namespace CONTROL_voltage_measure
 			int period_count = 0;
 			for (int i = 0; i < SAMPLES_PER_MEASURE; ++i)
 			{
-				const int deviation = static_cast<int>(channel_data._D_samples[i]) - static_cast<int>(channel_data._D_average);
+				const int deviation = static_cast<int>(channel_data.D_samples_[i]) - static_cast<int>(channel_data.D_average_);
 				const bool sign = deviation >= 0;
 				if (sign && !previous_sign)
 				{
@@ -229,25 +229,25 @@ namespace CONTROL_voltage_measure
 			}
 			if (period_count > 0 && period_sum > 0 && phase >= period_sum && count_minimum >= MINIMAL_CYCLES && count_maximum >= MINIMAL_CYCLES && count_minimum <= MAXIMAL_CYCLES && count_maximum <= MAXIMAL_CYCLES)
 			{
-				_measure_results[channel]._valid = true;
-				_measure_results[channel]._phase = phase;
+				_measure_results[channel].valid_ = true;
+				_measure_results[channel].phase_ = phase;
 				uint64_t sum = 0;
 				uint64_t sum_squared = 0;
 				for (int i = phase - period_sum; i < phase; ++i)
 				{
-					const uint32_t D = channel_data._D_samples[i];
+					const uint32_t D = channel_data.D_samples_[i];
 					sum += D;
 					sum_squared += D * D;
 				}
-				_measure_results[channel]._amplitude = static_cast<int>(std::sqrt(8.0f * static_cast<float>(sum_squared * period_sum - sum * sum) / (period_sum * period_sum)));
-				_measure_results[channel]._period = period_count ? static_cast<float>(period_sum) / period_count : -1.0f;
+				_measure_results[channel].amplitude_ = static_cast<int>(std::sqrt(8.0f * static_cast<float>(sum_squared * period_sum - sum * sum) / (period_sum * period_sum)));
+				_measure_results[channel].period_ = period_count ? static_cast<float>(period_sum) / period_count : -1.0f;
 			}
 			else
 			{
-				_measure_results[channel]._valid = false;
-				_measure_results[channel]._phase = -1;
-				_measure_results[channel]._amplitude = -1;
-				_measure_results[channel]._period = -1.0f;
+				_measure_results[channel].valid_ = false;
+				_measure_results[channel].phase_ = -1;
+				_measure_results[channel].amplitude_ = -1;
+				_measure_results[channel].period_ = -1.0f;
 			}
 		}
 		publish_results();
@@ -262,7 +262,7 @@ const CONTROL_voltage_measure::__measure_result& CONTROL_power_control::measure_
 	{
 		return INVALID;
 	}
-	return _measure_results[channel];
+	return measure_results_[channel];
 }
 
 void CONTROL_power_control::process_raw()
@@ -271,21 +271,21 @@ void CONTROL_power_control::process_raw()
     measure::__measure_snapshot snapshot{};
     const bool received = xQueueReceive(measure::_queue_handle, &snapshot, 0) == pdTRUE;
     const auto now = ROBO_timer::micros();
-    if (received && !ROBO_timer::exceeded(now, snapshot._timestamp_micros, measure::RESULT_TIMEOUT_MICROS))
+    if (received && !ROBO_timer::exceeded(now, snapshot.timestamp_micros_, measure::RESULT_TIMEOUT_MICROS))
     {
-        std::memcpy(_measure_results, snapshot._results, sizeof(_measure_results));
-        _next_measure_deadline_micros = snapshot._timestamp_micros + measure::RESULT_TIMEOUT_MICROS;
+        std::memcpy(measure_results_, snapshot.results_, sizeof(measure_results_));
+        next_measure_deadline_micros_ = snapshot.timestamp_micros_ + measure::RESULT_TIMEOUT_MICROS;
         set_ready();
         return;
     }
-    if (_next_measure_deadline_micros == 0)
+    if (next_measure_deadline_micros_ == 0)
     {
-        _next_measure_deadline_micros = now + measure::RESULT_TIMEOUT_MICROS;
+        next_measure_deadline_micros_ = now + measure::RESULT_TIMEOUT_MICROS;
     }
-    if (now >= _next_measure_deadline_micros)
+    if (now >= next_measure_deadline_micros_)
     {
-        std::fill_n(_measure_results, measure::CHANNELS, measure::__measure_result{});
-        _next_measure_deadline_micros = now + measure::MEASURE_TIMEOUT_MICROS;
+        std::fill_n(measure_results_, measure::CHANNELS, measure::__measure_result{});
+        next_measure_deadline_micros_ = now + measure::MEASURE_TIMEOUT_MICROS;
         set_ready();
     }
 }

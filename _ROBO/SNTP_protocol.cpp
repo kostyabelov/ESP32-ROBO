@@ -5,8 +5,8 @@
 
 void ROBO_SNTP_protocol::clear()
 {
-	_state = __states::NONE;
-	_last_millis = 0;
+	state_ = __states::NONE;
+	last_millis_ = 0;
 }
 
 esp_err_t ROBO_SNTP_protocol::initialize()
@@ -16,79 +16,79 @@ esp_err_t ROBO_SNTP_protocol::initialize()
 
 void ROBO_SNTP_protocol::process_raw()
 {
-	if (__states::RESOLVING == _state)
+	if (__states::RESOLVING == state_)
 	{
-		const auto DNS_state = _ROBO_DNS.state(_ip_addr);
+		const auto DNS_state = ROBO_DNS_.state(ip_addr_);
 		if (DNS_state == ROBO_DNS::__resolve_state::FAILED)
 		{
-			_state = __states::ERROR;
+			state_ = __states::ERROR;
 			return;
 		}
 		if (DNS_state == ROBO_DNS::__resolve_state::RESOLVED)
 		{
-			memset(_packet, 0, PACKET::SIZE);
-			esp_fill_random(_request_stamp, sizeof(_request_stamp));
-			_request_stamp[0] |= 0x01;
-			memcpy(&_packet[PACKET::TRANSMIT_TIMESTAMP_0], _request_stamp, sizeof(_request_stamp));
-			_packet[PACKET::LI_VN_MODE] = 0b00100000 | 0b00000011;
-			if (_UDP.send(esp_ip4_addr_t{.addr = _ip_addr.u_addr.ip4.addr}, NTP_PORT, _packet, PACKET::SIZE) == PACKET::SIZE)
+			memset(packet_, 0, PACKET::SIZE);
+			esp_fill_random(request_stamp_, sizeof(request_stamp_));
+			request_stamp_[0] |= 0x01;
+			memcpy(&packet_[PACKET::TRANSMIT_TIMESTAMP_0], request_stamp_, sizeof(request_stamp_));
+			packet_[PACKET::LI_VN_MODE] = 0b00100000 | 0b00000011;
+			if (UDP_.send(esp_ip4_addr_t{.addr = ip_addr_.u_addr.ip4.addr}, NTP_PORT, packet_, PACKET::SIZE) == PACKET::SIZE)
 			{
-				_last_millis = ROBO_timer::millis();
-				_state = __states::WAITING;
+				last_millis_ = ROBO_timer::millis();
+				state_ = __states::WAITING;
 			}
 			else
 			{
-				_state = __states::ERROR;
+				state_ = __states::ERROR;
 			}
 		}
 		return;
 	}
-	if (__states::WAITING != _state)
+	if (__states::WAITING != state_)
 	{
 		return;
 	}
-	if (ROBO_timer::exceeded(ROBO_timer::millis(), _last_millis, RESPONSE_TIMEOUT))
+	if (ROBO_timer::exceeded(ROBO_timer::millis(), last_millis_, RESPONSE_TIMEOUT))
 	{
-		_state = __states::TIMEOUT;
+		state_ = __states::TIMEOUT;
 		return;
 	}
-	memset(_packet, 0, PACKET::SIZE);
-	const ssize_t bytes_received = _UDP.receive(_packet, sizeof(_packet));
+	memset(packet_, 0, PACKET::SIZE);
+	const ssize_t bytes_received = UDP_.receive(packet_, sizeof(packet_));
 	if (bytes_received)
 	{
 		if (-1 == bytes_received)
 		{
-			_state = __states::ERROR;
+			state_ = __states::ERROR;
 			return;
 		}
-		if (_UDP.remote_IP().addr != _ip_addr.u_addr.ip4.addr || _UDP.remote_port() != NTP_PORT)
+		if (UDP_.remote_IP().addr != ip_addr_.u_addr.ip4.addr || UDP_.remote_port() != NTP_PORT)
 		{
 			return;
 		}
 		if (bytes_received != PACKET::SIZE)
 		{
-			_state = __states::ERROR;
+			state_ = __states::ERROR;
 			return;
 		}
-		if (memcmp(&_packet[PACKET::ORIGIN_TIMESTAMP_0], _request_stamp, sizeof(_request_stamp)) != 0)
+		if (memcmp(&packet_[PACKET::ORIGIN_TIMESTAMP_0], request_stamp_, sizeof(request_stamp_)) != 0)
 		{
 			return;
 		}
-		const uint8_t flags = _packet[PACKET::LI_VN_MODE];
+		const uint8_t flags = packet_[PACKET::LI_VN_MODE];
 		const uint8_t li = flags >> 6;
 		const uint8_t vn = (flags >> 3) & 0x07;
 		const uint8_t mode = flags & 0x07;
-		const uint8_t stratum = _packet[PACKET::STRATUM];
-		if (li == 3 || (vn != 3 && vn != 4) || mode != 4 || stratum == 0 || stratum > 15 || (_packet[40] == 0 && _packet[41] == 0 && _packet[42] == 0 && _packet[43] == 0 && _packet[44] == 0 && _packet[45] == 0 && _packet[46] == 0 && _packet[47] == 0))
+		const uint8_t stratum = packet_[PACKET::STRATUM];
+		if (li == 3 || (vn != 3 && vn != 4) || mode != 4 || stratum == 0 || stratum > 15 || (packet_[40] == 0 && packet_[41] == 0 && packet_[42] == 0 && packet_[43] == 0 && packet_[44] == 0 && packet_[45] == 0 && packet_[46] == 0 && packet_[47] == 0))
 		{
-			_state = __states::ERROR;
+			state_ = __states::ERROR;
 			return;
 		}
 		const uint32_t ntp_seconds =
-			(static_cast<uint32_t>(_packet[PACKET::TRANSMIT_TIMESTAMP_0]) << 24) |
-			(static_cast<uint32_t>(_packet[PACKET::TRANSMIT_TIMESTAMP_1]) << 16) |
-			(static_cast<uint32_t>(_packet[PACKET::TRANSMIT_TIMESTAMP_2]) << 8) |
-			static_cast<uint32_t>(_packet[PACKET::TRANSMIT_TIMESTAMP_3]);
+			(static_cast<uint32_t>(packet_[PACKET::TRANSMIT_TIMESTAMP_0]) << 24) |
+			(static_cast<uint32_t>(packet_[PACKET::TRANSMIT_TIMESTAMP_1]) << 16) |
+			(static_cast<uint32_t>(packet_[PACKET::TRANSMIT_TIMESTAMP_2]) << 8) |
+			static_cast<uint32_t>(packet_[PACKET::TRANSMIT_TIMESTAMP_3]);
 		int64_t timestamp = static_cast<int64_t>(ntp_seconds) - SECONDS_NTP_EPOCH;
 		if (timestamp < MINIMAL_VALID_TIMESTAMP)
 		{
@@ -96,7 +96,7 @@ void ROBO_SNTP_protocol::process_raw()
 		}
 		if (timestamp < MINIMAL_VALID_TIMESTAMP || timestamp >= MAXIMAL_VALID_TIMESTAMP)
 		{
-			_state = __states::ERROR;
+			state_ = __states::ERROR;
 			return;
 		}
 		struct timeval tv{
@@ -105,37 +105,37 @@ void ROBO_SNTP_protocol::process_raw()
 		};
 		if (settimeofday(&tv, nullptr) != 0)
 		{
-			_state = __states::ERROR;
+			state_ = __states::ERROR;
 			return;
 		}
-		_state = __states::SUCCESS;
+		state_ = __states::SUCCESS;
 	}
 }
 
 void ROBO_SNTP_protocol::request(const std::string& host_name)
 {
 	clear();
-	if (!_UDP_started)
+	if (!UDP_started_)
 	{
-		start(_local_port);
-		if (!_UDP_started)
+		start(local_port_);
+		if (!UDP_started_)
 		{
-			_state = __states::ERROR;
+			state_ = __states::ERROR;
 			return;
 		}
 	}
-	_ROBO_DNS.resolve(host_name);
-	_state = __states::RESOLVING;
+	ROBO_DNS_.resolve(host_name);
+	state_ = __states::RESOLVING;
 }
 
 void ROBO_SNTP_protocol::start(const int port)
 {
-	_local_port = port;
-	_UDP_started = _UDP.start(port);
+	local_port_ = port;
+	UDP_started_ = UDP_.start(port);
 }
 
 void ROBO_SNTP_protocol::stop()
 {
-	_UDP.stop();
-	_UDP_started = false;
+	UDP_.stop();
+	UDP_started_ = false;
 }

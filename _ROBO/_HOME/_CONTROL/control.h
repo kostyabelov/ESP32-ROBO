@@ -57,108 +57,108 @@ class CONTROL: public HOME
 			GENERATOR
 		};
 	private:
-		ROBO_SIM800L& _SIM800L;
-		CONTROL_settings& _settings;
-		CONTROL_power_control& _power_control;
+		ROBO_SIM800L& SIM800L_;
+		CONTROL_settings& settings_;
+		CONTROL_power_control& power_control_;
 		struct __amplitude
 		{
 			private:
 				static constexpr auto BUFFER_SIZE = 20;
-				int _buffer[BUFFER_SIZE]{};
-				int _current{0};
-				int _fails{0};
-				int _average{0};
-				bool _clear{true};
+				int buffer_[BUFFER_SIZE]{};
+				int current_{0};
+				int fails_{0};
+				int average_{0};
+				bool clear_{true};
 			public:
 				int average() const
 				{
-					return _average;
+					return average_;
 				}
 				void clear()
 				{
-					_average = 0;
+					average_ = 0;
 					for (int i = 0; i < BUFFER_SIZE; ++i)
 					{
-						_buffer[i] = 0;
+						buffer_[i] = 0;
 					}
-					_current = 0;
-					_clear = true;
+					current_ = 0;
+					clear_ = true;
 				}
 				void set(const int amplitude)
 				{
 					if (amplitude > 0)
 					{
-						_fails = 0;
-						_buffer[_current++] = amplitude;
-						if (BUFFER_SIZE == _current)
+						fails_ = 0;
+						buffer_[current_++] = amplitude;
+						if (BUFFER_SIZE == current_)
 						{
-							_current = 0;
+							current_ = 0;
 						}
 						int sum = 0;
 						int counter = 0;
 						for (int i = 0; i < BUFFER_SIZE; ++i)
 						{
-							if (_buffer[i] != 0)
+							if (buffer_[i] != 0)
 							{
-								sum += _buffer[i];
+								sum += buffer_[i];
 								++counter;
 							}
 						}
-						_average = sum / counter;
-						_clear = false;
+						average_ = sum / counter;
+						clear_ = false;
 					}
-					else if (!_clear)
+					else if (!clear_)
 					{
-						++_fails;
-						if (_fails > MAXIMAL_MEASURE_FAILS)
+						++fails_;
+						if (fails_ > MAXIMAL_MEASURE_FAILS)
 						{
 							clear();
 						}
 					}
 				}
 		};
-		__amplitude _amplitude[CONTROL_voltage_measure::CHANNELS]{};
-		CONTROL_voltage_measure::__measure_result _measure_results[CONTROL_voltage_measure::CHANNELS]{};
-		__L_states _L_state{__L_states::POWER_ON};
-		__L_states _L_state_previous{__L_states::POWER_ON};
-		ROBO_flag _L_state_changed;
-		__L_states _S_state{__L_states::POWER_ON};
-		__phase_shifts _S_phase_shift{__phase_shifts::UNKNOWN};
-		__phase_shifts _S_phase_shift_current{__phase_shifts::UNKNOWN};
-		int _S_phase_shift_counter{0};
-		__S_connection _S_connection{__S_connection::UNKNOWN};
+		__amplitude amplitude_[CONTROL_voltage_measure::CHANNELS]{};
+		CONTROL_voltage_measure::__measure_result measure_results_[CONTROL_voltage_measure::CHANNELS]{};
+		__L_states L_state_{__L_states::POWER_ON};
+		__L_states L_state_previous_{__L_states::POWER_ON};
+		ROBO_flag L_state_changed_;
+		__L_states S_state_{__L_states::POWER_ON};
+		__phase_shifts S_phase_shift_{__phase_shifts::UNKNOWN};
+		__phase_shifts S_phase_shift_current_{__phase_shifts::UNKNOWN};
+		int S_phase_shift_counter_{0};
+		__S_connection S_connection_{__S_connection::UNKNOWN};
 	public:
 		inline ROBO_SIM800L& SIM800L()
 		{
-			return _SIM800L;
+			return SIM800L_;
 		}
 		inline CONTROL_power_control& power_control()
 		{
-			return _power_control;
+			return power_control_;
 		}
 		inline __L_states L_state()
 		{
-			return _L_state;
+			return L_state_;
 		}
 		inline __L_states L_state_previous()
 		{
-			return _L_state_previous;
+			return L_state_previous_;
 		}
 		inline bool L_state_changed()
 		{
-			return _L_state_changed.is_set_reset();
+			return L_state_changed_.is_set_reset();
 		}
 		inline __L_states S_state()
 		{
-			return _S_state;
+			return S_state_;
 		}
 		inline __phase_shifts S_phase_shift()
 		{
-			return _S_phase_shift;
+			return S_phase_shift_;
 		}
 		inline __S_connection S_connection()
 		{
-			return _S_connection;
+			return S_connection_;
 		}
 		int amplitude(const int channel);
 		int voltage(const int channel);
@@ -167,8 +167,8 @@ class CONTROL: public HOME
 		void set_measure_results();
 		CONTROL(ROBO_AHT21& AHT21, ROBO_BMP280& BMP280, ROBO_SIM800L& SIM800L, CONTROL_settings& settings, CONTROL_power_control& power_control):
 			HOME(AHT21, BMP280),
-			_SIM800L(SIM800L),
-			_settings(settings),
-			_power_control(power_control)
+			SIM800L_(SIM800L),
+			settings_(settings),
+			power_control_(power_control)
 		{}
 };

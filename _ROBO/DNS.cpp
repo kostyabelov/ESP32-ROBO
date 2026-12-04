@@ -4,31 +4,31 @@
 
 ROBO_DNS::ROBO_DNS()
 {
-	_resolve_queue_handle = xQueueCreate(1, sizeof(__resolve_data));
+	resolve_queue_handle_ = xQueueCreate(1, sizeof(__resolve_data));
 }
 
 void ROBO_DNS::callback(const char*, const ip_addr_t* ip_addr, void* arg)
 {
 	auto* const DNS = static_cast<ROBO_DNS*>(arg);
-	if (DNS->_resolve_queue_handle == nullptr)
+	if (DNS->resolve_queue_handle_ == nullptr)
 	{
 		return;
 	}
 	__resolve_data resolve_data{};
-	resolve_data._state = __resolve_state::FAILED;
+	resolve_data.state_ = __resolve_state::FAILED;
 	if (ip_addr != nullptr)
 	{
-		resolve_data._ip_addr = *ip_addr;
-		resolve_data._state = __resolve_state::RESOLVED;
+		resolve_data.ip_addr_ = *ip_addr;
+		resolve_data.state_ = __resolve_state::RESOLVED;
 	}
-	xQueueOverwrite(DNS->_resolve_queue_handle, &resolve_data);
+	xQueueOverwrite(DNS->resolve_queue_handle_, &resolve_data);
 }
 
 void ROBO_DNS::resolve_on_tcpip(void* arg)
 {
 	auto* const dns = static_cast<ROBO_DNS*>(arg);
 	ip_addr_t ip_addr{};
-	const err_t err = dns_gethostbyname_addrtype(dns->_hostname.c_str(), &ip_addr, callback, dns, LWIP_DNS_ADDRTYPE_IPV4);
+	const err_t err = dns_gethostbyname_addrtype(dns->hostname_.c_str(), &ip_addr, callback, dns, LWIP_DNS_ADDRTYPE_IPV4);
 	if (err == ERR_OK)
 	{
 		callback(nullptr, &ip_addr, dns);
@@ -41,11 +41,11 @@ void ROBO_DNS::resolve_on_tcpip(void* arg)
 
 void ROBO_DNS::resolve(const std::string &name)
 {
-	if (_resolve_queue_handle == nullptr)
+	if (resolve_queue_handle_ == nullptr)
 	{
 		return;
 	}
-	_hostname = name;
+	hostname_ = name;
 	if (tcpip_try_callback(resolve_on_tcpip, this) != ERR_OK)
 	{
 		callback(nullptr, nullptr, this);
@@ -54,17 +54,17 @@ void ROBO_DNS::resolve(const std::string &name)
 
 ROBO_DNS::__resolve_state ROBO_DNS::state(ip_addr_t &ip_addr)
 {
-	if (_resolve_queue_handle == nullptr)
+	if (resolve_queue_handle_ == nullptr)
 	{
 		return __resolve_state::FAILED;
 	}
-	if (xQueueReceive(_resolve_queue_handle, &_resolve_data, 0) != pdTRUE)
+	if (xQueueReceive(resolve_queue_handle_, &resolve_data_, 0) != pdTRUE)
 	{
 		return __resolve_state::PENDING;
 	}
-	if (_resolve_data._state == __resolve_state::RESOLVED)
+	if (resolve_data_.state_ == __resolve_state::RESOLVED)
 	{
-		ip_addr = _resolve_data._ip_addr;
+		ip_addr = resolve_data_.ip_addr_;
 	}
-	return _resolve_data._state;
+	return resolve_data_.state_;
 }

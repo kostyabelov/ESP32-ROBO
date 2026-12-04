@@ -14,7 +14,7 @@ ROBO_flag ROOM_settings::__fields::light_state[MAX_LIGHTS];
 
 void ROOM_settings::correct_automatic_temperature()
 {
-	float& t = _data_3._automatic_temperature;
+	float& t = data_3_.automatic_temperature_;
 	if (!std::isfinite(t))
 	{
 		t = AUTOMATIC_TEMPERATURE::MINIMAL;
@@ -26,71 +26,71 @@ void ROOM_settings::correct_automatic_temperature()
 
 void ROOM_settings::correct_power_relay_mode()
 {
-	if (_data_3._power_relay_mode > POWER_RELAY::MAX_MODE)
+	if (data_3_.power_relay_mode_ > POWER_RELAY::MAX_MODE)
 	{
-		_data_3._power_relay_mode = 0;
+		data_3_.power_relay_mode_ = 0;
 	}
 	correct_max_heaters();
 }
 
 void ROOM_settings::correct_max_heaters()
 {
-	if (_data_3._max_heaters > MAX_HEATERS)
+	if (data_3_.max_heaters_ > MAX_HEATERS)
 	{
-		_data_3._max_heaters = MAX_HEATERS;
+		data_3_.max_heaters_ = MAX_HEATERS;
 	}
-	if (POWER_RELAY::MODES::HEATING == _data_3._power_relay_mode && 0 == _data_3._max_heaters)
+	if (POWER_RELAY::MODES::HEATING == data_3_.power_relay_mode_ && 0 == data_3_.max_heaters_)
 	{
-		_data_3._max_heaters = MAX_HEATERS;
+		data_3_.max_heaters_ = MAX_HEATERS;
 	}
 	correct_heating_mode();
 }
 
 void ROOM_settings::correct_heating_mode()
 {
-	if (_data_3._max_heaters)
+	if (data_3_.max_heaters_)
 	{
-		if (_data_3._heating_mode != HEATING_MODES::OFF && _data_3._heating_mode != HEATING_MODES::AUTOMATIC && _data_3._heating_mode != HEATING_MODES::MANUAL)
+		if (data_3_.heating_mode_ != HEATING_MODES::OFF && data_3_.heating_mode_ != HEATING_MODES::AUTOMATIC && data_3_.heating_mode_ != HEATING_MODES::MANUAL)
 		{
-			_data_3._heating_mode = HEATING_MODES::OFF;
+			data_3_.heating_mode_ = HEATING_MODES::OFF;
 		}
-		if (HEATING_MODES::OFF == _data_3._heating_mode && _data_3._power_relay_mode != POWER_RELAY::MODES::HEATING)
+		if (HEATING_MODES::OFF == data_3_.heating_mode_ && data_3_.power_relay_mode_ != POWER_RELAY::MODES::HEATING)
 		{
-			_data_3._heating_mode = HEATING_MODES::MANUAL;
+			data_3_.heating_mode_ = HEATING_MODES::MANUAL;
 		}
 	}
 	else
 	{
-		_data_3._heating_mode = HEATING_MODES::OFF;
+		data_3_.heating_mode_ = HEATING_MODES::OFF;
 	}
 }
 
 void ROOM_settings::correct_RS_name()
 {
-	if ('\0' == _data_3._RS_name[0])
+	if ('\0' == data_3_.RS_name_[0])
 	{
-		zero_strncpy(__data_3::DEFAULTS::RS_NAME, _data_3._RS_name, __data_3::SIZES::RS_NAME);
+		zero_strncpy(__data_3::DEFAULTS::RS_NAME, data_3_.RS_name_, __data_3::SIZES::RS_NAME);
 	}
 }
 
 void ROOM_settings::correct_RS_state()
 {
-	_data_3._RS_state = _data_3._RS_state && (POWER_RELAY::MODES::RS == _data_3._power_relay_mode);
+	data_3_.RS_state_ = data_3_.RS_state_ && (POWER_RELAY::MODES::RS == data_3_.power_relay_mode_);
 }
 
 void ROOM_settings::correct_RS_timer_hour_on()
 {
-	if (_data_3._RS_timer_hour_on > RS_TIMER_MAX_HOUR)
+	if (data_3_.RS_timer_hour_on_ > RS_TIMER_MAX_HOUR)
 	{
-		_data_3._RS_timer_hour_on = RS_TIMER_MAX_HOUR;
+		data_3_.RS_timer_hour_on_ = RS_TIMER_MAX_HOUR;
 	}
 }
 
 void ROOM_settings::correct_RS_timer_hour_off()
 {
-	if (_data_3._RS_timer_hour_off > RS_TIMER_MAX_HOUR)
+	if (data_3_.RS_timer_hour_off_ > RS_TIMER_MAX_HOUR)
 	{
-		_data_3._RS_timer_hour_off = RS_TIMER_MAX_HOUR;
+		data_3_.RS_timer_hour_off_ = RS_TIMER_MAX_HOUR;
 	}
 }
 
@@ -109,28 +109,28 @@ void ROOM_settings::correct_lights_mode(uint8_t& mode)
 
 void ROOM_settings::correct_lights_12_mode()
 {
-	correct_lights_mode(_data_3._lights_12_mode);
+	correct_lights_mode(data_3_.lights_12_mode_);
 }
 
 void ROOM_settings::correct_lights_23_mode()
 {
-	correct_lights_mode(_data_3._lights_23_mode);
+	correct_lights_mode(data_3_.lights_23_mode_);
 }
 
 void ROOM_settings::correct_lights_34_mode()
 {
-	correct_lights_mode(_data_3._lights_34_mode);
+	correct_lights_mode(data_3_.lights_34_mode_);
 }
 
 void ROOM_settings::correct_lights_timeout()
 {
-	if (_data_3._lights_timeout < MIN_LIGHTS_TIMEOUT)
+	if (data_3_.lights_timeout_ < MIN_LIGHTS_TIMEOUT)
 	{
-		_data_3._lights_timeout = MIN_LIGHTS_TIMEOUT;
+		data_3_.lights_timeout_ = MIN_LIGHTS_TIMEOUT;
 	}
-	if (_data_3._lights_timeout > MAX_LIGHTS_TIMEOUT)
+	if (data_3_.lights_timeout_ > MAX_LIGHTS_TIMEOUT)
 	{
-		_data_3._lights_timeout = MAX_LIGHTS_TIMEOUT;
+		data_3_.lights_timeout_ = MAX_LIGHTS_TIMEOUT;
 	}
 }
 
@@ -138,18 +138,18 @@ void ROOM_settings::correct_button_mode(const uint8_t button)
 {
 	if (button < MAX_LIGHTS)
 	{
-		if (_data_3._button_mode[button] > MAX_BUTTON_MODE)
+		if (data_3_.button_mode_[button] > MAX_BUTTON_MODE)
 		{
-			_data_3._button_mode[button] = BUTTON_MODES::LOW;
+			data_3_.button_mode_[button] = BUTTON_MODES::LOW;
 		}
 	}
 }
 
 void ROOM_settings::correct_max_lights()
 {
-	if (_data_3._max_lights > MAX_LIGHTS)
+	if (data_3_.max_lights_ > MAX_LIGHTS)
 	{
-		_data_3._max_lights = MAX_LIGHTS;
+		data_3_.max_lights_ = MAX_LIGHTS;
 	}
 }
 
@@ -157,33 +157,33 @@ void ROOM_settings::correct_light_state(const uint8_t light)
 {
 	if (light < MAX_LIGHTS)
 	{
-		_data_3._light_state[light] = _data_3._light_state[light] && (light < _data_3._max_lights);
+		data_3_.light_state_[light] = data_3_.light_state_[light] && (light < data_3_.max_lights_);
 	}
 }
 
 void ROOM_settings::correct_S_connection_change_delay()
 {
-	if (_data_3._S_connection_change_delay < MINIMAL_S_CONNECTION_CHANGE_DELAY)
+	if (data_3_.S_connection_change_delay_ < MINIMAL_S_CONNECTION_CHANGE_DELAY)
 	{
-		_data_3._S_connection_change_delay = MINIMAL_S_CONNECTION_CHANGE_DELAY;
+		data_3_.S_connection_change_delay_ = MINIMAL_S_CONNECTION_CHANGE_DELAY;
 	}
-	if (_data_3._S_connection_change_delay > MAXIMAL_S_CONNECTION_CHANGE_DELAY)
+	if (data_3_.S_connection_change_delay_ > MAXIMAL_S_CONNECTION_CHANGE_DELAY)
 	{
-		_data_3._S_connection_change_delay = MAXIMAL_S_CONNECTION_CHANGE_DELAY;
+		data_3_.S_connection_change_delay_ = MAXIMAL_S_CONNECTION_CHANGE_DELAY;
 	}
 }
 
 float ROOM_settings::automatic_temperature()
 {
-	return _data_3._automatic_temperature;
+	return data_3_.automatic_temperature_;
 }
 
 void ROOM_settings::set_automatic_temperature(const float automatic_temperature)
 {
-	const float last = _data_3._automatic_temperature;
-	_data_3._automatic_temperature = automatic_temperature;
+	const float last = data_3_.automatic_temperature_;
+	data_3_.automatic_temperature_ = automatic_temperature;
 	correct_automatic_temperature();
-	const bool changed = last != _data_3._automatic_temperature;
+	const bool changed = last != data_3_.automatic_temperature_;
 	set_changed(changed, __fields::automatic_temperature);
 }
 
@@ -199,117 +199,117 @@ void ROOM_settings::step_up_automatic_temperature()
 
 uint8_t ROOM_settings::power_relay_mode()
 {
-	return _data_3._power_relay_mode;
+	return data_3_.power_relay_mode_;
 }
 
 void ROOM_settings::set_power_relay_mode(const uint8_t power_relay_mode)
 {
-	const uint8_t last = _data_3._power_relay_mode;
-	const bool last_RS_state = _data_3._RS_state;
-	_data_3._power_relay_mode = power_relay_mode;
+	const uint8_t last = data_3_.power_relay_mode_;
+	const bool last_RS_state = data_3_.RS_state_;
+	data_3_.power_relay_mode_ = power_relay_mode;
 	correct_power_relay_mode();
 	correct_RS_state();
-	const bool changed = last != _data_3._power_relay_mode;
-	const bool RS_state_changed = last_RS_state != _data_3._RS_state;
+	const bool changed = last != data_3_.power_relay_mode_;
+	const bool RS_state_changed = last_RS_state != data_3_.RS_state_;
 	set_changed(changed, __fields::power_relay_mode);
 	set_changed(RS_state_changed, __fields::RS_state);
-	if (changed && POWER_RELAY::MODES::HEATING == _data_3._power_relay_mode)
+	if (changed && POWER_RELAY::MODES::HEATING == data_3_.power_relay_mode_)
 	{
-		_data_3._heating_mode = HEATING_MODES::OFF;
+		data_3_.heating_mode_ = HEATING_MODES::OFF;
 		correct_heating_mode();
 	}
 }
 
 uint8_t ROOM_settings::max_heaters()
 {
-	return _data_3._max_heaters;
+	return data_3_.max_heaters_;
 }
 
 bool ROOM_settings::heating_enabled()
 {
-	return _data_3._max_heaters != 0;
+	return data_3_.max_heaters_ != 0;
 }
 
 void ROOM_settings::set_max_heaters(const uint8_t max_heaters)
 {
-	const uint8_t last = _data_3._max_heaters;
-	const uint8_t last_heating_mode = _data_3._heating_mode;
-	_data_3._max_heaters = max_heaters;
+	const uint8_t last = data_3_.max_heaters_;
+	const uint8_t last_heating_mode = data_3_.heating_mode_;
+	data_3_.max_heaters_ = max_heaters;
 	correct_max_heaters();
-	const bool changed = last != _data_3._max_heaters;
-	const bool heating_mode_changed = last_heating_mode != _data_3._heating_mode;
+	const bool changed = last != data_3_.max_heaters_;
+	const bool heating_mode_changed = last_heating_mode != data_3_.heating_mode_;
 	set_changed(changed);
 	set_changed(heating_mode_changed, __fields::heating_mode);
 }
 
 uint8_t ROOM_settings::lights_12_mode()
 {
-	return _data_3._lights_12_mode;
+	return data_3_.lights_12_mode_;
 }
 
 void ROOM_settings::set_lights_12_mode(const uint8_t lights_mode)
 {
-	const uint8_t last = _data_3._lights_12_mode;
-	_data_3._lights_12_mode = lights_mode;
+	const uint8_t last = data_3_.lights_12_mode_;
+	data_3_.lights_12_mode_ = lights_mode;
 	correct_lights_12_mode();
-	set_changed(last != _data_3._lights_12_mode);
+	set_changed(last != data_3_.lights_12_mode_);
 }
 
 uint8_t ROOM_settings::lights_23_mode()
 {
-	return _data_3._lights_23_mode;
+	return data_3_.lights_23_mode_;
 }
 
 void ROOM_settings::set_lights_23_mode(const uint8_t lights_mode)
 {
-	const uint8_t last = _data_3._lights_23_mode;
-	_data_3._lights_23_mode = lights_mode;
+	const uint8_t last = data_3_.lights_23_mode_;
+	data_3_.lights_23_mode_ = lights_mode;
 	correct_lights_23_mode();
-	set_changed(last != _data_3._lights_23_mode);
+	set_changed(last != data_3_.lights_23_mode_);
 }
 
 uint8_t ROOM_settings::lights_34_mode()
 {
-	return _data_3._lights_34_mode;
+	return data_3_.lights_34_mode_;
 }
 
 void ROOM_settings::set_lights_34_mode(const uint8_t lights_mode)
 {
-	const uint8_t last = _data_3._lights_34_mode;
-	_data_3._lights_34_mode = lights_mode;
+	const uint8_t last = data_3_.lights_34_mode_;
+	data_3_.lights_34_mode_ = lights_mode;
 	correct_lights_34_mode();
-	set_changed(last != _data_3._lights_34_mode);
+	set_changed(last != data_3_.lights_34_mode_);
 }
 
 ROBO_timer::tick_t ROOM_settings::lights_timeout()
 {
-	return _data_3._lights_timeout;
+	return data_3_.lights_timeout_;
 }
 
 void ROOM_settings::set_lights_timeout(const ROBO_timer::tick_t lights_timeout)
 {
-	const ROBO_timer::tick_t last = _data_3._lights_timeout;
-	_data_3._lights_timeout = lights_timeout;
+	const ROBO_timer::tick_t last = data_3_.lights_timeout_;
+	data_3_.lights_timeout_ = lights_timeout;
 	correct_lights_timeout();
-	set_changed(last != _data_3._lights_timeout);
+	set_changed(last != data_3_.lights_timeout_);
 }
 
 uint8_t ROOM_settings::max_lights()
 {
-	return _data_3._max_lights;
+	return data_3_.max_lights_;
 }
 
 bool ROOM_settings::light_exists(const uint8_t light)
 {
-	return light < _data_3._max_lights;
+	return light < data_3_.max_lights_;
 }
 
 void ROOM_settings::set_max_lights(const uint8_t max_lights)
 {
-	const uint8_t last = _data_3._max_lights;
-	_data_3._max_lights = max_lights;
+	const uint8_t last = data_3_.max_lights_;
+	data_3_.max_lights_ = max_lights;
 	correct_max_lights();
-	const bool changed = last != _data_3._max_lights;
+	const bool changed = last != data_3_.max_lights_;
 	set_changed(changed);
 	if (changed)
 	{
@@ -322,50 +322,50 @@ void ROOM_settings::set_max_lights(const uint8_t max_lights)
 
 uint8_t ROOM_settings::heating_mode()
 {
-	return _data_3._heating_mode;
+	return data_3_.heating_mode_;
 }
 
 void ROOM_settings::set_heating_mode(const uint8_t heating_mode)
 {
-	const uint8_t last = _data_3._heating_mode;
-	_data_3._heating_mode = heating_mode;
+	const uint8_t last = data_3_.heating_mode_;
+	data_3_.heating_mode_ = heating_mode;
 	correct_heating_mode();
-	const bool changed = last != _data_3._heating_mode;
+	const bool changed = last != data_3_.heating_mode_;
 	set_changed(changed, __fields::heating_mode);
 }
 
 std::string ROOM_settings::RS_name()
 {
-	return _data_3._RS_name;
+	return data_3_.RS_name_;
 }
 
 void ROOM_settings::set_RS_name(const std::string& RS_name)
 {
-	const std::string last = _data_3._RS_name;
-	zero_strncpy(RS_name, _data_3._RS_name, __data_3::SIZES::RS_NAME);
+	const std::string last = data_3_.RS_name_;
+	zero_strncpy(RS_name, data_3_.RS_name_, __data_3::SIZES::RS_NAME);
 	correct_RS_name();
-	const bool changed = last != _data_3._RS_name;
+	const bool changed = last != data_3_.RS_name_;
 	set_changed(changed);
 }
 
 bool ROOM_settings::RS_enabled()
 {
-	return POWER_RELAY::MODES::RS == _data_3._power_relay_mode;
+	return POWER_RELAY::MODES::RS == data_3_.power_relay_mode_;
 }
 
 bool ROOM_settings::RS_state()
 {
-	return _data_3._RS_state;
+	return data_3_.RS_state_;
 }
 
 void ROOM_settings::set_RS_state(const bool RS_state, const bool timer)
 {
 	if (!RS_timer_enabled() || timer)
 	{
-		const bool last = _data_3._RS_state;
-		_data_3._RS_state = RS_state;
+		const bool last = data_3_.RS_state_;
+		data_3_.RS_state_ = RS_state;
 		correct_RS_state();
-		const bool changed = last != _data_3._RS_state;
+		const bool changed = last != data_3_.RS_state_;
 		set_changed(changed, __fields::RS_state);
 	}
 }
@@ -377,14 +377,14 @@ void ROOM_settings::set_RS_state(const int RS_state)
 
 bool ROOM_settings::RS_timer_enabled()
 {
-	return _data_3._RS_timer_enabled;
+	return data_3_.RS_timer_enabled_;
 }
 
 void ROOM_settings::set_RS_timer_enabled(const bool timer_enabled)
 {
-	const bool last = _data_3._RS_timer_enabled;
-	_data_3._RS_timer_enabled = timer_enabled;
-	const bool changed = last != _data_3._RS_timer_enabled;
+	const bool last = data_3_.RS_timer_enabled_;
+	data_3_.RS_timer_enabled_ = timer_enabled;
+	const bool changed = last != data_3_.RS_timer_enabled_;
 	set_changed(changed, __fields::RS_timer_enabled);
 }
 
@@ -395,29 +395,29 @@ void ROOM_settings::set_RS_timer_enabled(const int RS_timer_enabled)
 
 uint8_t ROOM_settings::RS_timer_hour_on()
 {
-	return _data_3._RS_timer_hour_on;
+	return data_3_.RS_timer_hour_on_;
 }
 
 void ROOM_settings::set_RS_timer_hour_on(const uint8_t timer_hour_on)
 {
-	const uint8_t last = _data_3._RS_timer_hour_on;
-	_data_3._RS_timer_hour_on = timer_hour_on;
+	const uint8_t last = data_3_.RS_timer_hour_on_;
+	data_3_.RS_timer_hour_on_ = timer_hour_on;
 	correct_RS_timer_hour_on();
-	const bool changed = last != _data_3._RS_timer_hour_on;
+	const bool changed = last != data_3_.RS_timer_hour_on_;
 	set_changed(changed, __fields::RS_timer_hour_on);
 }
 
 uint8_t ROOM_settings::RS_timer_hour_off()
 {
-	return _data_3._RS_timer_hour_off;
+	return data_3_.RS_timer_hour_off_;
 }
 
 void ROOM_settings::set_RS_timer_hour_off(const uint8_t timer_hour_off)
 {
-	const uint8_t last = _data_3._RS_timer_hour_off;
-	_data_3._RS_timer_hour_off = timer_hour_off;
+	const uint8_t last = data_3_.RS_timer_hour_off_;
+	data_3_.RS_timer_hour_off_ = timer_hour_off;
 	correct_RS_timer_hour_off();
-	const bool changed = last != _data_3._RS_timer_hour_off;
+	const bool changed = last != data_3_.RS_timer_hour_off_;
 	set_changed(changed, __fields::RS_timer_hour_off);
 }
 
@@ -475,7 +475,7 @@ uint8_t ROOM_settings::button_mode(const uint8_t button)
 	{
 		return BUTTON_MODES::LOW;
 	}
-	return _data_3._button_mode[button];
+	return data_3_.button_mode_[button];
 }
 
 void ROOM_settings::set_button_mode(const uint8_t button, uint8_t button_mode)
@@ -484,10 +484,10 @@ void ROOM_settings::set_button_mode(const uint8_t button, uint8_t button_mode)
 	{
 		return;
 	}
-	const uint8_t last = _data_3._button_mode[button];
-	_data_3._button_mode[button] = button_mode;
+	const uint8_t last = data_3_.button_mode_[button];
+	data_3_.button_mode_[button] = button_mode;
 	correct_button_mode(button);
-	set_changed(last != _data_3._button_mode[button]);
+	set_changed(last != data_3_.button_mode_[button]);
 }
 
 bool ROOM_settings::light_state(const uint8_t light)
@@ -496,7 +496,7 @@ bool ROOM_settings::light_state(const uint8_t light)
 	{
 		return false;
 	}
-	return _data_3._light_state[light];
+	return data_3_.light_state_[light];
 }
 
 void ROOM_settings::set_light_state(const uint8_t light, bool light_state)
@@ -505,10 +505,10 @@ void ROOM_settings::set_light_state(const uint8_t light, bool light_state)
 	{
 		return;
 	}
-	const bool last = _data_3._light_state[light];
-	_data_3._light_state[light] = light_state;
+	const bool last = data_3_.light_state_[light];
+	data_3_.light_state_[light] = light_state;
 	correct_light_state(light);
-	const bool changed = last != _data_3._light_state[light];
+	const bool changed = last != data_3_.light_state_[light];
 	set_changed(changed, __fields::light_state[light]);
 }
 
@@ -519,15 +519,15 @@ void ROOM_settings::set_light_state(const uint8_t light, const int light_state)
 
 uint8_t ROOM_settings::S_connection_change_delay()
 {
-	return _data_3._S_connection_change_delay;
+	return data_3_.S_connection_change_delay_;
 }
 
 void ROOM_settings::set_S_connection_change_delay(const uint8_t S_connection_change_delay)
 {
-	const uint8_t last = _data_3._S_connection_change_delay;
-	_data_3._S_connection_change_delay = S_connection_change_delay;
+	const uint8_t last = data_3_.S_connection_change_delay_;
+	data_3_.S_connection_change_delay_ = S_connection_change_delay;
 	correct_S_connection_change_delay();
-	const bool changed = last != _data_3._S_connection_change_delay;
+	const bool changed = last != data_3_.S_connection_change_delay_;
 	set_changed(changed);
 }
 

@@ -316,26 +316,26 @@ class ROBO_ICM20948: public ROBO_base
 				static constexpr uint8_t SRST				= 0x00000001;
 			};
 		};
-		gpio_num_t _SCLK_gpio_num{GPIO_NUM_NC};
-		gpio_num_t _SDO_gpio_num{GPIO_NUM_NC};
-		gpio_num_t _SDI_gpio_num{GPIO_NUM_NC};
-		gpio_num_t _NCS_gpio_num{GPIO_NUM_NC};
-		static gpio_num_t _INT_gpio_num;
-		static spi_host_device_t _spi_host_device;
-		static spi_device_handle_t _spi_device_handle;
-		static TaskHandle_t _Notify_Task_Handle;
-		ROBO_math::vector _v_g;
-		ROBO_math::vector _v_DPS;
-		ROBO_math::vector _v_uT;
-		bool _FCHOICE{false};
-		uint8_t _SMPLRT_DIV{};
-		__GYRO_FS _GYRO_FS{__GYRO_FS::VALUE_250DPS};
-		uint8_t _GYRO_DLPFCFG{};
-		__ACCEL_FS _ACCEL_FS{__ACCEL_FS::VALUE_2G};
-		uint8_t _ACCEL_DLPFCFG{};
-		float _ACCEL_g_resolution{};
-		float _GYRO_DPS_resolution{};
-		float _output_rate{DEFAULT_OUTPUT_RATE};
+		gpio_num_t SCLK_gpio_num_{GPIO_NUM_NC};
+		gpio_num_t SDO_gpio_num_{GPIO_NUM_NC};
+		gpio_num_t SDI_gpio_num_{GPIO_NUM_NC};
+		gpio_num_t NCS_gpio_num_{GPIO_NUM_NC};
+		static gpio_num_t INT_gpio_num_;
+		static spi_host_device_t spi_host_device_;
+		static spi_device_handle_t spi_device_handle_;
+		static TaskHandle_t Notify_Task_Handle_;
+		ROBO_math::vector v_g_;
+		ROBO_math::vector v_DPS_;
+		ROBO_math::vector v_uT_;
+		bool FCHOICE_{false};
+		uint8_t SMPLRT_DIV_{};
+		__GYRO_FS GYRO_FS_{__GYRO_FS::VALUE_250DPS};
+		uint8_t GYRO_DLPFCFG_{};
+		__ACCEL_FS ACCEL_FS_{__ACCEL_FS::VALUE_2G};
+		uint8_t ACCEL_DLPFCFG_{};
+		float ACCEL_g_resolution_{};
+		float GYRO_DPS_resolution_{};
+		float output_rate_{DEFAULT_OUTPUT_RATE};
 		static void IRAM_ATTR ISR(void* args);
 		static uint8_t SPI_register_read(const uint8_t ID);
 		static void SPI_register_write(const uint8_t ID, const uint8_t value);
@@ -351,56 +351,56 @@ class ROBO_ICM20948: public ROBO_base
 	public:
 		float output_rate() const
 		{
-			return _output_rate;
+			return output_rate_;
 		}
 		inline const ROBO_math::vector& v_g() const
 		{
-			return _v_g;
+			return v_g_;
 		}
 		inline const ROBO_math::vector& v_DPS() const
 		{
-			return _v_DPS;
+			return v_DPS_;
 		}
 		inline const ROBO_math::vector& v_uT() const
 		{
-			return _v_uT;
+			return v_uT_;
 		}
 		void set_FCHOICE(const bool FCHOICE)
 		{
-			_FCHOICE = FCHOICE;
+			FCHOICE_ = FCHOICE;
 		}
 		void set_SMPLRT_DIV(const uint8_t SMPLRT_DIV)
 		{
-			_SMPLRT_DIV = SMPLRT_DIV;
+			SMPLRT_DIV_ = SMPLRT_DIV;
 		}
 		void set_GYRO_FS(const __GYRO_FS GYRO_FS)
 		{
-			_GYRO_FS = GYRO_FS;
+			GYRO_FS_ = GYRO_FS;
 		}
 		void set_GYRO_DLPFCFG(const uint8_t GYRO_DLPFCFG)
 		{
 		}
 		void set_ACCEL_FS(const __ACCEL_FS ACCEL_FS)
 		{
-			_ACCEL_FS = ACCEL_FS;
+			ACCEL_FS_ = ACCEL_FS;
 		}
 		void set_ACCEL_DLPFCFG(const uint8_t ACCEL_DLPFCFG)
 		{
-			_ACCEL_DLPFCFG = ACCEL_DLPFCFG;
+			ACCEL_DLPFCFG_ = ACCEL_DLPFCFG;
 		}
 		void set_spi_host_device(const spi_host_device_t spi_host_device)
 		{
-			_spi_host_device = spi_host_device;
+			spi_host_device_ = spi_host_device;
 		}
 		esp_err_t initialize() override;
 		void process() override;
 		static void set_Notify_Task_Handle(const TaskHandle_t Notify_Task_Handle);
 		ROBO_ICM20948(const gpio_num_t SCLK_gpio_num, const gpio_num_t SDO_gpio_num, const gpio_num_t SDI_gpio_num, const gpio_num_t NCS_gpio_num, const gpio_num_t INT_gpio_num):
-			_SCLK_gpio_num(SCLK_gpio_num),
-			_SDO_gpio_num(SDO_gpio_num),
-			_SDI_gpio_num(SDI_gpio_num),
-			_NCS_gpio_num(NCS_gpio_num)
+			SCLK_gpio_num_(SCLK_gpio_num),
+			SDO_gpio_num_(SDO_gpio_num),
+			SDI_gpio_num_(SDI_gpio_num),
+			NCS_gpio_num_(NCS_gpio_num)
 		{
-			_INT_gpio_num = INT_gpio_num;
+			INT_gpio_num_ = INT_gpio_num;
 		}
 };

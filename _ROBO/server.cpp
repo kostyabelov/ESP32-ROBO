@@ -5,29 +5,29 @@
 
 int ROBO_server::accept_socket()
 {
-	if (_server_socket_fd != -1)
+	if (server_socket_fd_ != -1)
 	{
-		return accept(_server_socket_fd, nullptr, nullptr);
+		return accept(server_socket_fd_, nullptr, nullptr);
 	}
 	return -1;
 }
 
 esp_err_t ROBO_server::start(const uint16_t port)
 {
-	if (-1 == _server_socket_fd)
+	if (-1 == server_socket_fd_)
 	{
 		if (port)
 		{
-			_port = port;
+			port_ = port;
 		}
-		_server_socket_fd = socket(AF_INET , SOCK_STREAM, 0);
-		if (-1 == _server_socket_fd)
+		server_socket_fd_ = socket(AF_INET , SOCK_STREAM, 0);
+		if (-1 == server_socket_fd_)
 		{
 			ESP_LOGE(TAG, "Can not create socket: %d", errno);
 			return ESP_FAIL;
 		}
 		int one = 1;
-		if (setsockopt(_server_socket_fd, SOL_SOCKET, SO_REUSEADDR, &one, sizeof(one)) < 0)
+		if (setsockopt(server_socket_fd_, SOL_SOCKET, SO_REUSEADDR, &one, sizeof(one)) < 0)
 		{
 			ESP_LOGE(TAG, "Can not set socket option SO_REUSEADDR: %d", errno);
 			stop();
@@ -35,21 +35,21 @@ esp_err_t ROBO_server::start(const uint16_t port)
 		}
 		struct sockaddr_in server_sockaddr_in{};
 		server_sockaddr_in.sin_family = AF_INET;
-		server_sockaddr_in.sin_addr.s_addr = _server_IP.addr;
-		server_sockaddr_in.sin_port = htons(_port);
-		if (bind(_server_socket_fd, reinterpret_cast<const sockaddr*>(&server_sockaddr_in), sizeof(server_sockaddr_in)) < 0)
+		server_sockaddr_in.sin_addr.s_addr = server_IP_.addr;
+		server_sockaddr_in.sin_port = htons(port_);
+		if (bind(server_socket_fd_, reinterpret_cast<const sockaddr*>(&server_sockaddr_in), sizeof(server_sockaddr_in)) < 0)
 		{
 			ESP_LOGE(TAG, "Can not bind socket: %d", errno);
 			stop();
 			return ESP_FAIL;
 		}
-		if (listen(_server_socket_fd, BACKLOG) < 0)
+		if (listen(server_socket_fd_, BACKLOG) < 0)
 		{
 			ESP_LOGE(TAG, "Can not listen socket: %d", errno);
 			stop();
 			return ESP_FAIL;
 		}
-		if (fcntl(_server_socket_fd, F_SETFL, O_NONBLOCK) == -1)
+		if (fcntl(server_socket_fd_, F_SETFL, O_NONBLOCK) == -1)
 		{
 			ESP_LOGE(TAG, "Can not set nonblocking: %d", errno);
 			stop();
@@ -61,10 +61,10 @@ esp_err_t ROBO_server::start(const uint16_t port)
 
 void ROBO_server::stop()
 {
-	if (_server_socket_fd != -1)
+	if (server_socket_fd_ != -1)
 	{
-		close(_server_socket_fd);
-		_server_socket_fd = -1;
+		close(server_socket_fd_);
+		server_socket_fd_ = -1;
 	}
 }
 

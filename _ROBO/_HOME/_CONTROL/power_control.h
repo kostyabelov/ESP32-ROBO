@@ -35,10 +35,10 @@ namespace CONTROL_voltage_measure
 	static constexpr auto QUEUE_SIZE = 1;
 	struct __measure_result
 	{
-		bool _valid{false};
-		int _phase{-1};
-		int _amplitude{-1};
-		float _period{-1.0f};
+		bool valid_{false};
+		int phase_{-1};
+		int amplitude_{-1};
+		float period_{-1.0f};
 	};
 	esp_err_t initialize();
 	void process();
@@ -48,8 +48,8 @@ class CONTROL_power_control: public CONTROL_thread
 {
 	private:
 		static constexpr auto TAG = "CONTROL_power_control";
-		CONTROL_voltage_measure::__measure_result _measure_results[CONTROL_voltage_measure::CHANNELS]{};
-		ROBO_timer::tick_t _next_measure_deadline_micros{};
+		CONTROL_voltage_measure::__measure_result measure_results_[CONTROL_voltage_measure::CHANNELS]{};
+		ROBO_timer::tick_t next_measure_deadline_micros_{};
 	public:
 		const CONTROL_voltage_measure::__measure_result& measure_result(const int channel);
 		void process_raw() override;

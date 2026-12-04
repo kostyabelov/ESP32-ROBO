@@ -6,10 +6,10 @@
 class HOME_thread: public ROBO_thread
 {
 	protected:
-		HOME_settings& _settings;
+		HOME_settings& settings_;
 	public:
 		HOME_thread(HOME_settings& settings):
 			ROBO_thread(settings),
-			_settings(settings)
+			settings_(settings)
 		{}
 };

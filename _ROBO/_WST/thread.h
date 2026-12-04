@@ -6,10 +6,10 @@
 class WST_thread: public ROBO_thread
 {
 	protected:
-		WST_settings& _settings;
+		WST_settings& settings_;
 	public:
 		WST_thread(WST_settings& settings):
 			ROBO_thread(settings),
-			_settings(settings)
+			settings_(settings)
 		{}
 };

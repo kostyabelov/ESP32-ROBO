@@ -5,14 +5,14 @@
 class WST_MQTT_topics final: public ROBO_MQTT_topics
 {
 	private:
-		std::string _SITE_UNIT_TMP;
-		std::string _SITE_UNIT_HMD;
+		std::string SITE_UNIT_TMP_;
+		std::string SITE_UNIT_HMD_;
 	protected:
 		void set() override
 		{
 			ROBO_MQTT_topics::set();
-			_SITE_UNIT_TMP = concatenate({SITE_UNIT(), TMP});
-			_SITE_UNIT_HMD = concatenate({SITE_UNIT(), HMD});
+			SITE_UNIT_TMP_ = concatenate({SITE_UNIT(), TMP});
+			SITE_UNIT_HMD_ = concatenate({SITE_UNIT(), HMD});
 		}
 	public:
 		static WST_MQTT_topics& instance()
@@ -23,11 +23,11 @@ class WST_MQTT_topics final: public ROBO_MQTT_topics
 
 		const std::string& SITE_UNIT_TMP() const
 		{
-			return _SITE_UNIT_TMP;
+			return SITE_UNIT_TMP_;
 		}
 		const std::string& SITE_UNIT_HMD() const
 		{
-			return _SITE_UNIT_HMD;
+			return SITE_UNIT_HMD_;
 		}
 	private:
 		WST_MQTT_topics() = default;

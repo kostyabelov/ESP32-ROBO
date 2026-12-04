@@ -121,9 +121,9 @@ namespace __SYSTEM
 	{
 		if (const auto packet = _SYSTEM_IR_NEC.next_packet())
 		{
-			if (!packet->_repeat && RC_ADDRESS == packet->_address)
+			if (!packet->repeat_ && RC_ADDRESS == packet->address_)
 			{
-				switch (packet->_command)
+				switch (packet->command_)
 				{
 					case RC_COMMANDS::ARROW_UP:
 						{
@@ -327,200 +327,200 @@ static ROBO_DISPLAY_SNTP _DISPLAY_SNTP(_BASE_settings, _IPS_240x240, _SYSTEM_SNT
 static ROBO_DISPLAY_date_time _DISPLAY_date_time(_BASE_settings, _IPS_240x240);
 static ROBO_DISPLAY_parameter _DISPLAY_T(_BASE_settings, _IPS_240x240,
 	{
-		._header
+		.header_
 		{
-			._position_X = 156,
-			._position_Y = 32,
-			._length = 2,
-			._text = "T "
+			.position_X_ = 156,
+			.position_Y_ = 32,
+			.length_ = 2,
+			.text_ = "T "
 		},
-		._value
+		.value_
 		{
-			._length = 5
+			.length_ = 5
 		}
 	}
 );
 static ROBO_DISPLAY_parameter _DISPLAY_H(_BASE_settings, _IPS_240x240,
 	{
-		._header
+		.header_
 		{
-			._position_X = 156,
-			._position_Y = 48,
-			._length = 2,
-			._text = "H "
+			.position_X_ = 156,
+			.position_Y_ = 48,
+			.length_ = 2,
+			.text_ = "H "
 		},
-		._value
+		.value_
 		{
-			._length = 5
+			.length_ = 5
 		}
 	}
 );
 static ROBO_DISPLAY_parameter _DISPLAY_P(_BASE_settings, _IPS_240x240,
 	{
-		._header
+		.header_
 		{
-			._position_X = 156,
-			._position_Y = 64,
-			._length = 2,
-			._text = "P "
+			.position_X_ = 156,
+			.position_Y_ = 64,
+			.length_ = 2,
+			.text_ = "P "
 		},
-		._value
+		.value_
 		{
-			._length = 5
+			.length_ = 5
 		}
 	}
 );
 static ROBO_DISPLAY_parameter _DISPLAY_A(_BASE_settings, _IPS_240x240,
 	{
-		._header
+		.header_
 		{
-			._position_X = 156,
-			._position_Y = 80,
-			._length = 2,
-			._text = "A "
+			.position_X_ = 156,
+			.position_Y_ = 80,
+			.length_ = 2,
+			.text_ = "A "
 		},
-		._value
+		.value_
 		{
-			._length = 5
+			.length_ = 5
 		}
 	}
 );
 static ROBO_DISPLAY_parameter _DISPLAY_HM(_BASE_settings, _IPS_240x240,
 	{
-		._header
+		.header_
 		{
-			._position_X = 0,
-			._position_Y = 224,
-			._length = 2,
-			._text = "HM"
+			.position_X_ = 0,
+			.position_Y_ = 224,
+			.length_ = 2,
+			.text_ = "HM"
 		},
-		._value
+		.value_
 		{
-			._font = ROBO_IPS_240x240::FONT_6X8_SPECIAL,
-			._length = 1
+			.font_ = ROBO_IPS_240x240::FONT_6X8_SPECIAL,
+			.length_ = 1
 		}
 	}
 );
 static ROBO_DISPLAY_parameter _DISPLAY_S(_BASE_settings, _IPS_240x240,
 	{
-		._header
+		.header_
 		{
-			._position_X = 36,
-			._position_Y = 224,
-			._length = 1,
-			._text = "S"
+			.position_X_ = 36,
+			.position_Y_ = 224,
+			.length_ = 1,
+			.text_ = "S"
 		},
-		._value
+		.value_
 		{
-			._font = ROBO_IPS_240x240::FONT_6X8_SPECIAL,
-			._length = 1
+			.font_ = ROBO_IPS_240x240::FONT_6X8_SPECIAL,
+			.length_ = 1
 		}
 	}
 );
 static ROBO_DISPLAY_parameter _DISPLAY_RS(_BASE_settings, _IPS_240x240,
 	{
-		._header
+		.header_
 		{
-			._position_X = 60,
-			._position_Y = 224,
-			._length = 2,
-			._text = "RS"
+			.position_X_ = 60,
+			.position_Y_ = 224,
+			.length_ = 2,
+			.text_ = "RS"
 		},
-		._value
+		.value_
 		{
-			._font = ROBO_IPS_240x240::FONT_6X8_SPECIAL,
-			._length = 1
+			.font_ = ROBO_IPS_240x240::FONT_6X8_SPECIAL,
+			.length_ = 1
 		}
 	}
 );
 static ROBO_DISPLAY_parameter _DISPLAY_RS_timer(_BASE_settings, _IPS_240x240,
 	{
-		._header
+		.header_
 		{
-			._position_X = 108,
-			._position_Y = 208
+			.position_X_ = 108,
+			.position_Y_ = 208
 		},
-		._value
+		.value_
 		{
-			._color = ROBO_IPS_240x240::COLOR_MAIN_DARK,
-			._length = 11
+			.color_ = ROBO_IPS_240x240::COLOR_MAIN_DARK,
+			.length_ = 11
 		}
 	}
 );
 static ROBO_DISPLAY_parameter _DISPLAY_L1(_BASE_settings, _IPS_240x240,
 	{
-		._header
+		.header_
 		{
-			._position_X = 144,
-			._position_Y = 224,
-			._length = 1,
-			._text = "1"
+			.position_X_ = 144,
+			.position_Y_ = 224,
+			.length_ = 1,
+			.text_ = "1"
 		},
-		._value
+		.value_
 		{
-			._font = ROBO_IPS_240x240::FONT_6X8_SPECIAL,
-			._length = 1
+			.font_ = ROBO_IPS_240x240::FONT_6X8_SPECIAL,
+			.length_ = 1
 		}
 	}
 );
 static ROBO_DISPLAY_parameter _DISPLAY_L2(_BASE_settings, _IPS_240x240,
 	{
-		._header
+		.header_
 		{
-			._position_X = 168,
-			._position_Y = 224,
-			._length = 1,
-			._text = "2"
+			.position_X_ = 168,
+			.position_Y_ = 224,
+			.length_ = 1,
+			.text_ = "2"
 		},
-		._value
+		.value_
 		{
-			._font = ROBO_IPS_240x240::FONT_6X8_SPECIAL,
-			._length = 1
+			.font_ = ROBO_IPS_240x240::FONT_6X8_SPECIAL,
+			.length_ = 1
 		}
 	}
 );
 static ROBO_DISPLAY_parameter _DISPLAY_L3(_BASE_settings, _IPS_240x240,
 	{
-		._header
+		.header_
 		{
-			._position_X = 192,
-			._position_Y = 224,
-			._length = 1,
-			._text = "3"
+			.position_X_ = 192,
+			.position_Y_ = 224,
+			.length_ = 1,
+			.text_ = "3"
 		},
-		._value
+		.value_
 		{
-			._font = ROBO_IPS_240x240::FONT_6X8_SPECIAL,
-			._length = 1
+			.font_ = ROBO_IPS_240x240::FONT_6X8_SPECIAL,
+			.length_ = 1
 		}
 	}
 );
 static ROBO_DISPLAY_parameter _DISPLAY_L4(_BASE_settings, _IPS_240x240,
 	{
-		._header
+		.header_
 		{
-			._position_X = 216,
-			._position_Y = 224,
-			._length = 1,
-			._text = "4"
+			.position_X_ = 216,
+			.position_Y_ = 224,
+			.length_ = 1,
+			.text_ = "4"
 		},
-		._value
+		.value_
 		{
-			._font = ROBO_IPS_240x240::FONT_6X8_SPECIAL,
-			._length = 1
+			.font_ = ROBO_IPS_240x240::FONT_6X8_SPECIAL,
+			.length_ = 1
 		}
 	}
 );
 static ROBO_DISPLAY_parameter _DISPLAY_PS(_BASE_settings, _IPS_240x240,
 	{
-		._header
+		.header_
 		{
-			._position_X = 114,
-			._position_Y = 0
+			.position_X_ = 114,
+			.position_Y_ = 0
 		},
-		._value
+		.value_
 		{
-			._length = 3
+			.length_ = 3
 		}
 	}
 );

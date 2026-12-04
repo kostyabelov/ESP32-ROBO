@@ -8,11 +8,11 @@
 class WST_MQTT_processor final: public ROBO_MQTT_processor
 {
 	public:
-		static ROBO_flag _publish;
+		static ROBO_flag publish_;
 	private:
-		WST_settings& _settings;
-		WST_MQTT_topics& _WST_topics;
-		WST& _WST;
+		WST_settings& settings_;
+		WST_MQTT_topics& WST_topics_;
+		WST& WST_;
 	protected:
 		void publish(const bool on_connected = false) override;
 		void subscribe() override;
@@ -30,8 +30,8 @@ class WST_MQTT_processor final: public ROBO_MQTT_processor
 	private:
 		WST_MQTT_processor(WST_settings& settings, WST_MQTT_topics& WST_topics, WST& WST):
 			ROBO_MQTT_processor(settings, WST_topics),
-			_settings(settings),
-			_WST_topics(WST_topics),
-			_WST(WST)
+			settings_(settings),
+			WST_topics_(WST_topics),
+			WST_(WST)
 		{}
 };

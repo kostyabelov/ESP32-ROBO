@@ -15,8 +15,8 @@ class CONTROL_CLI: public HOME_CLI
 		};
 	private:
 		static constexpr auto TAG = "CONTROL_CLI";
-		CONTROL_settings& _settings;
-		CONTROL& _control;
+		CONTROL_settings& settings_;
+		CONTROL& control_;
 		void sh_NVRAM() override;
 		void sh_GSM();
 		void sh_frequency();
@@ -32,11 +32,11 @@ class CONTROL_CLI: public HOME_CLI
 		void sh_SMS_test();
 		bool SMS_test(const std::string& value);
 		void welcome_2() override;
-		ROBO_SIM800L::__command _command_SMS_test;
+		ROBO_SIM800L::__command command_SMS_test_;
 	public:
 		CONTROL_CLI(CONTROL_settings& settings, CONTROL& control):
 			HOME_CLI(settings, control),
-			_settings(settings),
-			_control(control)
+			settings_(settings),
+			control_(control)
 		{}
 };

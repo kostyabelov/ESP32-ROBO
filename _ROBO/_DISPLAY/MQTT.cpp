@@ -10,7 +10,7 @@ void ROBO_DISPLAY_MQTT::process_event()
 {
 	reset_event();
 	std::string text;
-	if (_MQTT_processor.connected())
+	if (MQTT_processor_.connected())
 	{
 		set_value_color(STATUS::COLORS::CONNECTED);
 		text = STATUS::CHARACTERS::CONNECTED;

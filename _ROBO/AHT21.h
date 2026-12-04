@@ -29,19 +29,19 @@ class ROBO_AHT21: public ROBO_thread
 			WAITING_80,
 			READ
 		};
-		ROBO_I2C::device_t _device{};
-		float_optional_t _humidity{std::nullopt};
-		float_optional_t _temperature{std::nullopt};
-		ROBO_timer::tick_t _last_millis{};
-		__tasks _task{__tasks::IDLE};
-		bool _initialized{false};
+		ROBO_I2C::device_t device_{};
+		float_optional_t humidity_{std::nullopt};
+		float_optional_t temperature_{std::nullopt};
+		ROBO_timer::tick_t last_millis_{};
+		__tasks task_{__tasks::IDLE};
+		bool initialized_{false};
 		inline void set_temperature(const float_optional_t temperature)
 		{
-			_temperature = temperature;
+			temperature_ = temperature;
 		}
 		inline void set_humidity(const float_optional_t humidity)
 		{
-			_humidity = humidity;
+			humidity_ = humidity;
 		}
 		void reset();
 	public:
@@ -51,11 +51,11 @@ class ROBO_AHT21: public ROBO_thread
 		}
 		inline float_optional_t temperature() const
 		{
-			return _temperature;
+			return temperature_;
 		}
 		inline float_optional_t humidity() const
 		{
-			return _humidity;
+			return humidity_;
 		}
 		esp_err_t initialize() override;
 		void process_event() override;

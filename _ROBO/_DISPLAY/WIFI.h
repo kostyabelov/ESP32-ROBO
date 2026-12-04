@@ -9,17 +9,17 @@ class ROBO_DISPLAY_WIFI: public ROBO_DISPLAY_parameter
 		static constexpr auto TAG = "ROBO_DISPLAY_WIFI";
 		static constexpr auto INTERVAL_MILLIS = 1000;
 		static constexpr ROBO_DISPLAY_parameter::__configuration CONFIGURATION{
-			._header
+			.header_
 			{
-				._position_X = 0,
-				._position_Y = 0,
-				._length = 4,
-				._text = "WiFi"
+				.position_X_ = 0,
+				.position_Y_ = 0,
+				.length_ = 4,
+				.text_ = "WiFi"
 			},
-			._value
+			.value_
 			{
-				._font = ROBO_IPS_240x240::FONT_3X8_RSSI,
-				._length = 6
+				.font_ = ROBO_IPS_240x240::FONT_3X8_RSSI,
+				.length_ = 6
 			}
 		};
 		struct SCALE

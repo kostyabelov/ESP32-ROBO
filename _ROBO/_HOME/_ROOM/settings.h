@@ -71,24 +71,24 @@ class ROOM_settings: public HOME_settings
 			{
 				static constexpr auto RS_NAME = 3;
 			};
-			float _automatic_temperature;
-			uint8_t _power_relay_mode;
-			uint8_t _max_heaters;
-			uint8_t _heating_mode;
-			char _RS_name[SIZES::RS_NAME];
-			bool _RS_state;
-			bool _RS_timer_enabled;
-			uint8_t _RS_timer_hour_on;
-			uint8_t _RS_timer_hour_off;
-			uint8_t _lights_12_mode;
-			uint8_t _lights_23_mode;
-			uint8_t _lights_34_mode;
-			uint8_t _button_mode[MAX_LIGHTS];
-			ROBO_timer::tick_t _lights_timeout;
-			uint8_t _max_lights;
-			bool _light_state[MAX_LIGHTS];
-			uint8_t _S_connection_change_delay;
-		} _data_3{};
+			float automatic_temperature_;
+			uint8_t power_relay_mode_;
+			uint8_t max_heaters_;
+			uint8_t heating_mode_;
+			char RS_name_[SIZES::RS_NAME];
+			bool RS_state_;
+			bool RS_timer_enabled_;
+			uint8_t RS_timer_hour_on_;
+			uint8_t RS_timer_hour_off_;
+			uint8_t lights_12_mode_;
+			uint8_t lights_23_mode_;
+			uint8_t lights_34_mode_;
+			uint8_t button_mode_[MAX_LIGHTS];
+			ROBO_timer::tick_t lights_timeout_;
+			uint8_t max_lights_;
+			bool light_state_[MAX_LIGHTS];
+			uint8_t S_connection_change_delay_;
+		} data_3_{};
 		void correct_automatic_temperature();
 		void correct_power_relay_mode();
 		void correct_max_heaters();
@@ -159,6 +159,6 @@ class ROOM_settings: public HOME_settings
 		ROOM_settings(ROBO_NVS_storage& NVS_storage):
 			HOME_settings(NVS_storage)
 		{
-			add_data_item({sizeof(_data_3), reinterpret_cast<uint8_t*>(&_data_3)});
+			add_data_item({sizeof(data_3_), reinterpret_cast<uint8_t*>(&data_3_)});
 		}
 };

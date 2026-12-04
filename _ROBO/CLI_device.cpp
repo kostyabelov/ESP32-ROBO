@@ -8,9 +8,9 @@
 // CLI::_command_line
 void ROBO_CLI_device::__command_line::clear()
 {
-	if (_line.length())
+	if (line_.length())
 	{
-		_previous_line = _line;
+		previous_line_ = line_;
 	}
 	clear_line();
 	clear_tokens();
@@ -18,37 +18,37 @@ void ROBO_CLI_device::__command_line::clear()
 
 void ROBO_CLI_device::__command_line::clear_line()
 {
-	_line.clear();
+	line_.clear();
 }
 
 int ROBO_CLI_device::__command_line::length() const
 {
-	return _line.length();
+	return line_.length();
 }
 
 const std::string& ROBO_CLI_device::__command_line::line() const
 {
-	return _line;
+	return line_;
 }
 
 int ROBO_CLI_device::__command_line::previous_length() const
 {
-	return _previous_line.length();
+	return previous_line_.length();
 }
 
 void ROBO_CLI_device::__command_line::to_previous()
 {
-	_line = _previous_line;
+	line_ = previous_line_;
 }
 
 std::string ROBO_CLI_device::__command_line::token(const uint8_t token) const
 {
-	return token >= MAX_TOKENS ? std::string() : _tokens[token];
+	return token >= MAX_TOKENS ? std::string() : tokens_[token];
 }
 
 int ROBO_CLI_device::__command_line::tokens_quantity() const
 {
-	return _tokens_quantity;
+	return tokens_quantity_;
 }
 
 void ROBO_CLI_device::__command_line::clear_tokens()
@@ -56,26 +56,26 @@ void ROBO_CLI_device::__command_line::clear_tokens()
 	set_error();
 	for (int i = 0; i < MAX_TOKENS; ++i)
 	{
-		_tokens[i].clear();
+		tokens_[i].clear();
 	}
 }
 
 void ROBO_CLI_device::__command_line::set_error()
 {
-	_tokens_quantity = ERROR_QUANTITY;
+	tokens_quantity_ = ERROR_QUANTITY;
 }
 
 void ROBO_CLI_device::__command_line::parse()
 {
-	ROBO_std::trim(_line);
+	ROBO_std::trim(line_);
 	clear_tokens();
 	std::size_t i = std::string::npos;
 	do
 	{
-		i = _line.find(TWO_SPACES);
+		i = line_.find(TWO_SPACES);
 		if (i != std::string::npos)
 		{
-			_line.replace(i, 2, SPACE);
+			line_.replace(i, 2, SPACE);
 		}
 	}
 	while (i != std::string::npos);
@@ -85,7 +85,7 @@ void ROBO_CLI_device::__command_line::parse()
 		std::string::size_type token_start = 0;
 		while (true)
 		{
-			const auto space = _line.find(CHAR_SPACE, token_start);
+			const auto space = line_.find(CHAR_SPACE, token_start);
 			if (space == token_start)
 			{
 				clear();
@@ -93,13 +93,13 @@ void ROBO_CLI_device::__command_line::parse()
 			}
 			if (space == std::string::npos)
 			{
-				_tokens[i] = _line.substr(token_start);
-				_tokens_quantity = i + 1;
+				tokens_[i] = line_.substr(token_start);
+				tokens_quantity_ = i + 1;
 				break;
 			}
 			else
 			{
-				_tokens[i] = _line.substr(token_start, space - token_start);
+				tokens_[i] = line_.substr(token_start, space - token_start);
 				token_start = space + 1;
 			}
 			++i;
@@ -112,24 +112,24 @@ void ROBO_CLI_device::__command_line::parse()
 	}
 	else
 	{
-		_tokens_quantity = 0;
+		tokens_quantity_ = 0;
 	}
 }
 
 // CLI
 void ROBO_CLI_device::prompt()
 {
-	if (_authorization)
+	if (authorization_)
 	{
 		print("Password: ");
 	}
 	else
 	{
-		print(_device_name.c_str());
-		if (_section_name.length())
+		print(device_name_.c_str());
+		if (section_name_.length())
 		{
 			print(SECTION_DIVIDER);
-			print(_section_name.c_str());
+			print(section_name_.c_str());
 		}
 		print(PROMPT);
 	}
@@ -152,27 +152,27 @@ void ROBO_CLI_device::print_tabs(const bool is_tabs, const uint8_t quantity)
 
 ROBO_CLI_device::ROBO_CLI_device(const std::string device_name)
 {
-	_device_name = device_name;
+	device_name_ = device_name;
 }
 
 bool ROBO_CLI_device::authorization() const
 {
-	return _authorization;
+	return authorization_;
 }
 
 bool ROBO_CLI_device::connected() const
 {
-	return _socket.connected();
+	return socket_.connected();
 }
 
 bool ROBO_CLI_device::end_of_file() const
 {
-	return _end_of_file;
+	return end_of_file_;
 }
 
 bool ROBO_CLI_device::end_of_text() const
 {
-	return _end_of_text;
+	return end_of_text_;
 }
 
 void ROBO_CLI_device::error()
@@ -182,19 +182,19 @@ void ROBO_CLI_device::error()
 
 bool ROBO_CLI_device::process_socket()
 {
-	_socket.process();
-	if (!_socket.connected())
+	socket_.process();
+	if (!socket_.connected())
 	{
 		return false;
 	}
 
-	const std::string received = _socket.read();
-	if (received.size() > MAX_PENDING_INPUT - _buffer_read.size())
+	const std::string received = socket_.read();
+	if (received.size() > MAX_PENDING_INPUT - buffer_read_.size())
 	{
 		quit();
 		return false;
 	}
-	_buffer_read += received;
+	buffer_read_ += received;
 	return true;
 }
 
@@ -202,7 +202,7 @@ bool ROBO_CLI_device::flush()
 {
 	const auto started = ROBO_timer::millis();
 	write_buffer();
-	while (_socket.connected() && (!_buffer_write.empty() || !_socket.buffer_write_empty()))
+	while (socket_.connected() && (!buffer_write_.empty() || !socket_.buffer_write_empty()))
 	{
 		if (!process_socket())
 		{
@@ -210,7 +210,7 @@ bool ROBO_CLI_device::flush()
 		}
 
 		write_buffer();
-		if (_buffer_write.empty() && _socket.buffer_write_empty())
+		if (buffer_write_.empty() && socket_.buffer_write_empty())
 		{
 			break;
 		}
@@ -221,32 +221,32 @@ bool ROBO_CLI_device::flush()
 		}
 		vTaskDelay(1);
 	}
-	return _socket.connected();
+	return socket_.connected();
 }
 
 bool ROBO_CLI_device::append_input(char character)
 {
-	if (_command_line._line.size() >= MAX_LINE_SIZE)
+	if (command_line_.line_.size() >= MAX_LINE_SIZE)
 	{
 		quit();
 		return false;
 	}
-	_command_line._line += character;
+	command_line_.line_ += character;
 	return true;
 }
 
 void ROBO_CLI_device::append_output(std::string_view text)
 {
-	if (!_socket.connected())
+	if (!socket_.connected())
 	{
 		return;
 	}
-	if (text.size() > MAX_OUTPUT_BATCH - _buffer_write.size())
+	if (text.size() > MAX_OUTPUT_BATCH - buffer_write_.size())
 	{
 		quit();
 		return;
 	}
-	_buffer_write.append(text);
+	buffer_write_.append(text);
 }
 
 void ROBO_CLI_device::print(const char character)
@@ -267,26 +267,26 @@ void ROBO_CLI_device::println(const std::string& buffer)
 
 bool ROBO_CLI_device::process()
 {
-	if (!_socket.connected() || !process_socket())
+	if (!socket_.connected() || !process_socket())
 	{
 		return false;
 	}
 	bool status = false;
 	std::size_t processed = 0;
-	while (_socket.connected() && processed < _buffer_read.size())
+	while (socket_.connected() && processed < buffer_read_.size())
 	{
-		const uint8_t character = static_cast<uint8_t>(_buffer_read[processed++]);
-		if (__command_states::COMPLETE == _command_state)
+		const uint8_t character = static_cast<uint8_t>(buffer_read_[processed++]);
+		if (__command_states::COMPLETE == command_state_)
 		{
-			_command_state = __command_states::NONE;
+			command_state_ = __command_states::NONE;
 		}
-		switch (_command_state)
+		switch (command_state_)
 		{
 			case __command_states::NONE:
 				{
 					if (COMMANDS::IAC == character)
 					{
-						_command_state = __command_states::IAC;
+						command_state_ = __command_states::IAC;
 					}
 					break;
 				}
@@ -294,10 +294,10 @@ bool ROBO_CLI_device::process()
 				{
 					if (COMMANDS::IAC == character)
 					{
-						_command_state = __command_states::NONE;
+						command_state_ = __command_states::NONE;
 						break;
 					}
-					_command = character;
+					command_ = character;
 					switch (character)
 					{
 						case COMMANDS::WILL:
@@ -305,38 +305,38 @@ bool ROBO_CLI_device::process()
 						case COMMANDS::DO:
 						case COMMANDS::DONT:
 							{
-								_command_state = __command_states::OPTION;
+								command_state_ = __command_states::OPTION;
 								break;
 							}
 						case COMMANDS::SB:
 							{
-								_command_state = __command_states::SUBNEGOTIATION;
+								command_state_ = __command_states::SUBNEGOTIATION;
 								break;
 							}
 						default:
 							{
-								_command_state = __command_states::NONE;
+								command_state_ = __command_states::NONE;
 							}
 					}
 					break;
 				}
 			case __command_states::OPTION:
 				{
-					_option = character;
-					_command_state = __command_states::COMPLETE;
+					option_ = character;
+					command_state_ = __command_states::COMPLETE;
 					break;
 				}
 			case __command_states::SUBNEGOTIATION:
 				{
 					if (COMMANDS::IAC == character)
 					{
-						_command_state = __command_states::SUBNEGOTIATION_IAC;
+						command_state_ = __command_states::SUBNEGOTIATION_IAC;
 					}
 					break;
 				}
 			case __command_states::SUBNEGOTIATION_IAC:
 				{
-					_command_state = character == COMMANDS::SE ? __command_states::COMPLETE : __command_states::SUBNEGOTIATION;
+					command_state_ = character == COMMANDS::SE ? __command_states::COMPLETE : __command_states::SUBNEGOTIATION;
 					break;
 				}
 			case __command_states::COMPLETE:
@@ -344,29 +344,29 @@ bool ROBO_CLI_device::process()
 					break;
 				}
 		}
-		if (__command_states::NONE == _command_state)
+		if (__command_states::NONE == command_state_)
 		{
 			if (character >= ALLOWED_CHARACTERS::MIN_CHARACTER && character <= ALLOWED_CHARACTERS::MAX_CHARACTER)
 			{
 				int character_type = CHARACTER_TYPES::UNKNOWN;
-				switch (_escape_state)
+				switch (escape_state_)
 				{
 					case __escape_states::NONE:
 						if (character == ESCAPE_CHARACTERS::ESCAPE)
 						{
 							character_type = CHARACTER_TYPES::ESCAPE;
-							_escape_state = __escape_states::BRASKET;
+							escape_state_ = __escape_states::BRASKET;
 						}
 						break;
 					case __escape_states::BRASKET:
 						character_type = CHARACTER_TYPES::ESCAPE;
 						if (character == ESCAPE_CHARACTERS::OPENING_BRASKET)
 						{
-							_escape_state = __escape_states::CHARACTER;
+							escape_state_ = __escape_states::CHARACTER;
 						}
 						else
 						{
-							_escape_state = __escape_states::NONE;
+							escape_state_ = __escape_states::NONE;
 						}
 						break;
 					case __escape_states::CHARACTER:
@@ -375,18 +375,18 @@ bool ROBO_CLI_device::process()
 						{
 							break;
 						}
-						_escape_state = __escape_states::NONE;
+						escape_state_ = __escape_states::NONE;
 						if (character == ESCAPE_CHARACTERS::CURSOR_UP)
 						{
-							if (!_authorization && _command_line.previous_length() && !_previous)
+							if (!authorization_ && command_line_.previous_length() && !previous_)
 							{
-								for (int i = 0; i < _command_line.length(); ++i)
+								for (int i = 0; i < command_line_.length(); ++i)
 								{
 									print(ESC::BACKSPACE);
 								}
-								_command_line.to_previous();
-								print(_command_line.line().c_str());
-								_previous = true;
+								command_line_.to_previous();
+								print(command_line_.line().c_str());
+								previous_ = true;
 							}
 						}
 						break;
@@ -433,7 +433,7 @@ bool ROBO_CLI_device::process()
 						case SPECIAL_CHARACTERS::CHAR_EOT:
 						case SPECIAL_CHARACTERS::CHAR_EOF:
 							{
-								if (!_authorization)
+								if (!authorization_)
 								{
 									character_type = CHARACTER_TYPES::SPECIAL;
 								}
@@ -460,7 +460,7 @@ bool ROBO_CLI_device::process()
 							{
 								return false;
 							}
-							if (_authorization)
+							if (authorization_)
 							{
 								print(SPECIAL_CHARACTERS::ASTERISK);
 							}
@@ -476,14 +476,14 @@ bool ROBO_CLI_device::process()
 							{
 								case ESCAPE_CHARACTERS::ESCAPE:
 									{
-										_escape_state = __escape_states::BRASKET;
+										escape_state_ = __escape_states::BRASKET;
 										break;
 									}
 								case SPECIAL_CHARACTERS::SPACE:
 									{
-										if (_command_line.length())
+										if (command_line_.length())
 										{
-											if (_command_line._line.at(_command_line.length() - 1) != SPECIAL_CHARACTERS::SPACE)
+											if (command_line_.line_.at(command_line_.length() - 1) != SPECIAL_CHARACTERS::SPACE)
 											{
 												if (!append_input(character))
 												{
@@ -497,9 +497,9 @@ bool ROBO_CLI_device::process()
 								case SPECIAL_CHARACTERS::CR:
 									{
 										println();
-										if (!_authorization)
+										if (!authorization_)
 										{
-											_command_line.parse();
+											command_line_.parse();
 										}
 										status = true;
 										break;
@@ -513,29 +513,29 @@ bool ROBO_CLI_device::process()
 										print(ESC::CLEAR_WINDOW);
 										print(ESC::CURSOR_TO_1X1);
 										prompt();
-										print(_command_line._line.c_str());
+										print(command_line_.line_.c_str());
 										break;
 									}
 								case SPECIAL_CHARACTERS::CHAR_DELETE:
 								case SPECIAL_CHARACTERS::CHAR_BACKSPACE:
 									{
-										if (_command_line.length())
+										if (command_line_.length())
 										{
 											print(ESC::BACKSPACE);
-											_command_line._line.pop_back();
+											command_line_.line_.pop_back();
 										}
 										break;								
 									}
 								case SPECIAL_CHARACTERS::CHAR_EOT:
 									{
-										_command_line.clear_line();
-										_end_of_text = true;
+										command_line_.clear_line();
+										end_of_text_ = true;
 										status = true;
 										break;
 									}
 								case SPECIAL_CHARACTERS::CHAR_EOF:
 									{
-										_end_of_file = true;
+										end_of_file_ = true;
 										status = true;
 										break;
 									}
@@ -550,52 +550,52 @@ bool ROBO_CLI_device::process()
 			break;
 		}
 	}
-	if (processed && _socket.connected())
+	if (processed && socket_.connected())
 	{
-		_buffer_read.erase(0, processed);
+		buffer_read_.erase(0, processed);
 	}
 	write_buffer();
-	return status && _socket.connected();
+	return status && socket_.connected();
 }
 
 void ROBO_CLI_device::quit()
 {
-	_socket.close();
-	_buffer_read.clear();
-	_buffer_write.clear();
+	socket_.close();
+	buffer_read_.clear();
+	buffer_write_.clear();
 }
 
 void ROBO_CLI_device::request()
 {
-	_command_line.clear();
+	command_line_.clear();
 	prompt();
-	_previous = false;
-	_end_of_text = false;
-	_end_of_file = false;
+	previous_ = false;
+	end_of_text_ = false;
+	end_of_file_ = false;
 }
 
 void ROBO_CLI_device::set_authorization(const bool authorization)
 {
-	_authorization = authorization;
+	authorization_ = authorization;
 }
 
 void ROBO_CLI_device::set_device_name(const std::string& device_name)
 {
-	_device_name = device_name;
+	device_name_ = device_name;
 }
 
 void ROBO_CLI_device::set_socket_fd(int socket_fd)
 {
 	quit();
-	_command_line = {};
-	_command_state = __command_states::NONE;
-	_escape_state = __escape_states::NONE;
-	_command = 0;
-	_option = 0;
-	_previous = false;
-	_end_of_text = false;
-	_end_of_file = false;
-	_socket.set_socket_fd(socket_fd);
+	command_line_ = {};
+	command_state_ = __command_states::NONE;
+	escape_state_ = __escape_states::NONE;
+	command_ = 0;
+	option_ = 0;
+	previous_ = false;
+	end_of_text_ = false;
+	end_of_file_ = false;
+	socket_.set_socket_fd(socket_fd);
 	std::string telnet_commands;
 	telnet_commands += char(COMMANDS::IAC);
 	telnet_commands += char(COMMANDS::WILL);
@@ -603,14 +603,14 @@ void ROBO_CLI_device::set_socket_fd(int socket_fd)
 	telnet_commands += char(COMMANDS::IAC);
 	telnet_commands += char(COMMANDS::WILL);
 	telnet_commands += char(OPTIONS::SUPPRESS_GO_AHEAD);
-	_socket.write(telnet_commands);
+	socket_.write(telnet_commands);
 }
 
 void ROBO_CLI_device::write_buffer()
 {
-	if (_socket.connected() && _socket.buffer_write_empty() && !_buffer_write.empty())
+	if (socket_.connected() && socket_.buffer_write_empty() && !buffer_write_.empty())
 	{
-		_socket.write(_buffer_write);
-		_buffer_write.clear();
+		socket_.write(buffer_write_);
+		buffer_write_.clear();
 	}
 }

@@ -2,41 +2,41 @@
 
 void ROBO_IPS_240x240_SPI::set_DC_command() const
 {
-	if (_DC_GPIO_num != GPIO_NUM_NC)
+	if (DC_GPIO_num_ != GPIO_NUM_NC)
 	{
-		ROBO_GPIO::set_level(_DC_GPIO_num, ROBO_GPIO::__level::LOW);
+		ROBO_GPIO::set_level(DC_GPIO_num_, ROBO_GPIO::__level::LOW);
 	}
 }
 
 void ROBO_IPS_240x240_SPI::set_DC_data() const
 {
-	if (_DC_GPIO_num != GPIO_NUM_NC)
+	if (DC_GPIO_num_ != GPIO_NUM_NC)
 	{
-		ROBO_GPIO::set_level(_DC_GPIO_num, ROBO_GPIO::__level::HIGH);
+		ROBO_GPIO::set_level(DC_GPIO_num_, ROBO_GPIO::__level::HIGH);
 	}
 }
 
 void ROBO_IPS_240x240_SPI::SPI_transmit_byte(const uint8_t byte) const
 {
-	ROBO_SPI::send(_spi_device_handle, byte);
+	ROBO_SPI::send(spi_device_handle_, byte);
 }
 
 void ROBO_IPS_240x240_SPI::SPI_transmit_word(const uint16_t word) const
 {
-	ROBO_SPI::send(_spi_device_handle, uint8_t(word >> 8));
-	ROBO_SPI::send(_spi_device_handle, uint8_t(word & 0xFF));
+	ROBO_SPI::send(spi_device_handle_, uint8_t(word >> 8));
+	ROBO_SPI::send(spi_device_handle_, uint8_t(word & 0xFF));
 }
 
 void ROBO_IPS_240x240_SPI::SPI_transmit(const uint8_t* data, const int size) const
 {
-	ROBO_SPI::send(_spi_device_handle, data, size);
+	ROBO_SPI::send(spi_device_handle_, data, size);
 }
 
 void ROBO_IPS_240x240_SPI::set_BLK(const ROBO_GPIO::__level level)
 {
-	if (_BLK_GPIO_num != GPIO_NUM_NC)
+	if (BLK_GPIO_num_ != GPIO_NUM_NC)
 	{
-		ROBO_GPIO::set_level(_BLK_GPIO_num, level);
+		ROBO_GPIO::set_level(BLK_GPIO_num_, level);
 	}
 }
 
@@ -74,25 +74,25 @@ void ROBO_IPS_240x240_SPI::display_initialize(const uint8_t* commands)
 
 esp_err_t ROBO_IPS_240x240_SPI::initialize() 
 {
-	ROBO_SPI::bus(SPI2_HOST, _SCK_GPIO_num, _SDA_GPIO_num);
-	ROBO_SPI::device(SPI2_HOST, _spi_device_handle, 10000000, 3, 1);
-	ROBO_GPIO::set_output(_DC_GPIO_num);
-	if (_BLK_GPIO_num != GPIO_NUM_NC)
+	ROBO_SPI::bus(SPI2_HOST, SCK_GPIO_num_, SDA_GPIO_num_);
+	ROBO_SPI::device(SPI2_HOST, spi_device_handle_, 10000000, 3, 1);
+	ROBO_GPIO::set_output(DC_GPIO_num_);
+	if (BLK_GPIO_num_ != GPIO_NUM_NC)
 	{
-		ROBO_GPIO::set_output(_BLK_GPIO_num);
+		ROBO_GPIO::set_output(BLK_GPIO_num_);
 	}
 	set_BLK(ROBO_GPIO::__level::LOW);
-	if (_RES_GPIO_num != GPIO_NUM_NC)
+	if (RES_GPIO_num_ != GPIO_NUM_NC)
 	{
-		ROBO_GPIO::set_output(_RES_GPIO_num);
-		ROBO_GPIO::set_level(_RES_GPIO_num, ROBO_GPIO::__level::HIGH);
+		ROBO_GPIO::set_output(RES_GPIO_num_);
+		ROBO_GPIO::set_level(RES_GPIO_num_, ROBO_GPIO::__level::HIGH);
 		vTaskDelay(RESET_DELAY / portTICK_PERIOD_MS );
-		ROBO_GPIO::set_level(_RES_GPIO_num, ROBO_GPIO::__level::LOW);
+		ROBO_GPIO::set_level(RES_GPIO_num_, ROBO_GPIO::__level::LOW);
 		vTaskDelay(RESET_DELAY / portTICK_PERIOD_MS );
-		ROBO_GPIO::set_level(_RES_GPIO_num, ROBO_GPIO::__level::HIGH);
+		ROBO_GPIO::set_level(RES_GPIO_num_, ROBO_GPIO::__level::HIGH);
 		vTaskDelay(RESET_DELAY / portTICK_PERIOD_MS );
 	}
-	_row_start = 80;
+	row_start_ = 80;
 	display_initialize(INITIALIZATION_COMMANDS_240X240);
 	set_rotation(2);
 	return ESP_OK;
@@ -120,7 +120,7 @@ void ROBO_IPS_240x240_SPI::draw_character(const char character)
 	}
 	start_window(position_X(), position_Y(), position_X() + font_width_scaled() - 1, position_Y() + font_height_scaled() - 1);
 	const position_t disabled_y = 4 * font_height_bytes() - 1;
-	_buffer.resize(width * height);
+	buffer_.resize(width * height);
 	int buffer_offset = 0;
 	for (int byte_y = 0; byte_y < font_height_bytes(); ++byte_y)
 	{
@@ -138,14 +138,14 @@ void ROBO_IPS_240x240_SPI::draw_character(const char character)
 					}
 					for (int scale_x = 0; scale_x < font_scale(); ++scale_x)
 					{
-						_buffer[buffer_offset++] = swap_color(pixel_color);
+						buffer_[buffer_offset++] = swap_color(pixel_color);
 					}
 				}
 			}
 		}
 	}
 	set_DC_data();
-	SPI_transmit(reinterpret_cast<const uint8_t*>(_buffer.data()), _buffer.size() * sizeof(color_t));
+	SPI_transmit(reinterpret_cast<const uint8_t*>(buffer_.data()), buffer_.size() * sizeof(color_t));
 }
 
 void ROBO_IPS_240x240_SPI::fill_rectangle(const position_t x, const position_t y, const position_t width, const position_t height, const color_t color)
@@ -155,15 +155,15 @@ void ROBO_IPS_240x240_SPI::fill_rectangle(const position_t x, const position_t y
 		return;
 	}
 	const int buffer_size = width * height;
-	_buffer.resize(buffer_size);
+	buffer_.resize(buffer_size);
 	const color_t swapped_color = swap_color(color);
 	for (int i = 0; i < buffer_size; ++i)
 	{
-		_buffer[i] = swapped_color;
+		buffer_[i] = swapped_color;
 	}
 	start_window(x, y, x + width - 1, y + height - 1);
 	set_DC_data();
-	SPI_transmit(reinterpret_cast<const uint8_t*>(_buffer.data()), _buffer.size() * sizeof(color_t));
+	SPI_transmit(reinterpret_cast<const uint8_t*>(buffer_.data()), buffer_.size() * sizeof(color_t));
 }
 
 void ROBO_IPS_240x240_SPI::fill_screen(const color_t color)
@@ -200,13 +200,13 @@ void ROBO_IPS_240x240_SPI::start_window(const position_t x_start, const position
 	set_DC_command();
 	SPI_transmit_byte(COMMAND_CASET);
 	set_DC_data();
-	SPI_transmit_word(x_start + _x_start);
-	SPI_transmit_word(x_end + _x_start);
+	SPI_transmit_word(x_start + x_start_);
+	SPI_transmit_word(x_end + x_start_);
 	set_DC_command();
 	SPI_transmit_byte(COMMAND_RASET);
 	set_DC_data();
-	SPI_transmit_word(y_start + _y_start);
-	SPI_transmit_word(y_end + _y_start);
+	SPI_transmit_word(y_start + y_start_);
+	SPI_transmit_word(y_end + y_start_);
 	set_DC_command();
 	SPI_transmit_byte(COMMAND_RAMWR);
 }
@@ -221,29 +221,29 @@ void ROBO_IPS_240x240_SPI::set_rotation(const uint8_t rotation)
 		case 1:
 			{
 				SPI_transmit_byte(DATA_MADCTL_MY | DATA_MADCTL_MV | DATA_MADCTL_RGB);
-				_y_start = _column_start;
-				_x_start = _row_start;
+				y_start_ = column_start_;
+				x_start_ = row_start_;
 				break;
 			}
 		case 2:
 			{
 				SPI_transmit_byte(DATA_MADCTL_RGB);
-				_x_start = 0;
-				_y_start = 0;
+				x_start_ = 0;
+				y_start_ = 0;
 				break;
 			}
 		case 3:
 			{
 				SPI_transmit_byte(DATA_MADCTL_MX | DATA_MADCTL_MV | DATA_MADCTL_RGB);
-				_x_start = 0;
-				_y_start = 0;
+				x_start_ = 0;
+				y_start_ = 0;
 				break;
 			}
 		default:
 			{
 				SPI_transmit_byte(DATA_MADCTL_MX | DATA_MADCTL_MY | DATA_MADCTL_RGB);
-				_x_start = _column_start;
-				_y_start = _row_start;
+				x_start_ = column_start_;
+				y_start_ = row_start_;
 				break;
 			}
 	}

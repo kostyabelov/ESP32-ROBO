@@ -43,7 +43,7 @@ namespace ROBO_esp
 		memset(&_backtrace, 0, sizeof(_backtrace));
 		esp_backtrace_frame_t esp_backtrace_frame;
 		esp_backtrace_get_start(&esp_backtrace_frame.pc, &esp_backtrace_frame.sp, &esp_backtrace_frame.next_pc);
-		_backtrace._frames[0] = esp_cpu_process_stack_pc(esp_backtrace_frame.pc);
+		_backtrace.frames_[0] = esp_cpu_process_stack_pc(esp_backtrace_frame.pc);
 		const bool corrupted = !esp_stack_ptr_is_sane(esp_backtrace_frame.sp) || !esp_ptr_executable(reinterpret_cast<void*>(esp_cpu_process_stack_pc(esp_backtrace_frame.pc)));
 		for (int i = 1; i < BACKTRACE_DEPTH && esp_backtrace_frame.next_pc != 0 && !corrupted; ++i)
 		{
@@ -51,7 +51,7 @@ namespace ROBO_esp
 			{
 				break;
 			}
-			_backtrace._frames[i] = esp_cpu_process_stack_pc(esp_backtrace_frame.pc);
+			_backtrace.frames_[i] = esp_cpu_process_stack_pc(esp_backtrace_frame.pc);
 		}
 	}
 #endif

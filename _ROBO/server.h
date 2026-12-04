@@ -9,9 +9,9 @@ class ROBO_server
 	private:
 		static constexpr auto TAG = "ROBO_server";
 		static constexpr auto BACKLOG = 5;
-		esp_ip4_addr_t _server_IP{.addr = INADDR_ANY};
-		uint16_t _port{0};
-		int _server_socket_fd{-1};
+		esp_ip4_addr_t server_IP_{.addr = INADDR_ANY};
+		uint16_t port_{0};
+		int server_socket_fd_{-1};
 	public:
 		ROBO_server() = default;
 		ROBO_server(const ROBO_server&) = delete;

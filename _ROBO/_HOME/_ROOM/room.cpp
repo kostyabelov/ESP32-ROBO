@@ -4,28 +4,28 @@
 
 void ROOM::update_heating_state()
 {
-	const bool last = _heating_state;
-	if (_settings.heating_enabled())
+	const bool last = heating_state_;
+	if (settings_.heating_enabled())
 	{
-		const float_optional_t T = _AHT21.temperature();
-		if (T && (_settings.heating_mode() == ROOM_settings::HEATING_MODES::AUTOMATIC))
+		const float_optional_t T = AHT21_.temperature();
+		if (T && (settings_.heating_mode() == ROOM_settings::HEATING_MODES::AUTOMATIC))
 		{
-			const float d_T = _settings.automatic_temperature() - *T;
+			const float d_T = settings_.automatic_temperature() - *T;
 			if (std::abs(d_T) >= ROOM_settings::AUTOMATIC_TEMPERATURE::HYSTERESIS)
 			{
-				_heating_state = d_T > 0;
+				heating_state_ = d_T > 0;
 			}
 		}
 		else
 		{
-			_heating_state = false;
+			heating_state_ = false;
 		}
 	}
 	else
 	{
-		_heating_state = false;
+		heating_state_ = false;
 	}
-	if (last != _heating_state)
+	if (last != heating_state_)
 	{
 		ROOM_MQTT_processor::__publish::heating_state.set();
 	}
@@ -33,27 +33,27 @@ void ROOM::update_heating_state()
 
 void ROOM::set_S_connection(const __S_connection S_connection)
 {
-	_S_connection_delayed = S_connection;
+	S_connection_delayed_ = S_connection;
 }
 
 void ROOM::process_S_connection()
 {
-	if (_S_connection_delayed)
+	if (S_connection_delayed_)
 	{
 		const ROBO_timer::tick_t current_millis = ROBO_timer::millis();
-		if (0 == _last_S_connection_millis || ROBO_timer::exceeded(current_millis, _last_S_connection_millis, _settings.S_connection_change_delay() * MILLIS_IN_SECOND))
+		if (0 == last_S_connection_millis_ || ROBO_timer::exceeded(current_millis, last_S_connection_millis_, settings_.S_connection_change_delay() * MILLIS_IN_SECOND))
 		{
-			if (_S_connection != *_S_connection_delayed)
+			if (S_connection_ != *S_connection_delayed_)
 			{
-				_S_connection = *_S_connection_delayed;
-				_last_S_connection_millis = current_millis;
-				if (__S_connection::LINE == _S_connection)
+				S_connection_ = *S_connection_delayed_;
+				last_S_connection_millis_ = current_millis;
+				if (__S_connection::LINE == S_connection_)
 				{
 					set_S_connection_overriden(false);
 				}
 				ROOM_MQTT_processor::__publish::power_status.set();
 			}
-			_S_connection_delayed = std::nullopt;
+			S_connection_delayed_ = std::nullopt;
 		}
 	}
 }
@@ -82,18 +82,18 @@ void ROOM::set_S_connection(const int S_connection)
 
 void ROOM::set_S_connection_overriden(const bool S_connection_overriden)
 {
-	if (S_connection_overriden != _S_connection_overriden)
+	if (S_connection_overriden != S_connection_overriden_)
 	{
-		const bool last = _S_connection_overriden;
-		if (__S_connection::LINE == _S_connection)
+		const bool last = S_connection_overriden_;
+		if (__S_connection::LINE == S_connection_)
 		{
-			_S_connection_overriden = false;
+			S_connection_overriden_ = false;
 		}
 		else
 		{
-			_S_connection_overriden = S_connection_overriden;
+			S_connection_overriden_ = S_connection_overriden;
 		}
-		if (last != _S_connection_overriden)
+		if (last != S_connection_overriden_)
 		{
 			ROOM_MQTT_processor::__publish::power_status.set();
 		}

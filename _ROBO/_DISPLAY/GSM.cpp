@@ -10,11 +10,11 @@ void ROBO_DISPLAY_GSM::process_event()
 {
 	reset_event();
 	std::string text;
-	if (_SIM800L.connected())
+	if (SIM800L_.connected())
 	{
 		set_value_color(SCALE::COLORS::CONNECTED);
 		int scale_level = 0;
-		int_optional_t RSSI = _SIM800L.get_RSSI_dBm();
+		int_optional_t RSSI = SIM800L_.get_RSSI_dBm();
 		scale_level += RSSI >= SCALE::RSSI::LEVEL_1;
 		scale_level += RSSI >= SCALE::RSSI::LEVEL_2;
 		scale_level += RSSI >= SCALE::RSSI::LEVEL_3;

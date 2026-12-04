@@ -2,38 +2,38 @@
 
 void ROOM_button::initialize(const gpio_num_t gpio_num, const uint8_t mode, EventGroupHandle_t EventGroupHandle, EventBits_t EventBit)
 {
-	_gpio_num = gpio_num;
-	_mode = mode;
-	_EventGroupHandle = EventGroupHandle;
-	_EventBit = EventBit;
-	ROBO_GPIO::set_input(_gpio_num);
-	_level = ROBO_GPIO::get_level(_gpio_num);
+	gpio_num_ = gpio_num;
+	mode_ = mode;
+	EventGroupHandle_ = EventGroupHandle;
+	EventBit_ = EventBit;
+	ROBO_GPIO::set_input(gpio_num_);
+	level_ = ROBO_GPIO::get_level(gpio_num_);
 }
 
 void IRAM_ATTR ROOM_button::ISR(const ROBO_timer::tick_t current_millis)
 {
-	ROBO_GPIO::__level level = gpio_get_level(_gpio_num) == 0 ? ROBO_GPIO::__level::LOW : ROBO_GPIO::__level::HIGH;
-	if (level != _level)
+	ROBO_GPIO::__level level = gpio_get_level(gpio_num_) == 0 ? ROBO_GPIO::__level::LOW : ROBO_GPIO::__level::HIGH;
+	if (level != level_)
 	{
-		if (0 == _millis)
+		if (0 == millis_)
 		{
-			_millis = current_millis;
+			millis_ = current_millis;
 		}
 		else
 		{
-			if (current_millis - _millis >= MINIMAL_PRESSED_MILLIS)
+			if (current_millis - millis_ >= MINIMAL_PRESSED_MILLIS)
 			{
-				_level = level;
-				_millis = 0;
+				level_ = level;
+				millis_ = 0;
 				auto set_event_bit = [this]()
 				{
-					xEventGroupSetBitsFromISR(_EventGroupHandle, _EventBit, nullptr);
+					xEventGroupSetBitsFromISR(EventGroupHandle_, EventBit_, nullptr);
 				};
-				switch (_mode)
+				switch (mode_)
 				{
 					case ROOM_settings::BUTTON_MODES::LOW:
 						{
-							if (ROBO_GPIO::__level::LOW == _level)
+							if (ROBO_GPIO::__level::LOW == level_)
 							{
 								set_event_bit();
 							}
@@ -41,7 +41,7 @@ void IRAM_ATTR ROOM_button::ISR(const ROBO_timer::tick_t current_millis)
 						}
 					case ROOM_settings::BUTTON_MODES::HIGH:
 						{
-							if (ROBO_GPIO::__level::HIGH == _level)
+							if (ROBO_GPIO::__level::HIGH == level_)
 							{
 								set_event_bit();
 							}
@@ -58,6 +58,6 @@ void IRAM_ATTR ROOM_button::ISR(const ROBO_timer::tick_t current_millis)
 	}
 	else
 	{
-		_millis = 0;
+		millis_ = 0;
 	}
 }

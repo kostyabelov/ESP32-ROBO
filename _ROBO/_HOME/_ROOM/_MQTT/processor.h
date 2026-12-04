@@ -18,9 +18,9 @@ class ROOM_MQTT_processor final: public HOME_MQTT_processor
 		static constexpr auto TAG = "ROOM_MQTT_processor";
 		static constexpr auto CHAR_0 = '0';
 		static constexpr auto CHAR_1 = '1';
-		ROOM_settings& _settings;
-		ROOM_MQTT_topics& _ROOM_topics;
-		ROOM& _room;
+		ROOM_settings& settings_;
+		ROOM_MQTT_topics& ROOM_topics_;
+		ROOM& room_;
 	protected:
 		void publish(const bool on_connected = false) override;
 		void subscribe() override;
@@ -38,8 +38,8 @@ class ROOM_MQTT_processor final: public HOME_MQTT_processor
 	private:
 		ROOM_MQTT_processor(ROOM_settings& settings, ROOM_MQTT_topics& MQTT_topics, ROOM& room):
 			HOME_MQTT_processor(settings, MQTT_topics, room),
-			_settings(settings),
-			_ROOM_topics(MQTT_topics),
-			_room(room)
+			settings_(settings),
+			ROOM_topics_(MQTT_topics),
+			room_(room)
 		{}
 };

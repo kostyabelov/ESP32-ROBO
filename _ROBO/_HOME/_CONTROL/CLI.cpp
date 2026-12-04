@@ -71,27 +71,27 @@ void CONTROL_CLI::sh_NVRAM()
 	HOME_CLI::sh_NVRAM();
 	for (int channel = 0; channel < CONTROL_settings::V::CHANNELS; ++channel)
 	{
-		print_parameter(std::format("{} {}", CLI::CONTROL::TITLES::NVRAM::V_CALIBRATION, channel), _settings.V_calibration(channel), true);
+		print_parameter(std::format("{} {}", CLI::CONTROL::TITLES::NVRAM::V_CALIBRATION, channel), settings_.V_calibration(channel), true);
 	}
-	print_parameter(CLI::CONTROL::TITLES::NVRAM::BEEPER_FREQUENCY, _settings.beeper_frequency(), true);
-	print_parameter(CLI::CONTROL::TITLES::NVRAM::BEEPER_DISABLED, _settings.beeper_disabled(), true);
+	print_parameter(CLI::CONTROL::TITLES::NVRAM::BEEPER_FREQUENCY, settings_.beeper_frequency(), true);
+	print_parameter(CLI::CONTROL::TITLES::NVRAM::BEEPER_DISABLED, settings_.beeper_disabled(), true);
 	for (int index = 0; index < CONTROL_settings::SMS::PHONES; ++index)
 	{
-		print_parameter(std::format("{} {}", CLI::CONTROL::TITLES::NVRAM::SMS_PHONE, index), _settings.SMS_phone(index), true);
+		print_parameter(std::format("{} {}", CLI::CONTROL::TITLES::NVRAM::SMS_PHONE, index), settings_.SMS_phone(index), true);
 	}
-	print_parameter(CLI::CONTROL::TITLES::NVRAM::SMS_DELAY, _settings.SMS_delay(), true);
+	print_parameter(CLI::CONTROL::TITLES::NVRAM::SMS_DELAY, settings_.SMS_delay(), true);
 }
 
 void CONTROL_CLI::sh_GSM()
 {
 	print_section(CLI::CONTROL::SECTIONS::GSM);
-	const bool connected = _control.SIM800L().connected();
+	const bool connected = control_.SIM800L().connected();
 	print_parameter(CLI::CONTROL::TITLES::GSM::STATUS, connected ? VALUES::CONNECTED : VALUES::NOT_CONNECTED, true);
 	if (connected)
 	{
-		print_parameter(CLI::CONTROL::TITLES::GSM::RSSI, _control.SIM800L().get_RSSI_dBm(), true);
-		print_parameter(CLI::CONTROL::TITLES::GSM::OPERATOR_NAME, _control.SIM800L().get_operator().empty() ? VALUES::NO_DATA : _control.SIM800L().get_operator(), true);
-		print_parameter(CLI::CONTROL::TITLES::GSM::IMEI, _control.SIM800L().get_IMEI().empty() ? VALUES::NO_DATA : _control.SIM800L().get_IMEI(), true);
+		print_parameter(CLI::CONTROL::TITLES::GSM::RSSI, control_.SIM800L().get_RSSI_dBm(), true);
+		print_parameter(CLI::CONTROL::TITLES::GSM::OPERATOR_NAME, control_.SIM800L().get_operator().empty() ? VALUES::NO_DATA : control_.SIM800L().get_operator(), true);
+		print_parameter(CLI::CONTROL::TITLES::GSM::IMEI, control_.SIM800L().get_IMEI().empty() ? VALUES::NO_DATA : control_.SIM800L().get_IMEI(), true);
 	}
 }
 
@@ -100,14 +100,14 @@ void CONTROL_CLI::sh_frequency()
 	using channels = CONTROL::ADC_CHANNELS;
 	using titles = CLI::CONTROL::TITLES::FREQUENCY;
 	print_section(CLI::CONTROL::SECTIONS::FREQUENCY);
-	print_parameter(titles::L1, _control.frequency(channels::L1), true);
-	print_parameter(titles::L2, _control.frequency(channels::L2), true);
-	print_parameter(titles::L3, _control.frequency(channels::L3), true);
-	print_parameter(titles::S1, _control.frequency(channels::S1), true);
-	print_parameter(titles::S2, _control.frequency(channels::S2), true);
-	print_parameter(titles::S3, _control.frequency(channels::S3), true);
-	print_parameter(titles::G, _control.frequency(channels::G), true);
-	print_parameter(titles::A, _control.frequency(channels::A), true);
+	print_parameter(titles::L1, control_.frequency(channels::L1), true);
+	print_parameter(titles::L2, control_.frequency(channels::L2), true);
+	print_parameter(titles::L3, control_.frequency(channels::L3), true);
+	print_parameter(titles::S1, control_.frequency(channels::S1), true);
+	print_parameter(titles::S2, control_.frequency(channels::S2), true);
+	print_parameter(titles::S3, control_.frequency(channels::S3), true);
+	print_parameter(titles::G, control_.frequency(channels::G), true);
+	print_parameter(titles::A, control_.frequency(channels::A), true);
 }
 
 void CONTROL_CLI::sh_sections_override()
@@ -177,7 +177,7 @@ bool CONTROL_CLI::handler_commands(const std::string& command, const std::string
 	{
 		if (token_1.empty() && token_2.empty())
 		{
-			_control.SIM800L().reset();
+			control_.SIM800L().reset();
 			return true;
 		}
 	}
@@ -188,7 +188,7 @@ bool CONTROL_CLI::handler_commands(const std::string& command, const std::string
 			bool all_valid = true;
 			for (int channel = 0; channel < CONTROL_voltage_measure::CHANNELS; ++channel)
 			{
-				if (0 == _control.amplitude(channel))
+				if (0 == control_.amplitude(channel))
 				{
 					all_valid = false;
 					break;
@@ -198,7 +198,7 @@ bool CONTROL_CLI::handler_commands(const std::string& command, const std::string
 			{
 				for (int channel = 0; channel < CONTROL_voltage_measure::CHANNELS; ++channel)
 				{
-					_settings.set_V_calibration(channel, _control.amplitude(channel));
+					settings_.set_V_calibration(channel, control_.amplitude(channel));
 				}
 				message(CLI::CONTROL::MESSAGES::V_CALIBRATION_SAVED);
 			}
@@ -219,7 +219,7 @@ bool CONTROL_CLI::handler_commands(const std::string& command, const std::string
 	}
 	else if (CLI::CONTROL::COMMANDS::SMS_TEST == command)
 	{
-		const auto quantity = _CLI_device._command_line.tokens_quantity();
+		const auto quantity = CLI_device_.command_line_.tokens_quantity();
 		if (quantity == 1)
 		{
 			sh_SMS_test();
@@ -240,8 +240,8 @@ bool CONTROL_CLI::set_V_calibration(const int channel, const std::string& value)
 	{
 		return false;
 	}
-	_settings.set_V_calibration(channel, static_cast<uint16_t>(*calibration));
-	print_parameter(std::format("{} {}", CLI::CONTROL::TITLES::NVRAM::V_CALIBRATION, channel), _settings.V_calibration(channel));
+	settings_.set_V_calibration(channel, static_cast<uint16_t>(*calibration));
+	print_parameter(std::format("{} {}", CLI::CONTROL::TITLES::NVRAM::V_CALIBRATION, channel), settings_.V_calibration(channel));
 	return true;
 }
 
@@ -252,8 +252,8 @@ bool CONTROL_CLI::set_beeper_frequency(const std::string& value)
 	{
 		return false;
 	}
-	_settings.set_beeper_frequency(static_cast<uint32_t>(*frequency));
-	print_parameter(CLI::CONTROL::TITLES::NVRAM::BEEPER_FREQUENCY, _settings.beeper_frequency());
+	settings_.set_beeper_frequency(static_cast<uint32_t>(*frequency));
+	print_parameter(CLI::CONTROL::TITLES::NVRAM::BEEPER_FREQUENCY, settings_.beeper_frequency());
 	return true;
 }
 
@@ -264,18 +264,18 @@ bool CONTROL_CLI::set_beeper_disabled(const std::string& value)
 	{
 		return false;
 	}
-	_settings.set_beeper_disabled(*disabled == 1);
-	print_parameter(CLI::CONTROL::TITLES::NVRAM::BEEPER_DISABLED, _settings.beeper_disabled());
+	settings_.set_beeper_disabled(*disabled == 1);
+	print_parameter(CLI::CONTROL::TITLES::NVRAM::BEEPER_DISABLED, settings_.beeper_disabled());
 	return true;
 }
 
 bool CONTROL_CLI::set_SMS_phone(const int index, const std::string& value)
 {
-	if (!_settings.set_SMS_phone(index, value == "-" ? std::string{} : value))
+	if (!settings_.set_SMS_phone(index, value == "-" ? std::string{} : value))
 	{
 		return false;
 	}
-	print_parameter(std::format("{} {}", CLI::CONTROL::TITLES::NVRAM::SMS_PHONE, index), _settings.SMS_phone(index));
+	print_parameter(std::format("{} {}", CLI::CONTROL::TITLES::NVRAM::SMS_PHONE, index), settings_.SMS_phone(index));
 	return true;
 }
 
@@ -286,8 +286,8 @@ bool CONTROL_CLI::set_SMS_delay(const std::string& value)
 	{
 		return false;
 	}
-	_settings.set_SMS_delay(static_cast<uint16_t>(*delay));
-	print_parameter(CLI::CONTROL::TITLES::NVRAM::SMS_DELAY, _settings.SMS_delay());
+	settings_.set_SMS_delay(static_cast<uint16_t>(*delay));
+	print_parameter(CLI::CONTROL::TITLES::NVRAM::SMS_DELAY, settings_.SMS_delay());
 	return true;
 }
 
@@ -298,18 +298,18 @@ bool CONTROL_CLI::SMS_test(const std::string& value)
 	{
 		return false;
 	}
-	if (_command_SMS_test.busy())
+	if (command_SMS_test_.busy())
 	{
 		message("SMS test busy");
 		return true;
 	}
-	const std::string phone = _settings.SMS_phone(*index);
+	const std::string phone = settings_.SMS_phone(*index);
 	if (phone.empty())
 	{
 		message("SMS phone not set");
 		return true;
 	}
-	if (_control.SIM800L().push_SMS(_command_SMS_test, phone, "TEST"))
+	if (control_.SIM800L().push_SMS(command_SMS_test_, phone, "TEST"))
 	{
 		message("SMS queued");
 	}
@@ -323,7 +323,7 @@ bool CONTROL_CLI::SMS_test(const std::string& value)
 void CONTROL_CLI::sh_SMS_test()
 {
 	using states = ROBO_SIM800L::__command::__states;
-	switch (_command_SMS_test.get_state())
+	switch (command_SMS_test_.get_state())
 	{
 		case states::NONE:
 			message("SMS: NONE");
@@ -347,9 +347,9 @@ void CONTROL_CLI::sh_SMS_test()
 			message("SMS: TIMEOUT");
 			break;
 	}
-	if (!_command_SMS_test.busy())
+	if (!command_SMS_test_.busy())
 	{
-		while (auto response = _command_SMS_test.get_response())
+		while (auto response = command_SMS_test_.get_response())
 		{
 			message(*response);
 		}
@@ -358,8 +358,8 @@ void CONTROL_CLI::sh_SMS_test()
 
 void CONTROL_CLI::welcome_2()
 {
-	_CLI_device.print("Device name: ");
-	_CLI_device.println(DEVICE_NAME);
-	_CLI_device.print("Firmware version: ");
-	_CLI_device.println(FIRMWARE_VERSION);
+	CLI_device_.print("Device name: ");
+	CLI_device_.println(DEVICE_NAME);
+	CLI_device_.print("Firmware version: ");
+	CLI_device_.println(FIRMWARE_VERSION);
 }

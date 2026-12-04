@@ -30,11 +30,11 @@ class HOME_settings: public ROBO_settings
 			{
                 static constexpr auto MQTT_WST_UNIT = 16;
 			};
-            char _MQTT_WST_unit[SIZES::MQTT_WST_UNIT];
-			uint8_t _display_mode;
-			uint16_t _display_detect_range;
-			uint8_t _display_delay;
-		} _data{};
+            char MQTT_WST_unit_[SIZES::MQTT_WST_UNIT];
+			uint8_t display_mode_;
+			uint16_t display_detect_range_;
+			uint8_t display_delay_;
+		} data_{};
 		void correct_display_mode();
 		void correct_display_detect_range();
 		void correct_display_delay();
@@ -57,6 +57,6 @@ class HOME_settings: public ROBO_settings
 		HOME_settings(ROBO_NVS_storage& NVS_storage):
 			ROBO_settings(NVS_storage)
 		{
-			add_data_item({sizeof(_data), reinterpret_cast<uint8_t*>(&_data)});
+			add_data_item({sizeof(data_), reinterpret_cast<uint8_t*>(&data_)});
 		}
 };

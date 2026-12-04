@@ -13,25 +13,25 @@ class ROBO_MQTT_topics
 		static constexpr auto PRS = "PRS";
 		static constexpr auto ONL = "ONL";
 	private:
-		std::string _SITE;
-		std::string _SITE_REQ;
-		std::string _SITE_UNIT;
-		std::string _SITE_UNIT_ONL;
+		std::string SITE_;
+		std::string SITE_REQ_;
+		std::string SITE_UNIT_;
+		std::string SITE_UNIT_ONL_;
 	protected:
 		static constexpr auto DIV = '/';
 		static std::string concatenate(std::initializer_list<std::string> list);
 		const std::string& SITE() const
 		{
-			return _SITE;
+			return SITE_;
 		}
 		const std::string& SITE_UNIT() const
 		{
-			return _SITE_UNIT;
+			return SITE_UNIT_;
 		}
 		virtual void set()
 		{
-			_SITE_REQ = concatenate({SITE(), REQ});
-			_SITE_UNIT_ONL = concatenate({SITE_UNIT(), ONL});
+			SITE_REQ_ = concatenate({SITE(), REQ});
+			SITE_UNIT_ONL_ = concatenate({SITE_UNIT(), ONL});
 		}
 	public:
 		ROBO_MQTT_topics(const ROBO_MQTT_topics&) = delete;
@@ -41,11 +41,11 @@ class ROBO_MQTT_topics
 
 		const std::string& SITE_REQ() const
 		{
-			return _SITE_REQ;
+			return SITE_REQ_;
 		}
 		const std::string& SITE_UNIT_ONL() const
 		{
-			return _SITE_UNIT_ONL;
+			return SITE_UNIT_ONL_;
 		}
 		void set_SITE_UNIT(const std::string& SITE, const std::string& UNIT);
 		virtual ~ROBO_MQTT_topics() = default;

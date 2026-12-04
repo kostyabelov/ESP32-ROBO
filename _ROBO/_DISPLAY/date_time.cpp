@@ -3,41 +3,41 @@
 
 void ROBO_DISPLAY_date_time::set_values()
 {
-	_hour.set_value(std::format("{:02d}", ROBO_date_time::hour()));
-	_colon.set_value(std::string(1, ROBO_date_time::seconds() % 2 ? CHARACTERS::SPACE : CHARACTERS::COLON));
-	_minutes.set_value(std::format("{:02d}", ROBO_date_time::minutes()));
-	_seconds.set_value(std::format("{:02d}", ROBO_date_time::seconds()));
-	_date.set_value(std::format("{:02d}.{:02d}.{:02d} {}", ROBO_date_time::mday(), ROBO_date_time::month(), ROBO_date_time::year(), ROBO_date_time::wday_cstr()));
+	hour_.set_value(std::format("{:02d}", ROBO_date_time::hour()));
+	colon_.set_value(std::string(1, ROBO_date_time::seconds() % 2 ? CHARACTERS::SPACE : CHARACTERS::COLON));
+	minutes_.set_value(std::format("{:02d}", ROBO_date_time::minutes()));
+	seconds_.set_value(std::format("{:02d}", ROBO_date_time::seconds()));
+	date_.set_value(std::format("{:02d}.{:02d}.{:02d} {}", ROBO_date_time::mday(), ROBO_date_time::month(), ROBO_date_time::year(), ROBO_date_time::wday_cstr()));
 }
 
 esp_err_t ROBO_DISPLAY_date_time::initialize()
 {
 	set_interval_millis(INTERVAL_MILLIS);
-	_last_second = ROBO_date_time::seconds();
+	last_second_ = ROBO_date_time::seconds();
 	set_values();
-	_hour.initialize();
-	_colon.initialize();
-	_minutes.initialize();
-	_seconds.initialize();
-	_date.initialize();
+	hour_.initialize();
+	colon_.initialize();
+	minutes_.initialize();
+	seconds_.initialize();
+	date_.initialize();
 	return ESP_OK;
 }
 
 void ROBO_DISPLAY_date_time::process_event()
 {
 	const int second = ROBO_date_time::seconds();
-	if (_last_second != second)
+	if (last_second_ != second)
 	{
-		_last_second = second;
+		last_second_ = second;
 		set_values();
 	}
 }
 
 void ROBO_DISPLAY_date_time::process_raw()
 {
-	_hour.process();
-	_colon.process();
-	_minutes.process();
-	_seconds.process();
-	_date.process();
+	hour_.process();
+	colon_.process();
+	minutes_.process();
+	seconds_.process();
+	date_.process();
 }

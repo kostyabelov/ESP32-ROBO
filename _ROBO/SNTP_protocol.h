@@ -60,20 +60,20 @@ class ROBO_SNTP_protocol: public ROBO_thread
 		static constexpr int64_t SECONDS_NTP_ERA = 4294967296LL;
 		static constexpr int64_t MAXIMAL_VALID_TIMESTAMP = 4102444800LL;
 		static constexpr time_t MINIMAL_VALID_TIMESTAMP = 1735689600;
-		ip_addr_t _ip_addr{};
-		ROBO_DNS _ROBO_DNS;
-		ROBO_UDP _UDP;
-		__states _state{__states::NONE};
-		uint8_t _packet[PACKET::SIZE + 1]{};
-		uint8_t _request_stamp[8]{};
-		ROBO_timer::tick_t _last_millis{};
-		int _local_port = DEFAULT_LOCAL_PORT;
-		bool _UDP_started = false;
+		ip_addr_t ip_addr_{};
+		ROBO_DNS ROBO_DNS_;
+		ROBO_UDP UDP_;
+		__states state_{__states::NONE};
+		uint8_t packet_[PACKET::SIZE + 1]{};
+		uint8_t request_stamp_[8]{};
+		ROBO_timer::tick_t last_millis_{};
+		int local_port_ = DEFAULT_LOCAL_PORT;
+		bool UDP_started_ = false;
 	public:
 		void clear();
 		inline __states get_state() const
 		{
-			return _state;
+			return state_;
 		}
 		esp_err_t initialize() override;
 		void process_raw() override;

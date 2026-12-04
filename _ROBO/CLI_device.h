@@ -77,7 +77,7 @@ class ROBO_CLI_device
 			BRASKET,
 			CHARACTER
 		};
-		__escape_states _escape_state{__escape_states::NONE};
+		__escape_states escape_state_{__escape_states::NONE};
 		struct COMMANDS
 		{
 			static constexpr auto IAC = 0xff;
@@ -102,18 +102,18 @@ class ROBO_CLI_device
 			static constexpr auto ECHO = 1;
 			static constexpr auto SUPPRESS_GO_AHEAD = 3;
 		};
-		__command_states _command_state{__command_states::NONE};
-		uint8_t _command{};
-		uint8_t _option{};
-		ROBO_socket _socket{};
-		std::string _device_name{DEVICE_NAME};
-		std::string _section_name{};
-		std::string _buffer_read{};
-		std::string _buffer_write{};
-		bool _authorization{};
-		bool _previous{};
-		bool _end_of_file{};
-		bool _end_of_text{};
+		__command_states command_state_{__command_states::NONE};
+		uint8_t command_{};
+		uint8_t option_{};
+		ROBO_socket socket_{};
+		std::string device_name_{DEVICE_NAME};
+		std::string section_name_{};
+		std::string buffer_read_{};
+		std::string buffer_write_{};
+		bool authorization_{};
+		bool previous_{};
+		bool end_of_file_{};
+		bool end_of_text_{};
 		static constexpr std::size_t MAX_LINE_SIZE = 512;
 		static constexpr std::size_t MAX_PENDING_INPUT = 4 * 1024;
 		static constexpr std::size_t MAX_OUTPUT_BATCH = 8 * 1024;
@@ -130,10 +130,10 @@ class ROBO_CLI_device
 			static constexpr auto TOKEN_2 = 2;
 			static constexpr auto MAX_TOKENS = 5;
 			static constexpr auto ERROR_QUANTITY = -1;
-			std::string _previous_line;
-			std::string _line;
-			std::string _tokens[MAX_TOKENS];
-			int _tokens_quantity = ERROR_QUANTITY;
+			std::string previous_line_;
+			std::string line_;
+			std::string tokens_[MAX_TOKENS];
+			int tokens_quantity_ = ERROR_QUANTITY;
 			void clear();
 			void clear_line();
 			void clear_tokens();
@@ -145,7 +145,7 @@ class ROBO_CLI_device
 			void to_previous();
 			std::string token(const uint8_t token) const;
 			int tokens_quantity() const;
-		} _command_line;
+		} command_line_;
 		bool authorization() const;
 		bool connected() const;
 		bool end_of_file() const;

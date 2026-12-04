@@ -8,12 +8,12 @@ float ROBO_barometer::get_altitude(const uint32_t pressure_0) const
 
 float ROBO_barometer::get_altitude_QFE() const
 {
-	return get_altitude(_QFE);
+	return get_altitude(QFE_);
 }
 
 float ROBO_barometer::get_altitude_QNH() const
 {
-	return get_altitude(_QNH);
+	return get_altitude(QNH_);
 }
 
 float ROBO_barometer::get_pressure_mmHg() const
@@ -23,7 +23,7 @@ float ROBO_barometer::get_pressure_mmHg() const
 
 uint32_t ROBO_barometer::get_QFE() const
 {
-	return _QFE;
+	return QFE_;
 }
 
 uint32_t ROBO_barometer::get_QNE() const
@@ -33,33 +33,33 @@ uint32_t ROBO_barometer::get_QNE() const
 
 uint32_t ROBO_barometer::get_QNH() const
 {
-	return _QNH;
+	return QNH_;
 }
 
 int32_t ROBO_barometer::get_take_off_point_altitude() const
 {
-	return _take_off_point_altitude;
+	return take_off_point_altitude_;
 }
 
 void ROBO_barometer::set_take_off_point_altitude(const int32_t take_off_point_altitude)
 {
-	_take_off_point_altitude = take_off_point_altitude;
+	take_off_point_altitude_ = take_off_point_altitude;
 }
 
 void ROBO_barometer::set_QFE(const int32_t QFE)
 {
-	_QFE = QFE;
-	if (_QFE == 0)
+	QFE_ = QFE;
+	if (QFE_ == 0)
 	{
-		_QFE = get_pressure();
+		QFE_ = get_pressure();
 	}
 }
 
 void ROBO_barometer::set_QNH(const int32_t QNH)
 {
-	_QNH = QNH;
-	if (_QNH == 0)
+	QNH_ = QNH;
+	if (QNH_ == 0)
 	{
-		_QNH = static_cast<float>(get_pressure()) / std::pow(1 - (static_cast<float>(_take_off_point_altitude) / ALTITUDE_1), ALTITUDE_2);
+		QNH_ = static_cast<float>(get_pressure()) / std::pow(1 - (static_cast<float>(take_off_point_altitude_) / ALTITUDE_1), ALTITUDE_2);
 	}
 }

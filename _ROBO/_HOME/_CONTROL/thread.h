@@ -6,10 +6,10 @@
 class CONTROL_thread: public HOME_thread
 {
 	protected:
-		CONTROL_settings& _settings;
+		CONTROL_settings& settings_;
 	public:
 		CONTROL_thread(CONTROL_settings& settings):
 			HOME_thread(settings),
-			_settings(settings)
+			settings_(settings)
 		{}
 };

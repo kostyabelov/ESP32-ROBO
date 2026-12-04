@@ -111,29 +111,29 @@ extern "C" void app_main()
 	_DISPLAY_MQTT.initialize();
 
 	// CPU1 Task
-	_SYSTEM_FC._settings._SPI._SCLK_gpio_num = ICM20948_SCLK_GPIO_NUM;
-	_SYSTEM_FC._settings._SPI._SDO_gpio_num = ICM20948_SDO_GPIO_NUM;
-	_SYSTEM_FC._settings._SPI._SDI_gpio_num = ICM20948_SDI_GPIO_NUM;
-	_SYSTEM_FC._settings._SPI_ICM20948._NCS_gpio_num = ICM20948_NCS_GPIO_NUM;
-	_SYSTEM_FC._settings._SPI_ICM20948._INT_gpio_num = ICM20948_INT_GPIO_NUM;
-	_SYSTEM_FC._settings._ICM20948._SMPLRT_DIV = _BASE_settings.ICM20948_SMPLRT_DIV();
-	_SYSTEM_FC._settings._ICM20948._FCHOICE = _BASE_settings.ICM20948_FCHOICE();
-	_SYSTEM_FC._settings._ICM20948._GYRO_FS = _BASE_settings.ICM20948_GYRO_FS();
-	_SYSTEM_FC._settings._ICM20948._GYRO_DLPFCFG = _BASE_settings.ICM20948_GYRO_DLPFCFG();
-	_SYSTEM_FC._settings._ICM20948._ACCEL_FS = _BASE_settings.ICM20948_ACCEL_FS();
-	_SYSTEM_FC._settings._ICM20948._ACCEL_DLPFCFG = _BASE_settings.ICM20948_ACCEL_DLPFCFG();
-	_SYSTEM_FC._settings._IMU._SOR_deviation_g_float = _BASE_settings.IMU_SOR_deviation_g_float();
-	_SYSTEM_FC._settings._IMU._SOR_counts = _BASE_settings.IMU_SOR_counts();
-	_SYSTEM_FC._settings._IMU._K_gyroscope_float = _BASE_settings.IMU_K_gyroscope_float();
-	_SYSTEM_FC._settings._calmag._degrees_1 = _BASE_settings.calmag_degrees_1();
-	_SYSTEM_FC._settings._calmag._degrees_2 = _BASE_settings.calmag_degrees_2();
-	_SYSTEM_FC._settings._calmag._vectors = _BASE_settings.calmag_vectors();
-	_SYSTEM_FC._settings._calmag._offset_x = _BASE_settings.calmag_offset_x();
-	_SYSTEM_FC._settings._calmag._offset_y = _BASE_settings.calmag_offset_y();
-	_SYSTEM_FC._settings._calmag._offset_z = _BASE_settings.calmag_offset_z();
-	_SYSTEM_FC._settings._calmag._gain_x = _BASE_settings.calmag_gain_x();
-	_SYSTEM_FC._settings._calmag._gain_y = _BASE_settings.calmag_gain_y();
-	_SYSTEM_FC._settings._calmag._gain_z = _BASE_settings.calmag_gain_z();
+	_SYSTEM_FC.settings_.SPI_.SCLK_gpio_num_ = ICM20948_SCLK_GPIO_NUM;
+	_SYSTEM_FC.settings_.SPI_.SDO_gpio_num_ = ICM20948_SDO_GPIO_NUM;
+	_SYSTEM_FC.settings_.SPI_.SDI_gpio_num_ = ICM20948_SDI_GPIO_NUM;
+	_SYSTEM_FC.settings_.SPI_ICM20948_.NCS_gpio_num_ = ICM20948_NCS_GPIO_NUM;
+	_SYSTEM_FC.settings_.SPI_ICM20948_.INT_gpio_num_ = ICM20948_INT_GPIO_NUM;
+	_SYSTEM_FC.settings_.ICM20948_.SMPLRT_DIV_ = _BASE_settings.ICM20948_SMPLRT_DIV();
+	_SYSTEM_FC.settings_.ICM20948_.FCHOICE_ = _BASE_settings.ICM20948_FCHOICE();
+	_SYSTEM_FC.settings_.ICM20948_.GYRO_FS_ = _BASE_settings.ICM20948_GYRO_FS();
+	_SYSTEM_FC.settings_.ICM20948_.GYRO_DLPFCFG_ = _BASE_settings.ICM20948_GYRO_DLPFCFG();
+	_SYSTEM_FC.settings_.ICM20948_.ACCEL_FS_ = _BASE_settings.ICM20948_ACCEL_FS();
+	_SYSTEM_FC.settings_.ICM20948_.ACCEL_DLPFCFG_ = _BASE_settings.ICM20948_ACCEL_DLPFCFG();
+	_SYSTEM_FC.settings_.IMU_.SOR_deviation_g_float_ = _BASE_settings.IMU_SOR_deviation_g_float();
+	_SYSTEM_FC.settings_.IMU_.SOR_counts_ = _BASE_settings.IMU_SOR_counts();
+	_SYSTEM_FC.settings_.IMU_.K_gyroscope_float_ = _BASE_settings.IMU_K_gyroscope_float();
+	_SYSTEM_FC.settings_.calmag_.degrees_1_ = _BASE_settings.calmag_degrees_1();
+	_SYSTEM_FC.settings_.calmag_.degrees_2_ = _BASE_settings.calmag_degrees_2();
+	_SYSTEM_FC.settings_.calmag_.vectors_ = _BASE_settings.calmag_vectors();
+	_SYSTEM_FC.settings_.calmag_.offset_x_ = _BASE_settings.calmag_offset_x();
+	_SYSTEM_FC.settings_.calmag_.offset_y_ = _BASE_settings.calmag_offset_y();
+	_SYSTEM_FC.settings_.calmag_.offset_z_ = _BASE_settings.calmag_offset_z();
+	_SYSTEM_FC.settings_.calmag_.gain_x_ = _BASE_settings.calmag_gain_x();
+	_SYSTEM_FC.settings_.calmag_.gain_y_ = _BASE_settings.calmag_gain_y();
+	_SYSTEM_FC.settings_.calmag_.gain_z_ = _BASE_settings.calmag_gain_z();
 	_SYSTEM_FC.start();
 	
 	// MAIN LOOP
@@ -177,12 +177,12 @@ extern "C" void app_main()
 		}
 		if (_SYSTEM_FC.calmag_done())
 		{
-			_BASE_settings.set_calmag_offset_x(_SYSTEM_FC._settings._calmag._offset_x);
-			_BASE_settings.set_calmag_offset_y(_SYSTEM_FC._settings._calmag._offset_y);
-			_BASE_settings.set_calmag_offset_z(_SYSTEM_FC._settings._calmag._offset_z);
-			_BASE_settings.set_calmag_gain_x(_SYSTEM_FC._settings._calmag._gain_x);
-			_BASE_settings.set_calmag_gain_y(_SYSTEM_FC._settings._calmag._gain_y);
-			_BASE_settings.set_calmag_gain_z(_SYSTEM_FC._settings._calmag._gain_z);
+			_BASE_settings.set_calmag_offset_x(_SYSTEM_FC.settings_.calmag_.offset_x_);
+			_BASE_settings.set_calmag_offset_y(_SYSTEM_FC.settings_.calmag_.offset_y_);
+			_BASE_settings.set_calmag_offset_z(_SYSTEM_FC.settings_.calmag_.offset_z_);
+			_BASE_settings.set_calmag_gain_x(_SYSTEM_FC.settings_.calmag_.gain_x_);
+			_BASE_settings.set_calmag_gain_y(_SYSTEM_FC.settings_.calmag_.gain_y_);
+			_BASE_settings.set_calmag_gain_z(_SYSTEM_FC.settings_.calmag_.gain_z_);
 			ESP_LOGI(TAG, "Magnetometer calibration done");
 		}
 		ROBO_FC::__vectors _FC_vectors;
@@ -195,9 +195,9 @@ extern "C" void app_main()
 			static constexpr const auto MAX_PIXELS = 96;
 			static constexpr const auto MAX_PIXELS_AZIMUTH = 100;
 			static constexpr const auto SPOT_R_PIXELS = 1;
-			const ROBO_math::vector v_g_pixels = _FC_vectors._v_g.normalized() * float(MAX_PIXELS) + ROBO_math::vector(OFFSET_PIXELS, OFFSET_PIXELS, 0);
-			const ROBO_math::vector v_K_g_pixels = _FC_vectors._v_K_g * float(MAX_PIXELS) + ROBO_math::vector(OFFSET_PIXELS, OFFSET_PIXELS, 0);
-			const ROBO_math::vector v_azimuth_pixels = _FC_vectors._v_azimuth * float(MAX_PIXELS_AZIMUTH) + ROBO_math::vector(OFFSET_PIXELS, OFFSET_PIXELS, 0);
+			const ROBO_math::vector v_g_pixels = _FC_vectors.v_g_.normalized() * float(MAX_PIXELS) + ROBO_math::vector(OFFSET_PIXELS, OFFSET_PIXELS, 0);
+			const ROBO_math::vector v_K_g_pixels = _FC_vectors.v_K_g_ * float(MAX_PIXELS) + ROBO_math::vector(OFFSET_PIXELS, OFFSET_PIXELS, 0);
+			const ROBO_math::vector v_azimuth_pixels = _FC_vectors.v_azimuth_ * float(MAX_PIXELS_AZIMUTH) + ROBO_math::vector(OFFSET_PIXELS, OFFSET_PIXELS, 0);
 			const ROBO_IPS_240x240::position_t x_g = v_g_pixels.x();
 			const ROBO_IPS_240x240::position_t y_g = v_g_pixels.y();
 			const ROBO_IPS_240x240::position_t x_K_g = v_K_g_pixels.x();

@@ -10,8 +10,8 @@
 class ROOM_CLI: public HOME_CLI
 {
 	private:
-		ROOM_settings& _settings;
-		ROOM& _room;
+		ROOM_settings& settings_;
+		ROOM& room_;
 		virtual void sh_NVRAM() override;
 		void sh_power();
 		void sh_sensors();
@@ -40,7 +40,7 @@ class ROOM_CLI: public HOME_CLI
 	public:
 		ROOM_CLI(ROOM_settings& settings, ROOM& room):
 			HOME_CLI(settings, room),
-			_settings(settings),
-			_room(room)
+			settings_(settings),
+			room_(room)
 	{}
 };

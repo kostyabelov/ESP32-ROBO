@@ -9,17 +9,17 @@ class ROBO_DISPLAY_GSM: public ROBO_DISPLAY_parameter
 		static constexpr auto TAG = "ROBO_DISPLAY_GSM";
 		static constexpr auto INTERVAL_MILLIS = 1000;
 		static constexpr ROBO_DISPLAY_parameter::__configuration CONFIGURATION{
-			._header
+			.header_
 			{
-				._position_X = 96,
-				._position_Y = 0,
-				._length = 3,
-				._text = "GSM"
+				.position_X_ = 96,
+				.position_Y_ = 0,
+				.length_ = 3,
+				.text_ = "GSM"
 			},
-			._value
+			.value_
 			{
-				._font = ROBO_IPS_240x240::FONT_3X8_RSSI,
-				._length = 6
+				.font_ = ROBO_IPS_240x240::FONT_3X8_RSSI,
+				.length_ = 6
 			}
 		};
 		struct SCALE
@@ -46,12 +46,12 @@ class ROBO_DISPLAY_GSM: public ROBO_DISPLAY_parameter
 				static constexpr auto NOT_CONNECTED = 8;
 			};
 		};
-		ROBO_SIM800L& _SIM800L;
+		ROBO_SIM800L& SIM800L_;
 	public:
 		esp_err_t initialize() override;
 		void process_event() override;
 		ROBO_DISPLAY_GSM(ROBO_settings& settings, ROBO_IPS_240x240& IPS_240x240, ROBO_SIM800L& SIM800L):
 			ROBO_DISPLAY_parameter(settings, IPS_240x240, CONFIGURATION),
-			_SIM800L(SIM800L)
+			SIM800L_(SIM800L)
 		{}
 };

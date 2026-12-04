@@ -12,7 +12,7 @@ ssize_t ROBO_socket::read(char* buffer, const size_t size)
 	{
 		return 0;
 	}
-	const ssize_t bytes_read = ::recv(_socket_fd, buffer, size, MSG_DONTWAIT);
+	const ssize_t bytes_read = ::recv(socket_fd_, buffer, size, MSG_DONTWAIT);
 	if (bytes_read > 0)
 	{
 		return bytes_read;
@@ -29,7 +29,7 @@ ssize_t ROBO_socket::write(const char* buffer, const size_t size)
 {
 	if (connected())
 	{
-		const ssize_t bytes_written = ::send(_socket_fd, buffer, size, MSG_DONTWAIT);
+		const ssize_t bytes_written = ::send(socket_fd_, buffer, size, MSG_DONTWAIT);
 		if (-1 == bytes_written)
 		{
 			if (EAGAIN == errno || EWOULDBLOCK == errno)
@@ -49,47 +49,47 @@ ssize_t ROBO_socket::write(const char* buffer, const size_t size)
 
 bool ROBO_socket::buffer_write_empty() const
 {
-	return _buffer_write.length() == 0;
+	return buffer_write_.length() == 0;
 }
 
 void ROBO_socket::close()
 {
-	if (_socket_fd != -1)
+	if (socket_fd_ != -1)
 	{
-		::close(_socket_fd);
-		_socket_fd = -1;
+		::close(socket_fd_);
+		socket_fd_ = -1;
 	}
-	_buffer_read.erase();
-	_buffer_write.erase();
+	buffer_read_.erase();
+	buffer_write_.erase();
 }
 
 bool ROBO_socket::connected() const
 {
-	return _socket_fd != -1;
+	return socket_fd_ != -1;
 }
 
 void ROBO_socket::process()
 {
 	if (connected())
 	{
-		const ssize_t bytes_read = read(_buffer, BUFFER_SIZE);
+		const ssize_t bytes_read = read(buffer_, BUFFER_SIZE);
 		if (bytes_read > 0)
 		{
-			_buffer_read.append(_buffer, static_cast<size_t>(bytes_read));
+			buffer_read_.append(buffer_, static_cast<size_t>(bytes_read));
 		}
 	}
-	if (connected() && !_buffer_write.empty())
+	if (connected() && !buffer_write_.empty())
 	{
-		const ssize_t bytes_written = write(_buffer_write.c_str(), _buffer_write.length());
+		const ssize_t bytes_written = write(buffer_write_.c_str(), buffer_write_.length());
 		if (bytes_written > 0)
 		{
-			if (static_cast<size_t>(bytes_written) < _buffer_write.length())
+			if (static_cast<size_t>(bytes_written) < buffer_write_.length())
 			{
-				_buffer_write.erase(0, bytes_written);
+				buffer_write_.erase(0, bytes_written);
 			}
 			else
 			{
-				_buffer_write.erase();
+				buffer_write_.erase();
 			}
 		}
 	}
@@ -98,18 +98,18 @@ void ROBO_socket::process()
 std::string ROBO_socket::read()
 {
 	std::string buffer;
-	buffer.swap(_buffer_read);
+	buffer.swap(buffer_read_);
 	return buffer;
 }
 
 void ROBO_socket::set_socket_fd(int socket_fd)
 {
 	close();
-	_socket_fd = socket_fd;
+	socket_fd_ = socket_fd;
 	if (connected())
 	{
 		int one = 1;
-		if (setsockopt(_socket_fd, IPPROTO_TCP, TCP_NODELAY, &one, sizeof(one)) == -1)
+		if (setsockopt(socket_fd_, IPPROTO_TCP, TCP_NODELAY, &one, sizeof(one)) == -1)
 		{
 			close();
 		}
@@ -120,7 +120,7 @@ void ROBO_socket::write(const std::string& buffer)
 {
 	if (connected())
 	{
-		_buffer_write += buffer;
+		buffer_write_ += buffer;
 	}
 }
 

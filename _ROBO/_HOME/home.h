@@ -35,19 +35,19 @@ class HOME
 			};
 		};
 	protected:
-		ROBO_AHT21& _AHT21;
-		ROBO_BMP280& _BMP280;
+		ROBO_AHT21& AHT21_;
+		ROBO_BMP280& BMP280_;
 	public:
 		inline ROBO_AHT21& AHT21()
 		{
-			return _AHT21;
+			return AHT21_;
 		}
 		inline ROBO_BMP280& BMP280()
 		{
-			return _BMP280;
+			return BMP280_;
 		}
 		HOME(ROBO_AHT21& AHT21, ROBO_BMP280& BMP280):
-			_AHT21(AHT21),
-			_BMP280(BMP280)
+			AHT21_(AHT21),
+			BMP280_(BMP280)
 		{}
 };

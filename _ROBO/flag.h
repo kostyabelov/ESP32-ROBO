@@ -3,24 +3,24 @@
 class ROBO_flag
 {
 	private:
-		bool _flag{false};
+		bool flag_{false};
 	public:
 		inline bool is_set() const
 		{
-			return _flag;
+			return flag_;
 		}
 		inline bool is_set_reset()
 		{
-			const bool result = _flag;
-			_flag = false;
+			const bool result = flag_;
+			flag_ = false;
 			return result;
 		}
 		inline void set()
 		{
-			_flag = true;
+			flag_ = true;
 		}
 		inline void reset()
 		{
-			_flag = false;
+			flag_ = false;
 		}
 };

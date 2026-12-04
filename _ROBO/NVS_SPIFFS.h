@@ -8,7 +8,7 @@ class ROBO_NVS_SPIFFS: public ROBO_NVS_storage
 		static constexpr auto TAG = "ROBO_NVS_SPIFFS";
 		static constexpr auto FILE = "/SPIFFS/settings.bin";
 		static constexpr auto SIZE = 8192;
-		bool _initialized{false};
+		bool initialized_{false};
 	public:
 		bool detect() const override;
 		esp_err_t initialize() override;

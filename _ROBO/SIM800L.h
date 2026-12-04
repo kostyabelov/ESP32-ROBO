@@ -13,16 +13,16 @@ class ROBO_SIM800L: public ROBO_thread
 		static constexpr auto COMMAND_AT_CMGF_1 = "AT+CMGF=1";
 		struct __SMS_PDU
 		{
-			std::string _memory;
-			int _index;
-			std::string _PDU;
+			std::string memory_;
+			int index_;
+			std::string PDU_;
 		};
 		struct __SMS_message
 		{
-			std::string _memory;
-			int _index;
-			std::string _phone;
-			std::string _text;
+			std::string memory_;
+			int index_;
+			std::string phone_;
+			std::string text_;
 		};
 		class __command
 		{
@@ -40,12 +40,12 @@ class ROBO_SIM800L: public ROBO_thread
 				};
 				inline string_optional_t get_response()
 				{
-					if (_response_queue.empty())
+					if (response_queue_.empty())
 					{
 						return std::nullopt;
 					}
-					std::string response = _response_queue.front();
-					_response_queue.pop();
+					std::string response = response_queue_.front();
+					response_queue_.pop();
 					return response;
 				}
 				template<typename Predicate> string_optional_t get_response(Predicate predicate)
@@ -61,31 +61,31 @@ class ROBO_SIM800L: public ROBO_thread
 				}
 				inline __states get_state() const
 				{
-					return _state;
+					return state_;
 				}
 				inline bool busy() const
 				{
-					return _state == __states::QUEUED || _state == __states::EXECUTING || _state == __states::PROMPT;
+					return state_ == __states::QUEUED || state_ == __states::EXECUTING || state_ == __states::PROMPT;
 				}
 				void reset()
 				{
-					_timeout_millis = TIMEOUT_MILLIS;
-					_start_millis = {};
-					_state = {__states::NONE};
-					for (; !_response_queue.empty(); _response_queue.pop());
-					_SMS = false;
-					_SMS_reference.reset();
+					timeout_millis_ = TIMEOUT_MILLIS;
+					start_millis_ = {};
+					state_ = {__states::NONE};
+					for (; !response_queue_.empty(); response_queue_.pop());
+					SMS_ = false;
+					SMS_reference_.reset();
 				}
 				void set(const std::string& command, const std::string& eol = EOL)
 				{
-					_command = command;
-					_EOL = eol;
-					_text.clear();
+					command_ = command;
+					EOL_ = eol;
+					text_.clear();
 					reset();
 				}
 				void set_text(const std::string& text)
 				{
-					_text = text;
+					text_ = text;
 				}
 			private:
 				static constexpr auto TIMEOUT_MILLIS = 200;
@@ -96,21 +96,21 @@ class ROBO_SIM800L: public ROBO_thread
 				static constexpr auto RESPONSE_ERROR = "ERROR";
 				static constexpr auto RESPONSE_CME_ERROR = "+CME ERROR:";
 				static constexpr auto RESPONSE_CMS_ERROR = "+CMS ERROR:";
-				std::string _command;
-				std::string _EOL;
-				std::string _text;
-				bool _SMS{false};
-				int_optional_t _SMS_reference;
-				ROBO_timer::tick_t _start_millis{};
-				__states _state{__states::NONE};
-				std::queue<std::string> _response_queue;
-				ROBO_timer::tick_t _timeout_millis{TIMEOUT_MILLIS};
+				std::string command_;
+				std::string EOL_;
+				std::string text_;
+				bool SMS_{false};
+				int_optional_t SMS_reference_;
+				ROBO_timer::tick_t start_millis_{};
+				__states state_{__states::NONE};
+				std::queue<std::string> response_queue_;
+				ROBO_timer::tick_t timeout_millis_{TIMEOUT_MILLIS};
 			public:
 				__command()
 				{}
 				__command(const std::string& command, const std::string& eol = EOL):
-					_command(command),
-					_EOL(eol)
+					command_(command),
+					EOL_(eol)
 				{}
 		};
 	private:
@@ -132,19 +132,19 @@ class ROBO_SIM800L: public ROBO_thread
 		static constexpr const ROBO_GPIO::__level RST_SET = ROBO_GPIO::__level::LOW;
 		static constexpr const ROBO_GPIO::__level RST_UNSET = ROBO_GPIO::__level::HIGH;
 		static constexpr auto RST_DELAY = 10;
-		uart_port_t _uart_port{UART_NUM_0};
-		gpio_num_t _TX_gpio_num{GPIO_NUM_NC};
-		gpio_num_t _RX_gpio_num{GPIO_NUM_NC};
-		gpio_num_t _RST_gpio_num{GPIO_NUM_NC};
-		std::string _receive_buffer;
-		std::queue<std::string> _receive_queue;
+		uart_port_t uart_port_{UART_NUM_0};
+		gpio_num_t TX_gpio_num_{GPIO_NUM_NC};
+		gpio_num_t RX_gpio_num_{GPIO_NUM_NC};
+		gpio_num_t RST_gpio_num_{GPIO_NUM_NC};
+		std::string receive_buffer_;
+		std::queue<std::string> receive_queue_;
 		static constexpr auto RESET_DELAY_MILLIS = 5000;
 		static constexpr auto SMS_READY_TIMEOUT_MILLIS = 60000;
 		static constexpr auto SMS_PROMPT_TIMEOUT_MILLIS = 5000;
 		static constexpr auto SMS_RECOVERY_TIMEOUT_MILLIS = 10000;
 		static constexpr auto SMS_RECOVERY_PROBE_TIMEOUT_MILLIS = 2000;
 		static constexpr auto SMS_CNMI_TIMEOUT_MILLIS = 2000;
-		ROBO_timer::tick_t _delay_millis{};
+		ROBO_timer::tick_t delay_millis_{};
 		static constexpr auto COMMAND_AT = "AT";
 		static constexpr auto COMMAND_ATE0 = "ATE0";
 		static constexpr auto COMMAND_AT_GSN = "AT+GSN";
@@ -159,28 +159,28 @@ class ROBO_SIM800L: public ROBO_thread
 		static constexpr auto COMMAND_AT_CMGF_QUERY = "AT+CMGF?";
 		static constexpr auto USM_SMS_READY = "SMS Ready";
 		static constexpr auto USM_CMTI = "+CMTI:";
-		__command* _command_executing{};
-		__command _command_AT_GSN;
-		__command _command_AT_COPS_;
-		__command _command_AT_CSQ;
-		__command _command;
-		std::queue<__command*> _commands_queue;
+		__command* command_executing_{};
+		__command command_AT_GSN_;
+		__command command_AT_COPS_;
+		__command command_AT_CSQ_;
+		__command command_;
+		std::queue<__command*> commands_queue_;
 		static constexpr auto SMS_LOCATIONS_MAX_SIZE = 16;
 		struct __SMS_location
 		{
-			std::string _memory;
-			int _index;
-			bool _scan{false};
+			std::string memory_;
+			int index_;
+			bool scan_{false};
 		};
-		std::deque<__SMS_location> _SMS_locations;
+		std::deque<__SMS_location> SMS_locations_;
 		void process_CMTI(const std::string& response);
 		static constexpr auto SMS_SCAN_MEMORIES_COUNT = 2;
 		static constexpr const char* SMS_SCAN_MEMORIES[] = { "SM", "ME" };
 		static constexpr auto SMS_SCAN_MAX_SLOTS = 1024;
-		bool _SMS_scan_requested{true};
-		int _SMS_scan_memory{SMS_SCAN_MEMORIES_COUNT};
-		int _SMS_scan_index{0};
-		int _SMS_scan_total{0};
+		bool SMS_scan_requested_{true};
+		int SMS_scan_memory_{SMS_SCAN_MEMORIES_COUNT};
+		int SMS_scan_index_{0};
+		int SMS_scan_total_{0};
 		void process_SMS_scan();
 		int_optional_t read_SMS_scan_capacity();
 		static constexpr auto SMS_READ_TIMEOUT_MILLIS = 10000;
@@ -196,9 +196,9 @@ class ROBO_SIM800L: public ROBO_thread
 			AT_CMGD,
 			AT_SCAN_CPMS
 		};
-		__SMS_read_states _SMS_read_state{__SMS_read_states::AT_CPMS};
-		__command _command_SMS_read;
-		string_optional_t _SMS_PDU;
+		__SMS_read_states SMS_read_state_{__SMS_read_states::AT_CPMS};
+		__command command_SMS_read_;
+		string_optional_t SMS_PDU_;
 		enum class __SMS_PDU_states
 		{
 			READY,
@@ -206,7 +206,7 @@ class ROBO_SIM800L: public ROBO_thread
 			DELETE_PENDING,
 			DELETE_FAILED
 		};
-		__SMS_PDU_states _SMS_PDU_state{__SMS_PDU_states::READY};
+		__SMS_PDU_states SMS_PDU_state_{__SMS_PDU_states::READY};
 		void finish_SMS_delete(const bool success);
 		void execute_SMS_read_command(const __SMS_read_states state, const std::string& command);
 		void process_SMS_read();
@@ -216,7 +216,7 @@ class ROBO_SIM800L: public ROBO_thread
 		void begin_SMS_recovery();
 		void process_SMS_recovery();
 		void fail_SMS_recovery();
-		bool _SMS_recovery_CMGF{false};
+		bool SMS_recovery_CMGF_{false};
 		enum class __states
 		{
 			RESET_DELAY,
@@ -228,7 +228,7 @@ class ROBO_SIM800L: public ROBO_thread
 			SMS_RECOVERY_PROBE,
 			SMS_RECOVERY_FAILED
 		};
-		__states _state{__states::RESET_DELAY};
+		__states state_{__states::RESET_DELAY};
 		enum class __initialization_states
 		{
 			NONE,
@@ -240,35 +240,35 @@ class ROBO_SIM800L: public ROBO_thread
 			SUCCESS,
 			FAILED
 		};
-		__initialization_states _initialization_state{__initialization_states::NONE};
-		bool _SMS_Ready{false};
-		std::string _GSN;
-		std::string _COPS;
-		std::string _operator;
-		std::string _CSQ;
-		int_optional_t _RSSI;
-		int_optional_t _RSSI_dBm;
+		__initialization_states initialization_state_{__initialization_states::NONE};
+		bool SMS_Ready_{false};
+		std::string GSN_;
+		std::string COPS_;
+		std::string operator_;
+		std::string CSQ_;
+		int_optional_t RSSI_;
+		int_optional_t RSSI_dBm_;
 	public:
 		void reset();
 		inline bool connected() const
 		{
-			return _RSSI.has_value() && *_RSSI != 0;
+			return RSSI_.has_value() && *RSSI_ != 0;
 		}
 		inline const std::string& get_IMEI() const
 		{
-			return _GSN;
+			return GSN_;
 		}
 		inline const std::string& get_operator() const
 		{
-			return _operator;
+			return operator_;
 		}
 		inline int_optional_t get_RSSI() const
 		{
-			return _RSSI;
+			return RSSI_;
 		}
 		inline int_optional_t get_RSSI_dBm() const
 		{
-			return _RSSI_dBm;
+			return RSSI_dBm_;
 		}
 		void push_command(__command& command)
 		{
@@ -276,12 +276,12 @@ class ROBO_SIM800L: public ROBO_thread
 		}
 		void push_command(__command* command)
 		{
-			if (nullptr == command || command->busy() || _state != __states::IDLE)
+			if (nullptr == command || command->busy() || state_ != __states::IDLE)
 			{
 				return;
 			}
-			command->_state = __command::__states::QUEUED;
-			_commands_queue.push(command);
+			command->state_ = __command::__states::QUEUED;
+			commands_queue_.push(command);
 		}
 		bool push_SMS(__command& command, const std::string& phone, const std::string& message);
 		std::optional<__SMS_PDU> get_SMS_PDU();
@@ -292,9 +292,9 @@ class ROBO_SIM800L: public ROBO_thread
 		void process_raw() override;
 		ROBO_SIM800L(ROBO_settings& settings, const uart_port_t uart_port, const gpio_num_t TX_gpio_num, const gpio_num_t RX_gpio_num, const gpio_num_t RST_gpio_num = {GPIO_NUM_NC}):
 			ROBO_thread(settings),
-			_uart_port(uart_port),
-			_TX_gpio_num(TX_gpio_num),
-			_RX_gpio_num(RX_gpio_num),
-			_RST_gpio_num(RST_gpio_num)
+			uart_port_(uart_port),
+			TX_gpio_num_(TX_gpio_num),
+			RX_gpio_num_(RX_gpio_num),
+			RST_gpio_num_(RST_gpio_num)
 		{}
 };

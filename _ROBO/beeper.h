@@ -11,34 +11,34 @@ class ROBO_beeper: public ROBO_thread
 		{
 			struct __signal
 			{
-				int _signal_millis;
-				int _pause_millis;
+				int signal_millis_;
+				int pause_millis_;
 			};
-			int _size;
-			const __signal* _signals;
+			int size_;
+			const __signal* signals_;
 		};
 	private:
 		static constexpr auto TAG = "ROBO_beeper";
 		static constexpr auto FREQUENCY = 1953;
-		std::mutex _mutex;
-		ledc_channel_t _ledc_channel;
-		ledc_timer_t _ledc_timer;
-		gpio_num_t _gpio_num;
-		uint32_t _frequency;
-		bool _disabled{false};
-		const __sequence* _sequence{nullptr};
-		ROBO_timer::tick_t _millis{};
-		int _repeats{0};
-		int _cycle{0};
-		int _signal{0};
-		bool _pause{false};
+		std::mutex mutex_;
+		ledc_channel_t ledc_channel_;
+		ledc_timer_t ledc_timer_;
+		gpio_num_t gpio_num_;
+		uint32_t frequency_;
+		bool disabled_{false};
+		const __sequence* sequence_{nullptr};
+		ROBO_timer::tick_t millis_{};
+		int repeats_{0};
+		int cycle_{0};
+		int signal_{0};
+		bool pause_{false};
 		void reset();
 	public:
 		void set_frequency(const uint32_t frequency)
 		{
-			std::lock_guard lock(_mutex);
-			ROBO_ESP_PWM::set_frequency(_ledc_timer, frequency);
-			_frequency = frequency;
+			std::lock_guard lock(mutex_);
+			ROBO_ESP_PWM::set_frequency(ledc_timer_, frequency);
+			frequency_ = frequency;
 		}
 		void set_disabled(const bool disabled);
 		void set_sequence(const __sequence* sequence, const int repeats);
@@ -46,9 +46,9 @@ class ROBO_beeper: public ROBO_thread
 		void process_raw() override;
 		ROBO_beeper(ROBO_settings& settings, const gpio_num_t gpio_num, const ledc_channel_t ledc_channel = LEDC_CHANNEL_0, const ledc_timer_t ledc_timer = LEDC_TIMER_0, const uint32_t frequency = FREQUENCY):
 			ROBO_thread(settings),
-			_ledc_channel(ledc_channel),
-			_ledc_timer(ledc_timer),
-			_gpio_num(gpio_num),
-			_frequency(frequency)
+			ledc_channel_(ledc_channel),
+			ledc_timer_(ledc_timer),
+			gpio_num_(gpio_num),
+			frequency_(frequency)
 		{}
 };

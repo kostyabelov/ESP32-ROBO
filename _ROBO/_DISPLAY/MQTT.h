@@ -9,17 +9,17 @@ class ROBO_DISPLAY_MQTT: public ROBO_DISPLAY_parameter
 		static constexpr auto TAG = "ROBO_DISPLAY_MQTT";
 		static constexpr auto INTERVAL_MILLIS = 100;
 		static constexpr ROBO_DISPLAY_parameter::__configuration CONFIGURATION{
-			._header
+			.header_
 			{
-				._position_X = 180,
-				._position_Y = 0,
-				._length = 4,
-				._text = "MQTT"
+				.position_X_ = 180,
+				.position_Y_ = 0,
+				.length_ = 4,
+				.text_ = "MQTT"
 			},
-			._value
+			.value_
 			{
-				._font = ROBO_IPS_240x240::FONT_6X8_SPECIAL,
-				._length = 1
+				.font_ = ROBO_IPS_240x240::FONT_6X8_SPECIAL,
+				.length_ = 1
 			}
 		};
 		struct STATUS
@@ -35,12 +35,12 @@ class ROBO_DISPLAY_MQTT: public ROBO_DISPLAY_parameter
 				static constexpr auto NOT_CONNECTED = SPECIAL_CHARACTERS::NOT_CONNECTED;
 			};
 		};
-		ROBO_MQTT_processor& _MQTT_processor;
+		ROBO_MQTT_processor& MQTT_processor_;
 	public:
 		esp_err_t initialize() override;
 		void process_event() override;
 		ROBO_DISPLAY_MQTT(ROBO_settings& settings, ROBO_IPS_240x240& IPS_240x240, ROBO_MQTT_processor& MQTT_processor):
 			ROBO_DISPLAY_parameter(settings, IPS_240x240, CONFIGURATION),
-			_MQTT_processor(MQTT_processor)
+			MQTT_processor_(MQTT_processor)
 		{}
 };

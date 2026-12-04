@@ -9,9 +9,9 @@ class ROBO_barometer
 		static constexpr auto ALTITUDE_1 = 44330;
 		static constexpr auto ALTITUDE_2 = 5.255;
 		static constexpr auto QNE = 101325;
-		int32_t _take_off_point_altitude{0};
-		int32_t _QFE{0};
-		int32_t _QNH{0};
+		int32_t take_off_point_altitude_{0};
+		int32_t QFE_{0};
+		int32_t QNH_{0};
 	public:
 		virtual void initialize() = 0;
 		virtual float get_pressure() const = 0;
