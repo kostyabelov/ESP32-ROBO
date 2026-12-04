@@ -2,16 +2,16 @@
 
 namespace ROBO_debug
 {
-	static __value values[VALUES_QUANTITY]{};
+	static s_value values[VALUES_QUANTITY]{};
 	static ROBO_timer::tick_t profile_micros{};
 	static ROBO_timer::tick_t last_loop_duration_micros{};
 	static ROBO_timer::tick_t loop_last_micros{};
-	std::string __value::get()
+	std::string s_value::get()
 	{
 		std::lock_guard lock(m_mutex);
 		return m_value;
 	}
-	void __value::set(const std::string& value)
+	void s_value::set(const std::string& value)
 	{
 		std::lock_guard lock(m_mutex);
 		m_value = value;
