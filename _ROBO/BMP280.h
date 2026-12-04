@@ -115,16 +115,6 @@ class ROBO_BMP280: public ROBO_thread
 		{
 			return m_pressure;
 		}
-		/* PA
-		inline float pressure_altitude() const
-		{
-			return 44307.69396 * (1.0 - pow(_pressure / 101325.0, 0.190284));
-		}
-		inline float pressure_altitude_DLPF() const
-		{
-			return _pressure_altitude_DLPF;
-		}
-		*/
 		inline float_optional_t pressure_mmHg() const
 		{
 			return m_pressure ? float_optional_t(*m_pressure * MM_HG_PER_PA) : std::nullopt;

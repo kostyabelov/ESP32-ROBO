@@ -210,18 +210,3 @@ esp_err_t ROBO_BMP280::initialize()
 	}
 	return read_calibration();
 }
-
-/* PA
-void ROBO_BMP280::process_event()
-{
-	measure();
-	if (std::isnan(_pressure_altitude_DLPF))
-	{
-		_pressure_altitude_DLPF = pressure_altitude();
-	}
-	else
-	{
-		_pressure_altitude_DLPF = _pressure_altitude_DLPF * PRESSURE_ALTITUDE_DLPF_K + pressure_altitude() * (1.0 - PRESSURE_ALTITUDE_DLPF_K);
-	}
-}
-*/
