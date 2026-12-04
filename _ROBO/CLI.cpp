@@ -572,31 +572,6 @@ void ROBO_CLI::handler_sh()
 	}
 }
 
-/*
-void ROBO_CLI::handler_MSC()
-{
-	if (_CLI_device._command_line.tokens_quantity() < 2)
-	{
-		_CLI_device.error();
-	}
-	else
-	{
-		std::string parameter_1 = _CLI_device._command_line.token(ROBO_CLI_device::__command_line::__token_1);
-		ROBO_std::to_upper(parameter_1);
-		std::string parameter_2;
-		if (_CLI_device._command_line.tokens_quantity() > 2)
-		{
-			parameter_2 = _CLI_device._command_line.token(ROBO_CLI_device::__command_line::__token_2);
-			ROBO_std::to_upper(parameter_2);
-		}
-		if (!MSC(parameter_1, parameter_2))
-		{
-			_CLI_device.error();
-		}
-	}
-}
-*/
-
 void ROBO_CLI::set_device_name(const std::string& value)
 {
 	settings_.set_device_name(value);

@@ -467,12 +467,6 @@ extern "C" void app_main()
 		esp_log_level_set("*", ESP_LOG_NONE);
 	}
 
-	// SMS
-	/*
-	ROBO_SIM800L::__command _command_SMS;
-	_SYSTEM_SIM800L.push_SMS(_command_SMS, "+79165080307", "TEST");
-	*/
-
 	// MAIN LOOP
 	for (;;)
 	{
