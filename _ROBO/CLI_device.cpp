@@ -5,7 +5,6 @@
 #include "freertos/task.h"
 
 
-// CLI::_command_line
 void ROBO_CLI_device::s_command_line::clear()
 {
 	if (m_line.length())
@@ -116,7 +115,6 @@ void ROBO_CLI_device::s_command_line::parse()
 	}
 }
 
-// CLI
 void ROBO_CLI_device::prompt()
 {
 	if (m_authorization)
