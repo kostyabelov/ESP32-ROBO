@@ -8,8 +8,8 @@
 class WST_CLI: public ROBO_CLI
 {
 	private:
-		WST_settings& settings_;
-		WST& WST_;
+		WST_settings& m_settings;
+		WST& m_WST;
 		void sh_NVRAM() override;
 		void sh_sensors();
 		bool sh_section(const std::string& name) override;
@@ -20,7 +20,7 @@ class WST_CLI: public ROBO_CLI
 	public:
 		WST_CLI(WST_settings& settings, WST& WST):
 			ROBO_CLI(settings),
-			settings_(settings),
-			WST_(WST)
+			m_settings(settings),
+			m_WST(WST)
 		{}
 };

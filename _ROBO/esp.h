@@ -9,7 +9,7 @@ namespace ROBO_esp
 	static constexpr auto BACKTRACE_DEPTH = 32;
 	struct __backtrace
 	{
-		uint32_t frames_[BACKTRACE_DEPTH];
+		uint32_t m_frames[BACKTRACE_DEPTH];
 	};
 	using backtrace_optional_t = std::optional<__backtrace>;
 	backtrace_optional_t backtrace();

@@ -23,8 +23,8 @@ class ROBO_settings: public ROBO_base_thread
 		using checksum_t = uint16_t;
 		struct __data_item
 		{
-			int size_;
-			uint8_t* data_;
+			int m_size;
+			uint8_t* m_data;
 		};
 		void set_changed(const bool changed);
 		void set_changed(const bool changed, ROBO_flag& flag);
@@ -32,27 +32,27 @@ class ROBO_settings: public ROBO_base_thread
 		void zero_strncpy(const std::string& source, char* buffer, const uint32_t size);
 		void add_data_item(const __data_item& data_item)
 		{
-			data_items_.push_back(data_item);
+			m_data_items.push_back(data_item);
 		}
 		virtual void correct_data();
 	private:
 		static constexpr auto TAG = "ROBO_settings";
 		static constexpr auto NVRAM_OFFSET = 0;
 		static constexpr auto RETRY_TIMEOUT = 1000;
-		ROBO_NVS_storage& NVS_storage_;
-		std::vector<__data_item> data_items_;
-		size_t bank_size_{0};
-		std::vector<uint8_t> bank_;
-		bool write_started_{false};
-		ROBO_timer::tick_t write_retry_at_{};
+		ROBO_NVS_storage& m_NVS_storage;
+		std::vector<__data_item> m_data_items;
+		size_t m_bank_size{0};
+		std::vector<uint8_t> m_bank;
+		bool m_write_started{false};
+		ROBO_timer::tick_t m_write_retry_at{};
 		enum class __tasks
 		{
 			IDLE,
 			BANK_1,
 			BANK_2
 		};
-		__tasks task_{__tasks::IDLE};
-		bool RESET_{false};
+		__tasks m_task{__tasks::IDLE};
+		bool m_RESET{false};
 		checksum_t calculate_checksum(const uint8_t* bank) const;
 		void clear();
 		struct __data
@@ -88,27 +88,27 @@ class ROBO_settings: public ROBO_base_thread
 				static constexpr auto NTP_HOST = 64;
 				static constexpr auto TZ = 32;
 			};
-			char device_name_[SIZES::DEVICE_NAME];
-			char device_password_[SIZES::DEVICE_PASSWORD];
-			char WIFI_SSID_[SIZES::WIFI_SSID];
-			char WIFI_password_[SIZES::WIFI_PASSWORD];
-			char update_host_[SIZES::UPDATE_HOST];
-			uint16_t update_port_;
-			char update_binary_[SIZES::UPDATE_BINARY];
-			char MQTT_host_[SIZES::MQTT_HOST];
-			uint16_t MQTT_port_;
-			char MQTT_login_[SIZES::MQTT_LOGIN];
-			char MQTT_password_[SIZES::MQTT_PASSWORD];
-			char MQTT_ID_[SIZES::MQTT_ID];
-			char MQTT_site_[SIZES::MQTT_SITE];
-			char MQTT_unit_[SIZES::MQTT_UNIT];
-			char NTP_host_[SIZES::NTP_HOST];
-			char NTP_secondary_host_[SIZES::NTP_HOST];
-			char TZ_[SIZES::TZ];
-			uint16_t NTP_request_interval_;
-			uint8_t NTP_retry_interval_;
-			bool tabulation_;
-		} data_{};
+			char m_device_name[SIZES::DEVICE_NAME];
+			char m_device_password[SIZES::DEVICE_PASSWORD];
+			char m_WIFI_SSID[SIZES::WIFI_SSID];
+			char m_WIFI_password[SIZES::WIFI_PASSWORD];
+			char m_update_host[SIZES::UPDATE_HOST];
+			uint16_t m_update_port;
+			char m_update_binary[SIZES::UPDATE_BINARY];
+			char m_MQTT_host[SIZES::MQTT_HOST];
+			uint16_t m_MQTT_port;
+			char m_MQTT_login[SIZES::MQTT_LOGIN];
+			char m_MQTT_password[SIZES::MQTT_PASSWORD];
+			char m_MQTT_ID[SIZES::MQTT_ID];
+			char m_MQTT_site[SIZES::MQTT_SITE];
+			char m_MQTT_unit[SIZES::MQTT_UNIT];
+			char m_NTP_host[SIZES::NTP_HOST];
+			char m_NTP_secondary_host[SIZES::NTP_HOST];
+			char m_TZ[SIZES::TZ];
+			uint16_t m_NTP_request_interval;
+			uint8_t m_NTP_retry_interval;
+			bool m_tabulation;
+		} m_data{};
 		void correct_device_name();
 		void correct_WIFI_SSID();
 		void correct_WIFI_password();
@@ -175,7 +175,7 @@ class ROBO_settings: public ROBO_base_thread
 		void set_tabulation(const bool tabulation);
 		inline bool idle() const
 		{
-			return __tasks::IDLE == task_;
+			return __tasks::IDLE == m_task;
 		}
 		esp_err_t initialize() override;
 		void process_raw() override;
@@ -184,8 +184,8 @@ class ROBO_settings: public ROBO_base_thread
 		void write();
 		ROBO_settings(ROBO_NVS_storage& NVS_storage):
 			ROBO_base_thread(),
-			NVS_storage_(NVS_storage)
+			m_NVS_storage(NVS_storage)
 		{
-			add_data_item({sizeof(data_), reinterpret_cast<uint8_t*>(&data_)});
+			add_data_item({sizeof(m_data), reinterpret_cast<uint8_t*>(&m_data)});
 		}
 };

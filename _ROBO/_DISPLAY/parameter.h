@@ -10,65 +10,65 @@ class ROBO_DISPLAY_parameter: public ROBO_DISPLAY_thread
 		{
 			struct
 			{
-				ROBO_IPS_240x240::position_t position_X_{0};
-				ROBO_IPS_240x240::position_t position_Y_{0};
-				ROBO_IPS_240x240::font_t font_{ROBO_IPS_240x240::FONT_6X8};
-				uint8_t font_scale_{2};
-				ROBO_IPS_240x240::color_t color_{ROBO_IPS_240x240::COLOR_MAIN};
-				int length_{0};
-				char character_zero_{'\0'};
-				std::string text_{};
-			} header_{};
+				ROBO_IPS_240x240::position_t m_position_X{0};
+				ROBO_IPS_240x240::position_t m_position_Y{0};
+				ROBO_IPS_240x240::font_t m_font{ROBO_IPS_240x240::FONT_6X8};
+				uint8_t m_font_scale{2};
+				ROBO_IPS_240x240::color_t m_color{ROBO_IPS_240x240::COLOR_MAIN};
+				int m_length{0};
+				char m_character_zero{'\0'};
+				std::string m_text{};
+			} m_header{};
 			struct
 			{
-				ROBO_IPS_240x240::position_t position_X_{-1};
-				ROBO_IPS_240x240::position_t position_Y_{-1};
-				ROBO_IPS_240x240::font_t font_{ROBO_IPS_240x240::FONT_6X8};
-				uint8_t font_scale_{2};
-				ROBO_IPS_240x240::color_t color_{ROBO_IPS_240x240::COLOR_MAIN};
-				ROBO_IPS_240x240::color_t color_none_{ROBO_IPS_240x240::COLOR_RED};
-				int length_{0};
-				char character_zero_{'\0'};
-				char character_none_{'-'};
-				string_optional_t text_{std::nullopt};
-			} value_{};
-			bool visible_{true};
-			bool disabled_{false};
+				ROBO_IPS_240x240::position_t m_position_X{-1};
+				ROBO_IPS_240x240::position_t m_position_Y{-1};
+				ROBO_IPS_240x240::font_t m_font{ROBO_IPS_240x240::FONT_6X8};
+				uint8_t m_font_scale{2};
+				ROBO_IPS_240x240::color_t m_color{ROBO_IPS_240x240::COLOR_MAIN};
+				ROBO_IPS_240x240::color_t m_color_none{ROBO_IPS_240x240::COLOR_RED};
+				int m_length{0};
+				char m_character_zero{'\0'};
+				char m_character_none{'-'};
+				string_optional_t m_text{std::nullopt};
+			} m_value{};
+			bool m_visible{true};
+			bool m_disabled{false};
 		};
 	private:
 		static constexpr auto TAG = "ROBO_DISPLAY_parameter";
-		__configuration configuration_;
-		bool header_changed_{true};
-		bool value_changed_{true};
-		bool update_{false};
+		__configuration m_configuration;
+		bool m_header_changed{true};
+		bool m_value_changed{true};
+		bool m_update{false};
 		void clear();
 		void display_header();
 		void display_value();
 	public:
 		inline void set_header(const std::string& header)
 		{
-			header_changed_ |= header != configuration_.header_.text_;
-			configuration_.header_.text_ = header;
+			m_header_changed |= header != m_configuration.m_header.m_text;
+			m_configuration.m_header.m_text = header;
 		}
 		inline void set_header_color(const ROBO_IPS_240x240::color_t color)
 		{
-			header_changed_ |= color != configuration_.header_.color_;
-			configuration_.header_.color_ = color;
+			m_header_changed |= color != m_configuration.m_header.m_color;
+			m_configuration.m_header.m_color = color;
 		}
 		inline void set_value(const string_optional_t& value)
 		{
-			value_changed_ |= value != configuration_.value_.text_;
-			configuration_.value_.text_ = value;
+			m_value_changed |= value != m_configuration.m_value.m_text;
+			m_configuration.m_value.m_text = value;
 		}
 		inline void set_value_color(const ROBO_IPS_240x240::color_t color)
 		{
-			value_changed_ |= color != configuration_.value_.color_;
-			configuration_.value_.color_ = color;
+			m_value_changed |= color != m_configuration.m_value.m_color;
+			m_configuration.m_value.m_color = color;
 		}
 		inline void set_value_color_none(const ROBO_IPS_240x240::color_t color_none)
 		{
-			value_changed_ |= color_none != configuration_.value_.color_none_;
-			configuration_.value_.color_none_ = color_none;
+			m_value_changed |= color_none != m_configuration.m_value.m_color_none;
+			m_configuration.m_value.m_color_none = color_none;
 		}
 		void set_visible(const bool visible = true);
 		void set_disabled(const bool disabled = true);
@@ -80,15 +80,15 @@ class ROBO_DISPLAY_parameter: public ROBO_DISPLAY_thread
 		void process_raw() override;
 		ROBO_DISPLAY_parameter(ROBO_settings& settings, ROBO_IPS_240x240& IPS_240x240, const __configuration& configuration):
 			ROBO_DISPLAY_thread(settings, IPS_240x240),
-			configuration_(configuration)
+			m_configuration(configuration)
 		{
-			if (-1 == configuration_.value_.position_X_)
+			if (-1 == m_configuration.m_value.m_position_X)
 			{
-				configuration_.value_.position_X_ = configuration_.header_.position_X_ + ROBO_IPS_240x240::font_width_scaled(configuration_.header_.font_, configuration_.header_.font_scale_) * configuration_.header_.length_;
+				m_configuration.m_value.m_position_X = m_configuration.m_header.m_position_X + ROBO_IPS_240x240::font_width_scaled(m_configuration.m_header.m_font, m_configuration.m_header.m_font_scale) * m_configuration.m_header.m_length;
 			}
-			if (-1 == configuration_.value_.position_Y_)
+			if (-1 == m_configuration.m_value.m_position_Y)
 			{
-				configuration_.value_.position_Y_ = configuration_.header_.position_Y_;
+				m_configuration.m_value.m_position_Y = m_configuration.m_header.m_position_Y;
 			}
 		}
 };

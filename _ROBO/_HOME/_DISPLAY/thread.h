@@ -21,10 +21,10 @@ class HOME_DISPLAY_thread: public HOME_thread
 			static constexpr auto DASH = '\x9';
 		};
 		static constexpr auto SPACE = ' ';
-		ROBO_IPS_240x240& IPS_240x240_;
+		ROBO_IPS_240x240& m_IPS_240x240;
 	public:
 		HOME_DISPLAY_thread(HOME_settings& settings, ROBO_IPS_240x240& IPS_240x240):
 			HOME_thread(settings),
-			IPS_240x240_(IPS_240x240)
+			m_IPS_240x240(IPS_240x240)
 		{}
 };

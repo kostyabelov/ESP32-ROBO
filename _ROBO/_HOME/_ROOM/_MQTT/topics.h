@@ -17,54 +17,54 @@ class ROOM_MQTT_topics final: public HOME_MQTT_topics
 		static constexpr auto LGT = "LGT";
 	private:
 		static constexpr auto MAX_LIGHTS = 4;
-		std::string SITE_HTN_MOD_CTL_;
-		std::string SITE_UNIT_PWR_SRC_;
-		std::string SITE_UNIT_PWR_OVR_;
-		std::string SITE_UNIT_PWR_OVR_CTL_;
-		std::string SITE_UNIT_HTN_MOD_;
-		std::string SITE_UNIT_HTN_MOD_CTL_;
-		std::string SITE_UNIT_HTN_TMP_;
-		std::string SITE_UNIT_HTN_TMP_INC_;
-		std::string SITE_UNIT_HTN_TMP_DEC_;
-		std::string SITE_UNIT_RMS_;
-		std::string SITE_UNIT_RMS_CTL_;
-		std::string SITE_UNIT_RMS_TMR_;
-		std::string SITE_UNIT_RMS_TMR_CTL_;
-		std::string SITE_UNIT_RMS_TMR_HON_;
-		std::string SITE_UNIT_RMS_TMR_HON_INC_;
-		std::string SITE_UNIT_RMS_TMR_HON_DEC_;
-		std::string SITE_UNIT_RMS_TMR_HOF_;
-		std::string SITE_UNIT_RMS_TMR_HOF_INC_;
-		std::string SITE_UNIT_RMS_TMR_HOF_DEC_;
-		std::string SITE_UNIT_LGT_[MAX_LIGHTS];
-		std::string SITE_UNIT_LGT_CTL_[MAX_LIGHTS];
+		std::string m_SITE_HTN_MOD_CTL;
+		std::string m_SITE_UNIT_PWR_SRC;
+		std::string m_SITE_UNIT_PWR_OVR;
+		std::string m_SITE_UNIT_PWR_OVR_CTL;
+		std::string m_SITE_UNIT_HTN_MOD;
+		std::string m_SITE_UNIT_HTN_MOD_CTL;
+		std::string m_SITE_UNIT_HTN_TMP;
+		std::string m_SITE_UNIT_HTN_TMP_INC;
+		std::string m_SITE_UNIT_HTN_TMP_DEC;
+		std::string m_SITE_UNIT_RMS;
+		std::string m_SITE_UNIT_RMS_CTL;
+		std::string m_SITE_UNIT_RMS_TMR;
+		std::string m_SITE_UNIT_RMS_TMR_CTL;
+		std::string m_SITE_UNIT_RMS_TMR_HON;
+		std::string m_SITE_UNIT_RMS_TMR_HON_INC;
+		std::string m_SITE_UNIT_RMS_TMR_HON_DEC;
+		std::string m_SITE_UNIT_RMS_TMR_HOF;
+		std::string m_SITE_UNIT_RMS_TMR_HOF_INC;
+		std::string m_SITE_UNIT_RMS_TMR_HOF_DEC;
+		std::string m_SITE_UNIT_LGT[MAX_LIGHTS];
+		std::string m_SITE_UNIT_LGT_CTL[MAX_LIGHTS];
 	protected:
 		void set() override
 		{
 			HOME_MQTT_topics::set();
-			SITE_HTN_MOD_CTL_ = concatenate({SITE(), HTN, MOD, CTL});
-			SITE_UNIT_PWR_SRC_ = concatenate({SITE_UNIT(), PWR, SRC});
-			SITE_UNIT_PWR_OVR_ = concatenate({SITE_UNIT(), PWR, OVR});
-			SITE_UNIT_PWR_OVR_CTL_ = concatenate({SITE_UNIT(), PWR, OVR, CTL});
-			SITE_UNIT_HTN_MOD_ = concatenate({SITE_UNIT(), HTN, MOD});
-			SITE_UNIT_HTN_MOD_CTL_ = concatenate({SITE_UNIT(), HTN, MOD, CTL});
-			SITE_UNIT_HTN_TMP_ = concatenate({SITE_UNIT(), HTN, TMP});
-			SITE_UNIT_HTN_TMP_INC_ = concatenate({SITE_UNIT(), HTN, TMP, INC});
-			SITE_UNIT_HTN_TMP_DEC_ = concatenate({SITE_UNIT(), HTN, TMP, DEC});
-			SITE_UNIT_RMS_ = concatenate({SITE_UNIT(), RMS});
-			SITE_UNIT_RMS_CTL_ = concatenate({SITE_UNIT(), RMS, CTL});
-			SITE_UNIT_RMS_TMR_ = concatenate({SITE_UNIT(), RMS, TMR});
-			SITE_UNIT_RMS_TMR_CTL_ = concatenate({SITE_UNIT(), RMS, TMR, CTL});
-			SITE_UNIT_RMS_TMR_HON_ = concatenate({SITE_UNIT(), RMS, TMR, HON});
-			SITE_UNIT_RMS_TMR_HON_INC_ = concatenate({SITE_UNIT(), RMS, TMR, HON, INC});
-			SITE_UNIT_RMS_TMR_HON_DEC_ = concatenate({SITE_UNIT(), RMS, TMR, HON, DEC});
-			SITE_UNIT_RMS_TMR_HOF_ = concatenate({SITE_UNIT(), RMS, TMR, HOF});
-			SITE_UNIT_RMS_TMR_HOF_INC_ = concatenate({SITE_UNIT(), RMS, TMR, HOF, INC});
-			SITE_UNIT_RMS_TMR_HOF_DEC_ = concatenate({SITE_UNIT(), RMS, TMR, HOF, DEC});
+			m_SITE_HTN_MOD_CTL = concatenate({SITE(), HTN, MOD, CTL});
+			m_SITE_UNIT_PWR_SRC = concatenate({SITE_UNIT(), PWR, SRC});
+			m_SITE_UNIT_PWR_OVR = concatenate({SITE_UNIT(), PWR, OVR});
+			m_SITE_UNIT_PWR_OVR_CTL = concatenate({SITE_UNIT(), PWR, OVR, CTL});
+			m_SITE_UNIT_HTN_MOD = concatenate({SITE_UNIT(), HTN, MOD});
+			m_SITE_UNIT_HTN_MOD_CTL = concatenate({SITE_UNIT(), HTN, MOD, CTL});
+			m_SITE_UNIT_HTN_TMP = concatenate({SITE_UNIT(), HTN, TMP});
+			m_SITE_UNIT_HTN_TMP_INC = concatenate({SITE_UNIT(), HTN, TMP, INC});
+			m_SITE_UNIT_HTN_TMP_DEC = concatenate({SITE_UNIT(), HTN, TMP, DEC});
+			m_SITE_UNIT_RMS = concatenate({SITE_UNIT(), RMS});
+			m_SITE_UNIT_RMS_CTL = concatenate({SITE_UNIT(), RMS, CTL});
+			m_SITE_UNIT_RMS_TMR = concatenate({SITE_UNIT(), RMS, TMR});
+			m_SITE_UNIT_RMS_TMR_CTL = concatenate({SITE_UNIT(), RMS, TMR, CTL});
+			m_SITE_UNIT_RMS_TMR_HON = concatenate({SITE_UNIT(), RMS, TMR, HON});
+			m_SITE_UNIT_RMS_TMR_HON_INC = concatenate({SITE_UNIT(), RMS, TMR, HON, INC});
+			m_SITE_UNIT_RMS_TMR_HON_DEC = concatenate({SITE_UNIT(), RMS, TMR, HON, DEC});
+			m_SITE_UNIT_RMS_TMR_HOF = concatenate({SITE_UNIT(), RMS, TMR, HOF});
+			m_SITE_UNIT_RMS_TMR_HOF_INC = concatenate({SITE_UNIT(), RMS, TMR, HOF, INC});
+			m_SITE_UNIT_RMS_TMR_HOF_DEC = concatenate({SITE_UNIT(), RMS, TMR, HOF, DEC});
 			for (int light = 0; light < MAX_LIGHTS; ++light)
 			{
-				SITE_UNIT_LGT_[light] = concatenate({SITE_UNIT(), LGT, std::to_string(light + 1)});
-				SITE_UNIT_LGT_CTL_[light] = concatenate({SITE_UNIT(), LGT, CTL, std::to_string(light + 1)});
+				m_SITE_UNIT_LGT[light] = concatenate({SITE_UNIT(), LGT, std::to_string(light + 1)});
+				m_SITE_UNIT_LGT_CTL[light] = concatenate({SITE_UNIT(), LGT, CTL, std::to_string(light + 1)});
 			}
 		}
 	public:
@@ -76,87 +76,87 @@ class ROOM_MQTT_topics final: public HOME_MQTT_topics
 
 		const std::string& SITE_HTN_MOD_CTL() const
 		{
-			return SITE_HTN_MOD_CTL_;
+			return m_SITE_HTN_MOD_CTL;
 		}
 		const std::string& SITE_UNIT_PWR_SRC() const
 		{
-			return SITE_UNIT_PWR_SRC_;
+			return m_SITE_UNIT_PWR_SRC;
 		}
 		const std::string& SITE_UNIT_PWR_OVR() const
 		{
-			return SITE_UNIT_PWR_OVR_;
+			return m_SITE_UNIT_PWR_OVR;
 		}
 		const std::string& SITE_UNIT_PWR_OVR_CTL() const
 		{
-			return SITE_UNIT_PWR_OVR_CTL_;
+			return m_SITE_UNIT_PWR_OVR_CTL;
 		}
 		const std::string& SITE_UNIT_HTN_MOD() const
 		{
-			return SITE_UNIT_HTN_MOD_;
+			return m_SITE_UNIT_HTN_MOD;
 		}
 		const std::string& SITE_UNIT_HTN_MOD_CTL() const
 		{
-			return SITE_UNIT_HTN_MOD_CTL_;
+			return m_SITE_UNIT_HTN_MOD_CTL;
 		}
 		const std::string& SITE_UNIT_HTN_TMP() const
 		{
-			return SITE_UNIT_HTN_TMP_;
+			return m_SITE_UNIT_HTN_TMP;
 		}
 		const std::string& SITE_UNIT_HTN_TMP_INC() const
 		{
-			return SITE_UNIT_HTN_TMP_INC_;
+			return m_SITE_UNIT_HTN_TMP_INC;
 		}
 		const std::string& SITE_UNIT_HTN_TMP_DEC() const
 		{
-			return SITE_UNIT_HTN_TMP_DEC_;
+			return m_SITE_UNIT_HTN_TMP_DEC;
 		}
 		const std::string& SITE_UNIT_RMS() const
 		{
-			return SITE_UNIT_RMS_;
+			return m_SITE_UNIT_RMS;
 		}
 		const std::string& SITE_UNIT_RMS_CTL() const
 		{
-			return SITE_UNIT_RMS_CTL_;
+			return m_SITE_UNIT_RMS_CTL;
 		}
 		const std::string& SITE_UNIT_RMS_TMR() const
 		{
-			return SITE_UNIT_RMS_TMR_;
+			return m_SITE_UNIT_RMS_TMR;
 		}
 		const std::string& SITE_UNIT_RMS_TMR_CTL() const
 		{
-			return SITE_UNIT_RMS_TMR_CTL_;
+			return m_SITE_UNIT_RMS_TMR_CTL;
 		}
 		const std::string& SITE_UNIT_RMS_TMR_HON() const
 		{
-			return SITE_UNIT_RMS_TMR_HON_;
+			return m_SITE_UNIT_RMS_TMR_HON;
 		}
 		const std::string& SITE_UNIT_RMS_TMR_HON_INC() const
 		{
-			return SITE_UNIT_RMS_TMR_HON_INC_;
+			return m_SITE_UNIT_RMS_TMR_HON_INC;
 		}
 		const std::string& SITE_UNIT_RMS_TMR_HON_DEC() const
 		{
-			return SITE_UNIT_RMS_TMR_HON_DEC_;
+			return m_SITE_UNIT_RMS_TMR_HON_DEC;
 		}
 		const std::string& SITE_UNIT_RMS_TMR_HOF() const
 		{
-			return SITE_UNIT_RMS_TMR_HOF_;
+			return m_SITE_UNIT_RMS_TMR_HOF;
 		}
 		const std::string& SITE_UNIT_RMS_TMR_HOF_INC() const
 		{
-			return SITE_UNIT_RMS_TMR_HOF_INC_;
+			return m_SITE_UNIT_RMS_TMR_HOF_INC;
 		}
 		const std::string& SITE_UNIT_RMS_TMR_HOF_DEC() const
 		{
-			return SITE_UNIT_RMS_TMR_HOF_DEC_;
+			return m_SITE_UNIT_RMS_TMR_HOF_DEC;
 		}
 		const std::string& SITE_UNIT_LGT(const uint8_t light) const
 		{
-			return SITE_UNIT_LGT_[light >= MAX_LIGHTS ? MAX_LIGHTS - 1 : light];
+			return m_SITE_UNIT_LGT[light >= MAX_LIGHTS ? MAX_LIGHTS - 1 : light];
 		}
 		const std::string& SITE_UNIT_LGT_CTL(const uint8_t light) const
 		{
-			return SITE_UNIT_LGT_CTL_[light >= MAX_LIGHTS ? MAX_LIGHTS - 1 : light];
+			return m_SITE_UNIT_LGT_CTL[light >= MAX_LIGHTS ? MAX_LIGHTS - 1 : light];
 		}
 	private:
 		ROOM_MQTT_topics() = default;

@@ -14,161 +14,161 @@ namespace ROBO_math
 	{
 		private:
 			static constexpr auto TAG = "ROBO_math";
-			float x_{0.0};
-			float y_{0.0};
-			float z_{0.0};
+			float m_x{0.0};
+			float m_y{0.0};
+			float m_z{0.0};
 		public:
 			vector() {}
 			vector(const float x, const float y, const float z)
 			{
-				x_ = x;
-				y_ = y;
-				z_ = z;
+				m_x = x;
+				m_y = y;
+				m_z = z;
 			}
 			vector(const vector& v)
 			{
-				x_ = v.x_;
-				y_ = v.y_;
-				z_ = v.z_;
+				m_x = v.m_x;
+				m_y = v.m_y;
+				m_z = v.m_z;
 			}
 			const vector& operator=(const vector& v)
 			{
-				x_ = v.x_;
-				y_ = v.y_;
-				z_ = v.z_;
+				m_x = v.m_x;
+				m_y = v.m_y;
+				m_z = v.m_z;
 				return *this;
 			}
 			const vector& operator+=(const vector& v)
 			{
-				x_ += v.x_;
-				y_ += v.y_;
-				z_ += v.z_;
+				m_x += v.m_x;
+				m_y += v.m_y;
+				m_z += v.m_z;
 				return *this;
 			}
 			const vector& operator-=(const vector& v)
 			{
-				x_ -= v.x_;
-				y_ -= v.y_;
-				z_ -= v.z_;
+				m_x -= v.m_x;
+				m_y -= v.m_y;
+				m_z -= v.m_z;
 				return *this;
 			}
 			const vector& operator*=(const vector& v)
 			{
-				x_ *= v.x_;
-				y_ *= v.y_;
-				z_ *= v.z_;
+				m_x *= v.m_x;
+				m_y *= v.m_y;
+				m_z *= v.m_z;
 				return *this;
 			}
 			const vector& operator*=(const float scalar)
 			{
-				x_ *= scalar;
-				y_ *= scalar;
-				z_ *= scalar;
+				m_x *= scalar;
+				m_y *= scalar;
+				m_z *= scalar;
 				return *this;
 			}
 			const vector& operator/=(const float scalar)
 			{
-				x_ /= scalar;
-				y_ /= scalar;
-				z_ /= scalar;
+				m_x /= scalar;
+				m_y /= scalar;
+				m_z /= scalar;
 				return *this;
 			}
 			vector operator+(const vector& v) const
 			{
-				return vector(x_ + v.x_, y_ + v.y_, z_ + v.z_);
+				return vector(m_x + v.m_x, m_y + v.m_y, m_z + v.m_z);
 			}
 			vector operator-(const vector& v) const
 			{
-				return vector(x_ - v.x_, y_ - v.y_, z_ - v.z_);
+				return vector(m_x - v.m_x, m_y - v.m_y, m_z - v.m_z);
 			}
 			vector operator-() const
 			{
-				return vector(-x_, -y_, -z_);
+				return vector(-m_x, -m_y, -m_z);
 			}
 			vector normalized() const
 			{
 				float l = *this;
-				return 0 == l ? vector(0.0, 0.0, 0.0) : vector(x_ / l, y_ / l, z_ / l);
+				return 0 == l ? vector(0.0, 0.0, 0.0) : vector(m_x / l, m_y / l, m_z / l);
 			}
 			vector operator*(const float scalar) const
 			{
-				return vector(x_ * scalar, y_ * scalar, z_ * scalar);
+				return vector(m_x * scalar, m_y * scalar, m_z * scalar);
 			}
 			vector operator*(const vector& v) const
 			{
-				return vector(x_ * v.x_, y_ * v.y_, z_ * v.z_);
+				return vector(m_x * v.m_x, m_y * v.m_y, m_z * v.m_z);
 			}
 			vector operator/(const float scalar) const
 			{
-				return vector(x_ / scalar, y_ / scalar, z_ / scalar);
+				return vector(m_x / scalar, m_y / scalar, m_z / scalar);
 			}
 			float scalar_product(const vector& v) const
 			{
-				return x_ * v.x_ + y_ * v.y_ + z_ * v.z_;
+				return m_x * v.m_x + m_y * v.m_y + m_z * v.m_z;
 			}
 			vector vector_product(const vector& v) const
 			{
-				return vector(y_ * v.z_ - z_ * v.y_, z_ * v.x_ - x_ * v.z_, x_ * v.y_ - y_ * v.x_);
+				return vector(m_y * v.m_z - m_z * v.m_y, m_z * v.m_x - m_x * v.m_z, m_x * v.m_y - m_y * v.m_x);
 			}
 			operator float() const
 			{
-				return std::sqrt(x_ * x_ + y_ * y_ + z_ * z_);
+				return std::sqrt(m_x * m_x + m_y * m_y + m_z * m_z);
 			}
 			inline float x() const
 			{
-				return x_;
+				return m_x;
 			}
 			inline float y() const
 			{
-				return y_;
+				return m_y;
 			}
 			inline float z() const
 			{
-				return z_;
+				return m_z;
 			}
 			inline bool is_null() const
 			{
-				return x_ == 0.0 && y_ == 0.0 && z_ == 0.0;
+				return m_x == 0.0 && m_y == 0.0 && m_z == 0.0;
 			}
 			void log(const std::string& name)
 			{
-				ESP_LOGI(TAG, "%s: %06.3f %06.3f %06.3f", name.c_str(), x_, y_, z_);
+				ESP_LOGI(TAG, "%s: %06.3f %06.3f %06.3f", name.c_str(), m_x, m_y, m_z);
 			}
 			const vector& swap_xy()
 			{
-				float s = x_;
-				x_ = y_;
-				y_ = s;
+				float s = m_x;
+				m_x = m_y;
+				m_y = s;
 				return *this;
 			}
 	};
 	class quaternion
 	{
 		private:
-			float w_{0.0};
-			vector v_;
+			float m_w{0.0};
+			vector m_v;
 		public:
 			quaternion() {}
 			quaternion(const float w, const vector& v)
 			{
-				w_ = w;
-				v_ = v;
+				m_w = w;
+				m_v = v;
 			}
 			const quaternion& operator=(const quaternion& q)
 			{
-				w_ = q.w_;
-				v_ = q.v_;
+				m_w = q.m_w;
+				m_v = q.m_v;
 				return *this;
 			}
 			quaternion operator*(const quaternion& q) const
 			{
 				return
 					quaternion(
-							w_ * q.w_ - v_.x() * q.v_.x() - v_.y() * q.v_.y() - v_.z() * q.v_.z(),
+							m_w * q.m_w - m_v.x() * q.m_v.x() - m_v.y() * q.m_v.y() - m_v.z() * q.m_v.z(),
 							vector(
-								w_ * q.v_.x() + v_.x() * q.w_ + v_.y() * q.v_.z() - v_.z() * q.v_.y(),
-								w_ * q.v_.y() - v_.x() * q.v_.z() + v_.y() * q.w_ + v_.z() * q.v_.x(),
-								w_ * q.v_.z() + v_.x() * q.v_.y() - v_.y() * q.v_.x() + v_.z() * q.w_
+								m_w * q.m_v.x() + m_v.x() * q.m_w + m_v.y() * q.m_v.z() - m_v.z() * q.m_v.y(),
+								m_w * q.m_v.y() - m_v.x() * q.m_v.z() + m_v.y() * q.m_w + m_v.z() * q.m_v.x(),
+								m_w * q.m_v.z() + m_v.x() * q.m_v.y() - m_v.y() * q.m_v.x() + m_v.z() * q.m_w
 								)
 							);
 			}
@@ -178,86 +178,86 @@ namespace ROBO_math
 			}
 			quaternion operator-() const
 			{
-				return quaternion(w_, -v_);
+				return quaternion(m_w, -m_v);
 			}
 			operator vector() const
 			{
-				return v_;
+				return m_v;
 			}
 			inline float w() const
 			{
-				return w_;
+				return m_w;
 			}
 	};
 	class matrix
 	{
 		private:
 			static constexpr auto TAG = "ROBO_math::matrix";
-			unsigned int rows_;
-			unsigned int columns_;
-			double* v_;
+			unsigned int m_rows;
+			unsigned int m_columns;
+			double* m_v;
 		public:
 			matrix()
 			{
-				rows_ = 0;
-				columns_ = 0;
-				v_ = nullptr;
+				m_rows = 0;
+				m_columns = 0;
+				m_v = nullptr;
 			}
 			matrix(const unsigned int rows, const unsigned int columns):
-				rows_(rows),
-				columns_(columns)
+				m_rows(rows),
+				m_columns(columns)
 			{
-				if (rows_ != 0 && columns_ != 0)
+				if (m_rows != 0 && m_columns != 0)
 				{
-					v_ = new double[rows_ * columns_];
-					memset(v_, 0, sizeof(double) * rows_ * columns_);
+					m_v = new double[m_rows * m_columns];
+					memset(m_v, 0, sizeof(double) * m_rows * m_columns);
 				}
 				else
 				{
-					rows_ = 0;
-					columns_ = 0;
-					v_ = nullptr;
+					m_rows = 0;
+					m_columns = 0;
+					m_v = nullptr;
 				}
 			}
 			matrix(const matrix& M)
 			{
-				rows_ = M.rows_;
-				columns_ = M.columns_;
-				v_ = nullptr;
-				if (rows_ + columns_ != 0)
+				m_rows = M.m_rows;
+				m_columns = M.m_columns;
+				m_v = nullptr;
+				if (m_rows + m_columns != 0)
 				{
-					v_ = new double[rows_ * columns_];
-					memcpy(v_, M.v_, sizeof(double) * rows_ * columns_);
+					m_v = new double[m_rows * m_columns];
+					memcpy(m_v, M.m_v, sizeof(double) * m_rows * m_columns);
 				}
 			}
 			const matrix& operator=(const matrix& M)
 			{
-				if (v_)
+				if (m_v)
 				{
-					delete[] v_;
+					delete[] m_v;
 				}
-				rows_ = M.rows_;
-				columns_ = M.columns_;
-				if (rows_ + columns_ != 0)
+				m_rows = M.m_rows;
+				m_columns = M.m_columns;
+				if (m_rows + m_columns != 0)
 				{
-					v_ = new double[rows_ * columns_];
-					for (unsigned int i = 0; i < rows_ * columns_; ++i)
+					m_v = new double[m_rows * m_columns];
+					for (unsigned int i = 0; i < m_rows * m_columns; ++i)
 					{
-						v_[i] = M.v_[i];
+						m_v[i] = M.m_v[i];
 					}
 				}
 				else
 				{
-					v_ = nullptr;
+					m_v = nullptr;
 				}
 				return *this;
 			}
 			matrix operator*(const double scalar)
 			{
 				matrix A(*this);
-				for (unsigned int i = 0; i < rows_; ++i)
+				for (unsigned int i = 0; i < m_rows; ++i)
 				{
-					for (unsigned int j = 0; j < columns_; ++j)
+					for (unsigned int j = 0; j < m_columns; ++j)
 					{
 						A.set(i, j, at(i, j) * scalar);
 					}
@@ -267,9 +267,9 @@ namespace ROBO_math
 			matrix operator/(const double scalar)
 			{
 				matrix A(*this);
-				for (unsigned int i = 0; i < rows_; ++i)
+				for (unsigned int i = 0; i < m_rows; ++i)
 				{
-					for (unsigned int j = 0; j < columns_; ++j)
+					for (unsigned int j = 0; j < m_columns; ++j)
 					{
 						A.set(i, j, at(i, j) / scalar);
 					}
@@ -278,15 +278,15 @@ namespace ROBO_math
 			}
 			matrix operator*(const matrix& M) const
 			{
-				if (columns_ == M.rows_)
+				if (m_columns == M.m_rows)
 				{
-					matrix A(rows_, M.columns_);
-					for (unsigned int i = 0; i < rows_; ++i)
+					matrix A(m_rows, M.m_columns);
+					for (unsigned int i = 0; i < m_rows; ++i)
 					{
-						for (unsigned int j = 0; j < M.columns_; ++j)
+						for (unsigned int j = 0; j < M.m_columns; ++j)
 						{
 							double scalar_product = 0;
-							for (unsigned int k = 0; k < columns_; ++k)
+							for (unsigned int k = 0; k < m_columns; ++k)
 							{
 								scalar_product += at(i, k) * M.at(k, j);
 							}
@@ -299,26 +299,26 @@ namespace ROBO_math
 			}
 			inline double at(const unsigned int row, const unsigned int column) const
 			{
-				if (row >= rows_ || column >= columns_)
+				if (row >= m_rows || column >= m_columns)
 				{
 					return 0.0;
 				}
-				return v_[row * columns_ + column];
+				return m_v[row * m_columns + column];
 			}
 			inline void set(const unsigned int row, const unsigned int column, const double value)
 			{
-				if (row >= rows_ || column >= columns_)
+				if (row >= m_rows || column >= m_columns)
 				{
 					return;
 				}
-				v_[row * columns_ + column] = value;
+				m_v[row * m_columns + column] = value;
 			}
 			matrix transposed() const
 			{
-				matrix M(columns_, rows_);
-				for (unsigned int i = 0; i < rows_; ++i)
+				matrix M(m_columns, m_rows);
+				for (unsigned int i = 0; i < m_rows; ++i)
 				{
-					for (unsigned int j = 0; j < columns_; ++j)
+					for (unsigned int j = 0; j < m_columns; ++j)
 					{
 						M.set(j, i, at(i, j));
 					}
@@ -327,19 +327,19 @@ namespace ROBO_math
 			}
 			inline unsigned int rows() const
 			{
-				return rows_;
+				return m_rows;
 			}
 			inline unsigned int columns() const
 			{
-				return columns_;
+				return m_columns;
 			}
 			void log(const std::string& name)
 			{
-				ESP_LOGI(TAG, "%s: %d %d", name.c_str(), rows_, columns_);
-				for (unsigned int i = 0; i < rows_; ++i)
+				ESP_LOGI(TAG, "%s: %d %d", name.c_str(), m_rows, m_columns);
+				for (unsigned int i = 0; i < m_rows; ++i)
 				{
 					std::string row;
-					for (unsigned int j = 0; j < columns_; ++j)
+					for (unsigned int j = 0; j < m_columns; ++j)
 					{
 						row += std::format(" {:010.4f}", at(i, j));
 					}
@@ -348,7 +348,7 @@ namespace ROBO_math
 			}
 			~matrix()
 			{
-				delete[] v_;
+				delete[] m_v;
 			}
 	};
 	double determinant(const matrix& M);

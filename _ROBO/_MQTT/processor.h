@@ -15,7 +15,7 @@ class ROBO_MQTT_processor: public ROBO_thread
 		static constexpr auto NAN_TEXT = "nan";
 		static constexpr auto MESSAGE_QUEUE_SIZE = 8;
 		static constexpr auto STATE_QUEUE_SIZE = 1;
-		ROBO_MQTT_topics& ROBO_topics_;
+		ROBO_MQTT_topics& m_ROBO_topics;
 		struct __message_queue_item
 		{
 			struct SIZES
@@ -41,13 +41,13 @@ class ROBO_MQTT_processor: public ROBO_thread
 				active = false;
 			}
 		};
-		esp_mqtt_client_config_t mqtt_client_config_{};
-		esp_mqtt_client_handle_t mqtt_client_handle_{};
-		QueueHandle_t state_queue_handle_{};
-		QueueHandle_t message_queue_handle_{};
-		__message_assembly message_assembly_{};
-		bool connected_{false};
-		bool started_{false};
+		esp_mqtt_client_config_t m_mqtt_client_config{};
+		esp_mqtt_client_handle_t m_mqtt_client_handle{};
+		QueueHandle_t m_state_queue_handle{};
+		QueueHandle_t m_message_queue_handle{};
+		__message_assembly m_message_assembly{};
+		bool m_connected{false};
+		bool m_started{false};
 		static void log_error_if_nonzero(const char* message, int error_code);
 		static void mqtt_event_handler(void* handler_args, esp_event_base_t base, int32_t event_id, void* event_data);
 		void handle_mqtt_event(int32_t event_id, esp_mqtt_event_handle_t event);
@@ -66,13 +66,13 @@ class ROBO_MQTT_processor: public ROBO_thread
 		virtual void on_DATA(const std::string& topic, const std::string& payload) {}
 		ROBO_MQTT_processor(ROBO_settings& settings, ROBO_MQTT_topics& MQTT_topics):
 			ROBO_thread(settings),
-			ROBO_topics_(MQTT_topics)
+			m_ROBO_topics(MQTT_topics)
 		{}
 
 	public:
 		bool connected() const
 		{
-			return connected_;
+			return m_connected;
 		}
 		esp_err_t initialize() override;
 		void process_raw() override;

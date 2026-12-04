@@ -1,7 +1,7 @@
 #include "date_time.h"
 #include <esp_log.h>
 
-struct tm ROBO_date_time::tm_{};
+struct tm ROBO_date_time::m_tm{};
 
 time_t ROBO_date_time::set()
 {
@@ -9,49 +9,49 @@ time_t ROBO_date_time::set()
 	struct tm timeinfo{};
 	if (localtime_r(&timestamp, &timeinfo) != nullptr)
 	{
-		tm_ = timeinfo;
+		m_tm = timeinfo;
 	}
 	return timestamp;
 }
 
 int ROBO_date_time::year()
 {
-	return tm_.tm_year % 100;
+	return m_tm.tm_year % 100;
 }
 
 int ROBO_date_time::month()
 {
-	return tm_.tm_mon + 1;
+	return m_tm.tm_mon + 1;
 }
 
 int ROBO_date_time::mday()
 {
-	return tm_.tm_mday;
+	return m_tm.tm_mday;
 }
 
 int ROBO_date_time::wday()
 {
-	return tm_.tm_wday;
+	return m_tm.tm_wday;
 }
 
 const char* ROBO_date_time::wday_cstr()
 {
-	return WDAYS_CSTR + (tm_.tm_wday >= MAX_WDAY ? MAX_WDAY : tm_.tm_wday) * WDAY_LENGTH;
+	return WDAYS_CSTR + (m_tm.tm_wday >= MAX_WDAY ? MAX_WDAY : m_tm.tm_wday) * WDAY_LENGTH;
 }
 
 int ROBO_date_time::hour()
 {
-	return tm_.tm_hour;
+	return m_tm.tm_hour;
 }
 
 int ROBO_date_time::minutes()
 {
-	return tm_.tm_min;
+	return m_tm.tm_min;
 }
 
 int ROBO_date_time::seconds()
 {
-	return tm_.tm_sec;
+	return m_tm.tm_sec;
 }
 
 void ROBO_date_time::TZ_set(const std::string& TZ)

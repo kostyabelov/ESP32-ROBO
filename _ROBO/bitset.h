@@ -5,15 +5,15 @@
 class ROBO_bitset_bit
 {
 	private:
-		static std::size_t increasing_;
-		const std::size_t bit_;
+		static std::size_t m_increasing;
+		const std::size_t m_bit;
 	public:
 		operator std::size_t() const
 		{
-			return bit_;
+			return m_bit;
 		}
 		ROBO_bitset_bit():
-			bit_(increasing_++)
+			m_bit(m_increasing++)
 		{}
 };
 
@@ -21,7 +21,7 @@ class ROBO_bitset
 {
 	private:
 		static constexpr auto MAX_BIT = 256;
-		std::bitset<MAX_BIT> bitset_;
+		std::bitset<MAX_BIT> m_bitset;
 	public:
 		bool is_set(const std::size_t bit) const;
 		bool is_set() const;

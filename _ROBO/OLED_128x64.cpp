@@ -2,7 +2,7 @@
 
 void ROBO_OLED_128x64::clear_area(const uint8_t start_column, const uint8_t start_page, const uint8_t end_column, const uint8_t end_page, const uint8_t mask)
 {
-	if (driver_ == DRIVER::SH1106)
+	if (m_driver == DRIVER::SH1106)
 	{
 		uint8_t column = start_column;
 		for (uint8_t page = start_page; page <= end_page; ++page)
@@ -30,25 +30,25 @@ void ROBO_OLED_128x64::clear_area(const uint8_t start_column, const uint8_t star
 
 void ROBO_OLED_128x64::set_next_position_X()
 {
-	position_X_ += font_width();
+	m_position_X += font_width();
 }
 
 void ROBO_OLED_128x64::write_command(const uint8_t command)
 {
-	if (detected_)
+	if (m_detected)
 	{
 		static constexpr const ROBO_I2C::__type_size BUFFER_SIZE = 2;
 		ROBO_I2C::__type_data buffer[BUFFER_SIZE]{
 			COMMAND,
 			command
 		};
-		_I2C.write_data(device_, buffer, BUFFER_SIZE);
+		_I2C.write_data(m_device, buffer, BUFFER_SIZE);
 	}
 }
 
 void ROBO_OLED_128x64::write_command(const uint8_t command, const uint8_t data)
 {
-	if (detected_)
+	if (m_detected)
 	{
 		static constexpr const ROBO_I2C::__type_size BUFFER_SIZE = 3;
 		ROBO_I2C::__type_data buffer[BUFFER_SIZE]{
@@ -56,13 +56,13 @@ void ROBO_OLED_128x64::write_command(const uint8_t command, const uint8_t data)
 			command,
 			data
 		};
-		_I2C.write_data(device_, buffer, BUFFER_SIZE);
+		_I2C.write_data(m_device, buffer, BUFFER_SIZE);
 	}
 }
 
 void ROBO_OLED_128x64::write_command(const uint8_t command, const uint8_t data_1, const uint8_t data_2)
 {
-	if (detected_)
+	if (m_detected)
 	{
 		static constexpr const ROBO_I2C::__type_size BUFFER_SIZE = 4;
 		ROBO_I2C::__type_data buffer[BUFFER_SIZE]{
@@ -71,37 +71,37 @@ void ROBO_OLED_128x64::write_command(const uint8_t command, const uint8_t data_1
 			data_1,
 			data_2
 		};
-		_I2C.write_data(device_, buffer, BUFFER_SIZE);
+		_I2C.write_data(m_device, buffer, BUFFER_SIZE);
 	}
 }
 
 void ROBO_OLED_128x64::write_data(const uint8_t data)
 {
-	if (detected_)
+	if (m_detected)
 	{
 		static constexpr const ROBO_I2C::__type_size BUFFER_SIZE = 2;
 		ROBO_I2C::__type_data buffer[BUFFER_SIZE]{
 			DATA,
 			data
 		};
-		_I2C.write_data(device_, buffer, BUFFER_SIZE);
+		_I2C.write_data(m_device, buffer, BUFFER_SIZE);
 	}
 }
 
 void ROBO_OLED_128x64::write_data(const uint8_t* data, const uint8_t size)
 {
-	if (detected_)
+	if (m_detected)
 	{
-		_I2C.write_1_data(device_, DATA, data, size);
+		_I2C.write_1_data(m_device, DATA, data, size);
 	}
 }
 
 void ROBO_OLED_128x64::initialize(const ROBO_I2C::address_t address, const uint8_t driver)
 {
-	address_ = address;
-	driver_ = driver;
-	_I2C.device(address_, device_);
-	detected_ = _I2C.detect(address_);
+	m_address = address;
+	m_driver = driver;
+	_I2C.device(m_address, m_device);
+	m_detected = _I2C.detect(m_address);
 	write_command(COMMANDS::DISPLAY_OFF);
 	write_command(COMMANDS::DC_DC_MODE, 0x8B);
 	write_command(COMMANDS::SET_DISPLAY_CLOCK_DIV, 0x80);
@@ -141,7 +141,7 @@ void ROBO_OLED_128x64::on()
 
 void ROBO_OLED_128x64::clear()
 {
-	clear_area(0, 0, driver_ == DRIVER::SH1106 ? SH1106_MAX_COLUMN: max_column_, max_page_);
+	clear_area(0, 0, m_driver == DRIVER::SH1106 ? SH1106_MAX_COLUMN: m_max_column, m_max_page);
 }
 
 void ROBO_OLED_128x64::set_position(const uint16_t position_X, const uint16_t position_Y)
@@ -156,7 +156,7 @@ void ROBO_OLED_128x64::draw_character(const char character)
 	{
 		return;
 	}
-	if (DRIVER::SH1106 == driver_)
+	if (DRIVER::SH1106 == m_driver)
 	{
 		uint8_t column = position_X() + 2;
 		for (uint8_t page = 0; page < font_height_bytes(); ++page)

@@ -9,12 +9,12 @@
 
 bool ROBO_NVS_SPIFFS::detect() const
 {
-	return initialized_;
+	return m_initialized;
 }
 
 esp_err_t ROBO_NVS_SPIFFS::initialize()
 {
-	initialized_ = false;
+	m_initialized = false;
 	if (ROBO_SPIFFS::mounted())
 	{
 		DMA_ATTR static struct stat file_stat{};
@@ -22,7 +22,7 @@ esp_err_t ROBO_NVS_SPIFFS::initialize()
 		{
 			if (SIZE == file_stat.st_size)
 			{
-				initialized_ = true;
+				m_initialized = true;
 				return ESP_OK;
 			}
 			else
@@ -46,7 +46,7 @@ esp_err_t ROBO_NVS_SPIFFS::initialize()
 			const int ret = close(fd);
 			if (write_fsync && ret == 0)
 			{
-				initialized_ = true;
+				m_initialized = true;
 			}
 			else
 			{

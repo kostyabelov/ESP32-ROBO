@@ -15,9 +15,9 @@ class CONTROL_MQTT_processor final: public HOME_MQTT_processor
 		};
 	private:
 		static constexpr auto TAG = "CONTROL_MQTT_processor";
-		CONTROL_settings& settings_;
-		CONTROL_MQTT_topics& CONTROL_topics_;
-		CONTROL& control_;
+		CONTROL_settings& m_settings;
+		CONTROL_MQTT_topics& m_CONTROL_topics;
+		CONTROL& m_control;
 	protected:
 		void on_DATA(const std::string& topic, const std::string& payload) override;
 		void publish(const bool on_connected = false) override;
@@ -35,8 +35,8 @@ class CONTROL_MQTT_processor final: public HOME_MQTT_processor
 	private:
 		CONTROL_MQTT_processor(CONTROL_settings& settings, CONTROL_MQTT_topics& MQTT_topics, CONTROL& control):
 			HOME_MQTT_processor(settings, MQTT_topics, control),
-			settings_(settings),
-			CONTROL_topics_(MQTT_topics),
-			control_(control)
+			m_settings(settings),
+			m_CONTROL_topics(MQTT_topics),
+			m_control(control)
 		{}
 };

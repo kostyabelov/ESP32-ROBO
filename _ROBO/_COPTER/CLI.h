@@ -13,7 +13,7 @@ class COPTER_CLI: public ROBO_CLI
 		};
 	private:
 		static constexpr auto TAG = "COPTER_CLI";
-		COPTER_settings& settings_;
+		COPTER_settings& m_settings;
 		void sh_NVRAM() override;
 		void sh_sections_override() override;
 		bool sh_section(const std::string& name) override;
@@ -35,6 +35,6 @@ class COPTER_CLI: public ROBO_CLI
 	public:
 		COPTER_CLI(COPTER_settings& settings):
 			ROBO_CLI(settings),
-			settings_(settings)
+			m_settings(settings)
 	{}
 };

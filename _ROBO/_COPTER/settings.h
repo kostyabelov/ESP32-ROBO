@@ -40,25 +40,25 @@ class COPTER_settings: public ROBO_settings
 		};
 		struct __data_3
 		{
-			uint8_t ICM20948_SMPLRT_DIV_;
-			bool ICM20948_FCHOICE_;
-			uint8_t ICM20948_GYRO_FS_;
-			uint8_t ICM20948_GYRO_DLPFCFG_;
-			uint8_t ICM20948_ACCEL_FS_;
-			uint8_t ICM20948_ACCEL_DLPFCFG_;
-			uint16_t IMU_SOR_deviation_g_;
-			uint16_t IMU_SOR_counts_;
-			uint16_t IMU_K_gyroscope_;
-			uint8_t calmag_degrees_1_;
-			uint8_t calmag_degrees_2_;
-			uint16_t calmag_vectors_;
-			float calmag_offset_x_;
-			float calmag_offset_y_;
-			float calmag_offset_z_;
-			float calmag_gain_x_;
-			float calmag_gain_y_;
-			float calmag_gain_z_;
-		} data_3_;
+			uint8_t m_ICM20948_SMPLRT_DIV;
+			bool m_ICM20948_FCHOICE;
+			uint8_t m_ICM20948_GYRO_FS;
+			uint8_t m_ICM20948_GYRO_DLPFCFG;
+			uint8_t m_ICM20948_ACCEL_FS;
+			uint8_t m_ICM20948_ACCEL_DLPFCFG;
+			uint16_t m_IMU_SOR_deviation_g;
+			uint16_t m_IMU_SOR_counts;
+			uint16_t m_IMU_K_gyroscope;
+			uint8_t m_calmag_degrees_1;
+			uint8_t m_calmag_degrees_2;
+			uint16_t m_calmag_vectors;
+			float m_calmag_offset_x;
+			float m_calmag_offset_y;
+			float m_calmag_offset_z;
+			float m_calmag_gain_x;
+			float m_calmag_gain_y;
+			float m_calmag_gain_z;
+		} m_data_3;
 		void correct_ICM20948_SMPLRT_DIV();
 		void correct_ICM20948_GYRO_FS();
 		void correct_ICM20948_GYRO_DLPFCFG();
@@ -118,6 +118,6 @@ class COPTER_settings: public ROBO_settings
 		COPTER_settings(ROBO_NVS_storage& NVS_storage):
 			ROBO_settings(NVS_storage)
 		{
-			add_data_item({sizeof(data_3_), reinterpret_cast<uint8_t*>(&data_3_)});
+			add_data_item({sizeof(m_data_3), reinterpret_cast<uint8_t*>(&m_data_3)});
 		}
 };

@@ -2,18 +2,18 @@
 #include <esp_log.h>
 #include "SPI.h"
 
-gpio_num_t ROBO_ICM20948::INT_gpio_num_{GPIO_NUM_NC};
+gpio_num_t ROBO_ICM20948::m_INT_gpio_num{GPIO_NUM_NC};
 #if CONFIG_IDF_TARGET_ESP32C3
-spi_host_device_t ROBO_ICM20948::spi_host_device_{SPI2_HOST};
+spi_host_device_t ROBO_ICM20948::m_spi_host_device{SPI2_HOST};
 #else
-spi_host_device_t ROBO_ICM20948::spi_host_device_{SPI3_HOST};
+spi_host_device_t ROBO_ICM20948::m_spi_host_device{SPI3_HOST};
 #endif
-spi_device_handle_t ROBO_ICM20948::spi_device_handle_{};
-TaskHandle_t ROBO_ICM20948::Notify_Task_Handle_{nullptr};
+spi_device_handle_t ROBO_ICM20948::m_spi_device_handle{};
+TaskHandle_t ROBO_ICM20948::m_Notify_Task_Handle{nullptr};
 
 void IRAM_ATTR ROBO_ICM20948::ISR(void* args)
 {
-	vTaskNotifyGiveFromISR(Notify_Task_Handle_, nullptr);
+	vTaskNotifyGiveFromISR(m_Notify_Task_Handle, nullptr);
 }
 
 uint8_t ROBO_ICM20948::SPI_register_read(const uint8_t ID)
@@ -22,7 +22,7 @@ uint8_t ROBO_ICM20948::SPI_register_read(const uint8_t ID)
 	spi_transaction.flags = SPI_TRANS_USE_TXDATA | SPI_TRANS_USE_RXDATA;
 	spi_transaction.length = 16;
 	spi_transaction.tx_data[0] = (ID & 0x7f) | 0x80;
-	ESP_ERROR_CHECK(spi_device_polling_transmit(spi_device_handle_, &spi_transaction));
+	ESP_ERROR_CHECK(spi_device_polling_transmit(m_spi_device_handle, &spi_transaction));
 	return spi_transaction.rx_data[1];
 }
 
@@ -33,7 +33,7 @@ void ROBO_ICM20948::SPI_register_write(const uint8_t ID, const uint8_t value)
 	spi_transaction.length = 16;
 	spi_transaction.tx_data[0] = ID;
 	spi_transaction.tx_data[1] = value;
-	ESP_ERROR_CHECK(spi_device_polling_transmit(spi_device_handle_, &spi_transaction));
+	ESP_ERROR_CHECK(spi_device_polling_transmit(m_spi_device_handle, &spi_transaction));
 	vTaskDelay(pdMS_TO_TICKS(DEVICE_WRITE_DELAY));
 }
 
@@ -120,12 +120,12 @@ bool ROBO_ICM20948::SLV4_register_write(const uint8_t address, const uint8_t ID,
 
 esp_err_t ROBO_ICM20948::initialize()
 {
-	ROBO_SPI::bus(spi_host_device_, SCLK_gpio_num_, SDI_gpio_num_, SDO_gpio_num_);
-	ROBO_SPI::device(spi_host_device_, spi_device_handle_, SPI_FREQUENCY, SPI_MODE, SPI_QUEUE_SIZE, NCS_gpio_num_);
+	ROBO_SPI::bus(m_spi_host_device, m_SCLK_gpio_num, m_SDI_gpio_num, m_SDO_gpio_num);
+	ROBO_SPI::device(m_spi_host_device, m_spi_device_handle, SPI_FREQUENCY, SPI_MODE, SPI_QUEUE_SIZE, m_NCS_gpio_num);
 	// INT GPIO
-	if (INT_gpio_num_ != GPIO_NUM_NC)
+	if (m_INT_gpio_num != GPIO_NUM_NC)
 	{
-		ROBO_GPIO::set_input_pulldown(INT_gpio_num_);
+		ROBO_GPIO::set_input_pulldown(m_INT_gpio_num);
 	}
 	// WHOAMI request
 	if (register_read(REGISTERS::REG_BANK_SEL::USER_BANK_0, REGISTERS::USER_BANK_0::WHO_AM_I::ID) != REGISTERS::USER_BANK_0::WHO_AM_I::VALUE)
@@ -185,88 +185,88 @@ esp_err_t ROBO_ICM20948::initialize()
 		return ESP_FAIL;
 	}
 	// GYRO setup
-	ESP_LOGI(TAG, "FCHOICE: %d", FCHOICE_);
-	ESP_LOGI(TAG, "SMPLRT_DIV: %d", SMPLRT_DIV_);
-	register_set(REGISTERS::REG_BANK_SEL::USER_BANK_2, REGISTERS::USER_BANK_2::GYRO_CONFIG_1::ID, REGISTERS::USER_BANK_2::GYRO_CONFIG_1::GYRO_FCHOICE, FCHOICE_);
-	register_write(REGISTERS::REG_BANK_SEL::USER_BANK_2, REGISTERS::USER_BANK_2::GYRO_SMPLRT_DIV::ID, SMPLRT_DIV_);
+	ESP_LOGI(TAG, "FCHOICE: %d", m_FCHOICE);
+	ESP_LOGI(TAG, "SMPLRT_DIV: %d", m_SMPLRT_DIV);
+	register_set(REGISTERS::REG_BANK_SEL::USER_BANK_2, REGISTERS::USER_BANK_2::GYRO_CONFIG_1::ID, REGISTERS::USER_BANK_2::GYRO_CONFIG_1::GYRO_FCHOICE, m_FCHOICE);
+	register_write(REGISTERS::REG_BANK_SEL::USER_BANK_2, REGISTERS::USER_BANK_2::GYRO_SMPLRT_DIV::ID, m_SMPLRT_DIV);
 	uint8_t GYRO_FS_SEL{};
-	switch (GYRO_FS_)
+	switch (m_GYRO_FS)
 	{
 		case __GYRO_FS::VALUE_250DPS:
 			{
-				GYRO_DPS_resolution_ = 1.0 / 131.0;
+				m_GYRO_DPS_resolution = 1.0 / 131.0;
 				GYRO_FS_SEL = REGISTERS::USER_BANK_2::GYRO_CONFIG_1::GYRO_FS_SEL_250DPS;
 				ESP_LOGI(TAG, "GYRO_FS_SEL: 250dps");
 				break;
 			}
 		case __GYRO_FS::VALUE_500DPS:
 			{
-				GYRO_DPS_resolution_ = 1.0 / 65.5;
+				m_GYRO_DPS_resolution = 1.0 / 65.5;
 				GYRO_FS_SEL = REGISTERS::USER_BANK_2::GYRO_CONFIG_1::GYRO_FS_SEL_500DPS;
 				ESP_LOGI(TAG, "GYRO_FS_SEL: 500dps");
 				break;
 			}
 		case __GYRO_FS::VALUE_1000DPS:
 			{
-				GYRO_DPS_resolution_ = 1.0 / 32.8;
+				m_GYRO_DPS_resolution = 1.0 / 32.8;
 				GYRO_FS_SEL = REGISTERS::USER_BANK_2::GYRO_CONFIG_1::GYRO_FS_SEL_1000DPS;
 				ESP_LOGI(TAG, "GYRO_FS_SEL: 1000dps");
 				break;
 			}
 		case __GYRO_FS::VALUE_2000DPS:
 			{
-				GYRO_DPS_resolution_ = 1.0 / 16.4;
+				m_GYRO_DPS_resolution = 1.0 / 16.4;
 				GYRO_FS_SEL = REGISTERS::USER_BANK_2::GYRO_CONFIG_1::GYRO_FS_SEL_2000DPS;
 				ESP_LOGI(TAG, "GYRO_FS_SEL: 2000dps");
 				break;
 			}
 	}
 	register_set(REGISTERS::REG_BANK_SEL::USER_BANK_2, REGISTERS::USER_BANK_2::GYRO_CONFIG_1::ID, REGISTERS::USER_BANK_2::GYRO_CONFIG_1::GYRO_FS_SEL_MASK, GYRO_FS_SEL);
-	register_set(REGISTERS::REG_BANK_SEL::USER_BANK_2, REGISTERS::USER_BANK_2::GYRO_CONFIG_1::ID, REGISTERS::USER_BANK_2::GYRO_CONFIG_1::GYRO_DLPFCFG_MASK, uint8_t(GYRO_DLPFCFG_ << 3));
-	ESP_LOGI(TAG, "GYRO_DLPFCFG: %d", GYRO_DLPFCFG_);
+	register_set(REGISTERS::REG_BANK_SEL::USER_BANK_2, REGISTERS::USER_BANK_2::GYRO_CONFIG_1::ID, REGISTERS::USER_BANK_2::GYRO_CONFIG_1::GYRO_DLPFCFG_MASK, uint8_t(m_GYRO_DLPFCFG << 3));
+	ESP_LOGI(TAG, "GYRO_DLPFCFG: %d", m_GYRO_DLPFCFG);
 	// ACCEL setup
-	register_set(REGISTERS::REG_BANK_SEL::USER_BANK_2, REGISTERS::USER_BANK_2::ACCEL_CONFIG::ID, REGISTERS::USER_BANK_2::ACCEL_CONFIG::ACCEL_FCHOICE, FCHOICE_);
-	register_write(REGISTERS::REG_BANK_SEL::USER_BANK_2, REGISTERS::USER_BANK_2::ACCEL_SMPLRT_DIV_2::ID, SMPLRT_DIV_);
+	register_set(REGISTERS::REG_BANK_SEL::USER_BANK_2, REGISTERS::USER_BANK_2::ACCEL_CONFIG::ID, REGISTERS::USER_BANK_2::ACCEL_CONFIG::ACCEL_FCHOICE, m_FCHOICE);
+	register_write(REGISTERS::REG_BANK_SEL::USER_BANK_2, REGISTERS::USER_BANK_2::ACCEL_SMPLRT_DIV_2::ID, m_SMPLRT_DIV);
 	uint8_t ACCEL_FS_SEL{};
-	switch (ACCEL_FS_)
+	switch (m_ACCEL_FS)
 	{
 		case __ACCEL_FS::VALUE_2G:
 			{
-				ACCEL_g_resolution_ = 1.0 / 16384.0;
+				m_ACCEL_g_resolution = 1.0 / 16384.0;
 				ACCEL_FS_SEL = REGISTERS::USER_BANK_2::ACCEL_CONFIG::ACCEL_FS_SEL_2G;
 				ESP_LOGI(TAG, "ACCEL_FS_SEL: 2g");
 				break;
 			}
 		case __ACCEL_FS::VALUE_4G:
 			{
-				ACCEL_g_resolution_ = 1.0 / 8192.0;
+				m_ACCEL_g_resolution = 1.0 / 8192.0;
 				ACCEL_FS_SEL = REGISTERS::USER_BANK_2::ACCEL_CONFIG::ACCEL_FS_SEL_4G;
 				ESP_LOGI(TAG, "ACCEL_FS_SEL: 4g");
 				break;
 			}
 		case __ACCEL_FS::VALUE_8G:
 			{
-				ACCEL_g_resolution_ = 1.0 / 4096.0;
+				m_ACCEL_g_resolution = 1.0 / 4096.0;
 				ACCEL_FS_SEL = REGISTERS::USER_BANK_2::ACCEL_CONFIG::ACCEL_FS_SEL_8G;
 				ESP_LOGI(TAG, "ACCEL_FS_SEL: 8g");
 				break;
 			}
 		case __ACCEL_FS::VALUE_16G:
 			{
-				ACCEL_g_resolution_ = 1.0 / 2048.0;
+				m_ACCEL_g_resolution = 1.0 / 2048.0;
 				ACCEL_FS_SEL = REGISTERS::USER_BANK_2::ACCEL_CONFIG::ACCEL_FS_SEL_16G;
 				ESP_LOGI(TAG, "ACCEL_FS_SEL: 16g");
 				break;
 			}
 	}
 	register_set(REGISTERS::REG_BANK_SEL::USER_BANK_2, REGISTERS::USER_BANK_2::ACCEL_CONFIG::ID, REGISTERS::USER_BANK_2::ACCEL_CONFIG::ACCEL_FS_SEL_MASK, ACCEL_FS_SEL);
-	register_set(REGISTERS::REG_BANK_SEL::USER_BANK_2, REGISTERS::USER_BANK_2::ACCEL_CONFIG::ID, REGISTERS::USER_BANK_2::ACCEL_CONFIG::ACCEL_DLPFCFG_MASK, uint8_t(ACCEL_DLPFCFG_ << 3));
-	ESP_LOGI(TAG, "ACCEL_DLPFCFG: %d", ACCEL_DLPFCFG_);
-	if (FCHOICE_)
+	register_set(REGISTERS::REG_BANK_SEL::USER_BANK_2, REGISTERS::USER_BANK_2::ACCEL_CONFIG::ID, REGISTERS::USER_BANK_2::ACCEL_CONFIG::ACCEL_DLPFCFG_MASK, uint8_t(m_ACCEL_DLPFCFG << 3));
+	ESP_LOGI(TAG, "ACCEL_DLPFCFG: %d", m_ACCEL_DLPFCFG);
+	if (m_FCHOICE)
 	{
-		output_rate_ = DLPF_OUTPUT_RATE / (1.0 + SMPLRT_DIV_);
+		m_output_rate = DLPF_OUTPUT_RATE / (1.0 + m_SMPLRT_DIV);
 	}
-	ESP_LOGI(TAG, "Output rate: %0.3f", output_rate_);
+	ESP_LOGI(TAG, "Output rate: %0.3f", m_output_rate);
 	// MAG startup
 	SLV4_register_write(AK09916_I2C_ADDRESS, AK09916_REGISTERS::CNTL2::ID, AK09916_REGISTERS::CNTL2::MODE_100HZ);
 	register_write(REGISTERS::REG_BANK_SEL::USER_BANK_3, REGISTERS::USER_BANK_3::I2C_SLV0_ADDR::ID, REGISTERS::USER_BANK_3::I2C_SLV0_ADDR::I2C_SLV0_RNW | (AK09916_I2C_ADDRESS & REGISTERS::USER_BANK_3::I2C_SLV0_ADDR::I2C_ID_0_MASK));
@@ -288,7 +288,7 @@ void ROBO_ICM20948::process()
 	spi_transaction.length = BUFFER_SIZE * 8;
 	spi_transaction.tx_buffer = tx_buffer;
 	spi_transaction.rx_buffer = rx_buffer;
-	ESP_ERROR_CHECK(spi_device_polling_transmit(spi_device_handle_, &spi_transaction));
+	ESP_ERROR_CHECK(spi_device_polling_transmit(m_spi_device_handle, &spi_transaction));
 	const uint8_t* buffer = rx_buffer + 1;
 	const int16_t raw_ACCEL_x = (buffer[0] << 8) | (buffer[1] & 0xff);
 	const int16_t raw_ACCEL_y = (buffer[2] << 8) | (buffer[3] & 0xff);
@@ -303,41 +303,41 @@ void ROBO_ICM20948::process()
 	const int16_t raw_MAG_z = (buffer[20] << 8) | (buffer[19] & 0xff);
 	if (ACCELEROMETER_SWAP_XY)
 	{
-		v_g_ =
+		m_v_g =
 		{
-			float(raw_ACCEL_y) * ACCEL_g_resolution_ * ACCELEROMETER_MIRROR::X,
-			float(raw_ACCEL_x) * ACCEL_g_resolution_ * ACCELEROMETER_MIRROR::Y,
-			float(raw_ACCEL_z) * ACCEL_g_resolution_ * ACCELEROMETER_MIRROR::Z
+			float(raw_ACCEL_y) * m_ACCEL_g_resolution * ACCELEROMETER_MIRROR::X,
+			float(raw_ACCEL_x) * m_ACCEL_g_resolution * ACCELEROMETER_MIRROR::Y,
+			float(raw_ACCEL_z) * m_ACCEL_g_resolution * ACCELEROMETER_MIRROR::Z
 		};
 	}
 	else
 	{
-		v_g_ =
+		m_v_g =
 		{
-			float(raw_ACCEL_x) * ACCEL_g_resolution_ * ACCELEROMETER_MIRROR::X,
-			float(raw_ACCEL_y) * ACCEL_g_resolution_ * ACCELEROMETER_MIRROR::Y,
-			float(raw_ACCEL_z) * ACCEL_g_resolution_ * ACCELEROMETER_MIRROR::Z
+			float(raw_ACCEL_x) * m_ACCEL_g_resolution * ACCELEROMETER_MIRROR::X,
+			float(raw_ACCEL_y) * m_ACCEL_g_resolution * ACCELEROMETER_MIRROR::Y,
+			float(raw_ACCEL_z) * m_ACCEL_g_resolution * ACCELEROMETER_MIRROR::Z
 		};
 	}
 	if (GYROSCOPE_SWAP_XY)
 	{
-		v_DPS_ =
+		m_v_DPS =
 		{
-			float(raw_GYRO_y) * GYRO_DPS_resolution_ * GYROSCOPE_MIRROR::X,
-			float(raw_GYRO_x) * GYRO_DPS_resolution_ * GYROSCOPE_MIRROR::Y,
-			float(raw_GYRO_z) * GYRO_DPS_resolution_ * GYROSCOPE_MIRROR::Z
+			float(raw_GYRO_y) * m_GYRO_DPS_resolution * GYROSCOPE_MIRROR::X,
+			float(raw_GYRO_x) * m_GYRO_DPS_resolution * GYROSCOPE_MIRROR::Y,
+			float(raw_GYRO_z) * m_GYRO_DPS_resolution * GYROSCOPE_MIRROR::Z
 		};
 	}
 	else
 	{
-		v_DPS_ =
+		m_v_DPS =
 		{
-			float(raw_GYRO_x) * GYRO_DPS_resolution_ * GYROSCOPE_MIRROR::X,
-			float(raw_GYRO_y) * GYRO_DPS_resolution_ * GYROSCOPE_MIRROR::Y,
-			float(raw_GYRO_z) * GYRO_DPS_resolution_ * GYROSCOPE_MIRROR::Z
+			float(raw_GYRO_x) * m_GYRO_DPS_resolution * GYROSCOPE_MIRROR::X,
+			float(raw_GYRO_y) * m_GYRO_DPS_resolution * GYROSCOPE_MIRROR::Y,
+			float(raw_GYRO_z) * m_GYRO_DPS_resolution * GYROSCOPE_MIRROR::Z
 		};
 	}
-	v_uT_ =
+	m_v_uT =
 	{
 		float(raw_MAG_x) * MAG_U_T_RESOLUTION,
 		float(raw_MAG_y) * MAG_U_T_RESOLUTION,
@@ -347,11 +347,11 @@ void ROBO_ICM20948::process()
 
 void ROBO_ICM20948::set_Notify_Task_Handle(const TaskHandle_t Notify_Task_Handle)
 {
-	if (Notify_Task_Handle_ != nullptr && INT_gpio_num_ != GPIO_NUM_NC)
+	if (m_Notify_Task_Handle != nullptr && m_INT_gpio_num != GPIO_NUM_NC)
 	{
 		return;
 	}
-	Notify_Task_Handle_ = Notify_Task_Handle;
-	ROBO_GPIO::attach_ISR_POSEDGE(INT_gpio_num_, ISR);
+	m_Notify_Task_Handle = Notify_Task_Handle;
+	ROBO_GPIO::attach_ISR_POSEDGE(m_INT_gpio_num, ISR);
 	SPI_register_write(REGISTERS::USER_BANK_0::INT_ENABLE_1::ID, REGISTERS::USER_BANK_0::INT_ENABLE_1::RAW_DATA_0_RDY_EN);
 }

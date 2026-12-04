@@ -16,7 +16,7 @@ std::string ROBO_MQTT_topics::concatenate(std::initializer_list<std::string> lis
 
 void ROBO_MQTT_topics::set_SITE_UNIT(const std::string& SITE, const std::string& UNIT)
 {
-	SITE_ = SITE;
-	SITE_UNIT_ = concatenate({SITE_, UNIT});
+	m_SITE = SITE;
+	m_SITE_UNIT = concatenate({m_SITE, UNIT});
 	set();
 }

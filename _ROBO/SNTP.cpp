@@ -8,7 +8,7 @@ ROBO_flag ROBO_SNTP::__flags::time_updated;
 
 esp_err_t ROBO_SNTP::initialize()
 {
-	SNTP_protocol_.start();
+	m_SNTP_protocol.start();
 	__flags::time_request.set();
 	return ESP_OK;
 }
@@ -18,19 +18,19 @@ void ROBO_SNTP::process_raw()
 	if (ROBO_WIFI_device::connected())
 	{
 		const ROBO_timer::tick_t current_millis = ROBO_timer::millis();
-		switch (SNTP_protocol_.get_state())
+		switch (m_SNTP_protocol.get_state())
 		{
 			case ROBO_SNTP_protocol::__states::NONE:
 				{
 					if (__flags::time_request.is_set_reset())
 					{
-						next_request_interval_millis_ = 0;
+						m_next_request_interval_millis = 0;
 					}
-					if (last_request_millis_ == 0 || ROBO_timer::exceeded(current_millis, last_request_millis_, next_request_interval_millis_))
+					if (m_last_request_millis == 0 || ROBO_timer::exceeded(current_millis, m_last_request_millis, m_next_request_interval_millis))
 					{
 						set_state(__states::PROCESSING);
-						SNTP_protocol_.request(secondary_ ? settings_.NTP_secondary_host() : settings_.NTP_host());
-						secondary_ = !secondary_;
+						m_SNTP_protocol.request(m_secondary ? m_settings.NTP_secondary_host() : m_settings.NTP_host());
+						m_secondary = !m_secondary;
 					}
 				}
 				break;
@@ -38,24 +38,24 @@ void ROBO_SNTP::process_raw()
 				{
 					__flags::time_updated.set();
 					set_state(__states::NONE);
-					SNTP_protocol_.clear();
-					last_request_millis_ = current_millis;
-					next_request_interval_millis_ = settings_.NTP_request_interval() * MILLIS_IN_SECOND;
+					m_SNTP_protocol.clear();
+					m_last_request_millis = current_millis;
+					m_next_request_interval_millis = m_settings.NTP_request_interval() * MILLIS_IN_SECOND;
 					break;
 				}
 			case ROBO_SNTP_protocol::__states::TIMEOUT:
 			case ROBO_SNTP_protocol::__states::ERROR:
 				{
 					set_state(__states::FAILED);
-					SNTP_protocol_.clear();
-					last_request_millis_ = current_millis;
-					next_request_interval_millis_ = settings_.NTP_retry_interval() * MILLIS_IN_SECOND;
+					m_SNTP_protocol.clear();
+					m_last_request_millis = current_millis;
+					m_next_request_interval_millis = m_settings.NTP_retry_interval() * MILLIS_IN_SECOND;
 					break;
 				}
 			case ROBO_SNTP_protocol::__states::RESOLVING:
 			case ROBO_SNTP_protocol::__states::WAITING:
 				{
-					SNTP_protocol_.process();
+					m_SNTP_protocol.process();
 					break;
 				}
 		}

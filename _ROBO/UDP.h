@@ -7,9 +7,9 @@ class ROBO_UDP
 {
 	private:
 		static constexpr auto TAG = "ROBO_UDP";
-		int server_socket_{-1};
-		esp_ip4_addr_t remote_IP_{};
-		uint16_t remote_port_{};
+		int m_server_socket{-1};
+		esp_ip4_addr_t m_remote_IP{};
+		uint16_t m_remote_port{};
 	public:
 		ROBO_UDP(const ROBO_UDP&) = delete;
 		ROBO_UDP& operator=(const ROBO_UDP&) = delete;

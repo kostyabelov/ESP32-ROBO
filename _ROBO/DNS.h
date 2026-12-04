@@ -17,11 +17,11 @@ class ROBO_DNS
 	private:
 		struct __resolve_data
 		{
-			ip_addr_t ip_addr_{};
-			__resolve_state state_{__resolve_state::FAILED};
-		} resolve_data_;
-		std::string hostname_;
-		QueueHandle_t resolve_queue_handle_{};
+			ip_addr_t m_ip_addr{};
+			__resolve_state m_state{__resolve_state::FAILED};
+		} m_resolve_data;
+		std::string m_hostname;
+		QueueHandle_t m_resolve_queue_handle{};
 		static void callback(const char* name, const ip_addr_t* ip_addr, void* arg);
 		static void resolve_on_tcpip(void* arg);
 	public:

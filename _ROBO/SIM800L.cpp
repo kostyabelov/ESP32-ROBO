@@ -11,116 +11,116 @@ void ROBO_SIM800L::execute_command(__command& command)
 
 void ROBO_SIM800L::execute_command(__command* command)
 {
-	if (nullptr == command_executing_)
+	if (nullptr == m_command_executing)
 	{
-		command_executing_ = command;
-		const std::string command_EOL = command_executing_->command_ + command_executing_->EOL_;
-		const int written = ROBO_UART::write(uart_port_, command_EOL.c_str(), command_EOL.length());
+		m_command_executing = command;
+		const std::string command_EOL = m_command_executing->m_command + m_command_executing->m_EOL;
+		const int written = ROBO_UART::write(m_uart_port, command_EOL.c_str(), command_EOL.length());
 		if (written < 0 || static_cast<size_t>(written) != command_EOL.length())
 		{
 			ESP_LOGE(TAG, "UART write failed");
-			if (command_executing_->SMS_)
+			if (m_command_executing->m_SMS)
 			{
 				begin_SMS_recovery();
 			}
-			command_executing_->state_ = __command::__states::ERROR;
-			command_executing_ = nullptr;
+			m_command_executing->m_state = __command::__states::ERROR;
+			m_command_executing = nullptr;
 			return;
 		}
-		command_executing_->start_millis_ = ROBO_timer::millis();
-		command_executing_->state_ = __command::__states::EXECUTING;
+		m_command_executing->m_start_millis = ROBO_timer::millis();
+		m_command_executing->m_state = __command::__states::EXECUTING;
 	}
 }
 
 void ROBO_SIM800L::reset()
 {
-	if (command_executing_)
+	if (m_command_executing)
 	{
-		command_executing_->reset();
-		command_executing_ = nullptr;
+		m_command_executing->reset();
+		m_command_executing = nullptr;
 	}
-	if (RST_gpio_num_ != GPIO_NUM_NC)
+	if (m_RST_gpio_num != GPIO_NUM_NC)
 	{
-		ROBO_GPIO::set_output(RST_gpio_num_);
-		ROBO_GPIO::set_level(RST_gpio_num_, RST_SET);
+		ROBO_GPIO::set_output(m_RST_gpio_num);
+		ROBO_GPIO::set_level(m_RST_gpio_num, RST_SET);
 		vTaskDelay(pdMS_TO_TICKS(RST_DELAY));
-		ROBO_GPIO::set_level(RST_gpio_num_, RST_UNSET);
+		ROBO_GPIO::set_level(m_RST_gpio_num, RST_UNSET);
 	}
-	delay_millis_ = ROBO_timer::millis();
-	state_ = __states::RESET_DELAY;
-	initialization_state_ = __initialization_states::NONE;
-	SMS_Ready_ = false;
-	SMS_recovery_CMGF_ = false;
-	GSN_.clear();
-	COPS_.clear();
-	operator_.clear();
-	CSQ_.clear();
-	RSSI_.reset();
-	RSSI_dBm_.reset();
-	command_AT_GSN_.reset();
-	command_AT_COPS_.reset();
-	command_AT_CSQ_.reset();
-	while (!commands_queue_.empty())
+	m_delay_millis = ROBO_timer::millis();
+	m_state = __states::RESET_DELAY;
+	m_initialization_state = __initialization_states::NONE;
+	m_SMS_Ready = false;
+	m_SMS_recovery_CMGF = false;
+	m_GSN.clear();
+	m_COPS.clear();
+	m_operator.clear();
+	m_CSQ.clear();
+	m_RSSI.reset();
+	m_RSSI_dBm.reset();
+	m_command_AT_GSN.reset();
+	m_command_AT_COPS.reset();
+	m_command_AT_CSQ.reset();
+	while (!m_commands_queue.empty())
 	{
-		commands_queue_.front()->reset();
-		commands_queue_.pop();
+		m_commands_queue.front()->reset();
+		m_commands_queue.pop();
 	}
-	SMS_locations_.clear();
-	SMS_PDU_.reset();
-	SMS_PDU_state_ = __SMS_PDU_states::READY;
-	command_SMS_read_.reset();
-	SMS_read_state_ = __SMS_read_states::AT_CPMS;
-	SMS_scan_requested_ = true;
-	SMS_scan_memory_ = SMS_SCAN_MEMORIES_COUNT;
-	SMS_scan_index_ = 0;
-	SMS_scan_total_ = 0;
-	receive_buffer_.clear();
-	while (!receive_queue_.empty())
+	m_SMS_locations.clear();
+	m_SMS_PDU.reset();
+	m_SMS_PDU_state = __SMS_PDU_states::READY;
+	m_command_SMS_read.reset();
+	m_SMS_read_state = __SMS_read_states::AT_CPMS;
+	m_SMS_scan_requested = true;
+	m_SMS_scan_memory = SMS_SCAN_MEMORIES_COUNT;
+	m_SMS_scan_index = 0;
+	m_SMS_scan_total = 0;
+	m_receive_buffer.clear();
+	while (!m_receive_queue.empty())
 	{
-		receive_queue_.pop();
+		m_receive_queue.pop();
 	}
 }
 
 void ROBO_SIM800L::begin_SMS_recovery()
 {
 	ESP_LOGW(TAG, "SMS recovery");
-	SMS_recovery_CMGF_ = false;
-	delay_millis_ = ROBO_timer::millis();
-	state_ = __states::SMS_RECOVERY;
+	m_SMS_recovery_CMGF = false;
+	m_delay_millis = ROBO_timer::millis();
+	m_state = __states::SMS_RECOVERY;
 }
 
 void ROBO_SIM800L::fail_SMS_recovery()
 {
 	ESP_LOGE(TAG, "SMS recovery failed");
-	state_ = __states::SMS_RECOVERY_FAILED;
-	while (!commands_queue_.empty())
+	m_state = __states::SMS_RECOVERY_FAILED;
+	while (!m_commands_queue.empty())
 	{
-		commands_queue_.front()->state_ = __command::__states::ERROR;
-		commands_queue_.pop();
+		m_commands_queue.front()->m_state = __command::__states::ERROR;
+		m_commands_queue.pop();
 	}
-	RSSI_.reset();
-	RSSI_dBm_.reset();
+	m_RSSI.reset();
+	m_RSSI_dBm.reset();
 }
 
 void ROBO_SIM800L::process_SMS_recovery()
 {
 	bool completed = false;
-	while (!receive_queue_.empty())
+	while (!m_receive_queue.empty())
 	{
-		const std::string response = receive_queue_.front();
-		receive_queue_.pop();
+		const std::string response = m_receive_queue.front();
+		m_receive_queue.pop();
 		if (response == __command::RESPONSE_PROMPT)
 		{
-			if (ROBO_UART::write(uart_port_, ESC, 1) != 1)
+			if (ROBO_UART::write(m_uart_port, ESC, 1) != 1)
 			{
 				fail_SMS_recovery();
 				return;
 			}
-			SMS_recovery_CMGF_ = false;
+			m_SMS_recovery_CMGF = false;
 			completed = false;
 			continue;
 		}
-		if (state_ == __states::SMS_RECOVERY)
+		if (m_state == __states::SMS_RECOVERY)
 		{
 			if (response == __command::RESPONSE_OK || response == __command::RESPONSE_ERROR || response.starts_with(__command::RESPONSE_CME_ERROR) || response.starts_with(__command::RESPONSE_CMS_ERROR))
 			{
@@ -131,38 +131,38 @@ void ROBO_SIM800L::process_SMS_recovery()
 		{
 			if (response == "+CMGF: 1")
 			{
-				SMS_recovery_CMGF_ = true;
+				m_SMS_recovery_CMGF = true;
 			}
 			else if (response == __command::RESPONSE_OK &&
-					SMS_recovery_CMGF_)
+					m_SMS_recovery_CMGF)
 			{
 				completed = true;
 			}
 		}
 	}
 	const auto now = ROBO_timer::millis();
-	if (state_ == __states::SMS_RECOVERY)
+	if (m_state == __states::SMS_RECOVERY)
 	{
-		if (completed || ROBO_timer::exceeded(now, delay_millis_, SMS_RECOVERY_TIMEOUT_MILLIS))
+		if (completed || ROBO_timer::exceeded(now, m_delay_millis, SMS_RECOVERY_TIMEOUT_MILLIS))
 		{
 			const std::string command = completed ? "AT+CMGF?\r\n" : "\x1b\rAT+CMGF?\r\n";
-			const int written = ROBO_UART::write(uart_port_, command.c_str(), command.size());
+			const int written = ROBO_UART::write(m_uart_port, command.c_str(), command.size());
 			if (written < 0 || static_cast<size_t>(written) != command.size())
 			{
 				fail_SMS_recovery();
 				return;
 			}
-			SMS_recovery_CMGF_ = false;
-			delay_millis_ = ROBO_timer::millis();
-			state_ = __states::SMS_RECOVERY_PROBE;
+			m_SMS_recovery_CMGF = false;
+			m_delay_millis = ROBO_timer::millis();
+			m_state = __states::SMS_RECOVERY_PROBE;
 		}
 	}
 	else if (completed)
 	{
 		ESP_LOGI(TAG, "SMS recovery completed");
-		state_ = __states::IDLE;
+		m_state = __states::IDLE;
 	}
-	else if (ROBO_timer::exceeded(now, delay_millis_, SMS_RECOVERY_PROBE_TIMEOUT_MILLIS))
+	else if (ROBO_timer::exceeded(now, m_delay_millis, SMS_RECOVERY_PROBE_TIMEOUT_MILLIS))
 	{
 		fail_SMS_recovery();
 	}
@@ -193,35 +193,35 @@ void ROBO_SIM800L::process_CMTI(const std::string& response)
 		return;
 	}
 	memory = memory.substr(1, 2);
-	for (const auto& location: SMS_locations_)
+	for (const auto& location: m_SMS_locations)
 	{
-		if (location.memory_ == memory && location.index_ == *index)
+		if (location.m_memory == memory && location.m_index == *index)
 		{
-			SMS_scan_requested_ = true;
+			m_SMS_scan_requested = true;
 			return;
 		}
 	}
-	if (SMS_locations_.size() >= SMS_LOCATIONS_MAX_SIZE)
+	if (m_SMS_locations.size() >= SMS_LOCATIONS_MAX_SIZE)
 	{
 		ESP_LOGW(TAG, "SMS locations queue overflow");
-		SMS_scan_requested_ = true;
+		m_SMS_scan_requested = true;
 		return;
 	}
-	SMS_locations_.push_back({memory, *index});
+	m_SMS_locations.push_back({memory, *index});
 	ESP_LOGI(TAG, "SMS queued: %s,%d", memory.c_str(), *index);
 }
 
 void ROBO_SIM800L::execute_SMS_read_command(const __SMS_read_states state, const std::string& command)
 {
-	SMS_read_state_ = state;
-	command_SMS_read_.set(command);
-	command_SMS_read_.timeout_millis_ = SMS_READ_TIMEOUT_MILLIS;
-	execute_command(command_SMS_read_);
+	m_SMS_read_state = state;
+	m_command_SMS_read.set(command);
+	m_command_SMS_read.m_timeout_millis = SMS_READ_TIMEOUT_MILLIS;
+	execute_command(m_command_SMS_read);
 }
 
 string_optional_t ROBO_SIM800L::read_SMS_PDU()
 {
-	const auto header = command_SMS_read_.get_response([](const std::string& response) { return response.starts_with("+CMGR:"); });
+	const auto header = m_command_SMS_read.get_response([](const std::string& response) { return response.starts_with("+CMGR:"); });
 	if (!header)
 	{
 		return {};
@@ -242,7 +242,7 @@ string_optional_t ROBO_SIM800L::read_SMS_PDU()
 	{
 		return {};
 	}
-	const auto PDU = command_SMS_read_.get_response();
+	const auto PDU = m_command_SMS_read.get_response();
 	if (!PDU || PDU->size() < 2 || PDU->size() > 512 || PDU->size() % 2 != 0 || PDU->find_first_not_of("0123456789ABCDEFabcdef") != std::string::npos)
 	{
 		return {};
@@ -258,7 +258,7 @@ string_optional_t ROBO_SIM800L::read_SMS_PDU()
 
 int_optional_t ROBO_SIM800L::read_SMS_scan_capacity()
 {
-	const auto response = command_SMS_read_.get_response([](const std::string& response) { return response.starts_with("+CPMS:"); });
+	const auto response = m_command_SMS_read.get_response([](const std::string& response) { return response.starts_with("+CPMS:"); });
 	if (!response)
 	{
 		return {};
@@ -287,41 +287,41 @@ int_optional_t ROBO_SIM800L::read_SMS_scan_capacity()
 	{
 		return {};
 	}
-	ESP_LOGI(TAG, "SMS memory %s: %d/%d", SMS_SCAN_MEMORIES[SMS_scan_memory_], *used, *total);
+	ESP_LOGI(TAG, "SMS memory %s: %d/%d", SMS_SCAN_MEMORIES[m_SMS_scan_memory], *used, *total);
 	return *used ? *total : 0;
 }
 
 void ROBO_SIM800L::process_SMS_scan()
 {
-	if (SMS_scan_memory_ == SMS_SCAN_MEMORIES_COUNT)
+	if (m_SMS_scan_memory == SMS_SCAN_MEMORIES_COUNT)
 	{
-		if (!SMS_scan_requested_)
+		if (!m_SMS_scan_requested)
 		{
 			return;
 		}
-		SMS_scan_requested_ = false;
-		SMS_scan_memory_ = 0;
-		SMS_scan_index_ = 0;
-		SMS_scan_total_ = 0;
+		m_SMS_scan_requested = false;
+		m_SMS_scan_memory = 0;
+		m_SMS_scan_index = 0;
+		m_SMS_scan_total = 0;
 		ESP_LOGI(TAG, "SMS scan started");
 	}
-	const char* memory = SMS_SCAN_MEMORIES[SMS_scan_memory_];
-	if (SMS_scan_index_ == 0)
+	const char* memory = SMS_SCAN_MEMORIES[m_SMS_scan_memory];
+	if (m_SMS_scan_index == 0)
 	{
-		state_ = __states::SMS_READ;
+		m_state = __states::SMS_READ;
 		execute_SMS_read_command(__SMS_read_states::AT_SCAN_CPMS, COMMAND_AT_CPMS_PREFIX + '"' + memory + '"');
 		return;
 	}
-	if (SMS_scan_index_ <= SMS_scan_total_)
+	if (m_SMS_scan_index <= m_SMS_scan_total)
 	{
-		SMS_locations_.push_back({memory, SMS_scan_index_, true});
-		++SMS_scan_index_;
+		m_SMS_locations.push_back({memory, m_SMS_scan_index, true});
+		++m_SMS_scan_index;
 		return;
 	}
-	++SMS_scan_memory_;
-	SMS_scan_index_ = 0;
-	SMS_scan_total_ = 0;
-	if (SMS_scan_memory_ == SMS_SCAN_MEMORIES_COUNT)
+	++m_SMS_scan_memory;
+	m_SMS_scan_index = 0;
+	m_SMS_scan_total = 0;
+	if (m_SMS_scan_memory == SMS_SCAN_MEMORIES_COUNT)
 	{
 		ESP_LOGI(TAG, "SMS scan completed");
 	}
@@ -329,27 +329,27 @@ void ROBO_SIM800L::process_SMS_scan()
 
 void ROBO_SIM800L::finish_SMS_delete(const bool success)
 {
-	const auto& location = SMS_locations_.front();
+	const auto& location = m_SMS_locations.front();
 
 	if (success)
 	{
-		ESP_LOGI(TAG, "SMS deleted: %s,%d", location.memory_.c_str(), location.index_);
-		SMS_PDU_.reset();
-		SMS_locations_.pop_front();
-		SMS_PDU_state_ = __SMS_PDU_states::READY;
+		ESP_LOGI(TAG, "SMS deleted: %s,%d", location.m_memory.c_str(), location.m_index);
+		m_SMS_PDU.reset();
+		m_SMS_locations.pop_front();
+		m_SMS_PDU_state = __SMS_PDU_states::READY;
 	}
 	else
 	{
-		ESP_LOGE(TAG, "SMS delete failed: %s,%d", location.memory_.c_str(), location.index_);
-		SMS_PDU_state_ = __SMS_PDU_states::DELETE_FAILED;
+		ESP_LOGE(TAG, "SMS delete failed: %s,%d", location.m_memory.c_str(), location.m_index);
+		m_SMS_PDU_state = __SMS_PDU_states::DELETE_FAILED;
 	}
-	command_SMS_read_.reset();
-	state_ = __states::IDLE;
+	m_command_SMS_read.reset();
+	m_state = __states::IDLE;
 }
 
 void ROBO_SIM800L::process_SMS_read()
 {
-	if (command_SMS_read_.busy() || !receive_queue_.empty())
+	if (m_command_SMS_read.busy() || !m_receive_queue.empty())
 	{
 		return;
 	}
@@ -358,30 +358,30 @@ void ROBO_SIM800L::process_SMS_read()
 	const auto fail = [this]()
 	{
 		ESP_LOGE(TAG, "SMS read synchronization failed");
-		SMS_PDU_.reset();
-		command_SMS_read_.reset();
+		m_SMS_PDU.reset();
+		m_command_SMS_read.reset();
 		fail_SMS_recovery();
 	};
-	const bool OK = command_SMS_read_.get_state() == command_states::OK;
-	const bool ERROR = command_SMS_read_.get_state() == command_states::ERROR && !command_SMS_read_.response_queue_.empty();
+	const bool OK = m_command_SMS_read.get_state() == command_states::OK;
+	const bool ERROR = m_command_SMS_read.get_state() == command_states::ERROR && !m_command_SMS_read.m_response_queue.empty();
 	if (!OK && !ERROR)
 	{
 		fail();
 		return;
 	}
-	switch (SMS_read_state_)
+	switch (m_SMS_read_state)
 	{
 		case states::AT_CPMS:
 			{
 				if (!OK)
 				{
 					ESP_LOGW(TAG, "SMS memory selection failed");
-					SMS_locations_.pop_front();
-					command_SMS_read_.reset();
-					state_ = __states::IDLE;
+					m_SMS_locations.pop_front();
+					m_command_SMS_read.reset();
+					m_state = __states::IDLE;
 					break;
 				}
-				if (!command_SMS_read_.get_response([](const std::string& response) { return response.starts_with("+CPMS:"); }))
+				if (!m_command_SMS_read.get_response([](const std::string& response) { return response.starts_with("+CPMS:"); }))
 				{
 					fail();
 					break;
@@ -403,12 +403,12 @@ void ROBO_SIM800L::process_SMS_read()
 			}
 		case states::VERIFY_PDU:
 			{
-				if (!OK || !command_SMS_read_.get_response([](const std::string& response) { return response == "+CMGF: 0"; }))
+				if (!OK || !m_command_SMS_read.get_response([](const std::string& response) { return response == "+CMGF: 0"; }))
 				{
 					fail();
 					break;
 				}
-				execute_SMS_read_command(states::AT_CMGR, COMMAND_AT_CMGR_PREFIX + std::to_string(SMS_locations_.front().index_));
+				execute_SMS_read_command(states::AT_CMGR, COMMAND_AT_CMGR_PREFIX + std::to_string(m_SMS_locations.front().m_index));
 				break;
 			}
 
@@ -416,7 +416,7 @@ void ROBO_SIM800L::process_SMS_read()
 			{
 				if (OK)
 				{
-					SMS_PDU_ = read_SMS_PDU();
+					m_SMS_PDU = read_SMS_PDU();
 				}
 				execute_SMS_read_command(states::AT_CMGF_1, COMMAND_AT_CMGF_1);
 				break;
@@ -434,30 +434,30 @@ void ROBO_SIM800L::process_SMS_read()
 			}
 		case states::VERIFY_TEXT:
 			{
-				if (!OK || !command_SMS_read_.get_response([](const std::string& response) { return response == "+CMGF: 1"; }))
+				if (!OK || !m_command_SMS_read.get_response([](const std::string& response) { return response == "+CMGF: 1"; }))
 				{
 					fail();
 					break;
 				}
-				if (SMS_PDU_)
+				if (m_SMS_PDU)
 				{
-					SMS_PDU_state_ = __SMS_PDU_states::READY;
-					ESP_LOGI(TAG, "SMS PDU ready: %s,%d", SMS_locations_.front().memory_.c_str(), SMS_locations_.front().index_);
+					m_SMS_PDU_state = __SMS_PDU_states::READY;
+					ESP_LOGI(TAG, "SMS PDU ready: %s,%d", m_SMS_locations.front().m_memory.c_str(), m_SMS_locations.front().m_index);
 				}
 				else
 				{
-					if (SMS_locations_.front().scan_)
+					if (m_SMS_locations.front().m_scan)
 					{
-						ESP_LOGD(TAG, "SMS scan miss: %s,%d", SMS_locations_.front().memory_.c_str(), SMS_locations_.front().index_);
+						ESP_LOGD(TAG, "SMS scan miss: %s,%d", m_SMS_locations.front().m_memory.c_str(), m_SMS_locations.front().m_index);
 					}
 					else
 					{
 						ESP_LOGW(TAG, "SMS read failed");
 					}
-					SMS_locations_.pop_front();
+					m_SMS_locations.pop_front();
 				}
-				command_SMS_read_.reset();
-				state_ = __states::IDLE;
+				m_command_SMS_read.reset();
+				m_state = __states::IDLE;
 				break;
 			}
 		case states::AT_DELETE_CPMS:
@@ -467,12 +467,12 @@ void ROBO_SIM800L::process_SMS_read()
 					finish_SMS_delete(false);
 					break;
 				}
-				if (!command_SMS_read_.get_response([](const std::string& response) { return response.starts_with("+CPMS:"); }))
+				if (!m_command_SMS_read.get_response([](const std::string& response) { return response.starts_with("+CPMS:"); }))
 				{
 					fail();
 					break;
 				}
-				execute_SMS_read_command(states::AT_CMGD, COMMAND_AT_CMGD_PREFIX + std::to_string(SMS_locations_.front().index_) + ",0");
+				execute_SMS_read_command(states::AT_CMGD, COMMAND_AT_CMGD_PREFIX + std::to_string(m_SMS_locations.front().m_index) + ",0");
 				break;
 			}
 		case states::AT_CMGD:
@@ -490,16 +490,16 @@ void ROBO_SIM800L::process_SMS_read()
 						fail();
 						break;
 					}
-					SMS_scan_total_ = *capacity;
+					m_SMS_scan_total = *capacity;
 				}
 				else
 				{
-					ESP_LOGW(TAG, "SMS scan memory unavailable: %s", SMS_SCAN_MEMORIES[SMS_scan_memory_]);
-					SMS_scan_total_ = 0;
+					ESP_LOGW(TAG, "SMS scan memory unavailable: %s", SMS_SCAN_MEMORIES[m_SMS_scan_memory]);
+					m_SMS_scan_total = 0;
 				}
-				SMS_scan_index_ = 1;
-				command_SMS_read_.reset();
-				state_ = __states::IDLE;
+				m_SMS_scan_index = 1;
+				m_command_SMS_read.reset();
+				m_state = __states::IDLE;
 				break;
 			}
 	}
@@ -507,28 +507,28 @@ void ROBO_SIM800L::process_SMS_read()
 
 std::optional<ROBO_SIM800L::__SMS_PDU> ROBO_SIM800L::get_SMS_PDU()
 {
-	if (state_ != __states::IDLE || !SMS_PDU_ || SMS_locations_.empty() || SMS_PDU_state_ != __SMS_PDU_states::READY)
+	if (m_state != __states::IDLE || !m_SMS_PDU || m_SMS_locations.empty() || m_SMS_PDU_state != __SMS_PDU_states::READY)
 	{
 		return {};
 	}
-	__SMS_PDU result {SMS_locations_.front().memory_, SMS_locations_.front().index_, *SMS_PDU_ };
-	SMS_PDU_state_ = __SMS_PDU_states::DELIVERED;
+	__SMS_PDU result {m_SMS_locations.front().m_memory, m_SMS_locations.front().m_index, *m_SMS_PDU };
+	m_SMS_PDU_state = __SMS_PDU_states::DELIVERED;
 	return result;
 }
 
 bool ROBO_SIM800L::acknowledge_SMS_PDU()
 {
-	if (!SMS_PDU_ || SMS_locations_.empty() || SMS_PDU_state_ != __SMS_PDU_states::DELIVERED)
+	if (!m_SMS_PDU || m_SMS_locations.empty() || m_SMS_PDU_state != __SMS_PDU_states::DELIVERED)
 	{
 		return false;
 	}
-	SMS_PDU_state_ = __SMS_PDU_states::DELETE_PENDING;
+	m_SMS_PDU_state = __SMS_PDU_states::DELETE_PENDING;
 	return true;
 }
 
 std::optional<ROBO_SIM800L::__SMS_message> ROBO_SIM800L::decode_SMS_PDU(const __SMS_PDU& PDU)
 {
-	const auto& hex = PDU.PDU_;
+	const auto& hex = PDU.m_PDU;
 	if (hex.size() < 2 || hex.size() > 512 || hex.size() % 2)
 	{
 		return {};
@@ -571,7 +571,7 @@ std::optional<ROBO_SIM800L::__SMS_message> ROBO_SIM800L::decode_SMS_PDU(const __
 	{
 		return {};
 	}
-	__SMS_message result{PDU.memory_, PDU.index_, "+", {}};
+	__SMS_message result{PDU.m_memory, PDU.m_index, "+", {}};
 	for (size_t i = 0; i < digits; ++i)
 	{
 		const unsigned int digit = (bytes[pos + i / 2] >> (4 * (i % 2))) & 0x0f;
@@ -579,7 +579,7 @@ std::optional<ROBO_SIM800L::__SMS_message> ROBO_SIM800L::decode_SMS_PDU(const __
 		{
 			return {};
 		}
-		result.phone_ += static_cast<char>('0' + digit);
+		result.m_phone += static_cast<char>('0' + digit);
 	}
 	if (digits % 2 && (bytes[pos + address_bytes - 1] >> 4) != 0x0f)
 	{
@@ -613,18 +613,18 @@ std::optional<ROBO_SIM800L::__SMS_message> ROBO_SIM800L::decode_SMS_PDU(const __
 	{
 		if (c < 0x80)
 		{
-			result.text_ += static_cast<char>(c);
+			result.m_text += static_cast<char>(c);
 		}
 		else if (c < 0x800)
 		{
-			result.text_ += static_cast<char>(0xc0 | (c >> 6));
-			result.text_ += static_cast<char>(0x80 | (c & 0x3f));
+			result.m_text += static_cast<char>(0xc0 | (c >> 6));
+			result.m_text += static_cast<char>(0x80 | (c & 0x3f));
 		}
 		else
 		{
-			result.text_ += static_cast<char>(0xe0 | (c >> 12));
-			result.text_ += static_cast<char>(0x80 | ((c >> 6) & 0x3f));
-			result.text_ += static_cast<char>(0x80 | (c & 0x3f));
+			result.m_text += static_cast<char>(0xe0 | (c >> 12));
+			result.m_text += static_cast<char>(0x80 | ((c >> 6) & 0x3f));
+			result.m_text += static_cast<char>(0x80 | (c & 0x3f));
 		}
 	};
 	// UCS-2
@@ -721,7 +721,7 @@ std::optional<ROBO_SIM800L::__SMS_message> ROBO_SIM800L::decode_SMS_PDU(const __
 
 bool ROBO_SIM800L::push_SMS(__command& command, const std::string& phone, const std::string& message)
 {
-	if (command.busy() || state_ != __states::IDLE)
+	if (command.busy() || m_state != __states::IDLE)
 	{
 		return false;
 	}
@@ -742,18 +742,18 @@ bool ROBO_SIM800L::push_SMS(__command& command, const std::string& phone, const 
 	}
 	command.set(COMMAND_AT_CMGS_PREFIX + '"' + phone + '"');
 	command.set_text(message);
-	command.SMS_ = true;
-	command.timeout_millis_ = SMS_PROMPT_TIMEOUT_MILLIS;
+	command.m_SMS = true;
+	command.m_timeout_millis = SMS_PROMPT_TIMEOUT_MILLIS;
 	push_command(command);
 	return true;
 }
 
 esp_err_t ROBO_SIM800L::initialize()
 {
-	ROBO_UART::initialize(uart_port_, TX_gpio_num_, RX_gpio_num_, UART_BAUD_RATE, UART_DRIVER_BUFFER_SIZE);
-	command_AT_GSN_.set(COMMAND_AT_GSN);
-	command_AT_COPS_.set(COMMAND_AT_COPS_QUERY);
-	command_AT_CSQ_.set(COMMAND_AT_CSQ);
+	ROBO_UART::initialize(m_uart_port, m_TX_gpio_num, m_RX_gpio_num, UART_BAUD_RATE, UART_DRIVER_BUFFER_SIZE);
+	m_command_AT_GSN.set(COMMAND_AT_GSN);
+	m_command_AT_COPS.set(COMMAND_AT_COPS_QUERY);
+	m_command_AT_CSQ.set(COMMAND_AT_CSQ);
 	set_interval_millis(SYSTEM_UPDATE_INTERVAL_MILLIS);
 	reset();
 	return ESP_OK;
@@ -761,24 +761,24 @@ esp_err_t ROBO_SIM800L::initialize()
 
 void ROBO_SIM800L::process_event()
 {
-	if (state_ != __states::IDLE)
+	if (m_state != __states::IDLE)
 	{
 		return;
 	}
-	switch (command_AT_GSN_.get_state())
+	switch (m_command_AT_GSN.get_state())
 	{
 		case __command::__states::OK:
 			{
-				const auto GSN = command_AT_GSN_.get_response([](const std::string &response) { return response.size() == 15 && response.find_first_not_of("0123456789") == std::string::npos; });
+				const auto GSN = m_command_AT_GSN.get_response([](const std::string &response) { return response.size() == 15 && response.find_first_not_of("0123456789") == std::string::npos; });
 				if (std::nullopt == GSN)
 				{
 					ESP_LOGE(TAG, "GSN: bad response");
 				}
 				else
 				{
-					GSN_ = *GSN;
+					m_GSN = *GSN;
 				}
-				command_AT_GSN_.reset();
+				m_command_AT_GSN.reset();
 				break;
 			}
 		case __command::__states::PROMPT:
@@ -786,7 +786,7 @@ void ROBO_SIM800L::process_event()
 		case __command::__states::TIMEOUT:
 			{
 				ESP_LOGE(TAG, "GSN: command failed");
-				command_AT_GSN_.reset();
+				m_command_AT_GSN.reset();
 				break;
 			}
 		default:
@@ -794,31 +794,31 @@ void ROBO_SIM800L::process_event()
 				break;
 			}
 	}
-	switch (command_AT_COPS_.get_state())
+	switch (m_command_AT_COPS.get_state())
 	{
 		case __command::__states::OK:
 			{
-				const auto COPS = command_AT_COPS_.get_response([](const std::string &response) { return response.starts_with("+COPS:"); });
+				const auto COPS = m_command_AT_COPS.get_response([](const std::string &response) { return response.starts_with("+COPS:"); });
 				if (std::nullopt == COPS)
 				{
 					ESP_LOGE(TAG, "COPS: bad response");
 				}
 				else
 				{
-					COPS_ = *COPS;
-					operator_.clear();
-					std::string::size_type pos = COPS_.find(DOUBLE_QUOTES);
+					m_COPS = *COPS;
+					m_operator.clear();
+					std::string::size_type pos = m_COPS.find(DOUBLE_QUOTES);
 					if (pos != std::string::npos)
 					{
 						++pos;
-						const std::string::size_type pos_end = COPS_.find(DOUBLE_QUOTES, pos);
+						const std::string::size_type pos_end = m_COPS.find(DOUBLE_QUOTES, pos);
 						if (pos_end != std::string::npos)
 						{
-							operator_ = COPS_.substr(pos, pos_end - pos);
+							m_operator = m_COPS.substr(pos, pos_end - pos);
 						}
 					}
 				}
-				command_AT_COPS_.reset();
+				m_command_AT_COPS.reset();
 				break;
 			}
 		case __command::__states::PROMPT:
@@ -826,7 +826,7 @@ void ROBO_SIM800L::process_event()
 		case __command::__states::TIMEOUT:
 			{
 				ESP_LOGE(TAG, "COPS: command failed");
-				command_AT_COPS_.reset();
+				m_command_AT_COPS.reset();
 				break;
 			}
 		default:
@@ -834,38 +834,38 @@ void ROBO_SIM800L::process_event()
 				break;
 			}
 	}
-	switch (command_AT_CSQ_.get_state())
+	switch (m_command_AT_CSQ.get_state())
 	{
 		case __command::__states::OK:
 			{
-				RSSI_.reset();
-				RSSI_dBm_.reset();
-				const auto CSQ = command_AT_CSQ_.get_response([](const std::string &response) { return response.starts_with("+CSQ:"); });
+				m_RSSI.reset();
+				m_RSSI_dBm.reset();
+				const auto CSQ = m_command_AT_CSQ.get_response([](const std::string &response) { return response.starts_with("+CSQ:"); });
 				if (std::nullopt == CSQ)
 				{
 					ESP_LOGE(TAG, "CSQ: bad response");
 				}
 				else
 				{
-					CSQ_ = *CSQ;
-					std::string::size_type space_pos = CSQ_.find(SPACE);
+					m_CSQ = *CSQ;
+					std::string::size_type space_pos = m_CSQ.find(SPACE);
 					if (space_pos != std::string::npos)
 					{
 						++space_pos;
-						std::string::size_type CSQ_len = CSQ_.find(COMMA, space_pos);
+						std::string::size_type CSQ_len = m_CSQ.find(COMMA, space_pos);
 						if (CSQ_len != std::string::npos)
 						{
 							CSQ_len -= space_pos;
 						}
-						const std::string RSSI = CSQ_.substr(space_pos, CSQ_len);
-						RSSI_ = ROBO_std::stoi_optional(RSSI, 0, RSSI_MAX);
-						if (RSSI_)
+						const std::string RSSI = m_CSQ.substr(space_pos, CSQ_len);
+						m_RSSI = ROBO_std::stoi_optional(RSSI, 0, RSSI_MAX);
+						if (m_RSSI)
 						{
-							RSSI_dBm_ = -113 + *RSSI_ * 2;
+							m_RSSI_dBm = -113 + *m_RSSI * 2;
 						}
 					}
 				}
-				command_AT_CSQ_.reset();
+				m_command_AT_CSQ.reset();
 				break;
 			}
 		case __command::__states::PROMPT:
@@ -873,9 +873,9 @@ void ROBO_SIM800L::process_event()
 		case __command::__states::TIMEOUT:
 			{
 				ESP_LOGE(TAG, "CSQ: command failed");
-				RSSI_.reset();
-				RSSI_dBm_.reset();
-				command_AT_CSQ_.reset();
+				m_RSSI.reset();
+				m_RSSI_dBm.reset();
+				m_command_AT_CSQ.reset();
 				break;
 			}
 		default:
@@ -883,43 +883,43 @@ void ROBO_SIM800L::process_event()
 				break;
 			}
 	}
-	if (GSN_.empty() && __command::__states::NONE == command_AT_GSN_.get_state())
+	if (m_GSN.empty() && __command::__states::NONE == m_command_AT_GSN.get_state())
 	{
-		push_command(command_AT_GSN_);
+		push_command(m_command_AT_GSN);
 	}
-	if (__command::__states::NONE == command_AT_COPS_.get_state())
+	if (__command::__states::NONE == m_command_AT_COPS.get_state())
 	{
-		push_command(command_AT_COPS_);
+		push_command(m_command_AT_COPS);
 	}
-	if (__command::__states::NONE == command_AT_CSQ_.get_state())
+	if (__command::__states::NONE == m_command_AT_CSQ.get_state())
 	{
-		push_command(command_AT_CSQ_);
+		push_command(m_command_AT_CSQ);
 	}
 }
 
 void ROBO_SIM800L::process_raw()
 {
 	uint8_t UART_buffer[UART_BUFFER_SIZE]{};
-	const int length = ROBO_UART::read(uart_port_, UART_buffer, UART_BUFFER_SIZE);
+	const int length = ROBO_UART::read(m_uart_port, UART_buffer, UART_BUFFER_SIZE);
 	for (int i = 0; i < length; ++i)
 	{
 		const char c = UART_buffer[i];
 		if (LF == c || std::isprint(static_cast<unsigned char>(c)))
 		{
-			receive_buffer_ += c;
-			if (receive_buffer_.size() > RECEIVE_BUFFER_MAX_SIZE)
+			m_receive_buffer += c;
+			if (m_receive_buffer.size() > RECEIVE_BUFFER_MAX_SIZE)
 			{
-				receive_buffer_.clear();
+				m_receive_buffer.clear();
 				ESP_LOGE(TAG, "Receive buffer overflow");
 			}
 		}
 	}
-	for (size_t EOL = std::string::npos; (EOL = receive_buffer_.find(LF)) != std::string::npos;)
+	for (size_t EOL = std::string::npos; (EOL = m_receive_buffer.find(LF)) != std::string::npos;)
 	{
-		std::string received_line = receive_buffer_.substr(0, EOL);
+		std::string received_line = m_receive_buffer.substr(0, EOL);
 		if (received_line == USM_SMS_READY)
 		{
-			SMS_Ready_ = true;
+			m_SMS_Ready = true;
 		}
 		else if (received_line.starts_with(USM_CMTI))
 		{
@@ -927,133 +927,133 @@ void ROBO_SIM800L::process_raw()
 		}
 		else if (!received_line.empty())
 		{
-			receive_queue_.push(received_line);
+			m_receive_queue.push(received_line);
 		}
-		receive_buffer_ = receive_buffer_.substr(EOL + 1);
+		m_receive_buffer = m_receive_buffer.substr(EOL + 1);
 	}
-	if (receive_buffer_.substr(0, __command::RESPONSE_PROMPT_LENGTH) == __command::RESPONSE_PROMPT)
+	if (m_receive_buffer.substr(0, __command::RESPONSE_PROMPT_LENGTH) == __command::RESPONSE_PROMPT)
 	{
-		receive_queue_.push(__command::RESPONSE_PROMPT);
-		receive_buffer_ = receive_buffer_.substr(__command::RESPONSE_PROMPT_LENGTH);
+		m_receive_queue.push(__command::RESPONSE_PROMPT);
+		m_receive_buffer = m_receive_buffer.substr(__command::RESPONSE_PROMPT_LENGTH);
 	}
-	if (state_ == __states::SMS_RECOVERY || state_ == __states::SMS_RECOVERY_PROBE)
+	if (m_state == __states::SMS_RECOVERY || m_state == __states::SMS_RECOVERY_PROBE)
 	{
 		process_SMS_recovery();
 		return;
 	}
-	if (!command_executing_)
+	if (!m_command_executing)
 	{
-		while (!receive_queue_.empty())
+		while (!m_receive_queue.empty())
 		{
-			std::string received_line = receive_queue_.front();
-			receive_queue_.pop();
+			std::string received_line = m_receive_queue.front();
+			m_receive_queue.pop();
 			ESP_LOGW(TAG, "USM: %s", received_line.c_str());
 		}
 	}
-	if (command_executing_)
+	if (m_command_executing)
 	{
-		while (command_executing_ && !receive_queue_.empty())
+		while (m_command_executing && !m_receive_queue.empty())
 		{
-			std::string received_line = receive_queue_.front();
-			receive_queue_.pop();
+			std::string received_line = m_receive_queue.front();
+			m_receive_queue.pop();
 			if (received_line == __command::RESPONSE_OK)
 			{
-				if (command_executing_->SMS_ && (command_executing_->state_ != __command::__states::PROMPT || !command_executing_->SMS_reference_))
+				if (m_command_executing->m_SMS && (m_command_executing->m_state != __command::__states::PROMPT || !m_command_executing->m_SMS_reference))
 				{
 					continue;
 				}
-				command_executing_->state_ = __command::__states::OK;
-				command_executing_ = nullptr;
+				m_command_executing->m_state = __command::__states::OK;
+				m_command_executing = nullptr;
 			}
 			else if (received_line == __command::RESPONSE_PROMPT)
 			{
-				if (!command_executing_->SMS_ || command_executing_->state_ != __command::__states::EXECUTING)
+				if (!m_command_executing->m_SMS || m_command_executing->m_state != __command::__states::EXECUTING)
 				{
 					continue;
 				}
-				command_executing_->state_ = __command::__states::PROMPT;
-				command_executing_->start_millis_ = ROBO_timer::millis();
-				const std::string text_SUB = command_executing_->text_ + SUB;
-				const int written = ROBO_UART::write(uart_port_, text_SUB.c_str(), text_SUB.length());
+				m_command_executing->m_state = __command::__states::PROMPT;
+				m_command_executing->m_start_millis = ROBO_timer::millis();
+				const std::string text_SUB = m_command_executing->m_text + SUB;
+				const int written = ROBO_UART::write(m_uart_port, text_SUB.c_str(), text_SUB.length());
 				if (written < 0 || static_cast<size_t>(written) != text_SUB.length())
 				{
 					ESP_LOGE(TAG, "UART write failed");
-					if (command_executing_->SMS_)
+					if (m_command_executing->m_SMS)
 					{
 						begin_SMS_recovery();
 					}
-					command_executing_->state_ = __command::__states::ERROR;
-					command_executing_ = nullptr;
+					m_command_executing->m_state = __command::__states::ERROR;
+					m_command_executing = nullptr;
 				}
 			}
 			else if (received_line == __command::RESPONSE_ERROR || received_line.starts_with(__command::RESPONSE_CME_ERROR) || received_line.starts_with(__command::RESPONSE_CMS_ERROR))
 			{
-				command_executing_->response_queue_.push(received_line);
-				command_executing_->state_ = __command::__states::ERROR;
-				command_executing_ = nullptr;
+				m_command_executing->m_response_queue.push(received_line);
+				m_command_executing->m_state = __command::__states::ERROR;
+				m_command_executing = nullptr;
 			}
 			else
 			{
-				if (command_executing_->SMS_ && command_executing_->state_ == __command::__states::PROMPT && received_line.starts_with("+CMGS:"))
+				if (m_command_executing->m_SMS && m_command_executing->m_state == __command::__states::PROMPT && received_line.starts_with("+CMGS:"))
 				{
 					std::string reference = received_line.substr(6);
 					ROBO_std::trim(reference);
-					command_executing_->SMS_reference_ = ROBO_std::stoi_optional(reference, 0, 255);
+					m_command_executing->m_SMS_reference = ROBO_std::stoi_optional(reference, 0, 255);
 				}
-				command_executing_->response_queue_.push(received_line);
+				m_command_executing->m_response_queue.push(received_line);
 			}
 		}
 	}
-	if (command_executing_)
+	if (m_command_executing)
 	{
-		if ((__command::__states::EXECUTING == command_executing_->state_ && ROBO_timer::exceeded(ROBO_timer::millis(), command_executing_->start_millis_, command_executing_->timeout_millis_)) || (__command::__states::PROMPT == command_executing_->state_ && ROBO_timer::exceeded(ROBO_timer::millis(), command_executing_->start_millis_, __command::PROMPT_TIMEOUT_MILLIS)))
+		if ((__command::__states::EXECUTING == m_command_executing->m_state && ROBO_timer::exceeded(ROBO_timer::millis(), m_command_executing->m_start_millis, m_command_executing->m_timeout_millis)) || (__command::__states::PROMPT == m_command_executing->m_state && ROBO_timer::exceeded(ROBO_timer::millis(), m_command_executing->m_start_millis, __command::PROMPT_TIMEOUT_MILLIS)))
 		{
-			if (command_executing_->SMS_)
+			if (m_command_executing->m_SMS)
 			{
 				begin_SMS_recovery();
 			}
-			command_executing_->state_ = __command::__states::TIMEOUT;
-			command_executing_ = nullptr;
+			m_command_executing->m_state = __command::__states::TIMEOUT;
+			m_command_executing = nullptr;
 		}
 	}
-	switch (state_)
+	switch (m_state)
 	{
 		case __states::RESET_DELAY:
 			{
-				if (ROBO_timer::exceeded(ROBO_timer::millis(), delay_millis_, RESET_DELAY_MILLIS))
+				if (ROBO_timer::exceeded(ROBO_timer::millis(), m_delay_millis, RESET_DELAY_MILLIS))
 				{
-					state_ = __states::INITIALIZATION;
-					initialization_state_ = __initialization_states::NONE;
+					m_state = __states::INITIALIZATION;
+					m_initialization_state = __initialization_states::NONE;
 				}
 				break;
 			}
 		case __states::INITIALIZATION:
 			{
-				switch (initialization_state_)
+				switch (m_initialization_state)
 				{
 					case __initialization_states::NONE:
 						{
-							command_.set(COMMAND_AT);
-							execute_command(command_);
-							initialization_state_ = __initialization_states::AT;
+							m_command.set(COMMAND_AT);
+							execute_command(m_command);
+							m_initialization_state = __initialization_states::AT;
 							break;
 						}
 					case __initialization_states::AT:
 						{
-							switch (command_.get_state())
+							switch (m_command.get_state())
 							{
 								case __command::__states::OK:
 									{
-										command_.set(COMMAND_ATE0);
-										execute_command(command_);
-										initialization_state_ = __initialization_states::ATE0;
+										m_command.set(COMMAND_ATE0);
+										execute_command(m_command);
+										m_initialization_state = __initialization_states::ATE0;
 										break;
 									}
 								case __command::__states::PROMPT:
 								case __command::__states::ERROR:
 								case __command::__states::TIMEOUT:
 									{
-										initialization_state_ = __initialization_states::FAILED;
+										m_initialization_state = __initialization_states::FAILED;
 										break;
 									}
 								default:
@@ -1065,20 +1065,20 @@ void ROBO_SIM800L::process_raw()
 						}
 					case __initialization_states::ATE0:
 						{
-							switch (command_.get_state())
+							switch (m_command.get_state())
 							{
 								case __command::__states::OK:
 									{
 										ESP_LOGI(TAG, "waiting \"SMS Ready\"");
-										initialization_state_ = __initialization_states::WAITING_SMS_READY;
-										delay_millis_ = ROBO_timer::millis();
+										m_initialization_state = __initialization_states::WAITING_SMS_READY;
+										m_delay_millis = ROBO_timer::millis();
 										break;
 									}
 								case __command::__states::PROMPT:
 								case __command::__states::ERROR:
 								case __command::__states::TIMEOUT:
 									{
-										initialization_state_ = __initialization_states::FAILED;
+										m_initialization_state = __initialization_states::FAILED;
 										break;
 									}
 								default:
@@ -1090,36 +1090,36 @@ void ROBO_SIM800L::process_raw()
 						}
 					case __initialization_states::WAITING_SMS_READY:
 						{
-							if (SMS_Ready_)
+							if (m_SMS_Ready)
 							{
-								command_.set(COMMAND_AT_CMGF_1);
-								execute_command(command_);
-								initialization_state_ = __initialization_states::AT_CMGF_1;
+								m_command.set(COMMAND_AT_CMGF_1);
+								execute_command(m_command);
+								m_initialization_state = __initialization_states::AT_CMGF_1;
 							}
-							else if (ROBO_timer::exceeded(ROBO_timer::millis(), delay_millis_, SMS_READY_TIMEOUT_MILLIS))
+							else if (ROBO_timer::exceeded(ROBO_timer::millis(), m_delay_millis, SMS_READY_TIMEOUT_MILLIS))
 							{
 								ESP_LOGE(TAG, "SMS Ready timeout");
-								initialization_state_ = __initialization_states::FAILED;
+								m_initialization_state = __initialization_states::FAILED;
 							}
 							break;
 						}
 					case __initialization_states::AT_CMGF_1:
 						{
-							switch (command_.get_state())
+							switch (m_command.get_state())
 							{
 								case __command::__states::OK:
 									{
-										command_.set(COMMAND_AT_CNMI);
-										command_.timeout_millis_ = SMS_CNMI_TIMEOUT_MILLIS;
-										execute_command(command_);
-										initialization_state_ = __initialization_states::AT_CNMI;
+										m_command.set(COMMAND_AT_CNMI);
+										m_command.m_timeout_millis = SMS_CNMI_TIMEOUT_MILLIS;
+										execute_command(m_command);
+										m_initialization_state = __initialization_states::AT_CNMI;
 										break;
 									}
 								case __command::__states::PROMPT:
 								case __command::__states::ERROR:
 								case __command::__states::TIMEOUT:
 									{
-										initialization_state_ = __initialization_states::FAILED;
+										m_initialization_state = __initialization_states::FAILED;
 										break;
 									}
 								default:
@@ -1131,23 +1131,23 @@ void ROBO_SIM800L::process_raw()
 						}
 					case __initialization_states::AT_CNMI:
 						{
-							switch (command_.get_state())
+							switch (m_command.get_state())
 							{
 								case __command::__states::OK:
 									{
-										initialization_state_ = __initialization_states::SUCCESS;
+										m_initialization_state = __initialization_states::SUCCESS;
 										break;
 									}
 								case __command::__states::ERROR:
 									{
 										ESP_LOGE(TAG, "CNMI configuration failed");
-										initialization_state_ = __initialization_states::SUCCESS;
+										m_initialization_state = __initialization_states::SUCCESS;
 										break;
 									}
 								case __command::__states::PROMPT:
 								case __command::__states::TIMEOUT:
 									{
-										initialization_state_ = __initialization_states::FAILED;
+										m_initialization_state = __initialization_states::FAILED;
 										break;
 									}
 								default:
@@ -1160,13 +1160,13 @@ void ROBO_SIM800L::process_raw()
 					case __initialization_states::SUCCESS:
 						{
 							ESP_LOGI(TAG, "successfully initialized");
-							state_ = __states::IDLE;
+							m_state = __states::IDLE;
 							break;
 						}
 					case __initialization_states::FAILED:
 						{
 							ESP_LOGE(TAG, "initialization failed");
-							state_ = __states::INITIALIZATION_FAILED;
+							m_state = __states::INITIALIZATION_FAILED;
 							break;
 						}
 				}
@@ -1178,26 +1178,26 @@ void ROBO_SIM800L::process_raw()
 			}
 			case __states::IDLE:
 			{
-				if (command_executing_ || !receive_queue_.empty())
+				if (m_command_executing || !m_receive_queue.empty())
 				{
 					break;
 				}
-				if (!commands_queue_.empty())
+				if (!m_commands_queue.empty())
 				{
-					execute_command(commands_queue_.front());
-					commands_queue_.pop();
+					execute_command(m_commands_queue.front());
+					m_commands_queue.pop();
 				}
-				else if (SMS_PDU_ && SMS_PDU_state_ == __SMS_PDU_states::DELETE_PENDING)
+				else if (m_SMS_PDU && m_SMS_PDU_state == __SMS_PDU_states::DELETE_PENDING)
 				{
-					state_ = __states::SMS_READ;
-					execute_SMS_read_command(__SMS_read_states::AT_DELETE_CPMS, COMMAND_AT_CPMS_PREFIX + '"' + SMS_locations_.front().memory_ + '"');
+					m_state = __states::SMS_READ;
+					execute_SMS_read_command(__SMS_read_states::AT_DELETE_CPMS, COMMAND_AT_CPMS_PREFIX + '"' + m_SMS_locations.front().m_memory + '"');
 				}
-				else if (!SMS_locations_.empty() && !SMS_PDU_)
+				else if (!m_SMS_locations.empty() && !m_SMS_PDU)
 				{
-					state_ = __states::SMS_READ;
-					execute_SMS_read_command(__SMS_read_states::AT_CPMS, COMMAND_AT_CPMS_PREFIX + '"' + SMS_locations_.front().memory_ + '"');
+					m_state = __states::SMS_READ;
+					execute_SMS_read_command(__SMS_read_states::AT_CPMS, COMMAND_AT_CPMS_PREFIX + '"' + m_SMS_locations.front().m_memory + '"');
 				}
-				else if (!SMS_PDU_)
+				else if (!m_SMS_PDU)
 				{
 					process_SMS_scan();
 				}

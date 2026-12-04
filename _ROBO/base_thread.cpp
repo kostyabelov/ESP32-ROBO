@@ -4,12 +4,12 @@ void ROBO_base_thread::process()
 {
 	process_raw();
 	const ROBO_timer::tick_t current_micros = ROBO_timer::micros();
-	if (interval_micros_ != 0 && (0 == last_micros_ || ROBO_timer::exceeded(current_micros, last_micros_, interval_micros_)))
+	if (m_interval_micros != 0 && (0 == m_last_micros || ROBO_timer::exceeded(current_micros, m_last_micros, m_interval_micros)))
 	{
-		last_micros_ = current_micros;
-		awake_.set();
+		m_last_micros = current_micros;
+		m_awake.set();
 	}
-	if (awake_.is_set_reset())
+	if (m_awake.is_set_reset())
 	{
 		process_event();
 	}
@@ -17,7 +17,7 @@ void ROBO_base_thread::process()
 
 void ROBO_base_thread::process_event()
 {
-	if (as_timer_)
+	if (m_as_timer)
 	{
 		set_ready();
 	}

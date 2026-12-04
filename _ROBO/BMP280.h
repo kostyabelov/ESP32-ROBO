@@ -82,38 +82,38 @@ class ROBO_BMP280: public ROBO_thread
 		};
 		struct
 		{
-			uint8_t CTRL_MEAS_{CTRL_MEAS::OSRS_T_16 | CTRL_MEAS::OSRS_P_16 | CTRL_MEAS::MODE_NORMAL};
-			uint8_t CONFIG_{0x0};
-		} defaults_;
-		ROBO_I2C::device_t device_{};
+			uint8_t m_CTRL_MEAS{CTRL_MEAS::OSRS_T_16 | CTRL_MEAS::OSRS_P_16 | CTRL_MEAS::MODE_NORMAL};
+			uint8_t m_CONFIG{0x0};
+		} m_defaults;
+		ROBO_I2C::device_t m_device{};
 		/* PA
 		float _pressure_altitude_DLPF{NAN};
 		*/
 		struct
 		{
-			uint16_t DIG_T1_{};
-			int16_t DIG_T2_{};
-			int16_t DIG_T3_{};
-			uint16_t DIG_P1_{};
-			int16_t DIG_P2_{};
-			int16_t DIG_P3_{};
-			int16_t DIG_P4_{};
-			int16_t DIG_P5_{};
-			int16_t DIG_P6_{};
-			int16_t DIG_P7_{};
-			int16_t DIG_P8_{};
-			int16_t DIG_P9_{};
-		} calibration_;
-		float_optional_t temperature_{std::nullopt};
-		float_optional_t pressure_{std::nullopt};
-		bool calibration_read_{false};
+			uint16_t m_DIG_T1{};
+			int16_t m_DIG_T2{};
+			int16_t m_DIG_T3{};
+			uint16_t m_DIG_P1{};
+			int16_t m_DIG_P2{};
+			int16_t m_DIG_P3{};
+			int16_t m_DIG_P4{};
+			int16_t m_DIG_P5{};
+			int16_t m_DIG_P6{};
+			int16_t m_DIG_P7{};
+			int16_t m_DIG_P8{};
+			int16_t m_DIG_P9{};
+		} m_calibration;
+		float_optional_t m_temperature{std::nullopt};
+		float_optional_t m_pressure{std::nullopt};
+		bool m_calibration_read{false};
 		esp_err_t read_calibration();
 		void reset();
 	public:
 		bool detect();
 		inline float_optional_t pressure() const
 		{
-			return pressure_;
+			return m_pressure;
 		}
 		/* PA
 		inline float pressure_altitude() const
@@ -127,27 +127,27 @@ class ROBO_BMP280: public ROBO_thread
 		*/
 		inline float_optional_t pressure_mmHg() const
 		{
-			return pressure_ ? float_optional_t(*pressure_ * MM_HG_PER_PA) : std::nullopt;
+			return m_pressure ? float_optional_t(*m_pressure * MM_HG_PER_PA) : std::nullopt;
 		}
 		inline float_optional_t temperature() const
 		{
-			return temperature_;
+			return m_temperature;
 		}
 		inline void set_CONFIG(const uint8_t byte)
 		{
-			if (defaults_.CONFIG_ != byte)
+			if (m_defaults.m_CONFIG != byte)
 			{
-				defaults_.CONFIG_ = byte;
-				calibration_read_ = false;
+				m_defaults.m_CONFIG = byte;
+				m_calibration_read = false;
 			}
 		}
 
 		inline void set_CTRL_MEAS(const uint8_t byte)
 		{
-			if (defaults_.CTRL_MEAS_ != byte)
+			if (m_defaults.m_CTRL_MEAS != byte)
 			{
-				defaults_.CTRL_MEAS_ = byte;
-				calibration_read_ = false;
+				m_defaults.m_CTRL_MEAS = byte;
+				m_calibration_read = false;
 			}
 		}
 		esp_err_t initialize() override;

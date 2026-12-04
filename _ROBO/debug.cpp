@@ -8,13 +8,13 @@ namespace ROBO_debug
 	static ROBO_timer::tick_t loop_last_micros{};
 	std::string __value::get()
 	{
-		std::lock_guard lock(mutex_);
-		return value_;
+		std::lock_guard lock(m_mutex);
+		return m_value;
 	}
 	void __value::set(const std::string& value)
 	{
-		std::lock_guard lock(mutex_);
-		value_ = value;
+		std::lock_guard lock(m_mutex);
+		m_value = value;
 	}
 	std::string get(const int index)
 	{

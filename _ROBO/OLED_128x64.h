@@ -70,12 +70,12 @@ class ROBO_OLED_128x64: public ROBO_display
 				static constexpr const auto COM_PINS_HARDWARE_CONFIGURATION = 0xa1;
 			};
 		};
-		ROBO_I2C::device_t device_{};
-		ROBO_I2C::address_t address_{ROBO_I2C::ADDRESS::OLED_128X64};
-		uint8_t max_column_{MAX_COLUMN};
-		uint8_t max_page_{MAX_PAGE};
-		uint8_t driver_{DRIVER::OLED_128X64};
-		bool detected_{false};
+		ROBO_I2C::device_t m_device{};
+		ROBO_I2C::address_t m_address{ROBO_I2C::ADDRESS::OLED_128X64};
+		uint8_t m_max_column{MAX_COLUMN};
+		uint8_t m_max_page{MAX_PAGE};
+		uint8_t m_driver{DRIVER::OLED_128X64};
+		bool m_detected{false};
 		void clear_area(const uint8_t start_column, const uint8_t start_page, const uint8_t end_column, const uint8_t end_page, const uint8_t mask = 0b00000000);
 		void set_next_position_X() override;
 		void write_command(const uint8_t command);

@@ -9,7 +9,7 @@ class ROBO_date_time
 		static constexpr auto WDAYS_CSTR = "Sun\0Mon\0Tue\0Wed\0Thu\0Fri\0Sat\0";
 		static constexpr auto WDAY_LENGTH = 4;
 		static constexpr auto MAX_WDAY = 6;
-		static struct tm tm_;
+		static struct tm m_tm;
 	public:
 		static time_t set();
 		static int year();

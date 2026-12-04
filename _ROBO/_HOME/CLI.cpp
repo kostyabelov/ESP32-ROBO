@@ -27,10 +27,10 @@ namespace CLI
 void HOME_CLI::sh_NVRAM()
 {
 	ROBO_CLI::sh_NVRAM();
-	print_parameter(CLI::HOME::TITLES::NVRAM::MQTT_WST_UNIT, settings_.MQTT_WST_unit(), true);
-	print_parameter(CLI::HOME::TITLES::NVRAM::DISPLAY_MODE, settings_.display_mode(), true);
-	print_parameter(CLI::HOME::TITLES::NVRAM::DISPLAY_DETECT_RANGE, settings_.display_detect_range(), true);
-	print_parameter(CLI::HOME::TITLES::NVRAM::DISPLAY_DELAY, settings_.display_delay(), true);
+	print_parameter(CLI::HOME::TITLES::NVRAM::MQTT_WST_UNIT, m_settings.MQTT_WST_unit(), true);
+	print_parameter(CLI::HOME::TITLES::NVRAM::DISPLAY_MODE, m_settings.display_mode(), true);
+	print_parameter(CLI::HOME::TITLES::NVRAM::DISPLAY_DETECT_RANGE, m_settings.display_detect_range(), true);
+	print_parameter(CLI::HOME::TITLES::NVRAM::DISPLAY_DELAY, m_settings.display_delay(), true);
 }
 
 bool HOME_CLI::set_parameter(const std::string& name, const std::string& value)
@@ -64,8 +64,8 @@ bool HOME_CLI::set_parameter(const std::string& name, const std::string& value)
 
 void HOME_CLI::set_MQTT_WST_unit(const std::string& value)
 {
-	settings_.set_MQTT_WST_unit(value);
-	print_parameter(CLI::HOME::TITLES::NVRAM::MQTT_WST_UNIT, settings_.MQTT_WST_unit());
+	m_settings.set_MQTT_WST_unit(value);
+	print_parameter(CLI::HOME::TITLES::NVRAM::MQTT_WST_UNIT, m_settings.MQTT_WST_unit());
 	message_need_to_restart();
 }
 
@@ -76,8 +76,8 @@ bool HOME_CLI::set_display_mode(const std::string& value)
 	{
 		return false;
 	}
-	settings_.set_display_mode(static_cast<uint8_t>(*mode));
-	print_parameter(CLI::HOME::TITLES::NVRAM::DISPLAY_MODE, settings_.display_mode());
+	m_settings.set_display_mode(static_cast<uint8_t>(*mode));
+	print_parameter(CLI::HOME::TITLES::NVRAM::DISPLAY_MODE, m_settings.display_mode());
 	return true;
 }
 
@@ -88,8 +88,8 @@ bool HOME_CLI::set_display_detect_range(const std::string& value)
 	{
 		return false;
 	}
-	settings_.set_display_detect_range(static_cast<uint16_t>(*range));
-	print_parameter(CLI::HOME::TITLES::NVRAM::DISPLAY_DETECT_RANGE, settings_.display_detect_range());
+	m_settings.set_display_detect_range(static_cast<uint16_t>(*range));
+	print_parameter(CLI::HOME::TITLES::NVRAM::DISPLAY_DETECT_RANGE, m_settings.display_detect_range());
 	return true;
 }
 
@@ -100,7 +100,7 @@ bool HOME_CLI::set_display_delay(const std::string& value)
 	{
 		return false;
 	}
-	settings_.set_display_delay(static_cast<uint8_t>(*delay));
-	print_parameter(CLI::HOME::TITLES::NVRAM::DISPLAY_DELAY, settings_.display_delay());
+	m_settings.set_display_delay(static_cast<uint8_t>(*delay));
+	print_parameter(CLI::HOME::TITLES::NVRAM::DISPLAY_DELAY, m_settings.display_delay());
 	return true;
 }

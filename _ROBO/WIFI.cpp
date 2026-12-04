@@ -157,16 +157,16 @@ namespace ROBO_WIFI_device
 
 void ROBO_WIFI::set_connected(const bool connected)
 {
-	if (connected_ != connected)
+	if (m_connected != connected)
 	{
 		set_ready();
 	}
-	connected_ = connected;
+	m_connected = connected;
 }
 
 esp_err_t ROBO_WIFI::initialize()
 {
-	ROBO_WIFI_device::connect(settings_.WIFI_SSID(), settings_.WIFI_password(), settings_.device_name());
+	ROBO_WIFI_device::connect(m_settings.WIFI_SSID(), m_settings.WIFI_password(), m_settings.device_name());
 	set_connected(ROBO_WIFI_device::connected());
 	return ESP_OK;
 }

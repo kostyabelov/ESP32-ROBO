@@ -14,7 +14,7 @@ class ROBO_CLI: public ROBO_thread
 		static constexpr auto TAG = "ROBO_CLI";
 		static constexpr auto TELNET_TIMEOUT = 0;
 		static constexpr auto PARAMETER_TITLE_LENGTH = 30;
-		bool restart_required_ = false;
+		bool m_restart_required = false;
 	protected:
 		struct VALUES
 		{
@@ -24,8 +24,8 @@ class ROBO_CLI: public ROBO_thread
 			static constexpr std::string BOOL_TRUE = "1 (true)";
 			static constexpr std::string BOOL_FALSE = "0 (false)";
 		};
-		ROBO_CLI_device CLI_device_;
-		static ROBO_server telnet_server_;
+		ROBO_CLI_device m_CLI_device;
+		static ROBO_server m_telnet_server;
 		void print_section(const std::string& name);
 		void print_parameter(const std::string& name, const std::string& value, const bool tabulation = false);
 		void print_parameter(const std::string& name, const char* value, const bool tabulation = false);

@@ -21,10 +21,10 @@ class ROBO_DISPLAY_thread: public ROBO_thread
 		};
 	protected:
 		static constexpr auto SPACE = ' ';
-		ROBO_IPS_240x240& IPS_240x240_;
+		ROBO_IPS_240x240& m_IPS_240x240;
 	public:
 		ROBO_DISPLAY_thread(ROBO_settings& settings, ROBO_IPS_240x240& IPS_240x240):
 			ROBO_thread(settings),
-			IPS_240x240_(IPS_240x240)
+			m_IPS_240x240(IPS_240x240)
 		{}
 };

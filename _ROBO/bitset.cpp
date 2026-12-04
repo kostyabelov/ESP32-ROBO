@@ -2,34 +2,34 @@
 
 bool ROBO_bitset::is_set(const std::size_t bit) const
 {
-	return bitset_.test(bit);
+	return m_bitset.test(bit);
 }
 
 bool ROBO_bitset::is_set() const
 {
-	return bitset_.any();
+	return m_bitset.any();
 }
 
 bool ROBO_bitset::is_set_reset(const std::size_t bit)
 {
-	const bool result = bitset_.test(bit);
-	bitset_.reset(bit);
+	const bool result = m_bitset.test(bit);
+	m_bitset.reset(bit);
 	return result;
 }
 
 void ROBO_bitset::reset(const std::size_t bit)
 {
-	bitset_.reset(bit);
+	m_bitset.reset(bit);
 }
 
 void ROBO_bitset::reset()
 {
-	bitset_.reset();
+	m_bitset.reset();
 }
 
 void ROBO_bitset::set(const std::size_t bit)
 {
-	bitset_.set(bit);
+	m_bitset.set(bit);
 }
 
-std::size_t ROBO_bitset_bit::increasing_{0};
+std::size_t ROBO_bitset_bit::m_increasing{0};

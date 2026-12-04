@@ -12,14 +12,14 @@ class ROBO_IR: public ROBO_thread
 	public:
 		struct __packet
 		{
-			bool repeat_{};
-			uint8_t address_{};
-			uint8_t command_{};
+			bool m_repeat{};
+			uint8_t m_address{};
+			uint8_t m_command{};
 		};
 		using packet_optional_t = std::optional<__packet>;
 	private:
 		static constexpr auto QUEUE_SIZE = 5;
-		static QueueHandle_t QueueHandle_;
+		static QueueHandle_t m_QueueHandle;
 	protected:
 		static void queue_packet(const __packet& packet);
 	public:

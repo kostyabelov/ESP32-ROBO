@@ -20,24 +20,24 @@ class ROBO_SNTP: public ROBO_thread
 		};
 	private:
 		static constexpr auto TAG = "ROBO_SNTP";
-		ROBO_SNTP_protocol& SNTP_protocol_;
-		ROBO_timer::tick_t last_request_millis_{};
-		ROBO_timer::tick_t next_request_interval_millis_{};
-		__states state_{__states::NONE};
-		bool secondary_{false};
+		ROBO_SNTP_protocol& m_SNTP_protocol;
+		ROBO_timer::tick_t m_last_request_millis{};
+		ROBO_timer::tick_t m_next_request_interval_millis{};
+		__states m_state{__states::NONE};
+		bool m_secondary{false};
 		inline void set_state(const __states state)
 		{
-			state_ = state;
+			m_state = state;
 		}
 	public:
 		esp_err_t initialize() override;
 		inline __states get_state() const
 		{
-			return state_;
+			return m_state;
 		}
 		void process_raw() override;
 		ROBO_SNTP(ROBO_settings& settings, ROBO_SNTP_protocol& SNTP_protocol):
 			ROBO_thread(settings),
-			SNTP_protocol_(SNTP_protocol)
+			m_SNTP_protocol(SNTP_protocol)
 		{}
 };

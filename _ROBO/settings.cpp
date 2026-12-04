@@ -60,400 +60,400 @@ void ROBO_settings::correct_data()
 
 void ROBO_settings::correct_device_name()
 {
-	if ('\0' == data_.device_name_[0])
+	if ('\0' == m_data.m_device_name[0])
 	{
-		zero_strncpy(__data::DEFAULTS::DEVICE_NAME, data_.device_name_, __data::SIZES::DEVICE_NAME);
+		zero_strncpy(__data::DEFAULTS::DEVICE_NAME, m_data.m_device_name, __data::SIZES::DEVICE_NAME);
 	}
 }
 
 void ROBO_settings::correct_WIFI_SSID()
 {
-	if ('\0' == data_.WIFI_SSID_[0])
+	if ('\0' == m_data.m_WIFI_SSID[0])
 	{
-		zero_strncpy(__data::DEFAULTS::WIFI_SSID, data_.WIFI_SSID_, __data::SIZES::WIFI_SSID);
+		zero_strncpy(__data::DEFAULTS::WIFI_SSID, m_data.m_WIFI_SSID, __data::SIZES::WIFI_SSID);
 	}
 }
 
 void ROBO_settings::correct_WIFI_password()
 {
-	if ('\0' == data_.WIFI_password_[0])
+	if ('\0' == m_data.m_WIFI_password[0])
 	{
-		zero_strncpy(__data::DEFAULTS::WIFI_PASSWORD, data_.WIFI_password_, __data::SIZES::WIFI_PASSWORD);
+		zero_strncpy(__data::DEFAULTS::WIFI_PASSWORD, m_data.m_WIFI_password, __data::SIZES::WIFI_PASSWORD);
 	}
 }
 
 void ROBO_settings::correct_update_host()
 {
-	if ('\0' == data_.update_host_[0])
+	if ('\0' == m_data.m_update_host[0])
 	{
-		zero_strncpy(__data::DEFAULTS::UPDATE_HOST, data_.update_host_, __data::SIZES::UPDATE_HOST);
+		zero_strncpy(__data::DEFAULTS::UPDATE_HOST, m_data.m_update_host, __data::SIZES::UPDATE_HOST);
 	}
 }
 
 void ROBO_settings::correct_update_port()
 {
-	if (0 == data_.update_port_)
+	if (0 == m_data.m_update_port)
 	{
-		data_.update_port_ = __data::DEFAULTS::UPDATE_PORT;
+		m_data.m_update_port = __data::DEFAULTS::UPDATE_PORT;
 	}
 }
 
 void ROBO_settings::correct_update_binary()
 {
-	if ('\0' == data_.update_binary_[0])
+	if ('\0' == m_data.m_update_binary[0])
 	{
-		zero_strncpy(__data::DEFAULTS::UPDATE_BINARY, data_.update_binary_, __data::SIZES::UPDATE_BINARY);
+		zero_strncpy(__data::DEFAULTS::UPDATE_BINARY, m_data.m_update_binary, __data::SIZES::UPDATE_BINARY);
 	}
 }
 
 void ROBO_settings::correct_MQTT_host()
 {
-	if ('\0' == data_.MQTT_host_[0])
+	if ('\0' == m_data.m_MQTT_host[0])
 	{
-		zero_strncpy(__data::DEFAULTS::MQTT_HOST, data_.MQTT_host_, __data::SIZES::MQTT_HOST);
+		zero_strncpy(__data::DEFAULTS::MQTT_HOST, m_data.m_MQTT_host, __data::SIZES::MQTT_HOST);
 	}
 }
 
 void ROBO_settings::correct_MQTT_port()
 {
-	if (0 == data_.MQTT_port_)
+	if (0 == m_data.m_MQTT_port)
 	{
-		data_.MQTT_port_ = __data::DEFAULTS::MQTT_PORT;
+		m_data.m_MQTT_port = __data::DEFAULTS::MQTT_PORT;
 	}
 }
 
 void ROBO_settings::correct_NTP_host()
 {
-	if ('\0' == data_.NTP_host_[0])
+	if ('\0' == m_data.m_NTP_host[0])
 	{
-		zero_strncpy(__data::DEFAULTS::NTP_HOST, data_.NTP_host_, __data::SIZES::NTP_HOST);
+		zero_strncpy(__data::DEFAULTS::NTP_HOST, m_data.m_NTP_host, __data::SIZES::NTP_HOST);
 	}
 }
 
 void ROBO_settings::correct_NTP_secondary_host()
 {
-	if ('\0' == data_.NTP_secondary_host_[0])
+	if ('\0' == m_data.m_NTP_secondary_host[0])
 	{
-		zero_strncpy(__data::DEFAULTS::NTP_SECONDARY_HOST, data_.NTP_secondary_host_, __data::SIZES::NTP_HOST);
+		zero_strncpy(__data::DEFAULTS::NTP_SECONDARY_HOST, m_data.m_NTP_secondary_host, __data::SIZES::NTP_HOST);
 	}
 }
 
 void ROBO_settings::correct_NTP_request_interval()
 {
-	if (0 == data_.NTP_request_interval_)
+	if (0 == m_data.m_NTP_request_interval)
 	{
-		data_.NTP_request_interval_ = NTP::DEFAULT_REQUEST_INTERVAL;
+		m_data.m_NTP_request_interval = NTP::DEFAULT_REQUEST_INTERVAL;
 		return;
 	}
-	if (data_.NTP_request_interval_ > NTP::MAXIMAL_REQUEST_INTERVAL)
+	if (m_data.m_NTP_request_interval > NTP::MAXIMAL_REQUEST_INTERVAL)
 	{
-		data_.NTP_request_interval_ = NTP::MAXIMAL_REQUEST_INTERVAL;
+		m_data.m_NTP_request_interval = NTP::MAXIMAL_REQUEST_INTERVAL;
 	}
 }
 
 void ROBO_settings::correct_NTP_retry_interval()
 {
-	if (data_.NTP_retry_interval_ < NTP::MINIMAL_RETRY_INTERVAL)
+	if (m_data.m_NTP_retry_interval < NTP::MINIMAL_RETRY_INTERVAL)
 	{
-		data_.NTP_retry_interval_ = NTP::MINIMAL_RETRY_INTERVAL;
+		m_data.m_NTP_retry_interval = NTP::MINIMAL_RETRY_INTERVAL;
 		return;
 	}
-	if (data_.NTP_retry_interval_ > NTP::MAXIMAL_RETRY_INTERVAL)
+	if (m_data.m_NTP_retry_interval > NTP::MAXIMAL_RETRY_INTERVAL)
 	{
-		data_.NTP_retry_interval_ = NTP::MAXIMAL_RETRY_INTERVAL;
+		m_data.m_NTP_retry_interval = NTP::MAXIMAL_RETRY_INTERVAL;
 	}
 }
 
 void ROBO_settings::correct_TZ()
 {
-	if ('\0' == data_.TZ_[0])
+	if ('\0' == m_data.m_TZ[0])
 	{
-		zero_strncpy(__data::DEFAULTS::TZ, data_.TZ_, __data::SIZES::TZ);
+		zero_strncpy(__data::DEFAULTS::TZ, m_data.m_TZ, __data::SIZES::TZ);
 	}
 }
 
 std::string ROBO_settings::device_name()
 {
-	return data_.device_name_;
+	return m_data.m_device_name;
 }
 
 void ROBO_settings::set_device_name(const std::string& device_name)
 {
-	const std::string last = data_.device_name_;
-	zero_strncpy(device_name, data_.device_name_, __data::SIZES::DEVICE_NAME);
+	const std::string last = m_data.m_device_name;
+	zero_strncpy(device_name, m_data.m_device_name, __data::SIZES::DEVICE_NAME);
 	correct_device_name();
-	set_changed(last != data_.device_name_);
+	set_changed(last != m_data.m_device_name);
 }
 
 std::string ROBO_settings::device_password()
 {
-	return data_.device_password_;
+	return m_data.m_device_password;
 }
 
 void ROBO_settings::set_device_password(const std::string& device_password)
 {
-	const std::string last = data_.device_password_;
-	zero_strncpy(device_password, data_.device_password_, __data::SIZES::DEVICE_PASSWORD);
-	set_changed(last != data_.device_password_);
+	const std::string last = m_data.m_device_password;
+	zero_strncpy(device_password, m_data.m_device_password, __data::SIZES::DEVICE_PASSWORD);
+	set_changed(last != m_data.m_device_password);
 }
 
 std::string ROBO_settings::WIFI_SSID()
 {
-	return data_.WIFI_SSID_;
+	return m_data.m_WIFI_SSID;
 }
 
 void ROBO_settings::set_WIFI_SSID(const std::string& WIFI_SSID)
 {
-	const std::string last = data_.WIFI_SSID_;
-	zero_strncpy(WIFI_SSID, data_.WIFI_SSID_, __data::SIZES::WIFI_SSID);
+	const std::string last = m_data.m_WIFI_SSID;
+	zero_strncpy(WIFI_SSID, m_data.m_WIFI_SSID, __data::SIZES::WIFI_SSID);
 	correct_WIFI_SSID();
-	set_changed(last != data_.WIFI_SSID_);
+	set_changed(last != m_data.m_WIFI_SSID);
 }
 
 std::string ROBO_settings::WIFI_password()
 {
-	return data_.WIFI_password_;
+	return m_data.m_WIFI_password;
 }
 
 void ROBO_settings::set_WIFI_password(const std::string& WIFI_password)
 {
-	const std::string last = data_.WIFI_password_;
-	zero_strncpy(WIFI_password, data_.WIFI_password_, __data::SIZES::WIFI_PASSWORD);
+	const std::string last = m_data.m_WIFI_password;
+	zero_strncpy(WIFI_password, m_data.m_WIFI_password, __data::SIZES::WIFI_PASSWORD);
 	correct_WIFI_password();
-	set_changed(last != data_.WIFI_password_);
+	set_changed(last != m_data.m_WIFI_password);
 }
 
 std::string ROBO_settings::update_host()
 {
-	return data_.update_host_;
+	return m_data.m_update_host;
 }
 
 void ROBO_settings::set_update_host(const std::string& update_host)
 {
-	const std::string last = data_.update_host_;
-	zero_strncpy(update_host, data_.update_host_, __data::SIZES::UPDATE_HOST);
-	set_changed(last != data_.update_host_);
+	const std::string last = m_data.m_update_host;
+	zero_strncpy(update_host, m_data.m_update_host, __data::SIZES::UPDATE_HOST);
+	set_changed(last != m_data.m_update_host);
 }
 
 uint16_t ROBO_settings::update_port()
 {
-	return data_.update_port_;
+	return m_data.m_update_port;
 }
 
 void ROBO_settings::set_update_port(const uint16_t update_port)
 {
-	const uint16_t last = data_.update_port_;
-	data_.update_port_ = update_port;
+	const uint16_t last = m_data.m_update_port;
+	m_data.m_update_port = update_port;
 	correct_update_port();
-	set_changed(last != data_.update_port_);
+	set_changed(last != m_data.m_update_port);
 }
 
 std::string ROBO_settings::update_binary()
 {
-	return data_.update_binary_;
+	return m_data.m_update_binary;
 }
 
 void ROBO_settings::set_update_binary(const std::string& update_binary)
 {
-	const std::string last = data_.update_binary_;
-	zero_strncpy(update_binary, data_.update_binary_, __data::SIZES::UPDATE_BINARY);
-	set_changed(last != data_.update_binary_);
+	const std::string last = m_data.m_update_binary;
+	zero_strncpy(update_binary, m_data.m_update_binary, __data::SIZES::UPDATE_BINARY);
+	set_changed(last != m_data.m_update_binary);
 }
 
 const char* ROBO_settings::MQTT_host()
 {
-	return data_.MQTT_host_;
+	return m_data.m_MQTT_host;
 }
 
 void ROBO_settings::set_MQTT_host(const std::string& MQTT_host)
 {
-	const std::string last = data_.MQTT_host_;
-	zero_strncpy(MQTT_host, data_.MQTT_host_, __data::SIZES::MQTT_HOST);
+	const std::string last = m_data.m_MQTT_host;
+	zero_strncpy(MQTT_host, m_data.m_MQTT_host, __data::SIZES::MQTT_HOST);
 	correct_MQTT_host();
-	set_changed(last != data_.MQTT_host_);
+	set_changed(last != m_data.m_MQTT_host);
 }
 
 uint16_t ROBO_settings::MQTT_port()
 {
-	return data_.MQTT_port_;
+	return m_data.m_MQTT_port;
 }
 
 void ROBO_settings::set_MQTT_port(const uint16_t MQTT_port)
 {
-	const uint16_t last = data_.MQTT_port_;
-	data_.MQTT_port_ = MQTT_port;
+	const uint16_t last = m_data.m_MQTT_port;
+	m_data.m_MQTT_port = MQTT_port;
 	correct_MQTT_port();
-	set_changed(last != data_.MQTT_port_);
+	set_changed(last != m_data.m_MQTT_port);
 }
 
 const char* ROBO_settings::MQTT_login()
 {
-	return data_.MQTT_login_;
+	return m_data.m_MQTT_login;
 }
 
 void ROBO_settings::set_MQTT_login(const std::string& MQTT_login)
 {
-	const std::string last = data_.MQTT_login_;
-	zero_strncpy(MQTT_login, data_.MQTT_login_, __data::SIZES::MQTT_LOGIN);
-	set_changed(last != data_.MQTT_login_);
+	const std::string last = m_data.m_MQTT_login;
+	zero_strncpy(MQTT_login, m_data.m_MQTT_login, __data::SIZES::MQTT_LOGIN);
+	set_changed(last != m_data.m_MQTT_login);
 }
 
 const char* ROBO_settings::MQTT_password()
 {
-	return data_.MQTT_password_;
+	return m_data.m_MQTT_password;
 }
 
 void ROBO_settings::set_MQTT_password(const std::string& MQTT_password)
 {
-	const std::string last = data_.MQTT_password_;
-	zero_strncpy(MQTT_password, data_.MQTT_password_, __data::SIZES::MQTT_PASSWORD);
-	set_changed(last != data_.MQTT_password_);
+	const std::string last = m_data.m_MQTT_password;
+	zero_strncpy(MQTT_password, m_data.m_MQTT_password, __data::SIZES::MQTT_PASSWORD);
+	set_changed(last != m_data.m_MQTT_password);
 }
 
 const char* ROBO_settings::MQTT_ID()
 {
-	return data_.MQTT_ID_;
+	return m_data.m_MQTT_ID;
 }
 
 void ROBO_settings::set_MQTT_ID(const std::string& MQTT_ID)
 {
-	const std::string last = data_.MQTT_ID_;
-	zero_strncpy(MQTT_ID, data_.MQTT_ID_, __data::SIZES::MQTT_ID);
-	set_changed(last != data_.MQTT_ID_);
+	const std::string last = m_data.m_MQTT_ID;
+	zero_strncpy(MQTT_ID, m_data.m_MQTT_ID, __data::SIZES::MQTT_ID);
+	set_changed(last != m_data.m_MQTT_ID);
 }
 
 std::string ROBO_settings::MQTT_site()
 {
-	return data_.MQTT_site_;
+	return m_data.m_MQTT_site;
 }
 
 void ROBO_settings::set_MQTT_site(const std::string& MQTT_site)
 {
-	const std::string last = data_.MQTT_site_;
-	zero_strncpy(MQTT_site, data_.MQTT_site_, __data::SIZES::MQTT_SITE);
-	set_changed(last != data_.MQTT_site_);
+	const std::string last = m_data.m_MQTT_site;
+	zero_strncpy(MQTT_site, m_data.m_MQTT_site, __data::SIZES::MQTT_SITE);
+	set_changed(last != m_data.m_MQTT_site);
 }
 
 std::string ROBO_settings::MQTT_unit()
 {
-	return data_.MQTT_unit_;
+	return m_data.m_MQTT_unit;
 }
 
 void ROBO_settings::set_MQTT_unit(const std::string& MQTT_unit)
 {
-	const std::string last = data_.MQTT_unit_;
-	zero_strncpy(MQTT_unit, data_.MQTT_unit_, __data::SIZES::MQTT_UNIT);
-	set_changed(last != data_.MQTT_unit_);
+	const std::string last = m_data.m_MQTT_unit;
+	zero_strncpy(MQTT_unit, m_data.m_MQTT_unit, __data::SIZES::MQTT_UNIT);
+	set_changed(last != m_data.m_MQTT_unit);
 }
 
 std::string ROBO_settings::NTP_host()
 {
-	return data_.NTP_host_;
+	return m_data.m_NTP_host;
 }
 
 void ROBO_settings::set_NTP_host(const std::string& NTP_host)
 {
-	const std::string last = data_.NTP_host_;
-	zero_strncpy(NTP_host, data_.NTP_host_, __data::SIZES::NTP_HOST);
+	const std::string last = m_data.m_NTP_host;
+	zero_strncpy(NTP_host, m_data.m_NTP_host, __data::SIZES::NTP_HOST);
 	correct_NTP_host();
-	set_changed(last != data_.NTP_host_);
+	set_changed(last != m_data.m_NTP_host);
 }
 
 std::string ROBO_settings::NTP_secondary_host()
 {
-	return data_.NTP_secondary_host_;
+	return m_data.m_NTP_secondary_host;
 }
 
 void ROBO_settings::set_NTP_secondary_host(const std::string& NTP_secondary_host)
 {
-	const std::string last = data_.NTP_secondary_host_;
-	zero_strncpy(NTP_secondary_host, data_.NTP_secondary_host_, __data::SIZES::NTP_HOST);
+	const std::string last = m_data.m_NTP_secondary_host;
+	zero_strncpy(NTP_secondary_host, m_data.m_NTP_secondary_host, __data::SIZES::NTP_HOST);
 	correct_NTP_secondary_host();
-	set_changed(last != data_.NTP_secondary_host_);
+	set_changed(last != m_data.m_NTP_secondary_host);
 }
 
 uint16_t ROBO_settings::NTP_request_interval()
 {
-	return data_.NTP_request_interval_;
+	return m_data.m_NTP_request_interval;
 }
 
 void ROBO_settings::set_NTP_request_interval(const uint16_t NTP_request_interval)
 {
-	const uint16_t last = data_.NTP_request_interval_;
-	data_.NTP_request_interval_ = NTP_request_interval;
+	const uint16_t last = m_data.m_NTP_request_interval;
+	m_data.m_NTP_request_interval = NTP_request_interval;
 	correct_NTP_request_interval();
-	set_changed(last != data_.NTP_request_interval_);
+	set_changed(last != m_data.m_NTP_request_interval);
 }
 
 uint8_t ROBO_settings::NTP_retry_interval()
 {
-	return data_.NTP_retry_interval_;
+	return m_data.m_NTP_retry_interval;
 }
 
 void ROBO_settings::set_NTP_retry_interval(const uint8_t NTP_retry_interval)
 {
-	const uint8_t last = data_.NTP_retry_interval_;
-	data_.NTP_retry_interval_ = NTP_retry_interval;
+	const uint8_t last = m_data.m_NTP_retry_interval;
+	m_data.m_NTP_retry_interval = NTP_retry_interval;
 	correct_NTP_retry_interval();
-	set_changed(last != data_.NTP_retry_interval_);
+	set_changed(last != m_data.m_NTP_retry_interval);
 }
 
 std::string ROBO_settings::TZ()
 {
-	return data_.TZ_;
+	return m_data.m_TZ;
 }
 
 void ROBO_settings::set_TZ(const std::string& TZ)
 {
-	const std::string last = data_.TZ_;
-	zero_strncpy(TZ, data_.TZ_, __data::SIZES::TZ);
+	const std::string last = m_data.m_TZ;
+	zero_strncpy(TZ, m_data.m_TZ, __data::SIZES::TZ);
 	correct_TZ();
-	set_changed(last != data_.TZ_);
+	set_changed(last != m_data.m_TZ);
 }
 
 bool ROBO_settings::tabulation()
 {
-	return data_.tabulation_;
+	return m_data.m_tabulation;
 }
 
 void ROBO_settings::set_tabulation(const bool tabulation)
 {
-	const bool last = data_.tabulation_;
-	data_.tabulation_ = tabulation;
-	set_changed(last != data_.tabulation_);
+	const bool last = m_data.m_tabulation;
+	m_data.m_tabulation = tabulation;
+	set_changed(last != m_data.m_tabulation);
 }
 
 ROBO_settings::checksum_t ROBO_settings::calculate_checksum(const uint8_t* bank) const
 {
 	checksum_t checksum = 0;
-	for (const auto& item : data_items_)
+	for (const auto& item : m_data_items)
 	{
-		for (off_t j = 0; j < item.size_; ++j)
+		for (off_t j = 0; j < item.m_size; ++j)
 		{
 			checksum += *bank++;
 		}
-		checksum += item.size_;
+		checksum += item.m_size;
 	}
 	return checksum;
 }
 
 void ROBO_settings::clear()
 {
-	for (const auto& item: data_items_)
+	for (const auto& item: m_data_items)
 	{
-		memset(item.data_, 0, item.size_);
+		memset(item.m_data, 0, item.m_size);
 	}
 }
 
 esp_err_t ROBO_settings::initialize()
 {
-	bank_size_ = 0;
-	for (const auto& item: data_items_)
+	m_bank_size = 0;
+	for (const auto& item: m_data_items)
 	{
-		bank_size_ += item.size_;
+		m_bank_size += item.m_size;
 	}
-	bank_size_ += sizeof(checksum_t);
-	bank_.resize(bank_size_);
+	m_bank_size += sizeof(checksum_t);
+	m_bank.resize(m_bank_size);
 	const esp_err_t err = read();
 	if (err == ESP_OK)
 	{
@@ -464,61 +464,61 @@ esp_err_t ROBO_settings::initialize()
 
 void ROBO_settings::process_raw()
 {
-	if (!NVS_storage_.idle())
+	if (!m_NVS_storage.idle())
 	{
-		NVS_storage_.process();
+		m_NVS_storage.process();
 		return;
 	}
-	if (idle() || ROBO_timer::millis() < write_retry_at_)
+	if (idle() || ROBO_timer::millis() < m_write_retry_at)
 	{
 		return;
 	}
-	const bool first = task_ == __tasks::BANK_1;
-	const off_t offset = first ? NVRAM_OFFSET : NVRAM_OFFSET + bank_size_;
+	const bool first = m_task == __tasks::BANK_1;
+	const off_t offset = first ? NVRAM_OFFSET : NVRAM_OFFSET + m_bank_size;
 	esp_err_t err = ESP_OK;
-	if (!write_started_)
+	if (!m_write_started)
 	{
-		err = NVS_storage_.write(offset, bank_size_, bank_.data());
-		write_started_ = err == ESP_OK;
-		if (write_started_ && !NVS_storage_.idle())
+		err = m_NVS_storage.write(offset, m_bank_size, m_bank.data());
+		m_write_started = err == ESP_OK;
+		if (m_write_started && !m_NVS_storage.idle())
 		{
 			return;
 		}
 	}
-	if (write_started_)
+	if (m_write_started)
 	{
-		err = NVS_storage_.write_result();
-		write_started_ = false;
+		err = m_NVS_storage.write_result();
+		m_write_started = false;
 	}
 	if (err != ESP_OK)
 	{
 		ESP_LOGW(TAG, "Settings bank %u write failed: %s", first ? 0u : 1u, esp_err_to_name(err));
-		write_retry_at_ = ROBO_timer::millis() + RETRY_TIMEOUT;
+		m_write_retry_at = ROBO_timer::millis() + RETRY_TIMEOUT;
 		return;
 	}
-	write_retry_at_ = 0;
-	task_ = first ? __tasks::BANK_2 : __tasks::IDLE;
+	m_write_retry_at = 0;
+	m_task = first ? __tasks::BANK_2 : __tasks::IDLE;
 }
 
 esp_err_t ROBO_settings::read_bank(const int bank, uint8_t* data)
 {
-	if (const esp_err_t err = NVS_storage_.read(NVRAM_OFFSET + bank * bank_size_, bank_size_, data); err != ESP_OK)
+	if (const esp_err_t err = m_NVS_storage.read(NVRAM_OFFSET + bank * m_bank_size, m_bank_size, data); err != ESP_OK)
 	{
 		return err;
 	}
 	checksum_t stored_checksum;
-	std::memcpy(&stored_checksum, data + bank_size_ - sizeof(stored_checksum), sizeof(stored_checksum));
+	std::memcpy(&stored_checksum, data + m_bank_size - sizeof(stored_checksum), sizeof(stored_checksum));
 	return stored_checksum == calculate_checksum(data) ? ESP_OK : ESP_ERR_INVALID_CRC;
 }
 
 esp_err_t ROBO_settings::read()
 {
-	if (RESET_)
+	if (m_RESET)
 	{
 		clear();
 		return ESP_OK;
 	}
-	std::vector<uint8_t> data(bank_size_);
+	std::vector<uint8_t> data(m_bank_size);
 	const esp_err_t first = read_bank(0, data.data());
 	if (first != ESP_OK)
 	{
@@ -534,17 +534,17 @@ esp_err_t ROBO_settings::read()
 		}
 	}
 	const uint8_t* src = data.data();
-	for (const auto& item : data_items_)
+	for (const auto& item : m_data_items)
 	{
-		std::memcpy(item.data_, src, item.size_);
-		src += item.size_;
+		std::memcpy(item.m_data, src, item.m_size);
+		src += item.m_size;
 	}
 	return ESP_OK;
 }
 
 void ROBO_settings::set_RESET(const bool RESET)
 {
-	RESET_ = RESET;
+	m_RESET = RESET;
 }
 
 void ROBO_settings::write()
@@ -553,13 +553,13 @@ void ROBO_settings::write()
 	{
 		return;
 	}
-	uint8_t* bank = bank_.data();
-	for (const auto& item: data_items_)
+	uint8_t* bank = m_bank.data();
+	for (const auto& item: m_data_items)
 	{
-		memcpy(bank, item.data_, item.size_);
-		bank += item.size_;
+		memcpy(bank, item.m_data, item.m_size);
+		bank += item.m_size;
 	}
-	const checksum_t checksum = calculate_checksum(bank_.data());
+	const checksum_t checksum = calculate_checksum(m_bank.data());
 	std::memcpy(bank, &checksum, sizeof(checksum));
-	task_ = __tasks::BANK_1;
+	m_task = __tasks::BANK_1;
 }

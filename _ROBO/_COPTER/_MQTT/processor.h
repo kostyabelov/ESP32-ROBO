@@ -9,9 +9,9 @@ class COPTER_MQTT_processor final: public ROBO_MQTT_processor
 {
 	private:
 		static constexpr auto TAG = "COPTER_MQTT_processor";
-		COPTER_settings& settings_;
-		COPTER& copter_;
-		COPTER_MQTT_topics& MQTT_topics_;
+		COPTER_settings& m_settings;
+		COPTER& m_copter;
+		COPTER_MQTT_topics& m_MQTT_topics;
 	protected:
 		void on_DATA(const std::string& topic, const std::string& payload) override;
 		void publish(const bool on_connected = false) override;
@@ -25,8 +25,8 @@ class COPTER_MQTT_processor final: public ROBO_MQTT_processor
 	private:
 		COPTER_MQTT_processor(COPTER_settings& settings, COPTER_MQTT_topics& MQTT_topics, COPTER& copter):
 			ROBO_MQTT_processor(settings, MQTT_topics),
-			settings_(settings),
-			copter_(copter),
-			MQTT_topics_(MQTT_topics)
+			m_settings(settings),
+			m_copter(copter),
+			m_MQTT_topics(MQTT_topics)
 		{}
 };

@@ -14,8 +14,8 @@ class WST_settings: public ROBO_settings
 	private:
 		struct data
 		{
-			uint16_t update_interval_;
-		} data_{};
+			uint16_t m_update_interval;
+		} m_data{};
 		void correct_update_interval();
 	public:
 		uint16_t update_interval() const;
@@ -26,6 +26,6 @@ class WST_settings: public ROBO_settings
 		WST_settings(ROBO_NVS_storage& NVS_storage):
 			ROBO_settings(NVS_storage)
 		{
-			add_data_item({sizeof(data_), reinterpret_cast<uint8_t*>(&data_)});
+			add_data_item({sizeof(m_data), reinterpret_cast<uint8_t*>(&m_data)});
 		}
 };

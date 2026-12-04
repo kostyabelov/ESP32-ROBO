@@ -34,11 +34,11 @@ class ROBO_IPS_240x240_I2C: public ROBO_IPS_240x240
 		static constexpr ROBO_timer::tick_t TIMEOUT_MILLIS = 100;
 		static constexpr uint8_t STATUS_OK = 0;
 		static constexpr uint8_t STATUS_BUSY = 1;
-		ROBO_I2C::device_t device_{};
-		uint16_t range_{0};
-		uint8_t last_accepted_command_{COMMAND_NOP};
-		bool range_changed_{true};
-		bool online_{false};
+		ROBO_I2C::device_t m_device{};
+		uint16_t m_range{0};
+		uint8_t m_last_accepted_command{COMMAND_NOP};
+		bool m_range_changed{true};
+		bool m_online{false};
 		void draw_character(const char character) override;
 		esp_err_t write_command(const uint8_t command, const uint8_t data_1, const uint8_t data_2);
 	public:

@@ -39,7 +39,7 @@ class ROBO_DS3231: public ROBO_thread
 		static constexpr auto REGISTER_TEMPERATURE_MSB = 0x11;
 		static constexpr auto REGISTER_TEMPERATURE_LSB = 0x12;
 		static constexpr auto DATA_SIZE = 19;
-		uint8_t data_[DATA_SIZE]{};
+		uint8_t m_data[DATA_SIZE]{};
 		struct
 		{
 			uint8_t year{0};
@@ -52,7 +52,7 @@ class ROBO_DS3231: public ROBO_thread
 			uint8_t hour{0};
 			uint8_t minutes{0};
 			uint8_t seconds{0};
-		} date_time_;
+		} m_date_time;
 		struct
 		{
 			bool DY_DT_flag{false};
@@ -66,7 +66,7 @@ class ROBO_DS3231: public ROBO_thread
 			uint8_t hour{0};
 			uint8_t minutes{0};
 			uint8_t seconds{0};
-		} A1_;
+		} m_A1;
 		struct
 		{
 			bool DY_DT_flag{false};
@@ -78,13 +78,13 @@ class ROBO_DS3231: public ROBO_thread
 			bool PM_flag{false};
 			uint8_t hour{0};
 			uint8_t minutes{0};
-		} A2_;
-		uint8_t control_{0};
-		uint8_t control_status_{0};
-		int8_t aging_offset_{0};
-		float temperature_{0};
-		ROBO_I2C::device_t device_{};
-		bool valid_{false};
+		} m_A2;
+		uint8_t m_control{0};
+		uint8_t m_control_status{0};
+		int8_t m_aging_offset{0};
+		float m_temperature{0};
+		ROBO_I2C::device_t m_device{};
+		bool m_valid{false};
 		esp_err_t read_data();
 		void read_date_time();
 		void read_A1();

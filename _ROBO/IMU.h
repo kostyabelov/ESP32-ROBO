@@ -18,61 +18,61 @@ class ROBO_IMU: public ROBO_base
 		static constexpr float SOR_G = 1.0;
 		static constexpr float SOR_DEVIATION_G = 0.030;
 		static constexpr unsigned int SOR_COUNTS = 500;
-		float SOR_deviation_g_{SOR_DEVIATION_G};
-		unsigned int SOR_counts_{SOR_COUNTS};
-		unsigned int SOR_counter_{0};
+		float m_SOR_deviation_g{SOR_DEVIATION_G};
+		unsigned int m_SOR_counts{SOR_COUNTS};
+		unsigned int m_SOR_counter{0};
 		static constexpr float K_GYROSCOPE = 0.995;
-		float K_gyroscope_{K_GYROSCOPE};
-		float K_accelerometer_{1.0 - K_GYROSCOPE};
-		float output_rate_{1};
-		__states state_{__states::SOR};
-		ROBO_math::vector v_bias_DPS_;
-		float d_t_{};
-		ROBO_math::vector v_DPS_;
-		ROBO_math::vector v_g_;
-		ROBO_math::vector v_K_g_;
+		float m_K_gyroscope{K_GYROSCOPE};
+		float m_K_accelerometer{1.0 - K_GYROSCOPE};
+		float m_output_rate{1};
+		__states m_state{__states::SOR};
+		ROBO_math::vector m_v_bias_DPS;
+		float m_d_t{};
+		ROBO_math::vector m_v_DPS;
+		ROBO_math::vector m_v_g;
+		ROBO_math::vector m_v_K_g;
 	public:
 		inline void set_v_DPS(const ROBO_math::vector v_DPS)
 		{
-			v_DPS_ = v_DPS;
+			m_v_DPS = v_DPS;
 		}
 		inline const ROBO_math::vector& v_DPS()
 		{
-			return v_DPS_;
+			return m_v_DPS;
 		}
 		inline void set_v_g(const ROBO_math::vector v_g)
 		{
-			v_g_ = v_g;
+			m_v_g = v_g;
 		}
 		inline const ROBO_math::vector& v_g()
 		{
-			return v_g_;
+			return m_v_g;
 		}
 		inline const ROBO_math::vector& v_K_g()
 		{
-			return v_K_g_;
+			return m_v_K_g;
 		}
 		inline __states state() const
 		{
-			return state_;
+			return m_state;
 		}
 		esp_err_t initialize() override;
 		void process() override;
 		void set_output_rate(const float output_rate)
 		{
-			output_rate_ = output_rate;
+			m_output_rate = output_rate;
 		}
 		void set_SOR_deviation_g(const float SOR_deviation_g)
 		{
-			SOR_deviation_g_ = SOR_deviation_g;
+			m_SOR_deviation_g = SOR_deviation_g;
 		}
 		void set_SOR_counts(const float SOR_counts)
 		{
-			SOR_counts_ = SOR_counts;
+			m_SOR_counts = SOR_counts;
 		}
 		void set_K_gyroscope(const float K_gyroscope)
 		{
-			K_gyroscope_ = K_gyroscope;
-			K_accelerometer_ = 1 - K_gyroscope_;
+			m_K_gyroscope = K_gyroscope;
+			m_K_accelerometer = 1 - m_K_gyroscope;
 		}
 };

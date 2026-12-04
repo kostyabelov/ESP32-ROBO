@@ -9,14 +9,14 @@ class ROBO_NVS_24LC: public ROBO_NVS_storage
 		static constexpr auto TAG = "ROBO_NVS_24LC";
 		static constexpr auto PAGE_SIZE = 16;
 		static constexpr auto TIMEOUT = 100;
-		ROBO_I2C::device_t device_{};
-		uint16_t address_{};
-		const uint8_t* data_{};
-		uint16_t write_size_{};
-		uint16_t offset_{};
-		uint16_t page_size_{};
-		esp_err_t write_result_{ESP_OK};
-		ROBO_timer::tick_t write_deadline_{};
+		ROBO_I2C::device_t m_device{};
+		uint16_t m_address{};
+		const uint8_t* m_data{};
+		uint16_t m_write_size{};
+		uint16_t m_offset{};
+		uint16_t m_page_size{};
+		esp_err_t m_write_result{ESP_OK};
+		ROBO_timer::tick_t m_write_deadline{};
 		void reset();
 	public:
 		inline bool detect() const override
@@ -29,7 +29,7 @@ class ROBO_NVS_24LC: public ROBO_NVS_storage
 		esp_err_t write(const off_t offset, const size_t size, const uint8_t* data) override;
 		esp_err_t write_result() const override
 		{
-			return write_result_;
+			return m_write_result;
 		}
 		ROBO_NVS_24LC() = default;
 };

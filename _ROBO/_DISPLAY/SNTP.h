@@ -9,15 +9,15 @@ class ROBO_DISPLAY_SNTP: public ROBO_DISPLAY_parameter
 		static constexpr auto TAG = "ROBO_DISPLAY_SNTP";
 		static constexpr auto INTERVAL_MILLIS = 100;
 		static constexpr ROBO_DISPLAY_parameter::__configuration CONFIGURATION{
-			.header_
+			.m_header
 			{
-				.position_X_ = 120,
-				.position_Y_ = 48
+				.m_position_X = 120,
+				.m_position_Y = 48
 			},
-			.value_
+			.m_value
 			{
-				.font_ = ROBO_IPS_240x240::FONT_6X8_SPECIAL,
-				.length_ = 2
+				.m_font = ROBO_IPS_240x240::FONT_6X8_SPECIAL,
+				.m_length = 2
 			}
 		};
 		struct STATUS
@@ -35,12 +35,12 @@ class ROBO_DISPLAY_SNTP: public ROBO_DISPLAY_parameter
 				static constexpr auto NONE = SPECIAL_CHARACTERS::SPACE;
 			};
 		};
-		ROBO_SNTP& SNTP_;
+		ROBO_SNTP& m_SNTP;
 	public:
 		esp_err_t initialize() override;
 		void process_event() override;
 		ROBO_DISPLAY_SNTP(ROBO_settings& settings, ROBO_IPS_240x240& IPS_240x240, ROBO_SNTP& SNTP):
 			ROBO_DISPLAY_parameter(settings, IPS_240x240, CONFIGURATION),
-			SNTP_(SNTP)
+			m_SNTP(SNTP)
 		{}
 };

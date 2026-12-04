@@ -2,26 +2,26 @@
 
 void ROBO_DISPLAY_parameter::clear()
 {
-	if (update_)
+	if (m_update)
 	{
-		if (configuration_.header_.length_ > 0)
+		if (m_configuration.m_header.m_length > 0)
 		{
-			IPS_240x240_.set_font(configuration_.header_.font_);
-			IPS_240x240_.set_font_scale(configuration_.header_.font_scale_);
-			IPS_240x240_.set_position(configuration_.header_.position_X_, configuration_.header_.position_Y_);
-			for (int i = 0; i < configuration_.header_.length_; ++i)
+			m_IPS_240x240.set_font(m_configuration.m_header.m_font);
+			m_IPS_240x240.set_font_scale(m_configuration.m_header.m_font_scale);
+			m_IPS_240x240.set_position(m_configuration.m_header.m_position_X, m_configuration.m_header.m_position_Y);
+			for (int i = 0; i < m_configuration.m_header.m_length; ++i)
 			{
-				IPS_240x240_.print(configuration_.header_.character_zero_);
+				m_IPS_240x240.print(m_configuration.m_header.m_character_zero);
 			}
 		}
-		if (configuration_.value_.length_ > 0)
+		if (m_configuration.m_value.m_length > 0)
 		{
-			IPS_240x240_.set_font(configuration_.value_.font_);
-			IPS_240x240_.set_font_scale(configuration_.value_.font_scale_);
-			IPS_240x240_.set_position(configuration_.value_.position_X_, configuration_.value_.position_Y_);
-			for (int i = 0; i < configuration_.value_.length_; ++i)
+			m_IPS_240x240.set_font(m_configuration.m_value.m_font);
+			m_IPS_240x240.set_font_scale(m_configuration.m_value.m_font_scale);
+			m_IPS_240x240.set_position(m_configuration.m_value.m_position_X, m_configuration.m_value.m_position_Y);
+			for (int i = 0; i < m_configuration.m_value.m_length; ++i)
 			{
-				IPS_240x240_.print(configuration_.value_.character_zero_);
+				m_IPS_240x240.print(m_configuration.m_value.m_character_zero);
 			}
 		}
 	}
@@ -29,76 +29,76 @@ void ROBO_DISPLAY_parameter::clear()
 
 void ROBO_DISPLAY_parameter::display_header()
 {
-	if (configuration_.header_.length_ == 0)
+	if (m_configuration.m_header.m_length == 0)
 	{
-		header_changed_ = false;
+		m_header_changed = false;
 		return;
 	}
-	if (header_changed_ || update_)
+	if (m_header_changed || m_update)
 	{
-		IPS_240x240_.set_font(configuration_.header_.font_, configuration_.disabled_);
-		IPS_240x240_.set_font_scale(configuration_.header_.font_scale_);
-		IPS_240x240_.set_position(configuration_.header_.position_X_, configuration_.header_.position_Y_);
-		IPS_240x240_.set_color(configuration_.header_.color_);
-		std::string text = configuration_.header_.text_.substr(0, configuration_.header_.length_);
-		text.resize(configuration_.header_.length_, configuration_.header_.character_zero_);
-		IPS_240x240_.print(text);
-		header_changed_ = false;
+		m_IPS_240x240.set_font(m_configuration.m_header.m_font, m_configuration.m_disabled);
+		m_IPS_240x240.set_font_scale(m_configuration.m_header.m_font_scale);
+		m_IPS_240x240.set_position(m_configuration.m_header.m_position_X, m_configuration.m_header.m_position_Y);
+		m_IPS_240x240.set_color(m_configuration.m_header.m_color);
+		std::string text = m_configuration.m_header.m_text.substr(0, m_configuration.m_header.m_length);
+		text.resize(m_configuration.m_header.m_length, m_configuration.m_header.m_character_zero);
+		m_IPS_240x240.print(text);
+		m_header_changed = false;
 	}
 }
 
 void ROBO_DISPLAY_parameter::display_value()
 {
-	if (configuration_.value_.length_ == 0)
+	if (m_configuration.m_value.m_length == 0)
 	{
-		value_changed_ = false;
+		m_value_changed = false;
 		return;
 	}
-	if (value_changed_ || update_)
+	if (m_value_changed || m_update)
 	{
-		IPS_240x240_.set_font(configuration_.value_.font_, configuration_.disabled_);
-		IPS_240x240_.set_font_scale(configuration_.value_.font_scale_);
-		IPS_240x240_.set_position(configuration_.value_.position_X_, configuration_.value_.position_Y_);
-		if (configuration_.value_.text_)
+		m_IPS_240x240.set_font(m_configuration.m_value.m_font, m_configuration.m_disabled);
+		m_IPS_240x240.set_font_scale(m_configuration.m_value.m_font_scale);
+		m_IPS_240x240.set_position(m_configuration.m_value.m_position_X, m_configuration.m_value.m_position_Y);
+		if (m_configuration.m_value.m_text)
 		{
-			IPS_240x240_.set_color(configuration_.value_.color_);
-			std::string text = configuration_.value_.text_->substr(0, configuration_.value_.length_);
-			text.resize(configuration_.value_.length_, configuration_.value_.character_zero_);
-			IPS_240x240_.print(text);
+			m_IPS_240x240.set_color(m_configuration.m_value.m_color);
+			std::string text = m_configuration.m_value.m_text->substr(0, m_configuration.m_value.m_length);
+			text.resize(m_configuration.m_value.m_length, m_configuration.m_value.m_character_zero);
+			m_IPS_240x240.print(text);
 		}
 		else
 		{
-			IPS_240x240_.set_color(configuration_.value_.color_none_);
-			for (int i = 0; i < configuration_.value_.length_; ++i)
+			m_IPS_240x240.set_color(m_configuration.m_value.m_color_none);
+			for (int i = 0; i < m_configuration.m_value.m_length; ++i)
 			{
-				IPS_240x240_.print(configuration_.value_.character_none_);
+				m_IPS_240x240.print(m_configuration.m_value.m_character_none);
 			}
 		}
-		value_changed_ = false;
+		m_value_changed = false;
 	}
 }
 
 void ROBO_DISPLAY_parameter::set_visible(const bool visible)
 {
-	if (visible != configuration_.visible_)
+	if (visible != m_configuration.m_visible)
 	{
-		configuration_.visible_ = visible;
-		update_ = true;
+		m_configuration.m_visible = visible;
+		m_update = true;
 	}
 }
 
 void ROBO_DISPLAY_parameter::set_disabled(const bool disabled)
 {
-	if (disabled != configuration_.disabled_)
+	if (disabled != m_configuration.m_disabled)
 	{
-		configuration_.disabled_ = disabled;
-		update_ = true;
+		m_configuration.m_disabled = disabled;
+		m_update = true;
 	}
 }
 
 void ROBO_DISPLAY_parameter::process_raw()
 {
-	if (configuration_.visible_)
+	if (m_configuration.m_visible)
 	{
 		display_header();
 		display_value();
@@ -107,5 +107,5 @@ void ROBO_DISPLAY_parameter::process_raw()
 	{
 		clear();
 	}
-	update_ = false;
+	m_update = false;
 }

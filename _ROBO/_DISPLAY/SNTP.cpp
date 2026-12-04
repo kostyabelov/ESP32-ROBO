@@ -10,7 +10,7 @@ void ROBO_DISPLAY_SNTP::process_event()
 {
 	reset_event();
 	std::string text;
-	switch (SNTP_.get_state())
+	switch (m_SNTP.get_state())
 	{
 		case ROBO_SNTP::__states::PROCESSING:
 			{

@@ -5,13 +5,13 @@
 class WST
 {
 	private:
-		ROBO_SHT30& SHT30_;
+		ROBO_SHT30& m_SHT30;
 	public:
 		inline ROBO_SHT30& SHT30()
 		{
-			return SHT30_;
+			return m_SHT30;
 		}
 		WST(ROBO_SHT30& SHT30):
-			SHT30_(SHT30)
+			m_SHT30(SHT30)
 		{}
 };

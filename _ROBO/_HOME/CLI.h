@@ -7,8 +7,8 @@
 class HOME_CLI: public ROBO_CLI
 {
 	private:
-		HOME_settings& settings_;
-		HOME& home_;
+		HOME_settings& m_settings;
+		HOME& m_home;
 		void set_MQTT_WST_unit(const std::string& value);
 		bool set_display_mode(const std::string& value);
 		bool set_display_detect_range(const std::string& value);
@@ -19,7 +19,7 @@ class HOME_CLI: public ROBO_CLI
 	public:
 		HOME_CLI(HOME_settings& settings, HOME& home):
 			ROBO_CLI(settings),
-			settings_(settings),
-			home_(home)
+			m_settings(settings),
+			m_home(home)
 	{}
 };

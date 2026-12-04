@@ -21,14 +21,14 @@ class ROOM_buttons: public ROOM_thread
 			static constexpr EventBits_t L3 = BIT3;
 			static constexpr EventBits_t L4 = BIT4;
 		};
-		static EventGroupHandle_t EventGroupHandle_;
-		static ROOM_button L1_;
-		static ROOM_button L2_;
-		static ROOM_button L3_;
-		static ROOM_button L4_;
-		static ROBO_timer::tick_t lights_12_millis_;
-		static ROBO_timer::tick_t lights_23_millis_;
-		static ROBO_timer::tick_t lights_34_millis_;
+		static EventGroupHandle_t m_EventGroupHandle;
+		static ROOM_button m_L1;
+		static ROOM_button m_L2;
+		static ROOM_button m_L3;
+		static ROOM_button m_L4;
+		static ROBO_timer::tick_t m_lights_12_millis;
+		static ROBO_timer::tick_t m_lights_23_millis;
+		static ROBO_timer::tick_t m_lights_34_millis;
 		void process_lights(const uint8_t mode, const ROBO_timer::tick_t current_millis, ROBO_timer::tick_t& lights_millis, const uint8_t light_1);
 	public:
 		static void IRAM_ATTR ISR();

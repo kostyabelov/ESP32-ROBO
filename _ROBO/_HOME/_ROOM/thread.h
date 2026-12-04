@@ -6,10 +6,10 @@
 class ROOM_thread: public HOME_thread
 {
 	protected:
-		ROOM_settings& settings_;
+		ROOM_settings& m_settings;
 	public:
 		ROOM_thread(ROOM_settings& settings):
 			HOME_thread(settings),
-			settings_(settings)
+			m_settings(settings)
 		{}
 };

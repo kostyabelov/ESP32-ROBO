@@ -33,16 +33,16 @@ class ROBO_IPS_240x240_SPI: public ROBO_IPS_240x240
 	private:
 		static constexpr auto RESET_DELAY = 50;
 		static const uint8_t INITIALIZATION_COMMANDS_240X240[];
-		spi_device_handle_t spi_device_handle_{};
-		uint8_t column_start_{};
-		uint8_t row_start_{};
-		uint8_t x_start_{};
-		uint8_t y_start_{};
-		gpio_num_t SCK_GPIO_num_{GPIO_NUM_NC};
-		gpio_num_t SDA_GPIO_num_{GPIO_NUM_NC};
-		gpio_num_t RES_GPIO_num_{GPIO_NUM_NC};
-		gpio_num_t DC_GPIO_num_{GPIO_NUM_NC};
-		gpio_num_t BLK_GPIO_num_{GPIO_NUM_NC};
+		spi_device_handle_t m_spi_device_handle{};
+		uint8_t m_column_start{};
+		uint8_t m_row_start{};
+		uint8_t m_x_start{};
+		uint8_t m_y_start{};
+		gpio_num_t m_SCK_GPIO_num{GPIO_NUM_NC};
+		gpio_num_t m_SDA_GPIO_num{GPIO_NUM_NC};
+		gpio_num_t m_RES_GPIO_num{GPIO_NUM_NC};
+		gpio_num_t m_DC_GPIO_num{GPIO_NUM_NC};
+		gpio_num_t m_BLK_GPIO_num{GPIO_NUM_NC};
 		inline color_t swap_color(const uint16_t color)
 		{
 			return color >> 8 | color << 8;
@@ -55,7 +55,7 @@ class ROBO_IPS_240x240_SPI: public ROBO_IPS_240x240
 		void set_BLK(const ROBO_GPIO::__level level);
 	protected:
 		void draw_character(const char character) override;
-		std::vector<color_t> buffer_;
+		std::vector<color_t> m_buffer;
 	public:
 		void clear() override;
 		void display_initialize(const uint8_t* commands);
@@ -68,10 +68,10 @@ class ROBO_IPS_240x240_SPI: public ROBO_IPS_240x240
 		void set_rotation(const uint8_t rotation) override;
 		ROBO_IPS_240x240_SPI(ROBO_settings& settings, const gpio_num_t SCK_GPIO_num, const gpio_num_t SDA_GPIO_num, const gpio_num_t RES_GPIO_num, const gpio_num_t DC_GPIO_num, const gpio_num_t BLK_GPIO_num):
 			ROBO_IPS_240x240(settings),
-			SCK_GPIO_num_(SCK_GPIO_num),
-			SDA_GPIO_num_(SDA_GPIO_num),
-			RES_GPIO_num_(RES_GPIO_num),
-			DC_GPIO_num_(DC_GPIO_num),
-			BLK_GPIO_num_(BLK_GPIO_num)
+			m_SCK_GPIO_num(SCK_GPIO_num),
+			m_SDA_GPIO_num(SDA_GPIO_num),
+			m_RES_GPIO_num(RES_GPIO_num),
+			m_DC_GPIO_num(DC_GPIO_num),
+			m_BLK_GPIO_num(BLK_GPIO_num)
 		{}
 };

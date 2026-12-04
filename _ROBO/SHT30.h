@@ -18,20 +18,20 @@ class ROBO_SHT30: public ROBO_thread
 			IDLE,
 			DELAY
 		};
-		ROBO_I2C::device_t device_{};
-		float_optional_t humidity_{std::nullopt};
-		float_optional_t temperature_{std::nullopt};
-		ROBO_timer::tick_t delay_millis_{};
-		__states state_{__states::IDLE};
+		ROBO_I2C::device_t m_device{};
+		float_optional_t m_humidity{std::nullopt};
+		float_optional_t m_temperature{std::nullopt};
+		ROBO_timer::tick_t m_delay_millis{};
+		__states m_state{__states::IDLE};
 		void reset();
 	public:
 		inline float_optional_t humidity() const
 		{
-			return humidity_;
+			return m_humidity;
 		}
 		inline float_optional_t temperature() const
 		{
-			return temperature_;
+			return m_temperature;
 		}
 		esp_err_t initialize() override;
 		void process_event() override;

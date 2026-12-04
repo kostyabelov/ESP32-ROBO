@@ -8,9 +8,9 @@ class ROBO_thread: public ROBO_base_thread
 	private:
 		static constexpr auto TAG = "ROBO_thread";
 	protected:
-		ROBO_settings& settings_;
+		ROBO_settings& m_settings;
 	public:
 		ROBO_thread(ROBO_settings& settings):
-			settings_(settings)
+			m_settings(settings)
 		{}
 };

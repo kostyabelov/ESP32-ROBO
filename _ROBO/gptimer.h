@@ -5,8 +5,8 @@
 class ROBO_gptimer
 {
 	private:
-		gptimer_handle_t gptimer_handle_{};
-		bool active_{false};
+		gptimer_handle_t m_gptimer_handle{};
+		bool m_active{false};
 		void enable();
 		void disable();
 	public:

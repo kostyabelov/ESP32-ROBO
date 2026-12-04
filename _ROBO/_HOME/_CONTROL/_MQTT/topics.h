@@ -13,26 +13,26 @@ class CONTROL_MQTT_topics final: public HOME_MQTT_topics
 		static constexpr auto VS2 = "VS2";
 		static constexpr auto VS3 = "VS3";
 		static constexpr auto VAU = "VAU";
-		std::string SITE_UNIT_VL1_;
-		std::string SITE_UNIT_VL2_;
-		std::string SITE_UNIT_VL3_;
-		std::string SITE_UNIT_VGE_;
-		std::string SITE_UNIT_VS1_;
-		std::string SITE_UNIT_VS2_;
-		std::string SITE_UNIT_VS3_;
-		std::string SITE_UNIT_VAU_;
+		std::string m_SITE_UNIT_VL1;
+		std::string m_SITE_UNIT_VL2;
+		std::string m_SITE_UNIT_VL3;
+		std::string m_SITE_UNIT_VGE;
+		std::string m_SITE_UNIT_VS1;
+		std::string m_SITE_UNIT_VS2;
+		std::string m_SITE_UNIT_VS3;
+		std::string m_SITE_UNIT_VAU;
 	protected:
 		void set() override
 		{
 			HOME_MQTT_topics::set();
-			SITE_UNIT_VL1_ = concatenate({SITE_UNIT(), VL1});
-			SITE_UNIT_VL2_ = concatenate({SITE_UNIT(), VL2});
-			SITE_UNIT_VL3_ = concatenate({SITE_UNIT(), VL3});
-			SITE_UNIT_VGE_ = concatenate({SITE_UNIT(), VGE});
-			SITE_UNIT_VS1_ = concatenate({SITE_UNIT(), VS1});
-			SITE_UNIT_VS2_ = concatenate({SITE_UNIT(), VS2});
-			SITE_UNIT_VS3_ = concatenate({SITE_UNIT(), VS3});
-			SITE_UNIT_VAU_ = concatenate({SITE_UNIT(), VAU});
+			m_SITE_UNIT_VL1 = concatenate({SITE_UNIT(), VL1});
+			m_SITE_UNIT_VL2 = concatenate({SITE_UNIT(), VL2});
+			m_SITE_UNIT_VL3 = concatenate({SITE_UNIT(), VL3});
+			m_SITE_UNIT_VGE = concatenate({SITE_UNIT(), VGE});
+			m_SITE_UNIT_VS1 = concatenate({SITE_UNIT(), VS1});
+			m_SITE_UNIT_VS2 = concatenate({SITE_UNIT(), VS2});
+			m_SITE_UNIT_VS3 = concatenate({SITE_UNIT(), VS3});
+			m_SITE_UNIT_VAU = concatenate({SITE_UNIT(), VAU});
 		}
 	public:
 		static CONTROL_MQTT_topics& instance()
@@ -43,35 +43,35 @@ class CONTROL_MQTT_topics final: public HOME_MQTT_topics
 
 		const std::string& SITE_UNIT_VL1() const
 		{
-			return SITE_UNIT_VL1_;
+			return m_SITE_UNIT_VL1;
 		}
 		const std::string& SITE_UNIT_VL2() const
 		{
-			return SITE_UNIT_VL2_;
+			return m_SITE_UNIT_VL2;
 		}
 		const std::string& SITE_UNIT_VL3() const
 		{
-			return SITE_UNIT_VL3_;
+			return m_SITE_UNIT_VL3;
 		}
 		const std::string& SITE_UNIT_VGE() const
 		{
-			return SITE_UNIT_VGE_;
+			return m_SITE_UNIT_VGE;
 		}
 		const std::string& SITE_UNIT_VS1() const
 		{
-			return SITE_UNIT_VS1_;
+			return m_SITE_UNIT_VS1;
 		}
 		const std::string& SITE_UNIT_VS2() const
 		{
-			return SITE_UNIT_VS2_;
+			return m_SITE_UNIT_VS2;
 		}
 		const std::string& SITE_UNIT_VS3() const
 		{
-			return SITE_UNIT_VS3_;
+			return m_SITE_UNIT_VS3;
 		}
 		const std::string& SITE_UNIT_VAU() const
 		{
-			return SITE_UNIT_VAU_;
+			return m_SITE_UNIT_VAU;
 		}
 	private:
 		CONTROL_MQTT_topics() = default;

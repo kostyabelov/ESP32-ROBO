@@ -10,20 +10,20 @@ class ROBO_NVS_storage: public ROBO_base_thread
 	private:
 		static constexpr auto TAG = "ROBO_NVS_storage";
 	protected:
-		bool idle_{true};
+		bool m_idle{true};
 		inline void set_busy()
 		{
-			idle_ = false;
+			m_idle = false;
 		}
 		inline void set_idle()
 		{
-			idle_ = true;
+			m_idle = true;
 		}
 	public:
 		virtual bool detect() const = 0;
   		inline bool idle() const
 		{
-			return idle_;
+			return m_idle;
 		}
 		virtual esp_err_t read(const off_t offset, const size_t size, uint8_t* data) = 0;
 		virtual esp_err_t write(const off_t offset, const size_t size, const uint8_t* data) = 0;
