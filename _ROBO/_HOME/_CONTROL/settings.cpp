@@ -1,7 +1,7 @@
 #include "settings.h"
 
-ROBO_flag CONTROL_settings::__fields::beeper_frequency;
-ROBO_flag CONTROL_settings::__fields::beeper_disabled;
+ROBO_flag CONTROL_settings::s_fields::beeper_frequency;
+ROBO_flag CONTROL_settings::s_fields::beeper_disabled;
 
 uint16_t CONTROL_settings::V_calibration(const int channel) const
 {
@@ -36,7 +36,7 @@ void CONTROL_settings::set_beeper_frequency(const uint32_t beeper_frequency)
 	m_data.m_beeper_frequency = beeper_frequency;
 	correct_beeper_frequency();
 	const bool changed = last != m_data.m_beeper_frequency;
-	set_changed(changed, __fields::beeper_frequency);
+	set_changed(changed, s_fields::beeper_frequency);
 }
 
 bool CONTROL_settings::beeper_disabled() const
@@ -49,7 +49,7 @@ void CONTROL_settings::set_beeper_disabled(const bool beeper_disabled)
 	const bool last = m_data.m_beeper_disabled;
 	m_data.m_beeper_disabled = beeper_disabled;
 	const bool changed = last != m_data.m_beeper_disabled;
-	set_changed(changed, __fields::beeper_disabled);
+	set_changed(changed, s_fields::beeper_disabled);
 }
 
 std::string CONTROL_settings::SMS_phone(const int index) const

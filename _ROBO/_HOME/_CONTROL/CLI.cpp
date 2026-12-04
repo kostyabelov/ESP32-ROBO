@@ -64,7 +64,7 @@ namespace CLI
 	};
 }
 
-ROBO_flag CONTROL_CLI::__actions::beeper_test;
+ROBO_flag CONTROL_CLI::s_actions::beeper_test;
 
 void CONTROL_CLI::sh_NVRAM()
 {
@@ -213,7 +213,7 @@ bool CONTROL_CLI::handler_commands(const std::string& command, const std::string
 	{
 		if (token_1.empty() && token_2.empty())
 		{
-			__actions::beeper_test.set();
+			s_actions::beeper_test.set();
 			return true;
 		}
 	}

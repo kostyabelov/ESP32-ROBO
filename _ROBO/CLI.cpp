@@ -556,7 +556,7 @@ void ROBO_CLI::handler_sh()
 		}
 		case 2:
 		{
-			std::string section = m_CLI_device.m_command_line.token(ROBO_CLI_device::__command_line::TOKEN_1);
+			std::string section = m_CLI_device.m_command_line.token(ROBO_CLI_device::s_command_line::TOKEN_1);
 			ROBO_std::to_upper(section);
 			if (!sh_section(section))
 			{
@@ -744,7 +744,7 @@ bool ROBO_CLI::set_NTP_request_interval(const std::string& value)
 	m_settings.set_NTP_request_interval(static_cast<uint16_t>(*interval));
 	print_parameter(CLI::ROBO::TITLES::NVRAM::NTP_REQUEST_INTERVAL, m_settings.NTP_request_interval());
 	message_NTP_synchronization_forced();
-	ROBO_SNTP::__flags::time_request.set();
+	ROBO_SNTP::s_flags::time_request.set();
 	return true;
 }
 
@@ -875,9 +875,9 @@ void ROBO_CLI::handler_set()
 		m_CLI_device.error();
 		return;
 	}
-	std::string name = m_CLI_device.m_command_line.token(ROBO_CLI_device::__command_line::TOKEN_1);
+	std::string name = m_CLI_device.m_command_line.token(ROBO_CLI_device::s_command_line::TOKEN_1);
 	ROBO_std::to_upper(name);
-	const std::string value = m_CLI_device.m_command_line.token(ROBO_CLI_device::__command_line::TOKEN_2);
+	const std::string value = m_CLI_device.m_command_line.token(ROBO_CLI_device::s_command_line::TOKEN_2);
 	if (set_parameter(name, value))
 	{
 		return;
@@ -936,13 +936,13 @@ void ROBO_CLI::process_raw()
 			}
 			else
 			{
-				if (m_CLI_device.m_command_line.tokens_quantity() == ROBO_CLI_device::__command_line::ERROR_QUANTITY)
+				if (m_CLI_device.m_command_line.tokens_quantity() == ROBO_CLI_device::s_command_line::ERROR_QUANTITY)
 				{
 					m_CLI_device.error();
 				}
 				else if (0 != m_CLI_device.m_command_line.tokens_quantity())
 				{
-					std::string command = m_CLI_device.m_command_line.token(ROBO_CLI_device::__command_line::TOKEN_0);
+					std::string command = m_CLI_device.m_command_line.token(ROBO_CLI_device::s_command_line::TOKEN_0);
 					ROBO_std::to_upper(command);
 					const bool no_arguments_allowed =
 						command == CLI::ROBO::COMMANDS::NTP ||
@@ -956,7 +956,7 @@ void ROBO_CLI::process_raw()
 					}
 					else if (command == CLI::ROBO::COMMANDS::NTP)
 					{
-						ROBO_SNTP::__flags::time_request.set();
+						ROBO_SNTP::s_flags::time_request.set();
 						message_NTP_synchronization_forced();
 					}
 					else if (command == CLI::ROBO::COMMANDS::RESTART)
@@ -980,7 +980,7 @@ void ROBO_CLI::process_raw()
 					{
 						m_CLI_device.quit();
 					}
-					else if (!handler_commands(command, m_CLI_device.m_command_line.token(ROBO_CLI_device::__command_line::TOKEN_1), m_CLI_device.m_command_line.token(ROBO_CLI_device::__command_line::TOKEN_2)))
+					else if (!handler_commands(command, m_CLI_device.m_command_line.token(ROBO_CLI_device::s_command_line::TOKEN_1), m_CLI_device.m_command_line.token(ROBO_CLI_device::s_command_line::TOKEN_2)))
 					{
 						m_CLI_device.error();
 					}

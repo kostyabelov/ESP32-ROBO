@@ -163,7 +163,7 @@ extern "C" void app_main()
 		{
 			ESP_LOGI(TAG, "FC: idle");
 		}
-		if (COPTER_CLI::__commands::calmag.is_set_reset())
+		if (COPTER_CLI::s_commands::calmag.is_set_reset())
 		{
 			SYSTEM_FC.calmag();
 		}
@@ -185,7 +185,7 @@ extern "C" void app_main()
 			BASE_settings.set_calmag_gain_z(SYSTEM_FC.m_settings.m_calmag.m_gain_z);
 			ESP_LOGI(TAG, "Magnetometer calibration done");
 		}
-		ROBO_FC::__vectors FC_vectors;
+		ROBO_FC::s_vectors FC_vectors;
 		if (SYSTEM_FC.vectors(FC_vectors))
 		{
 			static constexpr const bool G_ENABLED = false;

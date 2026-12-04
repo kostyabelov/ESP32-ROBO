@@ -7,15 +7,15 @@
 class ROBO_beeper: public ROBO_thread
 {
 	public:
-		struct __sequence
+		struct s_sequence
 		{
-			struct __signal
+			struct s_signal
 			{
 				int m_signal_millis;
 				int m_pause_millis;
 			};
 			int m_size;
-			const __signal* m_signals;
+			const s_signal* m_signals;
 		};
 	private:
 		static constexpr auto TAG = "ROBO_beeper";
@@ -26,7 +26,7 @@ class ROBO_beeper: public ROBO_thread
 		gpio_num_t m_gpio_num;
 		uint32_t m_frequency;
 		bool m_disabled{false};
-		const __sequence* m_sequence{nullptr};
+		const s_sequence* m_sequence{nullptr};
 		ROBO_timer::tick_t m_millis{};
 		int m_repeats{0};
 		int m_cycle{0};
@@ -41,7 +41,7 @@ class ROBO_beeper: public ROBO_thread
 			m_frequency = frequency;
 		}
 		void set_disabled(const bool disabled);
-		void set_sequence(const __sequence* sequence, const int repeats);
+		void set_sequence(const s_sequence* sequence, const int repeats);
 		esp_err_t initialize() override;
 		void process_raw() override;
 		ROBO_beeper(ROBO_settings& settings, const gpio_num_t gpio_num, const ledc_channel_t ledc_channel = LEDC_CHANNEL_0, const ledc_timer_t ledc_timer = LEDC_TIMER_0, const uint32_t frequency = FREQUENCY):

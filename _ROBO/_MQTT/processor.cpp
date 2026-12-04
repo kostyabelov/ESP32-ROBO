@@ -185,7 +185,7 @@ esp_err_t ROBO_MQTT_processor::initialize()
 	{
 		return ESP_ERR_INVALID_STATE;
 	}
-	if (m_message_queue_handle = xQueueCreate(MESSAGE_QUEUE_SIZE, sizeof(__message_queue_item)); m_message_queue_handle == nullptr)
+	if (m_message_queue_handle = xQueueCreate(MESSAGE_QUEUE_SIZE, sizeof(s_message_queue_item)); m_message_queue_handle == nullptr)
 	{
 		ESP_LOGE(TAG, "Failed to create message Queue");
 		return ESP_FAIL;
@@ -254,7 +254,7 @@ void ROBO_MQTT_processor::process_raw()
 	}
 	if (connected())
 	{
-		__message_queue_item message_queue_item{};
+		s_message_queue_item message_queue_item{};
 		for (int i = 0; i < MESSAGE_QUEUE_SIZE; ++i)
 		{
 			if (pdPASS != xQueueReceive(m_message_queue_handle, &message_queue_item, 0))

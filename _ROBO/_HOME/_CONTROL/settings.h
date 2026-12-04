@@ -5,7 +5,7 @@
 class CONTROL_settings: public HOME_settings
 {
 	public:
-		struct __fields
+		struct s_fields
 		{
 			static ROBO_flag beeper_frequency;
 			static ROBO_flag beeper_disabled;

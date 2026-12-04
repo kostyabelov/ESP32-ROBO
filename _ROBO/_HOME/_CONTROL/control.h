@@ -60,7 +60,7 @@ class CONTROL: public HOME
 		ROBO_SIM800L& m_SIM800L;
 		CONTROL_settings& m_settings;
 		CONTROL_power_control& m_power_control;
-		struct __amplitude
+		struct s_amplitude
 		{
 			private:
 				static constexpr auto BUFFER_SIZE = 20;
@@ -117,8 +117,8 @@ class CONTROL: public HOME
 					}
 				}
 		};
-		__amplitude m_amplitude[CONTROL_voltage_measure::CHANNELS]{};
-		CONTROL_voltage_measure::__measure_result m_measure_results[CONTROL_voltage_measure::CHANNELS]{};
+		s_amplitude m_amplitude[CONTROL_voltage_measure::CHANNELS]{};
+		CONTROL_voltage_measure::s_measure_result m_measure_results[CONTROL_voltage_measure::CHANNELS]{};
 		e_L_states m_L_state{e_L_states::POWER_ON};
 		e_L_states m_L_state_previous{e_L_states::POWER_ON};
 		ROBO_flag m_L_state_changed;

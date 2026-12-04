@@ -3,13 +3,13 @@
 #include "flags.h"
 #include "WIFI.h"
 
-ROBO_flag ROBO_SNTP::__flags::time_request;
-ROBO_flag ROBO_SNTP::__flags::time_updated;
+ROBO_flag ROBO_SNTP::s_flags::time_request;
+ROBO_flag ROBO_SNTP::s_flags::time_updated;
 
 esp_err_t ROBO_SNTP::initialize()
 {
 	m_SNTP_protocol.start();
-	__flags::time_request.set();
+	s_flags::time_request.set();
 	return ESP_OK;
 }
 
@@ -22,7 +22,7 @@ void ROBO_SNTP::process_raw()
 		{
 			case ROBO_SNTP_protocol::e_states::NONE:
 				{
-					if (__flags::time_request.is_set_reset())
+					if (s_flags::time_request.is_set_reset())
 					{
 						m_next_request_interval_millis = 0;
 					}
@@ -36,7 +36,7 @@ void ROBO_SNTP::process_raw()
 				break;
 			case ROBO_SNTP_protocol::e_states::SUCCESS:
 				{
-					__flags::time_updated.set();
+					s_flags::time_updated.set();
 					set_state(e_states::NONE);
 					m_SNTP_protocol.clear();
 					m_last_request_millis = current_millis;

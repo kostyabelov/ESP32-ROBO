@@ -11,13 +11,13 @@ class ROBO_SIM800L: public ROBO_thread
 {
 	public:
 		static constexpr auto COMMAND_AT_CMGF_1 = "AT+CMGF=1";
-		struct __SMS_PDU
+		struct s_SMS_PDU
 		{
 			std::string m_memory;
 			int m_index;
 			std::string m_PDU;
 		};
-		struct __SMS_message
+		struct s_SMS_message
 		{
 			std::string m_memory;
 			int m_index;
@@ -166,13 +166,13 @@ class ROBO_SIM800L: public ROBO_thread
 		__command m_command;
 		std::queue<__command*> m_commands_queue;
 		static constexpr auto SMS_LOCATIONS_MAX_SIZE = 16;
-		struct __SMS_location
+		struct s_SMS_location
 		{
 			std::string m_memory;
 			int m_index;
 			bool m_scan{false};
 		};
-		std::deque<__SMS_location> m_SMS_locations;
+		std::deque<s_SMS_location> m_SMS_locations;
 		void process_CMTI(const std::string& response);
 		static constexpr auto SMS_SCAN_MEMORIES_COUNT = 2;
 		static constexpr const char* SMS_SCAN_MEMORIES[] = { "SM", "ME" };
@@ -284,9 +284,9 @@ class ROBO_SIM800L: public ROBO_thread
 			m_commands_queue.push(command);
 		}
 		bool push_SMS(__command& command, const std::string& phone, const std::string& message);
-		std::optional<__SMS_PDU> get_SMS_PDU();
+		std::optional<s_SMS_PDU> get_SMS_PDU();
 		bool acknowledge_SMS_PDU();
-		static std::optional<__SMS_message> decode_SMS_PDU(const __SMS_PDU& PDU);
+		static std::optional<s_SMS_message> decode_SMS_PDU(const s_SMS_PDU& PDU);
 		esp_err_t initialize() override;
 		void process_event() override;
 		void process_raw() override;

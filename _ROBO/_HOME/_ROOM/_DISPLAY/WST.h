@@ -9,7 +9,7 @@ class ROOM_DISPLAY_WST: public ROOM_DISPLAY_thread
 	private:
 		static constexpr auto TAG = "ROBO_DISPLAY_WST";
 		static constexpr auto INTERVAL_MILLIS = 1000;
-		static constexpr ROBO_DISPLAY_parameter::__configuration CONFIGURATION_T_OUT{
+		static constexpr ROBO_DISPLAY_parameter::s_configuration CONFIGURATION_T_OUT{
 			.m_header
 			{
 				.m_position_X = 120,
@@ -27,7 +27,7 @@ class ROOM_DISPLAY_WST: public ROOM_DISPLAY_thread
 				.m_length = 5
 			}
 		};
-		static constexpr ROBO_DISPLAY_parameter::__configuration CONFIGURATION_H_OUT{
+		static constexpr ROBO_DISPLAY_parameter::s_configuration CONFIGURATION_H_OUT{
 			.m_header
 			{
 				.m_position_X = 228,
@@ -45,7 +45,7 @@ class ROOM_DISPLAY_WST: public ROOM_DISPLAY_thread
 				.m_length = 3
 			}
 		};
-		static constexpr ROBO_DISPLAY_parameter::__configuration CONFIGURATION_T_IN{
+		static constexpr ROBO_DISPLAY_parameter::s_configuration CONFIGURATION_T_IN{
 			.m_header
 			{
 				.m_position_X = 120,
@@ -63,7 +63,7 @@ class ROOM_DISPLAY_WST: public ROOM_DISPLAY_thread
 				.m_length = 5
 			}
 		};
-		static constexpr ROBO_DISPLAY_parameter::__configuration CONFIGURATION_H_IN{
+		static constexpr ROBO_DISPLAY_parameter::s_configuration CONFIGURATION_H_IN{
 			.m_header
 			{
 				.m_position_X = 228,
@@ -81,7 +81,7 @@ class ROOM_DISPLAY_WST: public ROOM_DISPLAY_thread
 				.m_length = 3
 			}
 		};
-		static constexpr ROBO_DISPLAY_parameter::__configuration CONFIGURATION_P_IN{
+		static constexpr ROBO_DISPLAY_parameter::s_configuration CONFIGURATION_P_IN{
 			.m_header
 			{
 				.m_position_X = 120,

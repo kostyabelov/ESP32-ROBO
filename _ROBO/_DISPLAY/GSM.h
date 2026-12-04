@@ -8,7 +8,7 @@ class ROBO_DISPLAY_GSM: public ROBO_DISPLAY_parameter
 	private:
 		static constexpr auto TAG = "ROBO_DISPLAY_GSM";
 		static constexpr auto INTERVAL_MILLIS = 1000;
-		static constexpr ROBO_DISPLAY_parameter::__configuration CONFIGURATION{
+		static constexpr ROBO_DISPLAY_parameter::s_configuration CONFIGURATION{
 			.m_header
 			{
 				.m_position_X = 96,

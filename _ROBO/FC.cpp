@@ -1,7 +1,7 @@
 #include "FC.h"
 #include "debug.h"
 
-ROBO_FC::__settings ROBO_FC::m_settings{};
+ROBO_FC::s_settings ROBO_FC::m_settings{};
 TaskHandle_t ROBO_FC::m_TaskHandle{};
 EventGroupHandle_t ROBO_FC::m_EventGroupHandle{};
 QueueHandle_t ROBO_FC::m_vectors_QueueHandle{};
@@ -82,7 +82,7 @@ void ROBO_FC::Task(void* args)
 	xEventGroupSetBits(m_EventGroupHandle, EVENT_STARTED);
 
 	// MAIN LOOP
-	__vectors vectors;
+	s_vectors vectors;
 	ROBO_math::vector calmag_vector_2;
 	ROBO_math::vector calmag_vector_1;
 	ROBO_math::matrix calmag_D(m_settings.m_calmag.m_vectors, 6);
@@ -243,7 +243,7 @@ void ROBO_FC::Task(void* args)
 void ROBO_FC::start()
 {
 	m_EventGroupHandle = xEventGroupCreate();
-	m_vectors_QueueHandle = xQueueCreate(1, sizeof(__vectors));
+	m_vectors_QueueHandle = xQueueCreate(1, sizeof(s_vectors));
 	xTaskCreatePinnedToCore(Task, TASK_NAME, TASK_STACK_SIZE, nullptr, 1, &m_TaskHandle, 1);
 	xEventGroupWaitBits(m_EventGroupHandle, EVENT_STARTED, pdTRUE, pdTRUE, portMAX_DELAY);
 }

@@ -40,7 +40,7 @@ void CONTROL_SMS::notify(const CONTROL::e_L_states L_state)
 		return;
 	}
 	ESP_LOGI(TAG, "%s", message);
-	__notification notification;
+	s_notification notification;
 	notification.message = message;
 	bool has_phones = false;
 	for (int index = 0; index < CONTROL_settings::SMS::PHONES; ++index)
@@ -218,7 +218,7 @@ std::string CONTROL_SMS::SMS_climate()
 			SMS_float(m_control.BMP280().pressure_mmHg()));
 }
 
-void CONTROL_SMS::process_SMS_command(const ROBO_SIM800L::__SMS_message& SMS)
+void CONTROL_SMS::process_SMS_command(const ROBO_SIM800L::s_SMS_message& SMS)
 {
 	if (!SMS_authorized(SMS.m_phone))
 	{
@@ -228,7 +228,7 @@ void CONTROL_SMS::process_SMS_command(const ROBO_SIM800L::__SMS_message& SMS)
 	std::string command = SMS.m_text;
 	ROBO_std::trim(command);
 	ROBO_std::to_upper(command);
-	__notification notification;
+	s_notification notification;
 	if (command == "PING")
 	{
 		notification.message = "PONG";

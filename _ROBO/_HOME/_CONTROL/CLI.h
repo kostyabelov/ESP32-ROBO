@@ -9,7 +9,7 @@
 class CONTROL_CLI: public HOME_CLI
 {
 	public:
-		struct __actions
+		struct s_actions
 		{
 			static ROBO_flag beeper_test;
 		};

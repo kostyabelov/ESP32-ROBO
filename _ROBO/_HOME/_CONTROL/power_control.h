@@ -33,7 +33,7 @@ namespace CONTROL_voltage_measure
 	static constexpr auto MINIMAL_V_DEVIATION = 80;
 	static constexpr auto MINIMAL_D_DEVIATION = MINIMAL_V_DEVIATION * CALIBRATION_AMPLITUDE_PER_VOLT / 2;
 	static constexpr auto QUEUE_SIZE = 1;
-	struct __measure_result
+	struct s_measure_result
 	{
 		bool m_valid{false};
 		int m_phase{-1};
@@ -48,10 +48,10 @@ class CONTROL_power_control: public CONTROL_thread
 {
 	private:
 		static constexpr auto TAG = "CONTROL_power_control";
-		CONTROL_voltage_measure::__measure_result m_measure_results[CONTROL_voltage_measure::CHANNELS]{};
+		CONTROL_voltage_measure::s_measure_result m_measure_results[CONTROL_voltage_measure::CHANNELS]{};
 		ROBO_timer::tick_t m_next_measure_deadline_micros{};
 	public:
-		const CONTROL_voltage_measure::__measure_result& measure_result(const int channel);
+		const CONTROL_voltage_measure::s_measure_result& measure_result(const int channel);
 		void process_raw() override;
 		CONTROL_power_control(CONTROL_settings& settings):
 			CONTROL_thread(settings)

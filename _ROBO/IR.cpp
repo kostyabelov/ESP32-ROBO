@@ -3,18 +3,18 @@
 
 esp_err_t ROBO_IR::initialize()
 {
-	m_QueueHandle = xQueueCreate(QUEUE_SIZE, sizeof(__packet));
+	m_QueueHandle = xQueueCreate(QUEUE_SIZE, sizeof(s_packet));
 	ESP_RETURN_ON_FALSE(m_QueueHandle != nullptr, ESP_FAIL, TAG, "Failed to create Queue");
 	return ESP_OK;
 }
 
 ROBO_IR::packet_optional_t ROBO_IR::next_packet()
 {
-	__packet packet;
+	s_packet packet;
 	return xQueueReceive(m_QueueHandle, &packet, 0) == pdTRUE ? packet_optional_t(packet) : std::nullopt;
 }
 
-void ROBO_IR::queue_packet(const __packet& packet)
+void ROBO_IR::queue_packet(const s_packet& packet)
 {
 	if (pdPASS != xQueueSend(m_QueueHandle, &packet, 0))
 	{

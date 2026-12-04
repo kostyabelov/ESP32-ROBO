@@ -739,35 +739,35 @@ extern "C" void app_main()
 		__SYSTEM::set_pins();
 
 		// FIELDS
-		if (HOME_settings::__fields::display_mode.is_set_reset())
+		if (HOME_settings::s_fields::display_mode.is_set_reset())
 		{
 			IPS_240x240.set_mode(BASE_settings.display_mode());
-			HOME_MQTT_processor::__publish::display_mode.set();
+			HOME_MQTT_processor::s_publish::display_mode.set();
 		}
-		if (HOME_settings::__fields::display_detect_range.is_set_reset())
+		if (HOME_settings::s_fields::display_detect_range.is_set_reset())
 		{
 			IPS_240x240.set_detect_range(BASE_settings.display_detect_range());
 		}
-		if (HOME_settings::__fields::display_delay.is_set_reset())
+		if (HOME_settings::s_fields::display_delay.is_set_reset())
 		{
 			IPS_240x240.set_delay(BASE_settings.display_delay());
 		}
-		if (ROOM_settings::__fields::heating_mode.is_set_reset())
+		if (ROOM_settings::s_fields::heating_mode.is_set_reset())
 		{
-			ROOM_MQTT_processor::__publish::heating_state.set();
+			ROOM_MQTT_processor::s_publish::heating_state.set();
 		}
-		if (ROOM_settings::__fields::power_relay_mode.is_set_reset())
+		if (ROOM_settings::s_fields::power_relay_mode.is_set_reset())
 		{
-			ROOM_MQTT_processor::__publish::heating_state.set();
-			ROOM_MQTT_processor::__publish::RS_state.set();
+			ROOM_MQTT_processor::s_publish::heating_state.set();
+			ROOM_MQTT_processor::s_publish::RS_state.set();
 		}
-		if (ROOM_settings::__fields::RS_state.is_set_reset())
+		if (ROOM_settings::s_fields::RS_state.is_set_reset())
 		{
-			ROOM_MQTT_processor::__publish::RS_state.set();
+			ROOM_MQTT_processor::s_publish::RS_state.set();
 		}
 
 		// EVENTS
-		if (ROBO_SNTP::__flags::time_updated.is_set_reset())
+		if (ROBO_SNTP::s_flags::time_updated.is_set_reset())
 		{
 			const esp_err_t err = SYSTEM_DS3231.update();
 			if (err != ESP_OK)
@@ -781,14 +781,14 @@ extern "C" void app_main()
 			DISPLAY_T.set_value(T ? string_optional_t(std::string(T < 0.0 ? "-" : (0.0 == T) ? " " : "+") + std::format("{:4.1f}", std::abs(*T))) : std::nullopt);
 			const float_optional_t H = SYSTEM_AHT21.humidity();
 			DISPLAY_H.set_value(H ? string_optional_t(std::format("{:5.1f}", std::abs(*H))) : std::nullopt);
-			HOME_MQTT_processor::__publish::temperature.set();
-			HOME_MQTT_processor::__publish::humidity.set();
+			HOME_MQTT_processor::s_publish::temperature.set();
+			HOME_MQTT_processor::s_publish::humidity.set();
 		}
 		if (SYSTEM_BMP280.ready())
 		{
 			const float_optional_t P = SYSTEM_BMP280.pressure_mmHg();
 			DISPLAY_P.set_value(P ? string_optional_t(std::format("{:5.1f}", std::abs(*P))) : std::nullopt);
-			HOME_MQTT_processor::__publish::pressure.set();
+			HOME_MQTT_processor::s_publish::pressure.set();
 		}
 		if (ROBO_flags::restart.is_set_reset())
 		{

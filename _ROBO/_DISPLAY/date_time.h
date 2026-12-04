@@ -9,7 +9,7 @@ class ROBO_DISPLAY_date_time: public ROBO_DISPLAY_thread
 	private:
 		static constexpr auto TAG = "ROBO_DISPLAY_date_time";
 		static constexpr auto INTERVAL_MILLIS = 50;
-		static constexpr ROBO_DISPLAY_parameter::__configuration CONFIGURATION_HOUR{
+		static constexpr ROBO_DISPLAY_parameter::s_configuration CONFIGURATION_HOUR{
 			.m_header
 			{
 				.m_position_X = 0,
@@ -22,7 +22,7 @@ class ROBO_DISPLAY_date_time: public ROBO_DISPLAY_thread
 				.m_length = 2
 			}
 		};
-		static constexpr ROBO_DISPLAY_parameter::__configuration CONFIGURATION_COLON{
+		static constexpr ROBO_DISPLAY_parameter::s_configuration CONFIGURATION_COLON{
 			.m_header
 			{
 				.m_position_X = 48,
@@ -35,7 +35,7 @@ class ROBO_DISPLAY_date_time: public ROBO_DISPLAY_thread
 				.m_length = 1
 			}
 		};
-		static constexpr ROBO_DISPLAY_parameter::__configuration CONFIGURATION_MINUTES{
+		static constexpr ROBO_DISPLAY_parameter::s_configuration CONFIGURATION_MINUTES{
 			.m_header
 			{
 				.m_position_X = 72,
@@ -48,7 +48,7 @@ class ROBO_DISPLAY_date_time: public ROBO_DISPLAY_thread
 				.m_length = 2
 			}
 		};
-		static constexpr ROBO_DISPLAY_parameter::__configuration CONFIGURATION_SECONDS{
+		static constexpr ROBO_DISPLAY_parameter::s_configuration CONFIGURATION_SECONDS{
 			.m_header
 			{
 				.m_position_X = 120,
@@ -60,7 +60,7 @@ class ROBO_DISPLAY_date_time: public ROBO_DISPLAY_thread
 				.m_length = 2
 			}
 		};
-		static constexpr ROBO_DISPLAY_parameter::__configuration CONFIGURATION_DATE{
+		static constexpr ROBO_DISPLAY_parameter::s_configuration CONFIGURATION_DATE{
 			.m_header
 			{
 				.m_position_X = 0,

@@ -9,7 +9,7 @@
 class ROBO_FC
 {
 	public:
-		struct __settings
+		struct s_settings
 		{
 			struct
 			{
@@ -51,8 +51,8 @@ class ROBO_FC
 			} m_calmag;
 			float m_K_magnetometer{0.01};
 		};
-		static __settings m_settings;
-		struct __vectors
+		static s_settings m_settings;
+		struct s_vectors
 		{
 			ROBO_math::vector m_v_DPS;
 			ROBO_math::vector m_v_g;
@@ -104,7 +104,7 @@ class ROBO_FC
 		{
 			return (xEventGroupClearBits(m_EventGroupHandle, EVENT_CALMAG_DONE) & EVENT_CALMAG_DONE) != 0;
 		}
-		inline bool vectors(__vectors& vectors)
+		inline bool vectors(s_vectors& vectors)
 		{
 			return xQueueReceive(m_vectors_QueueHandle, &vectors, 0) == pdPASS;
 		}

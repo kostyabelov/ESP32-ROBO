@@ -15,7 +15,7 @@ class ROBO_DNS
 			FAILED
 		};
 	private:
-		struct __resolve_data
+		struct s_resolve_data
 		{
 			ip_addr_t m_ip_addr{};
 			e_resolve_state m_state{e_resolve_state::FAILED};

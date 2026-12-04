@@ -7,7 +7,7 @@
 class ROOM_MQTT_processor final: public HOME_MQTT_processor
 {
 	public:
-		struct __publish
+		struct s_publish
 		{
 			static ROBO_flag request;
 			static ROBO_flag power_status;

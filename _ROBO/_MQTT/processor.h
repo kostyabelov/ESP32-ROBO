@@ -16,7 +16,7 @@ class ROBO_MQTT_processor: public ROBO_thread
 		static constexpr auto MESSAGE_QUEUE_SIZE = 8;
 		static constexpr auto STATE_QUEUE_SIZE = 1;
 		ROBO_MQTT_topics& m_ROBO_topics;
-		struct __message_queue_item
+		struct s_message_queue_item
 		{
 			struct SIZES
 			{
@@ -26,9 +26,9 @@ class ROBO_MQTT_processor: public ROBO_thread
 			char topic[SIZES::TOPIC]{};
 			char data[SIZES::DATA]{};
 		};
-		struct __message_assembly
+		struct s_message_assembly
 		{
-			__message_queue_item message_queue_item{};
+			s_message_queue_item message_queue_item{};
 			size_t total_data_len{0};
 			size_t received_data_len{0};
 			bool active{false};
@@ -45,7 +45,7 @@ class ROBO_MQTT_processor: public ROBO_thread
 		esp_mqtt_client_handle_t m_mqtt_client_handle{};
 		QueueHandle_t m_state_queue_handle{};
 		QueueHandle_t m_message_queue_handle{};
-		__message_assembly m_message_assembly{};
+		s_message_assembly m_message_assembly{};
 		bool m_connected{false};
 		bool m_started{false};
 		static void log_error_if_nonzero(const char* message, int error_code);

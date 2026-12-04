@@ -7,7 +7,7 @@
 class COPTER_CLI: public ROBO_CLI
 {
 	public:
-		struct __commands
+		struct s_commands
 		{
 			static ROBO_flag calmag;
 		};

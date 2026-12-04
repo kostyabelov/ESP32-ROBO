@@ -7,11 +7,11 @@ namespace ROBO_esp
 {
 #ifndef CONFIG_IDF_TARGET_ESP32C3
 	static constexpr auto BACKTRACE_DEPTH = 32;
-	struct __backtrace
+	struct s_backtrace
 	{
 		uint32_t m_frames[BACKTRACE_DEPTH];
 	};
-	using backtrace_optional_t = std::optional<__backtrace>;
+	using backtrace_optional_t = std::optional<s_backtrace>;
 	backtrace_optional_t backtrace();
 	void reset_backtrace();
 	void save_backtrace();

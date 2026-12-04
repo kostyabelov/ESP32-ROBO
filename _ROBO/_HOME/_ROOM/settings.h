@@ -7,7 +7,7 @@
 class ROOM_settings: public HOME_settings
 {
 	public:
-		struct __fields
+		struct s_fields
 		{
 			static ROBO_flag automatic_temperature;
 			static ROBO_flag power_relay_mode;
@@ -61,7 +61,7 @@ class ROOM_settings: public HOME_settings
 	private:
 		static constexpr auto TAG = "ROOM_settings";
 		static constexpr auto MAX_BUTTON_MODE = 2;
-		struct __data_3
+		struct s_data_3
 		{
 			struct DEFAULTS
 			{

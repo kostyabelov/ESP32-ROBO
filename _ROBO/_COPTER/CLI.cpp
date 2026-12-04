@@ -50,7 +50,7 @@ namespace CLI
 	};
 }
 
-ROBO_flag COPTER_CLI::__commands::calmag;
+ROBO_flag COPTER_CLI::s_commands::calmag;
 
 void COPTER_CLI::sh_NVRAM()
 {
@@ -155,7 +155,7 @@ bool COPTER_CLI::handler_commands(const std::string& command, const std::string&
 	{
 		if (token_1.length() == 0 && token_2.length() == 0)
 		{
-			__commands::calmag.set();
+			s_commands::calmag.set();
 			return true;
 		}
 	}

@@ -24,7 +24,7 @@ extern "C"
 namespace ROBO_esp
 {
 #ifndef CONFIG_IDF_TARGET_ESP32C3
-	__NOINIT_ATTR static __backtrace saved_backtrace;
+	__NOINIT_ATTR static s_backtrace saved_backtrace;
 	backtrace_optional_t backtrace()
 	{
 		const esp_reset_reason_t reset_reason = esp_reset_reason();

@@ -123,7 +123,7 @@ class ROBO_CLI_device
 		void prompt();
 		void print_tabs(const bool is_tabs, const uint8_t quantity);
 	public:
-		struct __command_line
+		struct s_command_line
 		{
 			static constexpr auto TOKEN_0 = 0;
 			static constexpr auto TOKEN_1 = 1;

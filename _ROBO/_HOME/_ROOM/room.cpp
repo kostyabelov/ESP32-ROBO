@@ -27,7 +27,7 @@ void ROOM::update_heating_state()
 	}
 	if (last != m_heating_state)
 	{
-		ROOM_MQTT_processor::__publish::heating_state.set();
+		ROOM_MQTT_processor::s_publish::heating_state.set();
 	}
 }
 
@@ -51,7 +51,7 @@ void ROOM::process_S_connection()
 				{
 					set_S_connection_overriden(false);
 				}
-				ROOM_MQTT_processor::__publish::power_status.set();
+				ROOM_MQTT_processor::s_publish::power_status.set();
 			}
 			m_S_connection_delayed = std::nullopt;
 		}
@@ -95,7 +95,7 @@ void ROOM::set_S_connection_overriden(const bool S_connection_overriden)
 		}
 		if (last != m_S_connection_overriden)
 		{
-			ROOM_MQTT_processor::__publish::power_status.set();
+			ROOM_MQTT_processor::s_publish::power_status.set();
 		}
 	}
 }

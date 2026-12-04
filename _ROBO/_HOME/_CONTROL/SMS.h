@@ -21,13 +21,13 @@ class CONTROL_SMS: public CONTROL_thread
 		ROBO_timer::tick_t m_failure_millis{};
 		void notify(const CONTROL::e_L_states L_state);
 		static constexpr auto SMS_QUEUE_MAX_SIZE = 8;
-		struct __notification
+		struct s_notification
 		{
 			std::string message;
 			std::string phones[CONTROL_settings::SMS::PHONES];
 			int index{0};
 		};
-		std::queue<__notification> m_SMS_queue;
+		std::queue<s_notification> m_SMS_queue;
 		ROBO_SIM800L::__command m_command_SMS;
 		bool m_SMS_active{false};
 		static constexpr auto SMS_MAX_RETRIES = 2;
@@ -38,7 +38,7 @@ class CONTROL_SMS: public CONTROL_thread
 		ROBO_timer::tick_t m_SMS_wait_interval_millis{};
 		void process_SMS();
 		void process_SMS_receive();
-		void process_SMS_command(const ROBO_SIM800L::__SMS_message& SMS);
+		void process_SMS_command(const ROBO_SIM800L::s_SMS_message& SMS);
 		bool SMS_authorized(const std::string& phone) const;
 		std::string SMS_status();
 		static std::string SMS_float(const float_optional_t value);

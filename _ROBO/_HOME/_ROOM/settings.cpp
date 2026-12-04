@@ -3,14 +3,14 @@
 #include <algorithm>
 #include "_ROBO/std.h"
 
-ROBO_flag ROOM_settings::__fields::automatic_temperature;
-ROBO_flag ROOM_settings::__fields::power_relay_mode;
-ROBO_flag ROOM_settings::__fields::heating_mode;
-ROBO_flag ROOM_settings::__fields::RS_state;
-ROBO_flag ROOM_settings::__fields::RS_timer_enabled;
-ROBO_flag ROOM_settings::__fields::RS_timer_hour_on;
-ROBO_flag ROOM_settings::__fields::RS_timer_hour_off;
-ROBO_flag ROOM_settings::__fields::light_state[MAX_LIGHTS];
+ROBO_flag ROOM_settings::s_fields::automatic_temperature;
+ROBO_flag ROOM_settings::s_fields::power_relay_mode;
+ROBO_flag ROOM_settings::s_fields::heating_mode;
+ROBO_flag ROOM_settings::s_fields::RS_state;
+ROBO_flag ROOM_settings::s_fields::RS_timer_enabled;
+ROBO_flag ROOM_settings::s_fields::RS_timer_hour_on;
+ROBO_flag ROOM_settings::s_fields::RS_timer_hour_off;
+ROBO_flag ROOM_settings::s_fields::light_state[MAX_LIGHTS];
 
 void ROOM_settings::correct_automatic_temperature()
 {
@@ -69,7 +69,7 @@ void ROOM_settings::correct_RS_name()
 {
 	if ('\0' == m_data_3.m_RS_name[0])
 	{
-		zero_strncpy(__data_3::DEFAULTS::RS_NAME, m_data_3.m_RS_name, __data_3::SIZES::RS_NAME);
+		zero_strncpy(s_data_3::DEFAULTS::RS_NAME, m_data_3.m_RS_name, s_data_3::SIZES::RS_NAME);
 	}
 }
 
@@ -184,7 +184,7 @@ void ROOM_settings::set_automatic_temperature(const float automatic_temperature)
 	m_data_3.m_automatic_temperature = automatic_temperature;
 	correct_automatic_temperature();
 	const bool changed = last != m_data_3.m_automatic_temperature;
-	set_changed(changed, __fields::automatic_temperature);
+	set_changed(changed, s_fields::automatic_temperature);
 }
 
 void ROOM_settings::step_down_automatic_temperature()
@@ -211,8 +211,8 @@ void ROOM_settings::set_power_relay_mode(const uint8_t power_relay_mode)
 	correct_RS_state();
 	const bool changed = last != m_data_3.m_power_relay_mode;
 	const bool RS_state_changed = last_RS_state != m_data_3.m_RS_state;
-	set_changed(changed, __fields::power_relay_mode);
-	set_changed(RS_state_changed, __fields::RS_state);
+	set_changed(changed, s_fields::power_relay_mode);
+	set_changed(RS_state_changed, s_fields::RS_state);
 	if (changed && POWER_RELAY::MODES::HEATING == m_data_3.m_power_relay_mode)
 	{
 		m_data_3.m_heating_mode = HEATING_MODES::OFF;
@@ -239,7 +239,7 @@ void ROOM_settings::set_max_heaters(const uint8_t max_heaters)
 	const bool changed = last != m_data_3.m_max_heaters;
 	const bool heating_mode_changed = last_heating_mode != m_data_3.m_heating_mode;
 	set_changed(changed);
-	set_changed(heating_mode_changed, __fields::heating_mode);
+	set_changed(heating_mode_changed, s_fields::heating_mode);
 }
 
 uint8_t ROOM_settings::lights_12_mode()
@@ -331,7 +331,7 @@ void ROOM_settings::set_heating_mode(const uint8_t heating_mode)
 	m_data_3.m_heating_mode = heating_mode;
 	correct_heating_mode();
 	const bool changed = last != m_data_3.m_heating_mode;
-	set_changed(changed, __fields::heating_mode);
+	set_changed(changed, s_fields::heating_mode);
 }
 
 std::string ROOM_settings::RS_name()
@@ -342,7 +342,7 @@ std::string ROOM_settings::RS_name()
 void ROOM_settings::set_RS_name(const std::string& RS_name)
 {
 	const std::string last = m_data_3.m_RS_name;
-	zero_strncpy(RS_name, m_data_3.m_RS_name, __data_3::SIZES::RS_NAME);
+	zero_strncpy(RS_name, m_data_3.m_RS_name, s_data_3::SIZES::RS_NAME);
 	correct_RS_name();
 	const bool changed = last != m_data_3.m_RS_name;
 	set_changed(changed);
@@ -366,7 +366,7 @@ void ROOM_settings::set_RS_state(const bool RS_state, const bool timer)
 		m_data_3.m_RS_state = RS_state;
 		correct_RS_state();
 		const bool changed = last != m_data_3.m_RS_state;
-		set_changed(changed, __fields::RS_state);
+		set_changed(changed, s_fields::RS_state);
 	}
 }
 
@@ -385,7 +385,7 @@ void ROOM_settings::set_RS_timer_enabled(const bool timer_enabled)
 	const bool last = m_data_3.m_RS_timer_enabled;
 	m_data_3.m_RS_timer_enabled = timer_enabled;
 	const bool changed = last != m_data_3.m_RS_timer_enabled;
-	set_changed(changed, __fields::RS_timer_enabled);
+	set_changed(changed, s_fields::RS_timer_enabled);
 }
 
 void ROOM_settings::set_RS_timer_enabled(const int RS_timer_enabled)
@@ -404,7 +404,7 @@ void ROOM_settings::set_RS_timer_hour_on(const uint8_t timer_hour_on)
 	m_data_3.m_RS_timer_hour_on = timer_hour_on;
 	correct_RS_timer_hour_on();
 	const bool changed = last != m_data_3.m_RS_timer_hour_on;
-	set_changed(changed, __fields::RS_timer_hour_on);
+	set_changed(changed, s_fields::RS_timer_hour_on);
 }
 
 uint8_t ROOM_settings::RS_timer_hour_off()
@@ -418,7 +418,7 @@ void ROOM_settings::set_RS_timer_hour_off(const uint8_t timer_hour_off)
 	m_data_3.m_RS_timer_hour_off = timer_hour_off;
 	correct_RS_timer_hour_off();
 	const bool changed = last != m_data_3.m_RS_timer_hour_off;
-	set_changed(changed, __fields::RS_timer_hour_off);
+	set_changed(changed, s_fields::RS_timer_hour_off);
 }
 
 void ROOM_settings::step_RS_timer_hour_on_up()
@@ -509,7 +509,7 @@ void ROOM_settings::set_light_state(const uint8_t light, bool light_state)
 	m_data_3.m_light_state[light] = light_state;
 	correct_light_state(light);
 	const bool changed = last != m_data_3.m_light_state[light];
-	set_changed(changed, __fields::light_state[light]);
+	set_changed(changed, s_fields::light_state[light]);
 }
 
 void ROOM_settings::set_light_state(const uint8_t light, const int light_state)

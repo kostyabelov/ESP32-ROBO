@@ -1,8 +1,8 @@
 #include "settings.h"
 
-ROBO_flag HOME_settings::__fields::display_mode;
-ROBO_flag HOME_settings::__fields::display_detect_range;
-ROBO_flag HOME_settings::__fields::display_delay;
+ROBO_flag HOME_settings::s_fields::display_mode;
+ROBO_flag HOME_settings::s_fields::display_detect_range;
+ROBO_flag HOME_settings::s_fields::display_delay;
 
 void HOME_settings::correct_display_mode()
 {
@@ -44,7 +44,7 @@ std::string HOME_settings::MQTT_WST_unit()
 void HOME_settings::set_MQTT_WST_unit(const std::string& MQTT_WST_unit)
 {
 	const std::string last = m_data.m_MQTT_WST_unit;
-	zero_strncpy(MQTT_WST_unit, m_data.m_MQTT_WST_unit, __data::SIZES::MQTT_WST_UNIT);
+	zero_strncpy(MQTT_WST_unit, m_data.m_MQTT_WST_unit, s_data::SIZES::MQTT_WST_UNIT);
 	set_changed(last != m_data.m_MQTT_WST_unit);
 }
 
@@ -59,7 +59,7 @@ void HOME_settings::set_display_mode(const uint8_t display_mode)
 	m_data.m_display_mode = display_mode;
 	correct_display_mode();
 	const bool changed = last != m_data.m_display_mode;
-	set_changed(changed, __fields::display_mode);
+	set_changed(changed, s_fields::display_mode);
 }
 
 void HOME_settings::toggle_display_mode()
@@ -78,7 +78,7 @@ void HOME_settings::set_display_detect_range(const uint16_t display_detect_range
 	m_data.m_display_detect_range = display_detect_range;
 	correct_display_detect_range();
 	const bool changed = last != m_data.m_display_detect_range;
-	set_changed(changed, __fields::display_detect_range);
+	set_changed(changed, s_fields::display_detect_range);
 }
 
 uint8_t HOME_settings::display_delay()
@@ -92,7 +92,7 @@ void HOME_settings::set_display_delay(const uint8_t display_delay)
 	m_data.m_display_delay = display_delay;
 	correct_display_delay();
 	const bool changed = last != m_data.m_display_delay;
-	set_changed(changed, __fields::display_delay);
+	set_changed(changed, s_fields::display_delay);
 }
 
 void HOME_settings::correct_data()
