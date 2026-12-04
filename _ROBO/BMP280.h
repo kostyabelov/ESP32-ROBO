@@ -87,7 +87,7 @@ class ROBO_BMP280: public ROBO_thread
 		} m_defaults;
 		ROBO_I2C::device_t m_device{};
 		/* PA
-		float _pressure_altitude_DLPF{NAN};
+		float m_pressure_altitude_DLPF{NAN};
 		*/
 		struct
 		{

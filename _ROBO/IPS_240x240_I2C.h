@@ -54,7 +54,7 @@ class ROBO_IPS_240x240_I2C: public ROBO_IPS_240x240
 		void set_color(const color_t color) override;
 		void set_font(font_t font, const bool striked_out = false) override;
 		void set_font_scale(const uint8_t font_scale) override;
-		void set_striked_out_color(const color_t _striked_out_color) override;
+		void set_striked_out_color(const color_t striked_out_color) override;
 		void set_rotation(const uint8_t rotation) override;
 		void set_mode(const uint8_t mode);
 		void set_detect_range(const uint16_t detect_range);
