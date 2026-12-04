@@ -152,15 +152,15 @@ std::string CONTROL_SMS::SMS_status()
 	const char* source = "UNKNOWN";
 	switch (m_control.S_connection())
 	{
-		case CONTROL::__S_connection::LINE:
+		case CONTROL::S_connection_states::LINE:
 			source = "LINE";
 			break;
 
-		case CONTROL::__S_connection::GENERATOR:
+		case CONTROL::S_connection_states::GENERATOR:
 			source = "GENERATOR";
 			break;
 
-		case CONTROL::__S_connection::UNKNOWN:
+		case CONTROL::S_connection_states::UNKNOWN:
 			break;
 	}
 	return std::format(

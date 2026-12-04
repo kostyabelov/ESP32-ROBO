@@ -50,7 +50,7 @@ class CONTROL: public HOME
 			VALUE_0,
 			VALUE_120
 		};
-		enum class __S_connection
+		enum class S_connection_states
 		{
 			UNKNOWN,
 			LINE,
@@ -126,7 +126,7 @@ class CONTROL: public HOME
 		__phase_shifts m_S_phase_shift{__phase_shifts::UNKNOWN};
 		__phase_shifts m_S_phase_shift_current{__phase_shifts::UNKNOWN};
 		int m_S_phase_shift_counter{0};
-		__S_connection m_S_connection{__S_connection::UNKNOWN};
+		S_connection_states m_S_connection{S_connection_states::UNKNOWN};
 	public:
 		inline ROBO_SIM800L& SIM800L()
 		{
@@ -156,7 +156,7 @@ class CONTROL: public HOME
 		{
 			return m_S_phase_shift;
 		}
-		inline __S_connection S_connection()
+		inline S_connection_states S_connection()
 		{
 			return m_S_connection;
 		}

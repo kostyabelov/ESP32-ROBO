@@ -31,7 +31,7 @@ void ROOM::update_heating_state()
 	}
 }
 
-void ROOM::set_S_connection(const __S_connection S_connection)
+void ROOM::set_S_connection(const S_connection_states S_connection)
 {
 	m_S_connection_delayed = S_connection;
 }
@@ -47,7 +47,7 @@ void ROOM::process_S_connection()
 			{
 				m_S_connection = *m_S_connection_delayed;
 				m_last_S_connection_millis = current_millis;
-				if (__S_connection::LINE == m_S_connection)
+				if (S_connection_states::LINE == m_S_connection)
 				{
 					set_S_connection_overriden(false);
 				}
@@ -60,21 +60,21 @@ void ROOM::process_S_connection()
 
 void ROOM::set_S_connection(const int S_connection)
 {
-	switch (static_cast<__S_connection>(S_connection))
+	switch (static_cast<S_connection_states>(S_connection))
 	{
-		case __S_connection::LINE:
+		case S_connection_states::LINE:
 			{
-				set_S_connection(__S_connection::LINE);
+				set_S_connection(S_connection_states::LINE);
 				break;
 			}
-		case __S_connection::GENERATOR:
+		case S_connection_states::GENERATOR:
 			{
-				set_S_connection(__S_connection::GENERATOR);
+				set_S_connection(S_connection_states::GENERATOR);
 				break;
 			}
 		default:
 			{
-				set_S_connection(__S_connection::UNKNOWN);
+				set_S_connection(S_connection_states::UNKNOWN);
 				break;
 			}
 	}
@@ -85,7 +85,7 @@ void ROOM::set_S_connection_overriden(const bool S_connection_overriden)
 	if (S_connection_overriden != m_S_connection_overriden)
 	{
 		const bool last = m_S_connection_overriden;
-		if (__S_connection::LINE == m_S_connection)
+		if (S_connection_states::LINE == m_S_connection)
 		{
 			m_S_connection_overriden = false;
 		}

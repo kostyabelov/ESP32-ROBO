@@ -621,19 +621,19 @@ namespace __DISPLAY
 		{
 			switch (SYSTEM_room.S_connection())
 			{
-				case HOME::__S_connection::UNKNOWN:
+				case HOME::S_connection_states::UNKNOWN:
 					{
 						DISPLAY_PS.set_value_color(HOME::DISPLAY::S_CONNECTION::COLORS::UNKNOWN);
 						DISPLAY_PS.set_value(HOME::DISPLAY::S_CONNECTION::HEADERS::UNKNOWN);
 						break;
 					}
-				case HOME::__S_connection::LINE:
+				case HOME::S_connection_states::LINE:
 					{
 						DISPLAY_PS.set_value_color(HOME::DISPLAY::S_CONNECTION::COLORS::LINE);
 						DISPLAY_PS.set_value(HOME::DISPLAY::S_CONNECTION::HEADERS::LINE);
 						break;
 					}
-				case HOME::__S_connection::GENERATOR:
+				case HOME::S_connection_states::GENERATOR:
 					{
 						DISPLAY_PS.set_value_color(HOME::DISPLAY::S_CONNECTION::COLORS::GENERATOR);
 						DISPLAY_PS.set_value(HOME::DISPLAY::S_CONNECTION::HEADERS::GENERATOR);
