@@ -38,7 +38,7 @@ class COPTER_settings: public ROBO_settings
 			static constexpr const auto MAXIMAL_VECTORS = 10000;
 			static constexpr const auto DEFAULT_GAIN = 1.0;
 		};
-		struct __data_3
+		struct
 		{
 			uint8_t m_ICM20948_SMPLRT_DIV;
 			bool m_ICM20948_FCHOICE;

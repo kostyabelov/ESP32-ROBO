@@ -12,7 +12,7 @@ class WST_settings: public ROBO_settings
 			static constexpr auto MAXIMAL = 30;
 		};
 	private:
-		struct data
+		struct
 		{
 			uint16_t m_update_interval;
 		} m_data{};

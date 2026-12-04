@@ -11,18 +11,18 @@ class ROBO_FC
 	public:
 		struct __settings
 		{
-			struct SPI
+			struct
 			{
 				gpio_num_t m_SCLK_gpio_num{GPIO_NUM_NC};
 				gpio_num_t m_SDO_gpio_num{GPIO_NUM_NC};
 				gpio_num_t m_SDI_gpio_num{GPIO_NUM_NC};
 			} m_SPI;
-			struct SPI_ICM20948
+			struct
 			{
 				gpio_num_t m_NCS_gpio_num{GPIO_NUM_NC};
 				gpio_num_t m_INT_gpio_num{GPIO_NUM_NC};
 			} m_SPI_ICM20948;
-			struct ICM20948
+			struct
 			{
 				bool m_FCHOICE{false};
 				uint8_t m_SMPLRT_DIV{0};
@@ -31,13 +31,13 @@ class ROBO_FC
 				uint8_t m_ACCEL_FS{0};
 				uint8_t m_ACCEL_DLPFCFG{0};
 			} m_ICM20948;
-			struct IMU
+			struct
 			{
 				float m_SOR_deviation_g_float{0.030};
 				uint16_t m_SOR_counts{500};
 				float m_K_gyroscope_float{0.995};
 			} m_IMU;
-			struct calmag
+			struct
 			{
 				uint8_t m_degrees_1{5};
 				uint8_t m_degrees_2{10};

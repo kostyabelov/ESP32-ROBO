@@ -30,7 +30,7 @@ class CONTROL_settings: public HOME_settings
 			static constexpr auto DELAY_MAXIMAL = 3600;
 		};
 	private:
-		struct __data
+		struct
 		{
 			uint16_t m_V_calibration[V::CHANNELS];
 			uint32_t m_beeper_frequency;
