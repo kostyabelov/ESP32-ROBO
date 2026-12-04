@@ -34,24 +34,24 @@ namespace CONTROL_voltage_measure
 		EVALUATION
 	};
 	DMA_ATTR static uint8_t buffer[BUFFER_SIZE];
-	static __channel_data* _channels_data{nullptr};
-	static __measure_result _measure_results[CHANNELS]{};
-	static QueueHandle_t _queue_handle{};
-	static int _completed_channels_counter{};
-	static uint32_t _results{};
-	static bool _reset{true};
+	static __channel_data* channels_data{nullptr};
+	static __measure_result measure_results[CHANNELS]{};
+	static QueueHandle_t queue_handle{};
+	static int completed_channels_counter{};
+	static uint32_t results{};
+	static bool reset{true};
 	esp_err_t initialize()
 	{
-		_channels_data = static_cast<__channel_data*>(heap_caps_malloc(sizeof(__channel_data) * CHANNELS, MALLOC_CAP_SPIRAM));
-		if (nullptr == _channels_data)
+		channels_data = static_cast<__channel_data*>(heap_caps_malloc(sizeof(__channel_data) * CHANNELS, MALLOC_CAP_SPIRAM));
+		if (nullptr == channels_data)
 		{
 			return ESP_FAIL;
 		}
-		_queue_handle = xQueueCreate(QUEUE_SIZE, sizeof(__measure_snapshot));
-		if (nullptr == _queue_handle)
+		queue_handle = xQueueCreate(QUEUE_SIZE, sizeof(__measure_snapshot));
+		if (nullptr == queue_handle)
 		{
-			heap_caps_free(_channels_data);
-			_channels_data = nullptr;
+			heap_caps_free(channels_data);
+			channels_data = nullptr;
 			return ESP_FAIL;
 		}
 		ROBO_ADC::set(CHANNELS, MAX_STORE_BUF_SIZE, CONV_FRAME_SIZE, SAMPLE_FREQ_HZ, ADC_ATTEN_DB_12, NULL);
@@ -61,15 +61,15 @@ namespace CONTROL_voltage_measure
 	static void publish_results()
 	{
 		__measure_snapshot snapshot{};
-		std::memcpy(snapshot.results_, _measure_results, sizeof(_measure_results));
+		std::memcpy(snapshot.results_, measure_results, sizeof(measure_results));
 		snapshot.timestamp_micros_ = ROBO_timer::micros();
-		xQueueOverwrite(_queue_handle, &snapshot);
+		xQueueOverwrite(queue_handle, &snapshot);
 	}
 	static bool read_ADC(const ROBO_timer::tick_t start_micros)
 	{
 		while (!ROBO_timer::exceeded(ROBO_timer::micros(), start_micros, MEASURE_TIMEOUT_MICROS))
 		{
-			const esp_err_t err = ROBO_ADC::read(buffer, BUFFER_SIZE, _results);
+			const esp_err_t err = ROBO_ADC::read(buffer, BUFFER_SIZE, results);
 			if (ESP_OK == err)
 			{
 				return true;
@@ -82,24 +82,24 @@ namespace CONTROL_voltage_measure
 		}
 		ROBO_ADC::stop();
 		ROBO_ADC::flush();
-		_reset = true;
-		std::fill_n(_measure_results, CHANNELS, __measure_result{});
+		reset = true;
+		std::fill_n(measure_results, CHANNELS, __measure_result{});
 		publish_results();
 		return false;
 	}
 	void process()
 	{
 		const auto start_micros = ROBO_timer::micros();
-		if (_reset)
+		if (reset)
 		{
-			_completed_channels_counter = 0;
+			completed_channels_counter = 0;
 			for (int channel = 0; channel < CHANNELS; ++channel)
 			{
-				_channels_data[channel].samples_ = 0;
-				_channels_data[channel].D_filtered_ = 0;
-				_channels_data[channel].D_sum_ = 0;
-				_channels_data[channel].D_average_ = 0;
-				_channels_data[channel].completed_ = false;
+				channels_data[channel].samples_ = 0;
+				channels_data[channel].D_filtered_ = 0;
+				channels_data[channel].D_sum_ = 0;
+				channels_data[channel].D_average_ = 0;
+				channels_data[channel].completed_ = false;
 			}
 			ROBO_ADC::start();
 			int idle_samples = 0;
@@ -109,9 +109,9 @@ namespace CONTROL_voltage_measure
 				{
 					return;
 				}
-				idle_samples += _results / SOC_ADC_DIGI_RESULT_BYTES;
+				idle_samples += results / SOC_ADC_DIGI_RESULT_BYTES;
 			}
-			_reset = false;
+			reset = false;
 		}
 		while (true)
 		{
@@ -119,7 +119,7 @@ namespace CONTROL_voltage_measure
 			{
 				return;
 			}
-			for (int i = 0; i < _results; i += SOC_ADC_DIGI_RESULT_BYTES)
+			for (int i = 0; i < results; i += SOC_ADC_DIGI_RESULT_BYTES)
 			{
 				const auto* adc_digi_output_data = reinterpret_cast<const adc_digi_output_data_t*>(&buffer[i]);
 #if CONFIG_IDF_TARGET_ESP32S2
@@ -133,7 +133,7 @@ namespace CONTROL_voltage_measure
 				{
 					continue;
 				}
-				__channel_data& channel_data = _channels_data[channel];
+				__channel_data& channel_data = channels_data[channel];
 				if (!channel_data.completed_)
 				{
 					channel_data.D_filtered_ = channel_data.samples_ ? (1.0f - DIGITAL_FILTER_COEFFICIENT) * static_cast<float>(raw) + DIGITAL_FILTER_COEFFICIENT * static_cast<float>(channel_data.D_filtered_) : raw;
@@ -144,11 +144,11 @@ namespace CONTROL_voltage_measure
 					{
 						channel_data.D_average_ = channel_data.D_sum_ / SAMPLES_PER_MEASURE;
 						channel_data.completed_ = true;
-						++_completed_channels_counter;
+						++completed_channels_counter;
 					}
 				}
 			}
-			if (CHANNELS == _completed_channels_counter)
+			if (CHANNELS == completed_channels_counter)
 			{
 				break;
 			}
@@ -156,7 +156,7 @@ namespace CONTROL_voltage_measure
 		ROBO_ADC::stop();
 		for (int channel = 0; channel < CHANNELS; ++channel)
 		{
-			const __channel_data& channel_data = _channels_data[channel];
+			const __channel_data& channel_data = channels_data[channel];
 			__states state = __states::MINIMAL_DEVIATION;
 			int count_maximum = 0;
 			int count_minimum = 0;
@@ -229,8 +229,8 @@ namespace CONTROL_voltage_measure
 			}
 			if (period_count > 0 && period_sum > 0 && phase >= period_sum && count_minimum >= MINIMAL_CYCLES && count_maximum >= MINIMAL_CYCLES && count_minimum <= MAXIMAL_CYCLES && count_maximum <= MAXIMAL_CYCLES)
 			{
-				_measure_results[channel].valid_ = true;
-				_measure_results[channel].phase_ = phase;
+				measure_results[channel].valid_ = true;
+				measure_results[channel].phase_ = phase;
 				uint64_t sum = 0;
 				uint64_t sum_squared = 0;
 				for (int i = phase - period_sum; i < phase; ++i)
@@ -239,19 +239,19 @@ namespace CONTROL_voltage_measure
 					sum += D;
 					sum_squared += D * D;
 				}
-				_measure_results[channel].amplitude_ = static_cast<int>(std::sqrt(8.0f * static_cast<float>(sum_squared * period_sum - sum * sum) / (period_sum * period_sum)));
-				_measure_results[channel].period_ = period_count ? static_cast<float>(period_sum) / period_count : -1.0f;
+				measure_results[channel].amplitude_ = static_cast<int>(std::sqrt(8.0f * static_cast<float>(sum_squared * period_sum - sum * sum) / (period_sum * period_sum)));
+				measure_results[channel].period_ = period_count ? static_cast<float>(period_sum) / period_count : -1.0f;
 			}
 			else
 			{
-				_measure_results[channel].valid_ = false;
-				_measure_results[channel].phase_ = -1;
-				_measure_results[channel].amplitude_ = -1;
-				_measure_results[channel].period_ = -1.0f;
+				measure_results[channel].valid_ = false;
+				measure_results[channel].phase_ = -1;
+				measure_results[channel].amplitude_ = -1;
+				measure_results[channel].period_ = -1.0f;
 			}
 		}
 		publish_results();
-		_reset = true;
+		reset = true;
 	}
 }
 
@@ -269,7 +269,7 @@ void CONTROL_power_control::process_raw()
 {
     namespace measure = CONTROL_voltage_measure;
     measure::__measure_snapshot snapshot{};
-    const bool received = xQueueReceive(measure::_queue_handle, &snapshot, 0) == pdTRUE;
+    const bool received = xQueueReceive(measure::queue_handle, &snapshot, 0) == pdTRUE;
     const auto now = ROBO_timer::micros();
     if (received && !ROBO_timer::exceeded(now, snapshot.timestamp_micros_, measure::RESULT_TIMEOUT_MICROS))
     {

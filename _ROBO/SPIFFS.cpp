@@ -4,10 +4,10 @@
 
 namespace ROBO_SPIFFS
 {
-	static bool _mounted{false};
+	static bool is_mounted{false};
 	void mount()
 	{
-		if (_mounted)
+		if (is_mounted)
 		{
 			return;
 		}
@@ -18,10 +18,10 @@ namespace ROBO_SPIFFS
 		_esp_vfs_spiffs_conf.format_if_mount_failed = FORMAT_IF_MOUNT_FAILED;
 		ESP_ERROR_CHECK(esp_vfs_spiffs_register(&_esp_vfs_spiffs_conf));
 		ESP_ERROR_CHECK(esp_spiffs_check(_esp_vfs_spiffs_conf.partition_label));
-		_mounted = true;
+		is_mounted = true;
 	}
 	bool mounted()
 	{
-		return _mounted;
+		return is_mounted;
 	}
 }

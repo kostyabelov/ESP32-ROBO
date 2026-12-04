@@ -80,26 +80,26 @@ static constexpr auto BEEPER_REPEATS_SHORT = 3;
 static constexpr auto BEEPER_REPEATS_LONG = 10;
 
 // BASE
-static ROBO_NVS_SPIFFS _BASE_NVS;
-static CONTROL_settings _BASE_settings(_BASE_NVS);
+static ROBO_NVS_SPIFFS BASE_NVS;
+static CONTROL_settings BASE_settings(BASE_NVS);
 
 // SYSTEM
-static ROBO_IPS_240x240_I2C _IPS_240x240(_BASE_settings);
-static ROBO_DS3231 _SYSTEM_DS3231(_BASE_settings);
-static ROBO_AHT21 _SYSTEM_AHT21(_BASE_settings);
-static ROBO_BMP280 _SYSTEM_BMP280(_BASE_settings);
-static ROBO_SIM800L _SYSTEM_SIM800L(_BASE_settings, SIM800L_UART_NUM, SIM800L_TX_GPIO_NUM, SIM800L_RX_GPIO_NUM, SIM800L_RST_GPIO_NUM);
-static ROBO_beeper _SYSTEM_beeper(_BASE_settings, BEEPER_GPIO_NUM);
-static ROBO_WIFI _SYSTEM_WIFI(_BASE_settings);
-static ROBO_SNTP_protocol _SYSTEM_SNTP_protocol(_BASE_settings);
-static ROBO_SNTP _SYSTEM_SNTP(_BASE_settings, _SYSTEM_SNTP_protocol);
-static CONTROL_power_control _SYSTEM_power_control(_BASE_settings);
-static CONTROL _SYSTEM_control(_SYSTEM_AHT21, _SYSTEM_BMP280, _SYSTEM_SIM800L, _BASE_settings, _SYSTEM_power_control);
-static auto& _SYSTEM_MQTT_topics = CONTROL_MQTT_topics::instance();
-static auto& _SYSTEM_MQTT_processor = CONTROL_MQTT_processor::instance(_BASE_settings, _SYSTEM_MQTT_topics, _SYSTEM_control);
-static CONTROL_SMS _SYSTEM_SMS(_BASE_settings, _SYSTEM_control, _SYSTEM_MQTT_processor);
-static CONTROL_CLI _SYSTEM_CLI(_BASE_settings, _SYSTEM_control);
-static ROBO_base_thread _SYSTEM_timer_1_second;
+static ROBO_IPS_240x240_I2C IPS_240x240(BASE_settings);
+static ROBO_DS3231 SYSTEM_DS3231(BASE_settings);
+static ROBO_AHT21 SYSTEM_AHT21(BASE_settings);
+static ROBO_BMP280 SYSTEM_BMP280(BASE_settings);
+static ROBO_SIM800L SYSTEM_SIM800L(BASE_settings, SIM800L_UART_NUM, SIM800L_TX_GPIO_NUM, SIM800L_RX_GPIO_NUM, SIM800L_RST_GPIO_NUM);
+static ROBO_beeper SYSTEM_beeper(BASE_settings, BEEPER_GPIO_NUM);
+static ROBO_WIFI SYSTEM_WIFI(BASE_settings);
+static ROBO_SNTP_protocol SYSTEM_SNTP_protocol(BASE_settings);
+static ROBO_SNTP SYSTEM_SNTP(BASE_settings, SYSTEM_SNTP_protocol);
+static CONTROL_power_control SYSTEM_power_control(BASE_settings);
+static CONTROL SYSTEM_control(SYSTEM_AHT21, SYSTEM_BMP280, SYSTEM_SIM800L, BASE_settings, SYSTEM_power_control);
+static auto& SYSTEM_MQTT_topics = CONTROL_MQTT_topics::instance();
+static auto& SYSTEM_MQTT_processor = CONTROL_MQTT_processor::instance(BASE_settings, SYSTEM_MQTT_topics, SYSTEM_control);
+static CONTROL_SMS SYSTEM_SMS(BASE_settings, SYSTEM_control, SYSTEM_MQTT_processor);
+static CONTROL_CLI SYSTEM_CLI(BASE_settings, SYSTEM_control);
+static ROBO_base_thread SYSTEM_timer_1_second;
 
 // DISPLAY
 namespace __DISPLAY
@@ -119,12 +119,12 @@ namespace __DISPLAY
 	};
 }
 
-static ROBO_DISPLAY_WIFI _DISPLAY_WIFI(_BASE_settings, _IPS_240x240);
-static ROBO_DISPLAY_MQTT _DISPLAY_MQTT(_BASE_settings, _IPS_240x240, _SYSTEM_MQTT_processor);
-static ROBO_DISPLAY_SNTP _DISPLAY_SNTP(_BASE_settings, _IPS_240x240, _SYSTEM_SNTP);
-static ROBO_DISPLAY_date_time _DISPLAY_date_time(_BASE_settings, _IPS_240x240);
-static ROBO_DISPLAY_GSM _DISPLAY_GSM(_BASE_settings, _IPS_240x240, _SYSTEM_SIM800L);
-static ROBO_DISPLAY_parameter _DISPLAY_Ti(_BASE_settings, _IPS_240x240,
+static ROBO_DISPLAY_WIFI DISPLAY_WIFI(BASE_settings, IPS_240x240);
+static ROBO_DISPLAY_MQTT DISPLAY_MQTT(BASE_settings, IPS_240x240, SYSTEM_MQTT_processor);
+static ROBO_DISPLAY_SNTP DISPLAY_SNTP(BASE_settings, IPS_240x240, SYSTEM_SNTP);
+static ROBO_DISPLAY_date_time DISPLAY_date_time(BASE_settings, IPS_240x240);
+static ROBO_DISPLAY_GSM DISPLAY_GSM(BASE_settings, IPS_240x240, SYSTEM_SIM800L);
+static ROBO_DISPLAY_parameter DISPLAY_Ti(BASE_settings, IPS_240x240,
 	{
 		.header_
 		{
@@ -141,7 +141,7 @@ static ROBO_DISPLAY_parameter _DISPLAY_Ti(_BASE_settings, _IPS_240x240,
 		}
 	}
 );
-static ROBO_DISPLAY_parameter _DISPLAY_Hi(_BASE_settings, _IPS_240x240,
+static ROBO_DISPLAY_parameter DISPLAY_Hi(BASE_settings, IPS_240x240,
 	{
 		.header_
 		{
@@ -158,7 +158,7 @@ static ROBO_DISPLAY_parameter _DISPLAY_Hi(_BASE_settings, _IPS_240x240,
 		}
 	}
 );
-static ROBO_DISPLAY_parameter _DISPLAY_To(_BASE_settings, _IPS_240x240,
+static ROBO_DISPLAY_parameter DISPLAY_To(BASE_settings, IPS_240x240,
 	{
 		.header_
 		{
@@ -175,7 +175,7 @@ static ROBO_DISPLAY_parameter _DISPLAY_To(_BASE_settings, _IPS_240x240,
 		}
 	}
 );
-static ROBO_DISPLAY_parameter _DISPLAY_Ho(_BASE_settings, _IPS_240x240,
+static ROBO_DISPLAY_parameter DISPLAY_Ho(BASE_settings, IPS_240x240,
 	{
 		.header_
 		{
@@ -192,7 +192,7 @@ static ROBO_DISPLAY_parameter _DISPLAY_Ho(_BASE_settings, _IPS_240x240,
 		}
 	}
 );
-static ROBO_DISPLAY_parameter _DISPLAY_P(_BASE_settings, _IPS_240x240,
+static ROBO_DISPLAY_parameter DISPLAY_P(BASE_settings, IPS_240x240,
 	{
 		.header_
 		{
@@ -209,7 +209,7 @@ static ROBO_DISPLAY_parameter _DISPLAY_P(_BASE_settings, _IPS_240x240,
 		}
 	}
 );
-static ROBO_DISPLAY_parameter _DISPLAY_header_L(_BASE_settings, _IPS_240x240,
+static ROBO_DISPLAY_parameter DISPLAY_header_L(BASE_settings, IPS_240x240,
 	{
 		.header_
 		{
@@ -221,7 +221,7 @@ static ROBO_DISPLAY_parameter _DISPLAY_header_L(_BASE_settings, _IPS_240x240,
 		}
 	}
 );
-static ROBO_DISPLAY_parameter _DISPLAY_header_S_L(_BASE_settings, _IPS_240x240,
+static ROBO_DISPLAY_parameter DISPLAY_header_S_L(BASE_settings, IPS_240x240,
 	{
 		.header_
 		{
@@ -235,7 +235,7 @@ static ROBO_DISPLAY_parameter _DISPLAY_header_S_L(_BASE_settings, _IPS_240x240,
 		.visible_ = false
 	}
 );
-static ROBO_DISPLAY_parameter _DISPLAY_header_S(_BASE_settings, _IPS_240x240,
+static ROBO_DISPLAY_parameter DISPLAY_header_S(BASE_settings, IPS_240x240,
 	{
 		.header_
 		{
@@ -248,7 +248,7 @@ static ROBO_DISPLAY_parameter _DISPLAY_header_S(_BASE_settings, _IPS_240x240,
 		}
 	}
 );
-static ROBO_DISPLAY_parameter _DISPLAY_header_S_G(_BASE_settings, _IPS_240x240,
+static ROBO_DISPLAY_parameter DISPLAY_header_S_G(BASE_settings, IPS_240x240,
 	{
 		.header_
 		{
@@ -262,7 +262,7 @@ static ROBO_DISPLAY_parameter _DISPLAY_header_S_G(_BASE_settings, _IPS_240x240,
 		.visible_ = false
 	}
 );
-static ROBO_DISPLAY_parameter _DISPLAY_header_G(_BASE_settings, _IPS_240x240,
+static ROBO_DISPLAY_parameter DISPLAY_header_G(BASE_settings, IPS_240x240,
 	{
 		.header_
 		{
@@ -274,7 +274,7 @@ static ROBO_DISPLAY_parameter _DISPLAY_header_G(_BASE_settings, _IPS_240x240,
 		}
 	}
 );
-static ROBO_DISPLAY_parameter _DISPLAY_L1(_BASE_settings, _IPS_240x240,
+static ROBO_DISPLAY_parameter DISPLAY_L1(BASE_settings, IPS_240x240,
 	{
 		.header_
 		{
@@ -288,7 +288,7 @@ static ROBO_DISPLAY_parameter _DISPLAY_L1(_BASE_settings, _IPS_240x240,
 		}
 	}
 );
-static ROBO_DISPLAY_parameter _DISPLAY_L2(_BASE_settings, _IPS_240x240,
+static ROBO_DISPLAY_parameter DISPLAY_L2(BASE_settings, IPS_240x240,
 	{
 		.header_
 		{
@@ -302,7 +302,7 @@ static ROBO_DISPLAY_parameter _DISPLAY_L2(_BASE_settings, _IPS_240x240,
 		}
 	}
 );
-static ROBO_DISPLAY_parameter _DISPLAY_L3(_BASE_settings, _IPS_240x240,
+static ROBO_DISPLAY_parameter DISPLAY_L3(BASE_settings, IPS_240x240,
 	{
 		.header_
 		{
@@ -316,7 +316,7 @@ static ROBO_DISPLAY_parameter _DISPLAY_L3(_BASE_settings, _IPS_240x240,
 		}
 	}
 );
-static ROBO_DISPLAY_parameter _DISPLAY_G(_BASE_settings, _IPS_240x240,
+static ROBO_DISPLAY_parameter DISPLAY_G(BASE_settings, IPS_240x240,
 	{
 		.header_
 		{
@@ -330,7 +330,7 @@ static ROBO_DISPLAY_parameter _DISPLAY_G(_BASE_settings, _IPS_240x240,
 		}
 	}
 );
-static ROBO_DISPLAY_parameter _DISPLAY_S1(_BASE_settings, _IPS_240x240,
+static ROBO_DISPLAY_parameter DISPLAY_S1(BASE_settings, IPS_240x240,
 	{
 		.header_
 		{
@@ -345,7 +345,7 @@ static ROBO_DISPLAY_parameter _DISPLAY_S1(_BASE_settings, _IPS_240x240,
 		}
 	}
 );
-static ROBO_DISPLAY_parameter _DISPLAY_S2(_BASE_settings, _IPS_240x240,
+static ROBO_DISPLAY_parameter DISPLAY_S2(BASE_settings, IPS_240x240,
 	{
 		.header_
 		{
@@ -360,7 +360,7 @@ static ROBO_DISPLAY_parameter _DISPLAY_S2(_BASE_settings, _IPS_240x240,
 		}
 	}
 );
-static ROBO_DISPLAY_parameter _DISPLAY_S3(_BASE_settings, _IPS_240x240,
+static ROBO_DISPLAY_parameter DISPLAY_S3(BASE_settings, IPS_240x240,
 	{
 		.header_
 		{
@@ -378,16 +378,16 @@ static ROBO_DISPLAY_parameter _DISPLAY_S3(_BASE_settings, _IPS_240x240,
 
 static constexpr auto AUXILARY_TASK_NAME = "auxilary";
 static constexpr auto AUXILARY_STACK_SIZE = 2048;
-static TaskHandle_t _auxilary_task_handle{};
-static StackType_t* _auxilary_stack{};
-static StaticTask_t _auxilary_static_task{};
+static TaskHandle_t auxilary_task_handle{};
+static StackType_t* auxilary_stack{};
+static StaticTask_t auxilary_static_task{};
 
 static void auxilary(void* args)
 {
 	while (true)
 	{
 		CONTROL_voltage_measure::process();
-		_SYSTEM_beeper.process();
+		SYSTEM_beeper.process();
 	}
 }
 
@@ -399,63 +399,63 @@ extern "C" void app_main()
 	ROBO_NVS::initialize();
 	ROBO_SPIFFS::mount();
 	ESP_ERROR_CHECK(ROBO_I2C::initialize(I2C_SDA_GPIO_NUM, I2C_SCL_GPIO_NUM));
-	ESP_ERROR_CHECK(_BASE_NVS.initialize());
-	_BASE_settings.set_RESET(ROBO_GPIO::get_level(RESET_GPIO_NUM) == ROBO_GPIO::__level::LOW);
-	ESP_ERROR_CHECK(_BASE_settings.initialize());
+	ESP_ERROR_CHECK(BASE_NVS.initialize());
+	BASE_settings.set_RESET(ROBO_GPIO::get_level(RESET_GPIO_NUM) == ROBO_GPIO::__level::LOW);
+	ESP_ERROR_CHECK(BASE_settings.initialize());
 	ROBO_flags::settings_changed.set();
-	ROBO_date_time::TZ_set(_BASE_settings.TZ());
+	ROBO_date_time::TZ_set(BASE_settings.TZ());
 	ROBO_date_time::set();
 
 	// SYSTEM
 	int _voltage_measures = 0;
 	ROBO_timer_optional_t _last_change_connection_seconds = std::nullopt;
 	std::optional<CONTROL::__S_connection> _last_S_connection;
-	if (const esp_err_t err = _SYSTEM_DS3231.initialize(); err != ESP_OK)
+	if (const esp_err_t err = SYSTEM_DS3231.initialize(); err != ESP_OK)
 	{
 		ESP_LOGW(TAG, "DS3231 init failed: %s", esp_err_to_name(err));
 	}
-	_SYSTEM_AHT21.initialize();
-	_SYSTEM_AHT21.set_interval_millis(SENSORS_UPDATE_INTERVAL_MILLIS);
-	_SYSTEM_BMP280.initialize();
-	_SYSTEM_BMP280.set_interval_millis(SENSORS_UPDATE_INTERVAL_MILLIS);
-	_SYSTEM_SIM800L.initialize();
-	_SYSTEM_beeper.initialize();
-	_SYSTEM_beeper.set_frequency(_BASE_settings.beeper_frequency());
-	_SYSTEM_beeper.set_disabled(_BASE_settings.beeper_disabled());
-	_SYSTEM_WIFI.initialize();
-	_SYSTEM_SNTP.initialize();
-	_SYSTEM_power_control.initialize();
-	_SYSTEM_MQTT_topics.set_SITE_UNIT(_BASE_settings.MQTT_site(), _BASE_settings.MQTT_unit());
-	ESP_ERROR_CHECK(_SYSTEM_MQTT_processor.initialize());
-	_SYSTEM_CLI.initialize();
-	_SYSTEM_timer_1_second.set_interval_seconds(TIMER_1_SECOND_INTERVAL_SECONDS);
-	_SYSTEM_timer_1_second.set_as_timer();
+	SYSTEM_AHT21.initialize();
+	SYSTEM_AHT21.set_interval_millis(SENSORS_UPDATE_INTERVAL_MILLIS);
+	SYSTEM_BMP280.initialize();
+	SYSTEM_BMP280.set_interval_millis(SENSORS_UPDATE_INTERVAL_MILLIS);
+	SYSTEM_SIM800L.initialize();
+	SYSTEM_beeper.initialize();
+	SYSTEM_beeper.set_frequency(BASE_settings.beeper_frequency());
+	SYSTEM_beeper.set_disabled(BASE_settings.beeper_disabled());
+	SYSTEM_WIFI.initialize();
+	SYSTEM_SNTP.initialize();
+	SYSTEM_power_control.initialize();
+	SYSTEM_MQTT_topics.set_SITE_UNIT(BASE_settings.MQTT_site(), BASE_settings.MQTT_unit());
+	ESP_ERROR_CHECK(SYSTEM_MQTT_processor.initialize());
+	SYSTEM_CLI.initialize();
+	SYSTEM_timer_1_second.set_interval_seconds(TIMER_1_SECOND_INTERVAL_SECONDS);
+	SYSTEM_timer_1_second.set_as_timer();
 
 	// AUXILARY
 	ESP_ERROR_CHECK(CONTROL_voltage_measure::initialize());
-	_auxilary_stack = static_cast<StackType_t*>(heap_caps_malloc_prefer(AUXILARY_STACK_SIZE * sizeof(StackType_t), 2, MALLOC_CAP_DEFAULT | MALLOC_CAP_SPIRAM, MALLOC_CAP_DEFAULT | MALLOC_CAP_INTERNAL));
-	ESP_ERROR_CHECK(_auxilary_stack != nullptr ? ESP_OK : ESP_ERR_NO_MEM);
+	auxilary_stack = static_cast<StackType_t*>(heap_caps_malloc_prefer(AUXILARY_STACK_SIZE * sizeof(StackType_t), 2, MALLOC_CAP_DEFAULT | MALLOC_CAP_SPIRAM, MALLOC_CAP_DEFAULT | MALLOC_CAP_INTERNAL));
+	ESP_ERROR_CHECK(auxilary_stack != nullptr ? ESP_OK : ESP_ERR_NO_MEM);
 #if CONFIG_IDF_TARGET_ESP32S2
-	_auxilary_task_handle = xTaskCreateStatic(auxilary, AUXILARY_TASK_NAME, AUXILARY_STACK_SIZE, NULL, uxTaskPriorityGet(NULL), _auxilary_stack, &_auxilary_static_task);
+	auxilary_task_handle = xTaskCreateStatic(auxilary, AUXILARY_TASK_NAME, AUXILARY_STACK_SIZE, NULL, uxTaskPriorityGet(NULL), auxilary_stack, &auxilary_static_task);
 #else
-	_auxilary_task_handle = xTaskCreateStaticPinnedToCore(auxilary, AUXILARY_TASK_NAME, AUXILARY_STACK_SIZE, NULL, uxTaskPriorityGet(NULL), _auxilary_stack, &_auxilary_static_task, 1);
+	auxilary_task_handle = xTaskCreateStaticPinnedToCore(auxilary, AUXILARY_TASK_NAME, AUXILARY_STACK_SIZE, NULL, uxTaskPriorityGet(NULL), auxilary_stack, &auxilary_static_task, 1);
 #endif
-	ESP_ERROR_CHECK(_auxilary_task_handle != nullptr ? ESP_OK : ESP_FAIL);
+	ESP_ERROR_CHECK(auxilary_task_handle != nullptr ? ESP_OK : ESP_FAIL);
 
 	// DISPLAY
-	if (const esp_err_t err = _IPS_240x240.initialize(); err != ESP_OK)
+	if (const esp_err_t err = IPS_240x240.initialize(); err != ESP_OK)
 	{
 		ESP_LOGW(TAG, "IPS_240x240 init failed: %s", esp_err_to_name(err));
 	}
-	_IPS_240x240.set_striked_out_color(ROBO_IPS_240x240::COLOR_RED);
-	_DISPLAY_WIFI.initialize();
-	_DISPLAY_GSM.initialize();
-	_DISPLAY_MQTT.initialize();
-	_DISPLAY_SNTP.initialize();
-	_DISPLAY_date_time.initialize();
-	_IPS_240x240.set_mode(_BASE_settings.display_mode());
-	_IPS_240x240.set_detect_range(_BASE_settings.display_detect_range());
-	_IPS_240x240.set_delay(_BASE_settings.display_delay());
+	IPS_240x240.set_striked_out_color(ROBO_IPS_240x240::COLOR_RED);
+	DISPLAY_WIFI.initialize();
+	DISPLAY_GSM.initialize();
+	DISPLAY_MQTT.initialize();
+	DISPLAY_SNTP.initialize();
+	DISPLAY_date_time.initialize();
+	IPS_240x240.set_mode(BASE_settings.display_mode());
+	IPS_240x240.set_detect_range(BASE_settings.display_detect_range());
+	IPS_240x240.set_delay(BASE_settings.display_delay());
 
 	// LOG
 	if (ESP_LOG_GPIO_OFF)
@@ -477,59 +477,59 @@ extern "C" void app_main()
 	for (;;)
 	{
 		// BASE
-		if (_BASE_settings.idle())
+		if (BASE_settings.idle())
 		{
 			if (ROBO_flags::settings_changed.is_set_reset())
 			{
-				_BASE_settings.write();
+				BASE_settings.write();
 			}
 		}
-		_BASE_settings.process();
+		BASE_settings.process();
 		ROBO_date_time::set();
 
 		// SYSTEM
-		_SYSTEM_DS3231.process();
-		_SYSTEM_AHT21.process();
-		_SYSTEM_BMP280.process();
-		_SYSTEM_SIM800L.process();
-		_SYSTEM_WIFI.process();
-		_SYSTEM_SNTP.process();
-		_SYSTEM_power_control.process();
-		_SYSTEM_MQTT_processor.process();
-		_SYSTEM_CLI.process();
-		_SYSTEM_timer_1_second.process();
+		SYSTEM_DS3231.process();
+		SYSTEM_AHT21.process();
+		SYSTEM_BMP280.process();
+		SYSTEM_SIM800L.process();
+		SYSTEM_WIFI.process();
+		SYSTEM_SNTP.process();
+		SYSTEM_power_control.process();
+		SYSTEM_MQTT_processor.process();
+		SYSTEM_CLI.process();
+		SYSTEM_timer_1_second.process();
 
 		// ACTIONS
 		if (CONTROL_CLI::__actions::beeper_test.is_set_reset())
 		{
-			_SYSTEM_beeper.set_sequence(&TEST_SEQUENCE, BEEPER_REPEATS_SHORT);
+			SYSTEM_beeper.set_sequence(&TEST_SEQUENCE, BEEPER_REPEATS_SHORT);
 		}
 
 		// FIELDS
 		if (HOME_settings::__fields::display_mode.is_set_reset())
 		{
-			_IPS_240x240.set_mode(_BASE_settings.display_mode());
+			IPS_240x240.set_mode(BASE_settings.display_mode());
 			HOME_MQTT_processor::__publish::display_mode.set();
 		}
 		if (HOME_settings::__fields::display_detect_range.is_set_reset())
 		{
-			_IPS_240x240.set_detect_range(_BASE_settings.display_detect_range());
+			IPS_240x240.set_detect_range(BASE_settings.display_detect_range());
 		}
 		if (HOME_settings::__fields::display_delay.is_set_reset())
 		{
-			_IPS_240x240.set_delay(_BASE_settings.display_delay());
+			IPS_240x240.set_delay(BASE_settings.display_delay());
 		}
 		if (CONTROL_settings::__fields::beeper_frequency.is_set_reset())
 		{
-			_SYSTEM_beeper.set_frequency(_BASE_settings.beeper_frequency());
+			SYSTEM_beeper.set_frequency(BASE_settings.beeper_frequency());
 		}
 		if (CONTROL_settings::__fields::beeper_disabled.is_set_reset())
 		{
-			_SYSTEM_beeper.set_disabled(_BASE_settings.beeper_disabled());
+			SYSTEM_beeper.set_disabled(BASE_settings.beeper_disabled());
 		}
 
 		// EVENTS
-		if (_SYSTEM_timer_1_second.ready())
+		if (SYSTEM_timer_1_second.ready())
 		{
 			CONTROL_MQTT_processor::__publish::S_connection.set();
 			if (VOLTAGE_MEASURES_MINIMAL == _voltage_measures)
@@ -566,58 +566,58 @@ extern "C" void app_main()
 			};
 			int V{};
 			// L1
-			V = _SYSTEM_control.voltage(CONTROL::ADC_CHANNELS::L1);
-			_DISPLAY_L1.set_value_color(V_color(V));
-			_DISPLAY_L1.set_value(V_text(V));
+			V = SYSTEM_control.voltage(CONTROL::ADC_CHANNELS::L1);
+			DISPLAY_L1.set_value_color(V_color(V));
+			DISPLAY_L1.set_value(V_text(V));
 			// L2
-			V = _SYSTEM_control.voltage(CONTROL::ADC_CHANNELS::L2);
-			_DISPLAY_L2.set_value_color(V_color(V));
-			_DISPLAY_L2.set_value(V_text(V));
+			V = SYSTEM_control.voltage(CONTROL::ADC_CHANNELS::L2);
+			DISPLAY_L2.set_value_color(V_color(V));
+			DISPLAY_L2.set_value(V_text(V));
 			// L3
-			V = _SYSTEM_control.voltage(CONTROL::ADC_CHANNELS::L3);
-			_DISPLAY_L3.set_value_color(V_color(V));
-			_DISPLAY_L3.set_value(V_text(V));
+			V = SYSTEM_control.voltage(CONTROL::ADC_CHANNELS::L3);
+			DISPLAY_L3.set_value_color(V_color(V));
+			DISPLAY_L3.set_value(V_text(V));
 			// G
-			V = _SYSTEM_control.voltage(CONTROL::ADC_CHANNELS::G);
-			_DISPLAY_G.set_value_color(V_color(V));
-			_DISPLAY_G.set_value(V_text(V));
+			V = SYSTEM_control.voltage(CONTROL::ADC_CHANNELS::G);
+			DISPLAY_G.set_value_color(V_color(V));
+			DISPLAY_G.set_value(V_text(V));
 			// S1
-			V = _SYSTEM_control.voltage(CONTROL::ADC_CHANNELS::S1);
-			_DISPLAY_S1.set_value(V_text(V));
+			V = SYSTEM_control.voltage(CONTROL::ADC_CHANNELS::S1);
+			DISPLAY_S1.set_value(V_text(V));
 			// S2
-			V = _SYSTEM_control.voltage(CONTROL::ADC_CHANNELS::S2);
-			_DISPLAY_S2.set_value(V_text(V));
+			V = SYSTEM_control.voltage(CONTROL::ADC_CHANNELS::S2);
+			DISPLAY_S2.set_value(V_text(V));
 			// S3
-			V = _SYSTEM_control.voltage(CONTROL::ADC_CHANNELS::S3);
-			_DISPLAY_S3.set_value(V_text(V));
-			const float_optional_t To = _SYSTEM_MQTT_processor.WST_temperature();
-			_DISPLAY_To.set_value(To ? string_optional_t(std::string(To < 0.0f ? "-" : (0.0f == To) ? " " : "+") + std::format("{:4.1f}", std::abs(*To))) : std::nullopt);
-			const float_optional_t Ho = _SYSTEM_MQTT_processor.WST_humidity();
-			_DISPLAY_Ho.set_value(Ho ? string_optional_t(std::format("{:5.1f}", std::abs(*Ho))) : std::nullopt);
+			V = SYSTEM_control.voltage(CONTROL::ADC_CHANNELS::S3);
+			DISPLAY_S3.set_value(V_text(V));
+			const float_optional_t To = SYSTEM_MQTT_processor.WST_temperature();
+			DISPLAY_To.set_value(To ? string_optional_t(std::string(To < 0.0f ? "-" : (0.0f == To) ? " " : "+") + std::format("{:4.1f}", std::abs(*To))) : std::nullopt);
+			const float_optional_t Ho = SYSTEM_MQTT_processor.WST_humidity();
+			DISPLAY_Ho.set_value(Ho ? string_optional_t(std::format("{:5.1f}", std::abs(*Ho))) : std::nullopt);
 		}
 		if (ROBO_SNTP::__flags::time_updated.is_set_reset())
 		{
-			if (const esp_err_t err = _SYSTEM_DS3231.update(); err != ESP_OK)
+			if (const esp_err_t err = SYSTEM_DS3231.update(); err != ESP_OK)
 			{
 				ESP_LOGW(TAG, "DS3231 update failed: %s", esp_err_to_name(err));
 			}
 		}
-		if (_SYSTEM_AHT21.ready())
+		if (SYSTEM_AHT21.ready())
 		{
-			const float_optional_t Ti = _SYSTEM_AHT21.temperature();
-			_DISPLAY_Ti.set_value(Ti ? string_optional_t(std::string(Ti < 0.0 ? "-" : (0.0 == Ti) ? " " : "+") + std::format("{:4.1f}", std::abs(*Ti))) : std::nullopt);
+			const float_optional_t Ti = SYSTEM_AHT21.temperature();
+			DISPLAY_Ti.set_value(Ti ? string_optional_t(std::string(Ti < 0.0 ? "-" : (0.0 == Ti) ? " " : "+") + std::format("{:4.1f}", std::abs(*Ti))) : std::nullopt);
 			HOME_MQTT_processor::__publish::temperature.set();
-			const float_optional_t Hi = _SYSTEM_AHT21.humidity();
-			_DISPLAY_Hi.set_value(Hi ? string_optional_t(std::format("{:5.1f}", std::abs(*Hi))) : std::nullopt);
+			const float_optional_t Hi = SYSTEM_AHT21.humidity();
+			DISPLAY_Hi.set_value(Hi ? string_optional_t(std::format("{:5.1f}", std::abs(*Hi))) : std::nullopt);
 			HOME_MQTT_processor::__publish::humidity.set();
 		}
-		if (_SYSTEM_BMP280.ready())
+		if (SYSTEM_BMP280.ready())
 		{
-			const float_optional_t P = _SYSTEM_BMP280.pressure_mmHg();
-			_DISPLAY_P.set_value(P ? string_optional_t(std::format("{:5.1f}", std::abs(*P))) : std::nullopt);
+			const float_optional_t P = SYSTEM_BMP280.pressure_mmHg();
+			DISPLAY_P.set_value(P ? string_optional_t(std::format("{:5.1f}", std::abs(*P))) : std::nullopt);
 			HOME_MQTT_processor::__publish::pressure.set();
 		}
-		if (_SYSTEM_power_control.ready())
+		if (SYSTEM_power_control.ready())
 		{
 			if (_voltage_measures < VOLTAGE_MEASURES_MINIMAL)
 			{
@@ -625,14 +625,14 @@ extern "C" void app_main()
 			}
 			else
 			{
-				_SYSTEM_control.set_measure_results();
+				SYSTEM_control.set_measure_results();
 			}
 		}
-		_SYSTEM_SMS.process();
-		if (_SYSTEM_control.L_state_changed())
+		SYSTEM_SMS.process();
+		if (SYSTEM_control.L_state_changed())
 		{
-			const int repeats = CONTROL::__L_states::POWER_ON == _SYSTEM_control.L_state_previous() ? BEEPER_REPEATS_SHORT : BEEPER_REPEATS_LONG;
-			switch (_SYSTEM_control.L_state())
+			const int repeats = CONTROL::__L_states::POWER_ON == SYSTEM_control.L_state_previous() ? BEEPER_REPEATS_SHORT : BEEPER_REPEATS_LONG;
+			switch (SYSTEM_control.L_state())
 			{
 				case CONTROL::__L_states::POWER_ON:
 					{
@@ -640,7 +640,7 @@ extern "C" void app_main()
 					}
 				case CONTROL::__L_states::UP_1_2_3:
 					{
-						_SYSTEM_beeper.set_sequence(&L_UP_SEQUENCE, repeats);
+						SYSTEM_beeper.set_sequence(&L_UP_SEQUENCE, repeats);
 						break;
 					}
 				case CONTROL::__L_states::UP_1:
@@ -650,17 +650,17 @@ extern "C" void app_main()
 				case CONTROL::__L_states::UP_1_3:
 				case CONTROL::__L_states::UP_2_3:
 					{
-						_SYSTEM_beeper.set_sequence(&L_UP_PARTIAL_SEQUENCE, repeats);
+						SYSTEM_beeper.set_sequence(&L_UP_PARTIAL_SEQUENCE, repeats);
 						break;
 					}
 				case CONTROL::__L_states::DOWN:
 					{
-						_SYSTEM_beeper.set_sequence(&L_DOWN_SEQUENCE, repeats);
+						SYSTEM_beeper.set_sequence(&L_DOWN_SEQUENCE, repeats);
 						break;
 					}
 			}
 		}
-		switch (_SYSTEM_control.L_state())
+		switch (SYSTEM_control.L_state())
 		{
 				case CONTROL::__L_states::UP_1:
 				case CONTROL::__L_states::UP_2:
@@ -670,7 +670,7 @@ extern "C" void app_main()
 				case CONTROL::__L_states::UP_2_3:
 				case CONTROL::__L_states::UP_1_2_3:
 					{
-						if (_SYSTEM_control.S_connection() != CONTROL::__S_connection::LINE)
+						if (SYSTEM_control.S_connection() != CONTROL::__S_connection::LINE)
 						{
 							const auto current_seconds = ROBO_timer::seconds();
 							if (std::nullopt == _last_change_connection_seconds)
@@ -682,7 +682,7 @@ extern "C" void app_main()
 								if (ROBO_timer::exceeded(current_seconds, *_last_change_connection_seconds, BEEPER_CHANGE_CONNECTION_INTERVAL_SECONDS))
 								{
 									_last_change_connection_seconds = current_seconds;
-									_SYSTEM_beeper.set_sequence(&L_UP_SEQUENCE, BEEPER_REPEATS_LONG);
+									SYSTEM_beeper.set_sequence(&L_UP_SEQUENCE, BEEPER_REPEATS_LONG);
 								}
 							}
 						}
@@ -699,7 +699,7 @@ extern "C" void app_main()
 						break;
 					}
 		}
-		const auto S_connection = _SYSTEM_control.S_connection();
+		const auto S_connection = SYSTEM_control.S_connection();
 		if (_last_S_connection != S_connection)
 		{
 			_last_S_connection = S_connection;
@@ -707,26 +707,26 @@ extern "C" void app_main()
 			{
 				case CONTROL::__S_connection::UNKNOWN:
 					{
-						_DISPLAY_header_S.set_header_color(HOME::DISPLAY::S_CONNECTION::COLORS::UNKNOWN);
-						_DISPLAY_header_S.set_header(HOME::DISPLAY::S_CONNECTION::HEADERS::UNKNOWN);
-						_DISPLAY_header_S_L.set_visible(false);
-						_DISPLAY_header_S_G.set_visible(false);
+						DISPLAY_header_S.set_header_color(HOME::DISPLAY::S_CONNECTION::COLORS::UNKNOWN);
+						DISPLAY_header_S.set_header(HOME::DISPLAY::S_CONNECTION::HEADERS::UNKNOWN);
+						DISPLAY_header_S_L.set_visible(false);
+						DISPLAY_header_S_G.set_visible(false);
 						break;
 					}
 				case CONTROL::__S_connection::LINE:
 					{
-						_DISPLAY_header_S.set_header_color(HOME::DISPLAY::S_CONNECTION::COLORS::LINE);
-						_DISPLAY_header_S.set_header(HOME::DISPLAY::S_CONNECTION::HEADERS::LINE);
-						_DISPLAY_header_S_L.set_visible();
-						_DISPLAY_header_S_G.set_visible(false);
+						DISPLAY_header_S.set_header_color(HOME::DISPLAY::S_CONNECTION::COLORS::LINE);
+						DISPLAY_header_S.set_header(HOME::DISPLAY::S_CONNECTION::HEADERS::LINE);
+						DISPLAY_header_S_L.set_visible();
+						DISPLAY_header_S_G.set_visible(false);
 						break;
 					}
 				case CONTROL::__S_connection::GENERATOR:
 					{
-						_DISPLAY_header_S.set_header_color(HOME::DISPLAY::S_CONNECTION::COLORS::GENERATOR);
-						_DISPLAY_header_S.set_header(HOME::DISPLAY::S_CONNECTION::HEADERS::GENERATOR);
-						_DISPLAY_header_S_L.set_visible(false);
-						_DISPLAY_header_S_G.set_visible();
+						DISPLAY_header_S.set_header_color(HOME::DISPLAY::S_CONNECTION::COLORS::GENERATOR);
+						DISPLAY_header_S.set_header(HOME::DISPLAY::S_CONNECTION::HEADERS::GENERATOR);
+						DISPLAY_header_S_L.set_visible(false);
+						DISPLAY_header_S_G.set_visible();
 						break;
 					}
 			}
@@ -737,34 +737,34 @@ extern "C" void app_main()
 		}
 
 		// DISPLAY
-		_IPS_240x240.process();
-		_DISPLAY_WIFI.process();
-		_DISPLAY_GSM.process();
-		_DISPLAY_MQTT.process();
-		_DISPLAY_SNTP.process();
-		_DISPLAY_date_time.process();
-		_DISPLAY_Ti.process();
-		_DISPLAY_Hi.process();
-		_DISPLAY_To.process();
-		_DISPLAY_Ho.process();
-		_DISPLAY_P.process();
-		_DISPLAY_header_L.process();
-		_DISPLAY_header_G.process();
-		_DISPLAY_header_S_L.process();
-		_DISPLAY_header_S.process();
-		_DISPLAY_header_S_G.process();
-		_DISPLAY_L1.process();
-		_DISPLAY_L2.process();
-		_DISPLAY_L3.process();
-		_DISPLAY_G.process();
-		_DISPLAY_S1.process();
-		_DISPLAY_S2.process();
-		_DISPLAY_S3.process();
+		IPS_240x240.process();
+		DISPLAY_WIFI.process();
+		DISPLAY_GSM.process();
+		DISPLAY_MQTT.process();
+		DISPLAY_SNTP.process();
+		DISPLAY_date_time.process();
+		DISPLAY_Ti.process();
+		DISPLAY_Hi.process();
+		DISPLAY_To.process();
+		DISPLAY_Ho.process();
+		DISPLAY_P.process();
+		DISPLAY_header_L.process();
+		DISPLAY_header_G.process();
+		DISPLAY_header_S_L.process();
+		DISPLAY_header_S.process();
+		DISPLAY_header_S_G.process();
+		DISPLAY_L1.process();
+		DISPLAY_L2.process();
+		DISPLAY_L3.process();
+		DISPLAY_G.process();
+		DISPLAY_S1.process();
+		DISPLAY_S2.process();
+		DISPLAY_S3.process();
 
 		// DUBUG #0: display range
-		if (DEBUG_DISPLAY_RANGE && _IPS_240x240.range_changed())
+		if (DEBUG_DISPLAY_RANGE && IPS_240x240.range_changed())
 		{
-			ROBO_debug::set(0, std::to_string(_IPS_240x240.range()));
+			ROBO_debug::set(0, std::to_string(IPS_240x240.range()));
 		}
 
 		// DEBUG: loop micros

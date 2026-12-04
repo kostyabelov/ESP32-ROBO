@@ -9,10 +9,10 @@
 
 namespace ROBO_WIFI_device
 {
-	static esp_event_handler_instance_t _instance_any_id{};
-	static esp_event_handler_instance_t _instance_any_ip{};
-	static esp_netif_t* _esp_netif{};
-	static EventGroupHandle_t _event_group{};
+	static esp_event_handler_instance_t instance_any_id{};
+	static esp_event_handler_instance_t instance_any_ip{};
+	static esp_netif_t* esp_netif{};
+	static EventGroupHandle_t event_group{};
 	static void event_handler(void*, esp_event_base_t event_base, int32_t event_id, void*)
 	{
 		if (WIFI_EVENT == event_base)
@@ -27,7 +27,7 @@ namespace ROBO_WIFI_device
 			}
 			if (WIFI_EVENT_STA_DISCONNECTED == event_id)
 			{
-				xEventGroupClearBits(_event_group, BIT_CONNECTED);
+				xEventGroupClearBits(event_group, BIT_CONNECTED);
 				if (const esp_err_t err = esp_wifi_connect(); err != ESP_OK)
 				{
 					ESP_LOGW(TAG, "Connect failed: %s", esp_err_to_name(err));
@@ -40,12 +40,12 @@ namespace ROBO_WIFI_device
 		{
 			if (IP_EVENT_STA_GOT_IP == event_id)
 			{
-				xEventGroupSetBits(_event_group, BIT_CONNECTED);
+				xEventGroupSetBits(event_group, BIT_CONNECTED);
 				return;
 			}
 			if (IP_EVENT_STA_LOST_IP == event_id)
 			{
-				xEventGroupClearBits(_event_group, BIT_CONNECTED);
+				xEventGroupClearBits(event_group, BIT_CONNECTED);
 				return;
 			}
 			return;
@@ -53,21 +53,21 @@ namespace ROBO_WIFI_device
 	}
 	void connect(const std::string& SSID, const std::string& password, const std::string& hostname)
 	{
-		_event_group = xEventGroupCreate();
-		ESP_ERROR_CHECK(_event_group != nullptr ? ESP_OK : ESP_ERR_NO_MEM);
+		event_group = xEventGroupCreate();
+		ESP_ERROR_CHECK(event_group != nullptr ? ESP_OK : ESP_ERR_NO_MEM);
 		ESP_ERROR_CHECK(esp_netif_init());
 		ESP_ERROR_CHECK(esp_event_loop_create_default());
 		// mDNS
 		ESP_ERROR_CHECK(mdns_init());
 		ESP_ERROR_CHECK(mdns_hostname_set(hostname.c_str()));
-		_esp_netif = esp_netif_create_default_wifi_sta();
-		ESP_ERROR_CHECK(_esp_netif != nullptr ? ESP_OK : ESP_ERR_NO_MEM);
+		esp_netif = esp_netif_create_default_wifi_sta();
+		ESP_ERROR_CHECK(esp_netif != nullptr ? ESP_OK : ESP_ERR_NO_MEM);
 		wifi_init_config_t wifi_init_config = WIFI_INIT_CONFIG_DEFAULT();
 		ESP_ERROR_CHECK(esp_wifi_init(&wifi_init_config));
 		ESP_ERROR_CHECK(esp_wifi_set_mode(WIFI_MODE_STA));
 		ESP_ERROR_CHECK(esp_wifi_set_ps(WIFI_PS_NONE));
-		ESP_ERROR_CHECK(esp_event_handler_instance_register(WIFI_EVENT, ESP_EVENT_ANY_ID, &event_handler, nullptr, &_instance_any_id));
-		ESP_ERROR_CHECK(esp_event_handler_instance_register(IP_EVENT, ESP_EVENT_ANY_ID, &event_handler, nullptr, &_instance_any_ip));
+		ESP_ERROR_CHECK(esp_event_handler_instance_register(WIFI_EVENT, ESP_EVENT_ANY_ID, &event_handler, nullptr, &instance_any_id));
+		ESP_ERROR_CHECK(esp_event_handler_instance_register(IP_EVENT, ESP_EVENT_ANY_ID, &event_handler, nullptr, &instance_any_ip));
 		wifi_config_t wifi_config{};
 		std::memcpy(wifi_config.sta.ssid, SSID.data(), std::min(SSID.size(), sizeof(wifi_config.sta.ssid)));
 		std::memcpy(wifi_config.sta.password, password.data(), std::min(password.size(), sizeof(wifi_config.sta.password) - 1));
@@ -82,7 +82,7 @@ namespace ROBO_WIFI_device
 	}
 	bool connected()
 	{
-		return _event_group != nullptr && (xEventGroupGetBits(_event_group) & BIT_CONNECTED) != 0;
+		return event_group != nullptr && (xEventGroupGetBits(event_group) & BIT_CONNECTED) != 0;
 	}
 	esp_ip4_addr_t DNSIP()
 	{
@@ -99,7 +99,7 @@ namespace ROBO_WIFI_device
 	esp_ip4_addr_t gatewayIP()
 	{
 		esp_netif_ip_info_t esp_netif_ip_info{};
-		if (esp_netif_get_ip_info(_esp_netif, &esp_netif_ip_info) == ESP_OK)
+		if (esp_netif_get_ip_info(esp_netif, &esp_netif_ip_info) == ESP_OK)
 		{
 			return esp_netif_ip_info.gw;
 		}
@@ -108,7 +108,7 @@ namespace ROBO_WIFI_device
 	esp_ip4_addr_t IP()
 	{
 		esp_netif_ip_info_t esp_netif_ip_info{};
-		if (esp_netif_get_ip_info(_esp_netif, &esp_netif_ip_info) == ESP_OK)
+		if (esp_netif_get_ip_info(esp_netif, &esp_netif_ip_info) == ESP_OK)
 		{
 			return esp_netif_ip_info.ip;
 		}
@@ -129,7 +129,7 @@ namespace ROBO_WIFI_device
 	esp_ip4_addr_t netmask()
 	{
 		esp_netif_ip_info_t esp_netif_ip_info{};
-		if (esp_netif_get_ip_info(_esp_netif, &esp_netif_ip_info) == ESP_OK)
+		if (esp_netif_get_ip_info(esp_netif, &esp_netif_ip_info) == ESP_OK)
 		{
 			return esp_netif_ip_info.netmask;
 		}

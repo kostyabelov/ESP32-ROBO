@@ -4,7 +4,7 @@ namespace
 {
 	constexpr i2c_port_t MASTER_PORT = I2C_NUM_0;
 	constexpr auto MASTER_TIMEOUT_MS = 50;
-	i2c_master_bus_handle_t _i2c_master_bus_handle{};
+	i2c_master_bus_handle_t i2c_master_bus_handle{};
 }
 
 esp_err_t ROBO_I2C::device(const address_t address, device_t& device, const uint32_t frequency)
@@ -16,12 +16,12 @@ esp_err_t ROBO_I2C::device(const address_t address, device_t& device, const uint
 		.scl_wait_us = {0},
 		.flags = {0}
 	};
-	return i2c_master_bus_add_device(_i2c_master_bus_handle, &i2c_device_config, &device);
+	return i2c_master_bus_add_device(i2c_master_bus_handle, &i2c_device_config, &device);
 }
 
 esp_err_t ROBO_I2C::initialize(const gpio_num_t SDA_gpio_num, const gpio_num_t SCL_gpio_num)
 {
-	if (_i2c_master_bus_handle != nullptr)
+	if (i2c_master_bus_handle != nullptr)
 	{
 		return ESP_ERR_INVALID_STATE;
 	}
@@ -32,16 +32,16 @@ esp_err_t ROBO_I2C::initialize(const gpio_num_t SDA_gpio_num, const gpio_num_t S
 	i2c_master_bus_config.sda_io_num = SDA_gpio_num;
 	i2c_master_bus_config.glitch_ignore_cnt = 7;
 	i2c_master_bus_config.flags.enable_internal_pullup = true;
-	if (const esp_err_t err = i2c_new_master_bus(&i2c_master_bus_config, &_i2c_master_bus_handle); err != ESP_OK)
+	if (const esp_err_t err = i2c_new_master_bus(&i2c_master_bus_config, &i2c_master_bus_handle); err != ESP_OK)
 	{
 		return err;
 	}
-	return i2c_master_bus_reset(_i2c_master_bus_handle);
+	return i2c_master_bus_reset(i2c_master_bus_handle);
 }
 
 esp_err_t ROBO_I2C::probe(const address_t address)
 {
-	return i2c_master_probe(_i2c_master_bus_handle, address, MASTER_TIMEOUT_MS);
+	return i2c_master_probe(i2c_master_bus_handle, address, MASTER_TIMEOUT_MS);
 }
 
 bool ROBO_I2C::detect(const address_t address)
