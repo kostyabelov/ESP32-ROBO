@@ -53,7 +53,7 @@ static ROBO_NVS_SPIFFS BASE_NVS;
 static ROOM_settings BASE_settings(BASE_NVS);
 
 // SYSTEM
-namespace __SYSTEM
+namespace SYSTEM
 {
 	struct GPIO_NUM
 	{
@@ -87,14 +87,14 @@ static ROBO_SNTP SYSTEM_SNTP(BASE_settings, SYSTEM_SNTP_protocol);
 static ROBO_AHT21 SYSTEM_AHT21(BASE_settings);
 static ROBO_BMP280 SYSTEM_BMP280(BASE_settings);
 static ROBO_IR_NEC SYSTEM_IR_NEC(BASE_settings, IR_GPIO_NUM);
-static ROBO_gptimer SYSTEM_gptimer(TIMER_FREQUENCY_HZ, TIMER_ALARM_COUNT, __SYSTEM::ISR);
+static ROBO_gptimer SYSTEM_gptimer(TIMER_FREQUENCY_HZ, TIMER_ALARM_COUNT, SYSTEM::ISR);
 static ROOM_buttons SYSTEM_buttons(BASE_settings);
 static ROOM SYSTEM_room(BASE_settings, SYSTEM_AHT21, SYSTEM_BMP280);
 static ROOM_CLI SYSTEM_CLI(BASE_settings, SYSTEM_room);
 static auto& SYSTEM_MQTT_topics = ROOM_MQTT_topics::instance();
 static auto& SYSTEM_MQTT_processor = ROOM_MQTT_processor::instance(BASE_settings, SYSTEM_MQTT_topics, SYSTEM_room);
 
-namespace __SYSTEM
+namespace SYSTEM
 {
 	static constexpr auto RC_ADDRESS = 0;
 	struct RC_COMMANDS
@@ -252,7 +252,7 @@ namespace __SYSTEM
 		if (K1_output_state != K1_state)
 		{
 			K1_output_state = K1_state;
-			ROBO_GPIO::set_level(__SYSTEM::GPIO_NUM::K1, ROBO_GPIO::to_level(K1_output_state));
+			ROBO_GPIO::set_level(SYSTEM::GPIO_NUM::K1, ROBO_GPIO::to_level(K1_output_state));
 		}
 		// K2, K3 (heaters)
 		bool K2_state = false;
@@ -265,43 +265,43 @@ namespace __SYSTEM
 		if (K2_output_state != K2_state)
 		{
 			K2_output_state = K2_state;
-			ROBO_GPIO::set_level(__SYSTEM::GPIO_NUM::K2, ROBO_GPIO::to_level(K2_output_state));
+			ROBO_GPIO::set_level(SYSTEM::GPIO_NUM::K2, ROBO_GPIO::to_level(K2_output_state));
 		}
 		if (K3_output_state != K3_state)
 		{
 			K3_output_state = K3_state;
-			ROBO_GPIO::set_level(__SYSTEM::GPIO_NUM::K3, ROBO_GPIO::to_level(K3_output_state));
+			ROBO_GPIO::set_level(SYSTEM::GPIO_NUM::K3, ROBO_GPIO::to_level(K3_output_state));
 		}
 		// L1, L2, L3, L4 (lights)
 		const bool L1_state = BASE_settings.light_state(ROOM_settings::LIGHTS::VALUE_1);
 		if (L1_output_state != L1_state)
 		{
 			L1_output_state = L1_state;
-			ROBO_GPIO::set_level(__SYSTEM::GPIO_NUM::L1, ROBO_GPIO::to_level(L1_output_state));
+			ROBO_GPIO::set_level(SYSTEM::GPIO_NUM::L1, ROBO_GPIO::to_level(L1_output_state));
 		}
 		const bool L2_state = BASE_settings.light_state(ROOM_settings::LIGHTS::VALUE_2);
 		if (L2_output_state != L2_state)
 		{
 			L2_output_state = L2_state;
-			ROBO_GPIO::set_level(__SYSTEM::GPIO_NUM::L2, ROBO_GPIO::to_level(L2_output_state));
+			ROBO_GPIO::set_level(SYSTEM::GPIO_NUM::L2, ROBO_GPIO::to_level(L2_output_state));
 		}
 		const bool L3_state = BASE_settings.light_state(ROOM_settings::LIGHTS::VALUE_3);
 		if (L3_output_state != L3_state)
 		{
 			L3_output_state = L3_state;
-			ROBO_GPIO::set_level(__SYSTEM::GPIO_NUM::L3, ROBO_GPIO::to_level(L3_output_state));
+			ROBO_GPIO::set_level(SYSTEM::GPIO_NUM::L3, ROBO_GPIO::to_level(L3_output_state));
 		}
 		const bool L4_state = BASE_settings.light_state(ROOM_settings::LIGHTS::VALUE_4);
 		if (L4_output_state != L4_state)
 		{
 			L4_output_state = L4_state;
-			ROBO_GPIO::set_level(__SYSTEM::GPIO_NUM::L4, ROBO_GPIO::to_level(L4_output_state));
+			ROBO_GPIO::set_level(SYSTEM::GPIO_NUM::L4, ROBO_GPIO::to_level(L4_output_state));
 		}
 	}
 }
 
 // DISPLAY
-namespace __DISPLAY
+namespace DISPLAY
 {
 	struct CHARACTERS
 	{
@@ -526,7 +526,7 @@ static ROBO_DISPLAY_parameter DISPLAY_PS(BASE_settings, IPS_240x240,
 );
 static ROOM_DISPLAY_WST DISPLAY_WST(BASE_settings, IPS_240x240, SYSTEM_MQTT_processor, SYSTEM_AHT21, SYSTEM_BMP280);
 
-namespace __DISPLAY
+namespace DISPLAY
 {
 	static void set_A()
 	{
@@ -588,27 +588,27 @@ namespace __DISPLAY
 	}
 	static void set_L1()
 	{
-		DISPLAY_L1.set_visible(BASE_settings.light_exists(__DISPLAY::L::ID_1));
-		DISPLAY_L1.set_value_color(BASE_settings.light_state(__DISPLAY::L::ID_1) ? ROBO_IPS_240x240::COLOR_GREEN : ROBO_IPS_240x240::COLOR_OFF);
-		DISPLAY_L1.set_value(BASE_settings.light_state(__DISPLAY::L::ID_1) ? CHARACTERS::ON : CHARACTERS::OFF);
+		DISPLAY_L1.set_visible(BASE_settings.light_exists(DISPLAY::L::ID_1));
+		DISPLAY_L1.set_value_color(BASE_settings.light_state(DISPLAY::L::ID_1) ? ROBO_IPS_240x240::COLOR_GREEN : ROBO_IPS_240x240::COLOR_OFF);
+		DISPLAY_L1.set_value(BASE_settings.light_state(DISPLAY::L::ID_1) ? CHARACTERS::ON : CHARACTERS::OFF);
 	}
 	static void set_L2()
 	{
-		DISPLAY_L2.set_visible(BASE_settings.light_exists(__DISPLAY::L::ID_2));
-		DISPLAY_L2.set_value_color(BASE_settings.light_state(__DISPLAY::L::ID_2) ? ROBO_IPS_240x240::COLOR_GREEN : ROBO_IPS_240x240::COLOR_OFF);
-		DISPLAY_L2.set_value(BASE_settings.light_state(__DISPLAY::L::ID_2) ? CHARACTERS::ON : CHARACTERS::OFF);
+		DISPLAY_L2.set_visible(BASE_settings.light_exists(DISPLAY::L::ID_2));
+		DISPLAY_L2.set_value_color(BASE_settings.light_state(DISPLAY::L::ID_2) ? ROBO_IPS_240x240::COLOR_GREEN : ROBO_IPS_240x240::COLOR_OFF);
+		DISPLAY_L2.set_value(BASE_settings.light_state(DISPLAY::L::ID_2) ? CHARACTERS::ON : CHARACTERS::OFF);
 	}
 	static void set_L3()
 	{
-		DISPLAY_L3.set_visible(BASE_settings.light_exists(__DISPLAY::L::ID_3));
-		DISPLAY_L3.set_value_color(BASE_settings.light_state(__DISPLAY::L::ID_3) ? ROBO_IPS_240x240::COLOR_GREEN : ROBO_IPS_240x240::COLOR_OFF);
-		DISPLAY_L3.set_value(BASE_settings.light_state(__DISPLAY::L::ID_3) ? CHARACTERS::ON : CHARACTERS::OFF);
+		DISPLAY_L3.set_visible(BASE_settings.light_exists(DISPLAY::L::ID_3));
+		DISPLAY_L3.set_value_color(BASE_settings.light_state(DISPLAY::L::ID_3) ? ROBO_IPS_240x240::COLOR_GREEN : ROBO_IPS_240x240::COLOR_OFF);
+		DISPLAY_L3.set_value(BASE_settings.light_state(DISPLAY::L::ID_3) ? CHARACTERS::ON : CHARACTERS::OFF);
 	}
 	static void set_L4()
 	{
-		DISPLAY_L4.set_visible(BASE_settings.light_exists(__DISPLAY::L::ID_4));
-		DISPLAY_L4.set_value_color(BASE_settings.light_state(__DISPLAY::L::ID_4) ? ROBO_IPS_240x240::COLOR_GREEN : ROBO_IPS_240x240::COLOR_OFF);
-		DISPLAY_L4.set_value(BASE_settings.light_state(__DISPLAY::L::ID_4) ? CHARACTERS::ON : CHARACTERS::OFF);
+		DISPLAY_L4.set_visible(BASE_settings.light_exists(DISPLAY::L::ID_4));
+		DISPLAY_L4.set_value_color(BASE_settings.light_state(DISPLAY::L::ID_4) ? ROBO_IPS_240x240::COLOR_GREEN : ROBO_IPS_240x240::COLOR_OFF);
+		DISPLAY_L4.set_value(BASE_settings.light_state(DISPLAY::L::ID_4) ? CHARACTERS::ON : CHARACTERS::OFF);
 	}
 	static void set_PS()
 	{
@@ -652,13 +652,13 @@ extern "C" void app_main()
 	ROBO_esp::reset_backtrace();
 	ROBO_GPIO::initialize();
 	ROBO_GPIO::set_input_pullup(RESET_GPIO_NUM);
-	ROBO_GPIO::set_output(__SYSTEM::GPIO_NUM::K1);
-	ROBO_GPIO::set_output(__SYSTEM::GPIO_NUM::K2);
-	ROBO_GPIO::set_output(__SYSTEM::GPIO_NUM::K3);
-	ROBO_GPIO::set_output(__SYSTEM::GPIO_NUM::L1);
-	ROBO_GPIO::set_output(__SYSTEM::GPIO_NUM::L2);
-	ROBO_GPIO::set_output(__SYSTEM::GPIO_NUM::L3);
-	ROBO_GPIO::set_output(__SYSTEM::GPIO_NUM::L4);
+	ROBO_GPIO::set_output(SYSTEM::GPIO_NUM::K1);
+	ROBO_GPIO::set_output(SYSTEM::GPIO_NUM::K2);
+	ROBO_GPIO::set_output(SYSTEM::GPIO_NUM::K3);
+	ROBO_GPIO::set_output(SYSTEM::GPIO_NUM::L1);
+	ROBO_GPIO::set_output(SYSTEM::GPIO_NUM::L2);
+	ROBO_GPIO::set_output(SYSTEM::GPIO_NUM::L3);
+	ROBO_GPIO::set_output(SYSTEM::GPIO_NUM::L4);
 	ROBO_NVS::initialize();
 	ROBO_SPIFFS::mount();
 	ESP_ERROR_CHECK(ROBO_I2C::initialize(I2C_SDA_GPIO_NUM, I2C_SCL_GPIO_NUM));
@@ -684,7 +684,7 @@ extern "C" void app_main()
 	ESP_ERROR_CHECK(SYSTEM_buttons.initialize());
 	SYSTEM_gptimer.start();
 	SYSTEM_room.update_heating_state();
-	__SYSTEM::set_pins();
+	SYSTEM::set_pins();
 	ESP_ERROR_CHECK(SYSTEM_CLI.initialize());
 	SYSTEM_MQTT_topics.set_SITE_UNIT(BASE_settings.MQTT_site(), BASE_settings.MQTT_unit());
 	ESP_ERROR_CHECK(SYSTEM_MQTT_processor.initialize());
@@ -733,10 +733,10 @@ extern "C" void app_main()
 
 		// ACTIONS
 		SYSTEM_room.process_S_connection();
-		__SYSTEM::process_RC();
+		SYSTEM::process_RC();
 		SYSTEM_room.update_heating_state();
-		__SYSTEM::process_RS_timer();
-		__SYSTEM::set_pins();
+		SYSTEM::process_RS_timer();
+		SYSTEM::set_pins();
 
 		// FIELDS
 		if (HOME_settings::s_fields::display_mode.is_set_reset())
@@ -804,24 +804,24 @@ extern "C" void app_main()
 		DISPLAY_T.process();
 		DISPLAY_H.process();
 		DISPLAY_P.process();
-		__DISPLAY::set_A();
+		DISPLAY::set_A();
 		DISPLAY_A.process();
-		__DISPLAY::set_HMS();
+		DISPLAY::set_HMS();
 		DISPLAY_HM.process();
 		DISPLAY_S.process();
-		__DISPLAY::set_RS();
+		DISPLAY::set_RS();
 		DISPLAY_RS.process();
-		__DISPLAY::set_RS_timer();
+		DISPLAY::set_RS_timer();
 		DISPLAY_RS_timer.process();
-		__DISPLAY::set_L1();
+		DISPLAY::set_L1();
 		DISPLAY_L1.process();
-		__DISPLAY::set_L2();
+		DISPLAY::set_L2();
 		DISPLAY_L2.process();
-		__DISPLAY::set_L3();
+		DISPLAY::set_L3();
 		DISPLAY_L3.process();
-		__DISPLAY::set_L4();
+		DISPLAY::set_L4();
 		DISPLAY_L4.process();
-		__DISPLAY::set_PS();
+		DISPLAY::set_PS();
 		DISPLAY_PS.process();
 		DISPLAY_WST.process();
 

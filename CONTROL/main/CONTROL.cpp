@@ -102,7 +102,7 @@ static CONTROL_CLI SYSTEM_CLI(BASE_settings, SYSTEM_control);
 static ROBO_base_thread SYSTEM_timer_1_second;
 
 // DISPLAY
-namespace __DISPLAY
+namespace DISPLAY
 {
 	struct V
 	{
@@ -532,23 +532,23 @@ extern "C" void app_main()
 			}
 			const auto V_color = [](const int V)
 			{
-				if (V < __DISPLAY::V::VERY_LOW)
+				if (V < DISPLAY::V::VERY_LOW)
 				{
-					return __DISPLAY::V::COLOR_VERY_LOW_VOLTAGE;
+					return DISPLAY::V::COLOR_VERY_LOW_VOLTAGE;
 				}
-				if (V < __DISPLAY::V::LOW)
+				if (V < DISPLAY::V::LOW)
 				{
-					return __DISPLAY::V::COLOR_LOW_VOLTAGE;
+					return DISPLAY::V::COLOR_LOW_VOLTAGE;
 				}
-				if (V > __DISPLAY::V::VERY_HIGH)
+				if (V > DISPLAY::V::VERY_HIGH)
 				{
-					return __DISPLAY::V::COLOR_VERY_HIGH_VOLTAGE;
+					return DISPLAY::V::COLOR_VERY_HIGH_VOLTAGE;
 				}
-				if (V > __DISPLAY::V::HIGH)
+				if (V > DISPLAY::V::HIGH)
 				{
-					return __DISPLAY::V::COLOR_HIGH_VOLTAGE;
+					return DISPLAY::V::COLOR_HIGH_VOLTAGE;
 				}
-				return __DISPLAY::V::COLOR_NORMAL_VOLTAGE;
+				return DISPLAY::V::COLOR_NORMAL_VOLTAGE;
 			};
 			const auto V_text = [](const int V) -> string_optional_t
 			{
