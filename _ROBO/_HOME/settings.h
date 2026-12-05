@@ -8,9 +8,9 @@ class HOME_settings: public ROBO_settings
 	public:
 		struct s_fields
 		{
-			static ROBO_flag display_mode;
-			static ROBO_flag display_detect_range;
-			static ROBO_flag display_delay;
+			inline static ROBO_flag display_mode{};
+			inline static ROBO_flag display_detect_range{};
+			inline static ROBO_flag display_delay{};
 		};
 		struct DISPLAY_MODES
 		{

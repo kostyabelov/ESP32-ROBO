@@ -117,12 +117,3 @@ void ROOM_buttons::process_raw()
 		m_settings.set_light_state(ROOM_settings::LIGHTS::VALUE_4, ROBO_settings::TOGGLE);
 	}
 }
-
-EventGroupHandle_t ROOM_buttons::m_EventGroupHandle{};
-ROOM_button ROOM_buttons::m_L1;
-ROOM_button ROOM_buttons::m_L2;
-ROOM_button ROOM_buttons::m_L3;
-ROOM_button ROOM_buttons::m_L4;
-ROBO_timer::tick_t ROOM_buttons::m_lights_12_millis{};
-ROBO_timer::tick_t ROOM_buttons::m_lights_23_millis{};
-ROBO_timer::tick_t ROOM_buttons::m_lights_34_millis{};

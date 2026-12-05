@@ -1,7 +1,5 @@
 #include "settings.h"
 
-ROBO_flag CONTROL_settings::s_fields::beeper_frequency;
-ROBO_flag CONTROL_settings::s_fields::beeper_disabled;
 
 uint16_t CONTROL_settings::V_calibration(const int channel) const
 {

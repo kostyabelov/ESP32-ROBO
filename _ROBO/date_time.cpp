@@ -1,7 +1,6 @@
 #include "date_time.h"
 #include <esp_log.h>
 
-struct tm ROBO_date_time::m_tm{};
 
 time_t ROBO_date_time::set()
 {

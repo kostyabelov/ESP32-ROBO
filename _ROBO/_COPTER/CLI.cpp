@@ -50,7 +50,6 @@ namespace CLI
 	};
 }
 
-ROBO_flag COPTER_CLI::s_commands::calmag;
 
 void COPTER_CLI::sh_NVRAM()
 {

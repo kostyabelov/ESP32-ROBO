@@ -32,7 +32,53 @@ class ROBO_IPS_240x240_SPI: public ROBO_IPS_240x240
 		static constexpr auto DISPLAY_240X240_Y_START = 0;
 	private:
 		static constexpr auto RESET_DELAY = 50;
-		static const uint8_t INITIALIZATION_COMMANDS_240X240[];
+		inline static const uint8_t INITIALIZATION_COMMANDS_240X240[]{
+			// 9 commands in list:
+			9,
+			// 1: Software reset, no args, w/delay
+			COMMAND_SWRESET,
+			MASK_DELAY,
+			150,
+			// 2: Out of sleep mode, no args, w/delay
+			COMMAND_SLPOUT,
+			MASK_DELAY,
+			255,
+			// 3: Set color mode, 1 arg + delay:
+			COMMAND_COLMOD,
+			1 + MASK_DELAY,
+			0x55,
+			10,
+			// 4: Memory access ctrl (directions), 1 arg:
+			COMMAND_MADCTL,
+			1,
+			0x00,
+			// 5: Column addr set, 4 args, no delay:
+			COMMAND_CASET,
+			4,
+			0x00,
+			DISPLAY_240X240_X_START,
+			(SCREEN_WIDTH + DISPLAY_240X240_X_START - 1) >> 8,
+			(SCREEN_WIDTH + DISPLAY_240X240_X_START - 1) & 0xFF,
+			// 6: Row addr set, 4 args, no delay:
+			COMMAND_RASET,
+			4,
+			0x00,
+			DISPLAY_240X240_Y_START,
+			(SCREEN_HEIGHT + DISPLAY_240X240_Y_START - 1) >> 8,
+			(SCREEN_HEIGHT + DISPLAY_240X240_Y_START - 1) & 0xFF,
+			// 7: Inversion ON
+			COMMAND_INVON,
+			MASK_DELAY,
+			10,
+			// 8: Normal display on, no args, w/delay
+			COMMAND_NORON,
+			MASK_DELAY,
+			10,
+			// 9: Main screen turn off, no args, w/delay
+			COMMAND_DISPOFF,
+			MASK_DELAY,
+			20
+		};
 		spi_device_handle_t m_spi_device_handle{};
 		uint8_t m_column_start{};
 		uint8_t m_row_start{};

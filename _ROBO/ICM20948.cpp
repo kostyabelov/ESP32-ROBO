@@ -2,14 +2,6 @@
 #include <esp_log.h>
 #include "SPI.h"
 
-gpio_num_t ROBO_ICM20948::m_INT_gpio_num{GPIO_NUM_NC};
-#if CONFIG_IDF_TARGET_ESP32C3
-spi_host_device_t ROBO_ICM20948::m_spi_host_device{SPI2_HOST};
-#else
-spi_host_device_t ROBO_ICM20948::m_spi_host_device{SPI3_HOST};
-#endif
-spi_device_handle_t ROBO_ICM20948::m_spi_device_handle{};
-TaskHandle_t ROBO_ICM20948::m_Notify_Task_Handle{nullptr};
 
 void IRAM_ATTR ROBO_ICM20948::ISR(void* args)
 {

@@ -31,5 +31,3 @@ void ROBO_bitset::set(const std::size_t bit)
 {
 	m_bitset.set(bit);
 }
-
-std::size_t ROBO_bitset_bit::m_increasing{0};

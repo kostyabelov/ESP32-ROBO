@@ -1,8 +1,5 @@
 #include "settings.h"
 
-ROBO_flag HOME_settings::s_fields::display_mode;
-ROBO_flag HOME_settings::s_fields::display_detect_range;
-ROBO_flag HOME_settings::s_fields::display_delay;
 
 void HOME_settings::correct_display_mode()
 {

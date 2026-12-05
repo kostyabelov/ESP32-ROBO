@@ -134,7 +134,6 @@ namespace CLI
 	};
 }
 
-ROBO_server ROBO_CLI::m_telnet_server;
 
 void ROBO_CLI::print_parameter(const std::string& name, const std::string& value, const bool tabulation)
 {

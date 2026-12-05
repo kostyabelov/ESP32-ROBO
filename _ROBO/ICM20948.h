@@ -320,10 +320,14 @@ class ROBO_ICM20948: public ROBO_base
 		gpio_num_t m_SDO_gpio_num{GPIO_NUM_NC};
 		gpio_num_t m_SDI_gpio_num{GPIO_NUM_NC};
 		gpio_num_t m_NCS_gpio_num{GPIO_NUM_NC};
-		static gpio_num_t m_INT_gpio_num;
-		static spi_host_device_t m_spi_host_device;
-		static spi_device_handle_t m_spi_device_handle;
-		static TaskHandle_t m_Notify_Task_Handle;
+		inline static gpio_num_t m_INT_gpio_num{GPIO_NUM_NC};
+#if CONFIG_IDF_TARGET_ESP32C3
+		inline static spi_host_device_t m_spi_host_device{SPI2_HOST};
+#else
+		inline static spi_host_device_t m_spi_host_device{SPI3_HOST};
+#endif
+		inline static spi_device_handle_t m_spi_device_handle{};
+		inline static TaskHandle_t m_Notify_Task_Handle{nullptr};
 		ROBO_math::vector m_v_g;
 		ROBO_math::vector m_v_DPS;
 		ROBO_math::vector m_v_uT;

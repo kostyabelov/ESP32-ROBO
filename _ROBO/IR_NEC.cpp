@@ -173,15 +173,3 @@ void ROBO_IR_NEC::process_raw()
 		}
 	}
 }
-
-uint32_t ROBO_IR_NEC::m_data{};
-QueueHandle_t ROBO_IR_NEC::m_QueueHandle{};
-ROBO_IR_NEC::e_states ROBO_IR_NEC::m_state{e_states::WAITING_PREAMBLE};
-ROBO_timer::tick_t ROBO_IR_NEC::m_bit_micros{};
-ROBO_timer::tick_t ROBO_IR_NEC::m_micros{};
-ROBO_timer::tick_t ROBO_IR_NEC::m_micros_high{};
-ROBO_timer::tick_t ROBO_IR_NEC::m_micros_interval{};
-ROBO_timer::tick_t ROBO_IR_NEC::m_micros_preamble{};
-uint32_t ROBO_IR_NEC::m_shift{0x1};
-gpio_num_t ROBO_IR_NEC::m_gpio_num{GPIO_NUM_NC};
-bool ROBO_IR_NEC::m_received{};

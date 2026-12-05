@@ -5,7 +5,7 @@
 class ROBO_bitset_bit
 {
 	private:
-		static std::size_t m_increasing;
+		inline static std::size_t m_increasing{0};
 		const std::size_t m_bit;
 	public:
 		operator std::size_t() const

@@ -1,8 +1,5 @@
 #include "processor.h"
 
-ROBO_flag CONTROL_MQTT_processor::s_publish::request;
-ROBO_flag CONTROL_MQTT_processor::s_publish::voltage;
-ROBO_flag CONTROL_MQTT_processor::s_publish::S_connection;
 
 void CONTROL_MQTT_processor::subscribe()
 {

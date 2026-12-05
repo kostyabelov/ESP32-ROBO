@@ -9,10 +9,10 @@ class ROOM_MQTT_processor final: public HOME_MQTT_processor
 	public:
 		struct s_publish
 		{
-			static ROBO_flag request;
-			static ROBO_flag power_status;
-			static ROBO_flag heating_state;
-			static ROBO_flag RS_state;
+			inline static ROBO_flag request{};
+			inline static ROBO_flag power_status{};
+			inline static ROBO_flag heating_state{};
+			inline static ROBO_flag RS_state{};
 		};
 	private:
 		static constexpr auto TAG = "ROOM_MQTT_processor";

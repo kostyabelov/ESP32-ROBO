@@ -69,10 +69,10 @@ class ROBO_FC
 		static constexpr auto TAG = "ROBO_FC";
 		static constexpr auto TASK_NAME = "FC";
 		static constexpr auto TASK_STACK_SIZE = 4096;
-		static TaskHandle_t m_TaskHandle;
-		static EventGroupHandle_t m_EventGroupHandle;
+		inline static TaskHandle_t m_TaskHandle{};
+		inline static EventGroupHandle_t m_EventGroupHandle{};
 		static void Task(void* args);
-		static QueueHandle_t m_vectors_QueueHandle;
+		inline static QueueHandle_t m_vectors_QueueHandle{};
 		static constexpr EventBits_t EVENT_STARTED = BIT_0;
 		enum class e_states
 		{
@@ -81,7 +81,7 @@ class ROBO_FC
 			CALMAG,
 			RUNNING
 		};
-		static e_states m_state;
+		inline static e_states m_state{ROBO_FC::e_states::SOR};
 	public:
 		void start();
 		bool idle()
@@ -111,3 +111,5 @@ class ROBO_FC
 		ROBO_FC()
 		{}
 };
+
+inline ROBO_FC::s_settings ROBO_FC::m_settings{};

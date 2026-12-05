@@ -12,15 +12,15 @@ class HOME_MQTT_processor: public ROBO_MQTT_processor
 	public:
 		struct s_publish
 		{
-			static ROBO_flag display_mode;
-			static ROBO_flag temperature;
-			static ROBO_flag humidity;
-			static ROBO_flag pressure;
+			inline static ROBO_flag display_mode{};
+			inline static ROBO_flag temperature{};
+			inline static ROBO_flag humidity{};
+			inline static ROBO_flag pressure{};
 		};
 		struct s_received
 		{
-			static ROBO_flag WST_temperature;
-			static ROBO_flag WST_humidity;
+			inline static ROBO_flag WST_temperature{};
+			inline static ROBO_flag WST_humidity{};
 		};
 	private:
 		static constexpr auto TAG = "HOME_MQTT_processor";

@@ -9,9 +9,9 @@ class CONTROL_MQTT_processor final: public HOME_MQTT_processor
 	public:
 		struct s_publish
 		{
-			static ROBO_flag request;
-			static ROBO_flag voltage;
-			static ROBO_flag S_connection;
+			inline static ROBO_flag request{};
+			inline static ROBO_flag voltage{};
+			inline static ROBO_flag S_connection{};
 		};
 	private:
 		static constexpr auto TAG = "CONTROL_MQTT_processor";

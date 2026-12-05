@@ -10,7 +10,7 @@ namespace ROBO_debug
 	class s_value
 	{
 		private:
-			static std::mutex m_mutex;
+			inline static std::mutex m_mutex{};
  			std::string m_value;
 		public:
 			std::string get();

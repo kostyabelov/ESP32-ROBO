@@ -9,8 +9,8 @@ class ROBO_SNTP: public ROBO_thread
 	public:
 		struct s_flags
 		{
-			static ROBO_flag time_request;
-			static ROBO_flag time_updated;
+			inline static ROBO_flag time_request{};
+			inline static ROBO_flag time_updated{};
 		};
 		enum class e_states
 		{

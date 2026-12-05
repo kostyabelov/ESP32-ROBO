@@ -15,7 +15,7 @@ class ROBO_IR_NEC: public ROBO_IR
 		static constexpr auto BIT_START = 560;
 		static constexpr auto BIT_0 = 1120;
 		static constexpr auto BIT_1 = 2250;
-		static uint32_t m_data;
+		inline static uint32_t m_data{};
 		static uint8_t address()
 		{
 			return static_cast<uint8_t>(m_data);
@@ -47,16 +47,16 @@ class ROBO_IR_NEC: public ROBO_IR
 			bool m_level;
 		};
 		static constexpr auto QUEUE_SIZE = 200;
-		static QueueHandle_t m_QueueHandle;
-		static e_states m_state;
-		static ROBO_timer::tick_t m_bit_micros;
-		static ROBO_timer::tick_t m_micros;
-		static ROBO_timer::tick_t m_micros_high;
-		static ROBO_timer::tick_t m_micros_interval;
-		static ROBO_timer::tick_t m_micros_preamble;
-		static uint32_t m_shift;
-		static gpio_num_t m_gpio_num;
-		static bool m_received;
+		inline static QueueHandle_t m_QueueHandle{};
+		inline static e_states m_state{e_states::WAITING_PREAMBLE};
+		inline static ROBO_timer::tick_t m_bit_micros{};
+		inline static ROBO_timer::tick_t m_micros{};
+		inline static ROBO_timer::tick_t m_micros_high{};
+		inline static ROBO_timer::tick_t m_micros_interval{};
+		inline static ROBO_timer::tick_t m_micros_preamble{};
+		inline static uint32_t m_shift{0x1};
+		inline static gpio_num_t m_gpio_num{GPIO_NUM_NC};
+		inline static bool m_received{};
 		static void IRAM_ATTR ISR(void* args);
 	public:
 		esp_err_t initialize() override;

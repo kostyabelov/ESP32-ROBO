@@ -1,11 +1,6 @@
 #include "FC.h"
 #include "debug.h"
 
-ROBO_FC::s_settings ROBO_FC::m_settings{};
-TaskHandle_t ROBO_FC::m_TaskHandle{};
-EventGroupHandle_t ROBO_FC::m_EventGroupHandle{};
-QueueHandle_t ROBO_FC::m_vectors_QueueHandle{};
-ROBO_FC::e_states ROBO_FC::m_state{ROBO_FC::e_states::SOR};
 
 void ROBO_FC::Task(void* args)
 {

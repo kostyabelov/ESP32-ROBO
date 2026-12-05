@@ -11,7 +11,7 @@ class CONTROL_CLI: public HOME_CLI
 	public:
 		struct s_actions
 		{
-			static ROBO_flag beeper_test;
+			inline static ROBO_flag beeper_test{};
 		};
 	private:
 		static constexpr auto TAG = "CONTROL_CLI";

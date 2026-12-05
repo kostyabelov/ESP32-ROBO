@@ -1,9 +1,5 @@
 #include "processor.h"
 
-ROBO_flag ROOM_MQTT_processor::s_publish::request;
-ROBO_flag ROOM_MQTT_processor::s_publish::power_status;
-ROBO_flag ROOM_MQTT_processor::s_publish::heating_state;
-ROBO_flag ROOM_MQTT_processor::s_publish::RS_state;
 
 void ROOM_MQTT_processor::publish(const bool on_connected)
 {

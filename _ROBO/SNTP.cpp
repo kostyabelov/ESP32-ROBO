@@ -3,8 +3,6 @@
 #include "flags.h"
 #include "WIFI.h"
 
-ROBO_flag ROBO_SNTP::s_flags::time_request;
-ROBO_flag ROBO_SNTP::s_flags::time_updated;
 
 esp_err_t ROBO_SNTP::initialize()
 {

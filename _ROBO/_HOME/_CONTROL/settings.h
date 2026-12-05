@@ -7,8 +7,8 @@ class CONTROL_settings: public HOME_settings
 	public:
 		struct s_fields
 		{
-			static ROBO_flag beeper_frequency;
-			static ROBO_flag beeper_disabled;
+			inline static ROBO_flag beeper_frequency{};
+			inline static ROBO_flag beeper_disabled{};
 		};
 		struct V
 		{

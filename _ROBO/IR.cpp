@@ -21,5 +21,3 @@ void ROBO_IR::queue_packet(const s_packet& packet)
 		ESP_LOGW(TAG, "IR packet queue full");
 	}
 }
-
-QueueHandle_t ROBO_IR::m_QueueHandle{};

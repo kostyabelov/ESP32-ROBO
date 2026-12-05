@@ -8,7 +8,7 @@
 class WST_MQTT_processor final: public ROBO_MQTT_processor
 {
 	public:
-		static ROBO_flag m_publish;
+		inline static ROBO_flag m_publish{};
 	private:
 		WST_settings& m_settings;
 		WST_MQTT_topics& m_WST_topics;

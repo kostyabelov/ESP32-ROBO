@@ -64,7 +64,6 @@ namespace CLI
 	};
 }
 
-ROBO_flag CONTROL_CLI::s_actions::beeper_test;
 
 void CONTROL_CLI::sh_NVRAM()
 {

@@ -3,14 +3,6 @@
 #include <algorithm>
 #include "_ROBO/std.h"
 
-ROBO_flag ROOM_settings::s_fields::automatic_temperature;
-ROBO_flag ROOM_settings::s_fields::power_relay_mode;
-ROBO_flag ROOM_settings::s_fields::heating_mode;
-ROBO_flag ROOM_settings::s_fields::RS_state;
-ROBO_flag ROOM_settings::s_fields::RS_timer_enabled;
-ROBO_flag ROOM_settings::s_fields::RS_timer_hour_on;
-ROBO_flag ROOM_settings::s_fields::RS_timer_hour_off;
-ROBO_flag ROOM_settings::s_fields::light_state[MAX_LIGHTS];
 
 void ROOM_settings::correct_automatic_temperature()
 {

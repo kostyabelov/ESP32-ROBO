@@ -1,6 +1,5 @@
 #include "processor.h"
 
-ROBO_flag WST_MQTT_processor::m_publish;
 
 void WST_MQTT_processor::publish(const bool on_connected)
 {

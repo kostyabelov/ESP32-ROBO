@@ -9,7 +9,7 @@ class COPTER_CLI: public ROBO_CLI
 	public:
 		struct s_commands
 		{
-			static ROBO_flag calmag;
+			inline static ROBO_flag calmag{};
 		};
 	private:
 		static constexpr auto TAG = "COPTER_CLI";

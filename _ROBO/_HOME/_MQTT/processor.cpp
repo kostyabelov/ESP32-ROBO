@@ -1,12 +1,6 @@
 #include "processor.h"
 #include "_ROBO/std.h"
 
-ROBO_flag HOME_MQTT_processor::s_publish::display_mode;
-ROBO_flag HOME_MQTT_processor::s_publish::temperature;
-ROBO_flag HOME_MQTT_processor::s_publish::humidity;
-ROBO_flag HOME_MQTT_processor::s_publish::pressure;
-ROBO_flag HOME_MQTT_processor::s_received::WST_temperature;
-ROBO_flag HOME_MQTT_processor::s_received::WST_humidity;
 
 void HOME_MQTT_processor::subscribe()
 {

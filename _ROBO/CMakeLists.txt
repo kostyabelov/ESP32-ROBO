@@ -38,7 +38,6 @@ idf_component_register(
 		"date_time.cpp"
 		"debug.cpp"
 		"esp.cpp"
-		"flags.cpp"
 		"gptimer.cpp"
 		"log.cpp"
 		"math.cpp"

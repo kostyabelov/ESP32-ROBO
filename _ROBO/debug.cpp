@@ -7,7 +7,6 @@ namespace ROBO_debug
 	static ROBO_timer::tick_t profile_micros{};
 	static ROBO_timer::tick_t last_loop_duration_micros{};
 	static ROBO_timer::tick_t loop_last_micros{};
-	std::mutex s_value::m_mutex;
 	std::string s_value::get()
 	{
 		std::lock_guard lock(m_mutex);

@@ -9,14 +9,14 @@ class ROOM_settings: public HOME_settings
 	public:
 		struct s_fields
 		{
-			static ROBO_flag automatic_temperature;
-			static ROBO_flag power_relay_mode;
-			static ROBO_flag heating_mode;
-			static ROBO_flag RS_state;
-			static ROBO_flag RS_timer_enabled;
-			static ROBO_flag RS_timer_hour_on;
-			static ROBO_flag RS_timer_hour_off;
-			static ROBO_flag light_state[];
+			inline static ROBO_flag automatic_temperature{};
+			inline static ROBO_flag power_relay_mode{};
+			inline static ROBO_flag heating_mode{};
+			inline static ROBO_flag RS_state{};
+			inline static ROBO_flag RS_timer_enabled{};
+			inline static ROBO_flag RS_timer_hour_on{};
+			inline static ROBO_flag RS_timer_hour_off{};
+			inline static ROBO_flag light_state[MAX_LIGHTS]{};
 		};
 		struct AUTOMATIC_TEMPERATURE
 		{

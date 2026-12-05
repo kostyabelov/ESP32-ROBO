@@ -19,7 +19,7 @@ class ROBO_IR: public ROBO_thread
 		using packet_optional_t = std::optional<s_packet>;
 	private:
 		static constexpr auto QUEUE_SIZE = 5;
-		static QueueHandle_t m_QueueHandle;
+		inline static QueueHandle_t m_QueueHandle{};
 	protected:
 		static void queue_packet(const s_packet& packet);
 	public:
