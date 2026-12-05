@@ -1,8 +1,9 @@
 #include "debug.h"
+#include <array>
 
 namespace ROBO_debug
 {
-	static s_value values[VALUES_QUANTITY]{};
+	static std::array<s_value, VALUES_QUANTITY> values{};
 	static ROBO_timer::tick_t profile_micros{};
 	static ROBO_timer::tick_t last_loop_duration_micros{};
 	static ROBO_timer::tick_t loop_last_micros{};

@@ -6,7 +6,7 @@
 
 namespace ROBO_debug
 {
-	static constexpr auto VALUES_QUANTITY = 20;
+	static constexpr auto VALUES_QUANTITY = 5;
 	class s_value
 	{
 		private:
