@@ -238,7 +238,9 @@ void ROBO_FC::Task(void* args)
 void ROBO_FC::start()
 {
 	m_EventGroupHandle = xEventGroupCreate();
+	ESP_ERROR_CHECK(m_EventGroupHandle ? ESP_OK : ESP_ERR_NO_MEM);
 	m_vectors_QueueHandle = xQueueCreate(1, sizeof(s_vectors));
-	xTaskCreatePinnedToCore(Task, TASK_NAME, TASK_STACK_SIZE, nullptr, 1, &m_TaskHandle, 1);
+	ESP_ERROR_CHECK(m_vectors_QueueHandle ? ESP_OK : ESP_ERR_NO_MEM);
+	ESP_ERROR_CHECK(xTaskCreatePinnedToCore(Task, TASK_NAME, TASK_STACK_SIZE, nullptr, 1, &m_TaskHandle, 1) == pdPASS ? ESP_OK : ESP_FAIL);
 	xEventGroupWaitBits(m_EventGroupHandle, EVENT_STARTED, pdTRUE, pdTRUE, portMAX_DELAY);
 }
