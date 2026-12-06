@@ -61,7 +61,7 @@ class ROOM_settings: public HOME_settings
 	private:
 		static constexpr auto TAG = "ROOM_settings";
 		static constexpr auto MAX_BUTTON_MODE = 2;
-		struct s_data_3
+		struct s_data
 		{
 			struct DEFAULTS
 			{
@@ -88,7 +88,7 @@ class ROOM_settings: public HOME_settings
 			uint8_t m_max_lights;
 			bool m_light_state[MAX_LIGHTS];
 			uint8_t m_S_connection_change_delay;
-		} m_data_3{};
+		} m_data{};
 		void correct_automatic_temperature();
 		void correct_power_relay_mode();
 		void correct_max_heaters();
@@ -159,6 +159,6 @@ class ROOM_settings: public HOME_settings
 		ROOM_settings(ROBO_NVS_storage& NVS_storage):
 			HOME_settings(NVS_storage)
 		{
-			add_data_item({sizeof(m_data_3), reinterpret_cast<uint8_t*>(&m_data_3)});
+			add_data_item({sizeof(m_data), reinterpret_cast<uint8_t*>(&m_data)});
 		}
 };
