@@ -20,7 +20,7 @@ class ROBO_MQTT_topics
 		std::string m_SITE_UNIT_ONL;
 	protected:
 		static constexpr auto DIV{'/'};
-		static std::string concatenate(std::initializer_list<std::string> list);
+		static std::string concatenate(std::initializer_list<std::string_view> list);
 		const std::string& SITE() const
 		{
 			return m_SITE;

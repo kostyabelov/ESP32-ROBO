@@ -57,7 +57,7 @@ void CONTROL_SMS::notify(const CONTROL::e_L_states L_state)
 		ESP_LOGE(TAG, "SMS queue overflow");
 		return;
 	}
-	m_SMS_queue.push(notification);
+	m_SMS_queue.push(std::move(notification));
 }
 
 void CONTROL_SMS::process_SMS()
