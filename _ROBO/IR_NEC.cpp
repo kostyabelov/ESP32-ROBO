@@ -18,22 +18,22 @@ namespace ROBO_IR_NEC
 	static constexpr auto BIT_START = 560;
 	static constexpr auto BIT_0 = 1120;
 	static constexpr auto BIT_1 = 2250;
-	static uint32_t m_data{};
+	static uint32_t data{};
 	static uint8_t address()
 	{
-		return static_cast<uint8_t>(m_data);
+		return static_cast<uint8_t>(data);
 	}
 	static uint8_t address_inverse()
 	{
-		return static_cast<uint8_t>(m_data >> 8);
+		return static_cast<uint8_t>(data >> 8);
 	}
 	static uint8_t command()
 	{
-		return static_cast<uint8_t>(m_data >> 16);
+		return static_cast<uint8_t>(data >> 16);
 	}
 	static uint8_t command_inverse()
 	{
-		return static_cast<uint8_t>(m_data >> 24);
+		return static_cast<uint8_t>(data >> 24);
 	}
 	enum class e_states
 	{
@@ -51,15 +51,15 @@ namespace ROBO_IR_NEC
 	};
 	static constexpr auto EDGE_QUEUE_SIZE = 200;
 	static QueueHandle_t edge_queue{};
-	static e_states m_state{e_states::WAITING_PREAMBLE};
-	static ROBO_timer::tick_t m_bit_micros{};
-	static ROBO_timer::tick_t m_micros{};
-	static ROBO_timer::tick_t m_micros_high{};
-	static ROBO_timer::tick_t m_micros_interval{};
-	static ROBO_timer::tick_t m_micros_preamble{};
-	static uint32_t m_shift{0x1};
-	static gpio_num_t m_gpio_num{GPIO_NUM_NC};
-	static bool m_received{};
+	static e_states state{e_states::WAITING_PREAMBLE};
+	static ROBO_timer::tick_t bit_micros{};
+	static ROBO_timer::tick_t micros{};
+	static ROBO_timer::tick_t micros_high{};
+	static ROBO_timer::tick_t micros_interval{};
+	static ROBO_timer::tick_t micros_preamble{};
+	static uint32_t shift{0x1};
+	static gpio_num_t receiver_gpio_num{GPIO_NUM_NC};
+	static bool received{};
 	static constexpr auto PACKET_QUEUE_SIZE = 5;
 	static QueueHandle_t packet_queue{};
 
@@ -85,9 +85,9 @@ namespace ROBO_IR_NEC
 	{
 		s_ISR_event ISR_event;
 		ISR_event.m_micros = esp_timer_get_time();
-		ISR_event.m_pulse_width = ISR_event.m_micros - m_micros;
-		m_micros = ISR_event.m_micros;
-		ISR_event.m_level = gpio_get_level(m_gpio_num) != 0;
+		ISR_event.m_pulse_width = ISR_event.m_micros - micros;
+		micros = ISR_event.m_micros;
+		ISR_event.m_level = gpio_get_level(receiver_gpio_num) != 0;
 		xQueueSendFromISR(edge_queue, &ISR_event, nullptr);
 	}
 
@@ -95,7 +95,7 @@ namespace ROBO_IR_NEC
 	{
 		if (edge_queue != nullptr)
 		{
-			return m_gpio_num == gpio_num ? ESP_OK : ESP_ERR_INVALID_STATE;
+			return receiver_gpio_num == gpio_num ? ESP_OK : ESP_ERR_INVALID_STATE;
 		}
 		if (edge_queue = xQueueCreate(EDGE_QUEUE_SIZE, sizeof(s_ISR_event)); edge_queue == nullptr)
 		{
@@ -110,9 +110,9 @@ namespace ROBO_IR_NEC
 			ESP_LOGE(TAG, "Failed to create packet queue");
 			return ESP_FAIL;
 		}
-		m_gpio_num = gpio_num;
-		ROBO_GPIO::set_input_pullup(m_gpio_num);
-		ROBO_GPIO::attach_ISR_ANYEDGE(m_gpio_num, ISR);
+		receiver_gpio_num = gpio_num;
+		ROBO_GPIO::set_input_pullup(receiver_gpio_num);
+		ROBO_GPIO::attach_ISR_ANYEDGE(receiver_gpio_num, ISR);
 		return ESP_OK;
 	}
 
@@ -131,9 +131,9 @@ namespace ROBO_IR_NEC
 			}
 			const auto clear = []()
 			{
-				m_data = 0;
-				m_shift = 0x1;
-				m_received = false;
+				data = 0;
+				shift = 0x1;
+				received = false;
 			};
 			const auto compare_pulse_width = [](const ROBO_timer::tick_t pulse_width, const ROBO_timer::tick_t reference)
 			{
@@ -143,46 +143,46 @@ namespace ROBO_IR_NEC
 			{
 				if (compare_pulse_width(ISR_event.m_pulse_width, PREAMBLE_HIGH))
 				{
-					m_micros_interval = m_micros_high - m_micros_preamble;
-					m_micros_preamble = m_micros_high;
-					m_state = e_states::PREAMBLE;
+					micros_interval = micros_high - micros_preamble;
+					micros_preamble = micros_high;
+					state = e_states::PREAMBLE;
 				}
 				else
 				{
-					switch (m_state)
+					switch (state)
 					{
 						case e_states::PREAMBLE_REPEAT:
 							{
 								if (compare_pulse_width(ISR_event.m_pulse_width, BIT_START))
 								{
-									if (m_received)
+									if (received)
 									{
 										queue_packet({true, address(), command()});
 									}
 								}
 								else
 								{
-									m_received = false;
+									received = false;
 								}
-								m_state = e_states::WAITING_PREAMBLE;
+								state = e_states::WAITING_PREAMBLE;
 								break;
 							}
 						case e_states::PACKET_END:
 							{
 								if (compare_pulse_width(ISR_event.m_pulse_width, BIT_START))
 								{
-									m_received = true;
+									received = true;
 									queue_packet({false, address(), command()});
 								}
-								m_state = e_states::WAITING_PREAMBLE;
+								state = e_states::WAITING_PREAMBLE;
 								break;
 							}
 						case e_states::PACKET:
 							{
 								if (!compare_pulse_width(ISR_event.m_pulse_width, BIT_START))
 								{
-									m_received = false;
-									m_state = e_states::WAITING_PREAMBLE;
+									received = false;
+									state = e_states::WAITING_PREAMBLE;
 								}
 								break;
 							}
@@ -195,36 +195,36 @@ namespace ROBO_IR_NEC
 			}
 			else
 			{
-				m_micros_high = ISR_event.m_micros;
-				switch (m_state)
+				micros_high = ISR_event.m_micros;
+				switch (state)
 				{
 					case e_states::PREAMBLE:
 						{
 							if (compare_pulse_width(ISR_event.m_pulse_width, PREAMBLE_LOW_PACKET))
 							{
-								m_bit_micros = ISR_event.m_micros;
-								m_state = e_states::PACKET;
+								bit_micros = ISR_event.m_micros;
+								state = e_states::PACKET;
 								clear();
 							}
 							else if (compare_pulse_width(ISR_event.m_pulse_width, PREAMBLE_LOW_REPEAT))
 							{
-								m_state = e_states::PREAMBLE_REPEAT;
-								if (m_micros_interval > MAX_INTERVAL)
+								state = e_states::PREAMBLE_REPEAT;
+								if (micros_interval > MAX_INTERVAL)
 								{
 									clear();
 								}
 							}
 							else
 							{
-								m_received = false;
-								m_state = e_states::WAITING_PREAMBLE;
+								received = false;
+								state = e_states::WAITING_PREAMBLE;
 							}
 							break;
 						}
 					case e_states::PACKET:
 						{
-							const ROBO_timer::tick_t bit_width = ISR_event.m_micros - m_bit_micros;
-							m_bit_micros = ISR_event.m_micros;
+							const ROBO_timer::tick_t bit_width = ISR_event.m_micros - bit_micros;
+							bit_micros = ISR_event.m_micros;
 							uint32_t bit = 0;
 							if (compare_pulse_width(bit_width, BIT_0))
 							{
@@ -232,24 +232,24 @@ namespace ROBO_IR_NEC
 							}
 							else if (compare_pulse_width(bit_width, BIT_1))
 							{
-								bit = m_shift;
+								bit = shift;
 							}
 							else
 							{
-								m_state = e_states::WAITING_PREAMBLE;
+								state = e_states::WAITING_PREAMBLE;
 								break;
 							}
-							m_data |= bit;
-							m_shift <<= 1;
-							if (m_shift == 0x0)
+							data |= bit;
+							shift <<= 1;
+							if (shift == 0x0)
 							{
 								if (address() == static_cast<uint8_t>(~address_inverse()) && command() == static_cast<uint8_t>(~command_inverse()))
 								{
-									m_state = e_states::PACKET_END;
+									state = e_states::PACKET_END;
 								}
 								else
 								{
-									m_state = e_states::WAITING_PREAMBLE;
+									state = e_states::WAITING_PREAMBLE;
 								}
 							}
 							break;
