@@ -112,7 +112,7 @@ void ROBO_FC::Task(void* args)
 			const ROBO_math::vector axis{vectors.m_v_K_g.y(), -vectors.m_v_K_g.x(), 0.0f};
 			const float q_norm = std::sqrt(w * w + axis.scalar_product(axis));
 			const ROBO_math::quaternion q_Rg = q_norm > 0.0f ? ROBO_math::quaternion(w / q_norm, axis / q_norm) : ROBO_math::quaternion(0.0f, {1.0f, 0.0f, 0.0f});
-			ROBO_math::vector v_uT_Rg = q_Rg * v_uT_calibrated.normalized() * q_Rg.conjugated();
+			const ROBO_math::vector v_uT_Rg = q_Rg * v_uT_calibrated * q_Rg.conjugated();
 			const ROBO_math::vector v_azimuth_current = ROBO_math::vector(v_uT_Rg.x(), v_uT_Rg.y(), 0).normalized();
 			if (ICM20948.v_uT_valid() && !v_azimuth_current.is_null() && std::isfinite(v_azimuth_current.x()) && std::isfinite(v_azimuth_current.y()))
 			{
