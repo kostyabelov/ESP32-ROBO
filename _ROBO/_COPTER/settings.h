@@ -59,7 +59,6 @@ class COPTER_settings: public ROBO_settings
 			float m_calmag_gain_y;
 			float m_calmag_gain_z;
 		} m_data_3;
-		void correct_ICM20948_SMPLRT_DIV();
 		void correct_ICM20948_GYRO_FS();
 		void correct_ICM20948_GYRO_DLPFCFG();
 		void correct_ICM20948_ACCEL_FS();

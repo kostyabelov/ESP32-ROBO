@@ -1,4 +1,5 @@
 #include "SIM800L.h"
+#include <iterator>
 #include <array>
 #include <charconv>
 #include <cctype>
@@ -648,7 +649,7 @@ std::optional<ROBO_SIM800L::s_SMS_message> ROBO_SIM800L::decode_SMS_PDU(const s_
 		U"0123456789:;<=>?"
 		U"¡ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÑÜ§"
 		U"¿abcdefghijklmnopqrstuvwxyzäöñüà";
-	static_assert(sizeof(ALPHABET) / sizeof(ALPHABET[0]) == 129);
+	static_assert(std::size(ALPHABET) == 129);
 	bool escaped = false;
 	for (size_t i = 0; i < UDL; ++i)
 	{

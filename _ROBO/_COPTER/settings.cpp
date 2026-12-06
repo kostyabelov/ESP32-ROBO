@@ -1,63 +1,24 @@
 #include "settings.h"
-
-void COPTER_settings::correct_ICM20948_SMPLRT_DIV()
-{
-	if (m_data_3.m_ICM20948_SMPLRT_DIV < ICM20948::MINIMAL_SMPLRT_DIV)
-	{
-		m_data_3.m_ICM20948_SMPLRT_DIV = ICM20948::MINIMAL_SMPLRT_DIV;
-	}
-	if (m_data_3.m_ICM20948_SMPLRT_DIV > ICM20948::MAXIMAL_SMPLRT_DIV)
-	{
-		m_data_3.m_ICM20948_SMPLRT_DIV = ICM20948::MAXIMAL_SMPLRT_DIV;
-	}
-}
+#include <algorithm>
 
 void COPTER_settings::correct_ICM20948_GYRO_FS()
 {
-	if (m_data_3.m_ICM20948_GYRO_FS < ICM20948::MINIMAL_GYRO_FS)
-	{
-		m_data_3.m_ICM20948_GYRO_FS = ICM20948::MINIMAL_GYRO_FS;
-	}
-	if (m_data_3.m_ICM20948_GYRO_FS > ICM20948::MAXIMAL_GYRO_FS)
-	{
-		m_data_3.m_ICM20948_GYRO_FS = ICM20948::MAXIMAL_GYRO_FS;
-	}
+	m_data_3.m_ICM20948_GYRO_FS = std::clamp<uint8_t>(m_data_3.m_ICM20948_GYRO_FS, ICM20948::MINIMAL_GYRO_FS, ICM20948::MAXIMAL_GYRO_FS);
 }
 
 void COPTER_settings::correct_ICM20948_GYRO_DLPFCFG()
 {
-	if (m_data_3.m_ICM20948_GYRO_DLPFCFG < ICM20948::MINIMAL_GYRO_DLPFCFG)
-	{
-		m_data_3.m_ICM20948_GYRO_DLPFCFG = ICM20948::MINIMAL_GYRO_DLPFCFG;
-	}
-	if (m_data_3.m_ICM20948_GYRO_DLPFCFG > ICM20948::MAXIMAL_GYRO_DLPFCFG)
-	{
-		m_data_3.m_ICM20948_GYRO_DLPFCFG = ICM20948::MAXIMAL_GYRO_DLPFCFG;
-	}
+	m_data_3.m_ICM20948_GYRO_DLPFCFG = std::clamp<uint8_t>(m_data_3.m_ICM20948_GYRO_DLPFCFG, ICM20948::MINIMAL_GYRO_DLPFCFG, ICM20948::MAXIMAL_GYRO_DLPFCFG);
 }
 
 void COPTER_settings::correct_ICM20948_ACCEL_FS()
 {
-	if (m_data_3.m_ICM20948_ACCEL_FS < ICM20948::MINIMAL_ACCEL_FS)
-	{
-		m_data_3.m_ICM20948_ACCEL_FS = ICM20948::MINIMAL_ACCEL_FS;
-	}
-	if (m_data_3.m_ICM20948_ACCEL_FS > ICM20948::MAXIMAL_ACCEL_FS)
-	{
-		m_data_3.m_ICM20948_ACCEL_FS = ICM20948::MAXIMAL_ACCEL_FS;
-	}
+	m_data_3.m_ICM20948_ACCEL_FS = std::clamp<uint8_t>(m_data_3.m_ICM20948_ACCEL_FS, ICM20948::MINIMAL_ACCEL_FS, ICM20948::MAXIMAL_ACCEL_FS);
 }
 
 void COPTER_settings::correct_ICM20948_ACCEL_DLPFCFG()
 {
-	if (m_data_3.m_ICM20948_ACCEL_DLPFCFG < ICM20948::MINIMAL_ACCEL_DLPFCFG)
-	{
-		m_data_3.m_ICM20948_ACCEL_DLPFCFG = ICM20948::MINIMAL_ACCEL_DLPFCFG;
-	}
-	if (m_data_3.m_ICM20948_ACCEL_DLPFCFG > ICM20948::MAXIMAL_ACCEL_DLPFCFG)
-	{
-		m_data_3.m_ICM20948_ACCEL_DLPFCFG = ICM20948::MAXIMAL_ACCEL_DLPFCFG;
-	}
+	m_data_3.m_ICM20948_ACCEL_DLPFCFG = std::clamp<uint8_t>(m_data_3.m_ICM20948_ACCEL_DLPFCFG, ICM20948::MINIMAL_ACCEL_DLPFCFG, ICM20948::MAXIMAL_ACCEL_DLPFCFG);
 }
 
 void COPTER_settings::correct_IMU_SOR_deviation_g()
@@ -141,14 +102,7 @@ void COPTER_settings::correct_calmag_vectors()
 	{
 		m_data_3.m_calmag_vectors = CALMAG::DEFAULT_VECTORS;
 	}
-	if (m_data_3.m_calmag_vectors < CALMAG::MINIMAL_VECTORS)
-	{
-		m_data_3.m_calmag_vectors = CALMAG::MINIMAL_VECTORS;
-	}
-	if (m_data_3.m_calmag_vectors > CALMAG::MAXIMAL_VECTORS)
-	{
-		m_data_3.m_calmag_vectors = CALMAG::MAXIMAL_VECTORS;
-	}
+	m_data_3.m_calmag_vectors = std::clamp<uint16_t>(m_data_3.m_calmag_vectors, CALMAG::MINIMAL_VECTORS, CALMAG::MAXIMAL_VECTORS);
 }
 
 void COPTER_settings::correct_calmag_gain_x()
@@ -197,7 +151,6 @@ void COPTER_settings::set_ICM20948_SMPLRT_DIV(const uint8_t ICM20948_SMPLRT_DIV)
 {
 	const uint8_t last_ICM20948_SMPLRT_DIV = m_data_3.m_ICM20948_SMPLRT_DIV;
 	m_data_3.m_ICM20948_SMPLRT_DIV = ICM20948_SMPLRT_DIV;
-	correct_ICM20948_SMPLRT_DIV();
 	const bool changed = m_data_3.m_ICM20948_SMPLRT_DIV != last_ICM20948_SMPLRT_DIV;
 	set_changed(changed);
 }
@@ -436,7 +389,6 @@ void COPTER_settings::set_calmag_gain_z(const float calmag_gain_z)
 void COPTER_settings::correct_data()
 {
 	ROBO_settings::correct_data();
-	correct_ICM20948_SMPLRT_DIV();
 	correct_ICM20948_GYRO_FS();
 	correct_ICM20948_GYRO_DLPFCFG();
 	correct_ICM20948_ACCEL_FS();

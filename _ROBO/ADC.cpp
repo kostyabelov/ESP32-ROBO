@@ -1,4 +1,5 @@
 #include "ADC.h"
+#include <iterator>
 #include <esp_clk_tree.h>
 
 namespace ROBO_ADC
@@ -41,7 +42,7 @@ namespace ROBO_ADC
 			ADC_CHANNEL_8,
 			ADC_CHANNEL_9
 		};
-		ESP_ERROR_CHECK(configured_channels == 0 || configured_channels > sizeof(ADC_CHANNEL) / sizeof(ADC_CHANNEL[0]) || configured_channels > SOC_ADC_PATT_LEN_MAX ? ESP_ERR_INVALID_ARG : ESP_OK);
+		ESP_ERROR_CHECK(configured_channels == 0 || configured_channels > std::size(ADC_CHANNEL) || configured_channels > SOC_ADC_PATT_LEN_MAX ? ESP_ERR_INVALID_ARG : ESP_OK);
 		adc_continuous_handle_cfg_t adc_continuous_handle_cfg{};
 		adc_continuous_handle_cfg.max_store_buf_size = configured_max_store_buf_size;
 		adc_continuous_handle_cfg.conv_frame_size = configured_conv_frame_size;

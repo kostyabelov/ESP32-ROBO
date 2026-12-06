@@ -1,4 +1,5 @@
 #include "NVS_24LC.h"
+#include <algorithm>
 
 void ROBO_NVS_24LC::reset()
 {
@@ -42,7 +43,7 @@ void ROBO_NVS_24LC::process_raw()
 		reset();
 		return;
 	}
-	const uint16_t block_size = m_write_size > m_page_size ? m_page_size : m_write_size;
+	const uint16_t block_size = std::min(m_write_size, m_page_size);
 	m_write_result = ROBO_I2C::address_write_data(m_device, m_address + m_offset, m_data + m_offset, block_size);
 	if (m_write_result != ESP_OK)
 	{

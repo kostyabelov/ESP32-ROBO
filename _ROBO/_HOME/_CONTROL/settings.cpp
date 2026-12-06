@@ -1,4 +1,5 @@
 #include "settings.h"
+#include <algorithm>
 
 
 uint16_t CONTROL_settings::V_calibration(const int channel) const
@@ -107,14 +108,7 @@ void CONTROL_settings::correct_beeper_frequency()
 		m_data.m_beeper_frequency = BEEPER_FREQUENCY::FACTORY;
 		return;
 	}
-	if (m_data.m_beeper_frequency > BEEPER_FREQUENCY::MAXIMAL)
-	{
-		m_data.m_beeper_frequency = BEEPER_FREQUENCY::MAXIMAL;
-	}
-	if (m_data.m_beeper_frequency < BEEPER_FREQUENCY::MINIMAL)
-	{
-		m_data.m_beeper_frequency = BEEPER_FREQUENCY::MINIMAL;
-	}
+	m_data.m_beeper_frequency = std::clamp<uint32_t>(m_data.m_beeper_frequency, BEEPER_FREQUENCY::MINIMAL, BEEPER_FREQUENCY::MAXIMAL);
 }
 
 bool CONTROL_settings::valid_SMS_phone(const std::string& phone)
@@ -127,14 +121,10 @@ bool CONTROL_settings::valid_SMS_phone(const std::string& phone)
 	{
 		return false;
 	}
-	for (size_t i = 1; i < phone.size(); ++i)
+	return std::all_of(phone.begin() + 1, phone.end(), [](const char digit)
 	{
-		if (phone[i] < '0' || phone[i] > '9')
-		{
-			return false;
-		}
-	}
-	return true;
+		return digit >= '0' && digit <= '9';
+	});
 }
 
 void CONTROL_settings::correct_SMS_phones()

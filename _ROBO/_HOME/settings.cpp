@@ -1,4 +1,5 @@
 #include "settings.h"
+#include <algorithm>
 
 
 void HOME_settings::correct_display_mode()
@@ -11,26 +12,12 @@ void HOME_settings::correct_display_mode()
 
 void HOME_settings::correct_display_detect_range()
 {
-	if (m_data.m_display_detect_range < MINIMAL_DISPLAY_DETECT_RANGE)
-	{
-		m_data.m_display_detect_range = MINIMAL_DISPLAY_DETECT_RANGE;
-	}
-	if (m_data.m_display_detect_range > MAXIMAL_DISPLAY_DETECT_RANGE)
-	{
-		m_data.m_display_detect_range = MAXIMAL_DISPLAY_DETECT_RANGE;
-	}
+	m_data.m_display_detect_range = std::clamp<uint16_t>(m_data.m_display_detect_range, MINIMAL_DISPLAY_DETECT_RANGE, MAXIMAL_DISPLAY_DETECT_RANGE);
 }
 
 void HOME_settings::correct_display_delay()
 {
-	if (m_data.m_display_delay < MINIMAL_DISPLAY_DELAY)
-	{
-		m_data.m_display_delay = MINIMAL_DISPLAY_DELAY;
-	}
-	if (m_data.m_display_delay > MAXIMAL_DISPLAY_DELAY)
-	{
-		m_data.m_display_delay = MAXIMAL_DISPLAY_DELAY;
-	}
+	m_data.m_display_delay = std::clamp<uint8_t>(m_data.m_display_delay, MINIMAL_DISPLAY_DELAY, MAXIMAL_DISPLAY_DELAY);
 }
 
 std::string HOME_settings::MQTT_WST_unit()
