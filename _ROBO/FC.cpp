@@ -59,7 +59,7 @@ void ROBO_FC::Task(void* args)
 			}
 	}
 	ICM20948.set_ACCEL_DLPFCFG(m_settings.m_ICM20948.m_ACCEL_DLPFCFG);
-	ICM20948.initialize();
+	ESP_ERROR_CHECK(ICM20948.initialize());
 	IMU.set_output_rate(ICM20948.output_rate());
 	IMU.set_SOR_deviation_g(m_settings.m_IMU.m_SOR_deviation_g_float);
 	IMU.set_SOR_counts(m_settings.m_IMU.m_SOR_counts);
