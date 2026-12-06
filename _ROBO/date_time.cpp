@@ -1,65 +1,71 @@
 #include "date_time.h"
 #include <esp_log.h>
 
-
-time_t ROBO_date_time::set()
+namespace ROBO_date_time
 {
-	const time_t timestamp = time(nullptr);
-	struct tm timeinfo{};
-	if (localtime_r(&timestamp, &timeinfo) != nullptr)
+	static constexpr auto WDAYS_CSTR = "Sun\0Mon\0Tue\0Wed\0Thu\0Fri\0Sat\0";
+	static constexpr auto WDAY_LENGTH = 4;
+	static constexpr auto MAX_WDAY = 6;
+	static struct tm m_tm{};
+
+	time_t set()
 	{
-		m_tm = timeinfo;
+		const time_t timestamp = time(nullptr);
+		struct tm timeinfo{};
+		if (localtime_r(&timestamp, &timeinfo) != nullptr)
+		{
+			m_tm = timeinfo;
+		}
+		return timestamp;
 	}
-	return timestamp;
-}
 
-int ROBO_date_time::year()
-{
-	return m_tm.tm_year % 100;
-}
-
-int ROBO_date_time::month()
-{
-	return m_tm.tm_mon + 1;
-}
-
-int ROBO_date_time::mday()
-{
-	return m_tm.tm_mday;
-}
-
-int ROBO_date_time::wday()
-{
-	return m_tm.tm_wday;
-}
-
-const char* ROBO_date_time::wday_cstr()
-{
-	return WDAYS_CSTR + (m_tm.tm_wday >= MAX_WDAY ? MAX_WDAY : m_tm.tm_wday) * WDAY_LENGTH;
-}
-
-int ROBO_date_time::hour()
-{
-	return m_tm.tm_hour;
-}
-
-int ROBO_date_time::minutes()
-{
-	return m_tm.tm_min;
-}
-
-int ROBO_date_time::seconds()
-{
-	return m_tm.tm_sec;
-}
-
-void ROBO_date_time::TZ_set(const std::string& TZ)
-{
-	if (0 != setenv("TZ", TZ.c_str(), 1))
+	int year()
 	{
-		ESP_LOGE("ROBO_date_time", "Failed to set TZ");
-		return;
+		return m_tm.tm_year % 100;
 	}
-	tzset();
-}
 
+	int month()
+	{
+		return m_tm.tm_mon + 1;
+	}
+
+	int mday()
+	{
+		return m_tm.tm_mday;
+	}
+
+	int wday()
+	{
+		return m_tm.tm_wday;
+	}
+
+	const char* wday_cstr()
+	{
+		return WDAYS_CSTR + (m_tm.tm_wday >= MAX_WDAY ? MAX_WDAY : m_tm.tm_wday) * WDAY_LENGTH;
+	}
+
+	int hour()
+	{
+		return m_tm.tm_hour;
+	}
+
+	int minutes()
+	{
+		return m_tm.tm_min;
+	}
+
+	int seconds()
+	{
+		return m_tm.tm_sec;
+	}
+
+	void TZ_set(const std::string& TZ)
+	{
+		if (0 != setenv("TZ", TZ.c_str(), 1))
+		{
+			ESP_LOGE("ROBO_date_time", "Failed to set TZ");
+			return;
+		}
+		tzset();
+	}
+}
