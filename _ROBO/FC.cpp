@@ -108,16 +108,10 @@ void ROBO_FC::Task(void* args)
 			// AZIMUTH
 			ROBO_math::vector v_uT_calibrated = vectors.m_v_uT + calmag_offset;
 			v_uT_calibrated *= calmag_gain;
-
-			const ROBO_math::vector e_z{0.0, 0.0, -1.0};
-			const float scalar_product = std::clamp(e_z.scalar_product(vectors.m_v_K_g), -1.0f, 1.0f);
-			const float a_g = std::acos(scalar_product) / 2.0f;
-			auto axis = e_z.vector_product(vectors.m_v_K_g).normalized();
-			if (axis.is_null() && scalar_product < 0.0f)
-			{
-				axis = {1.0, 0.0, 0.0};
-			}
-			const ROBO_math::quaternion q_Rg(std::cos(a_g), axis * std::sin(a_g));
+			const float w = 1.0f - vectors.m_v_K_g.z();
+			const ROBO_math::vector axis{vectors.m_v_K_g.y(), -vectors.m_v_K_g.x(), 0.0f};
+			const float q_norm = std::sqrt(w * w + axis.scalar_product(axis));
+			const ROBO_math::quaternion q_Rg = q_norm > 0.0f ? ROBO_math::quaternion(w / q_norm, axis / q_norm) : ROBO_math::quaternion(0.0f, {1.0f, 0.0f, 0.0f});
 			ROBO_math::vector v_uT_Rg = q_Rg * v_uT_calibrated.normalized() * q_Rg.conjugated();
 			const ROBO_math::vector v_azimuth_current = ROBO_math::vector(v_uT_Rg.x(), v_uT_Rg.y(), 0).normalized();
 			if (ICM20948.v_uT_valid() && !v_azimuth_current.is_null() && std::isfinite(v_azimuth_current.x()) && std::isfinite(v_azimuth_current.y()))
