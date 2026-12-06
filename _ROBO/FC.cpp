@@ -203,8 +203,7 @@ void ROBO_FC::Task(void* args)
 				{
 					calmag_ones.set(i, 0, 1);
 				}
-				ROBO_math::matrix calmag_V(m_settings.m_calmag.m_vectors, 1);
-				calmag_V = calmag_M * calmag_ones;
+				const auto calmag_V = calmag_M * calmag_ones;
 				auto calibration = m_settings.m_calmag;
 				calibration.m_offset_x = calmag_V.at(3, 0) / calmag_V.at(0, 0);
 				calibration.m_offset_y = calmag_V.at(4, 0) / calmag_V.at(1, 0);
