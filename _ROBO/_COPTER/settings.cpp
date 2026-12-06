@@ -265,9 +265,10 @@ uint8_t COPTER_settings::calmag_degrees_1() const
 void COPTER_settings::set_calmag_degrees_1(const uint8_t calmag_degrees_1)
 {
 	const uint8_t last_calmag_degrees_1 = m_data_3.m_calmag_degrees_1;
+	const uint8_t last_calmag_degrees_2 = m_data_3.m_calmag_degrees_2;
 	m_data_3.m_calmag_degrees_1 = calmag_degrees_1;
 	correct_calmag_degrees_1();
-	const bool changed = m_data_3.m_calmag_degrees_1 != last_calmag_degrees_1;
+	const bool changed = m_data_3.m_calmag_degrees_1 != last_calmag_degrees_1 || m_data_3.m_calmag_degrees_2 != last_calmag_degrees_2;
 	set_changed(changed);
 }
 
@@ -278,10 +279,11 @@ uint8_t COPTER_settings::calmag_degrees_2() const
 
 void COPTER_settings::set_calmag_degrees_2(const uint8_t calmag_degrees_2)
 {
+	const uint8_t last_calmag_degrees_1 = m_data_3.m_calmag_degrees_1;
 	const uint8_t last_calmag_degrees_2 = m_data_3.m_calmag_degrees_2;
 	m_data_3.m_calmag_degrees_2 = calmag_degrees_2;
 	correct_calmag_degrees_2();
-	const bool changed = m_data_3.m_calmag_degrees_2 != last_calmag_degrees_2;
+	const bool changed = m_data_3.m_calmag_degrees_1 != last_calmag_degrees_1 || m_data_3.m_calmag_degrees_2 != last_calmag_degrees_2;
 	set_changed(changed);
 }
 
