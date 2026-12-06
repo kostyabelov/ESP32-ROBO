@@ -1,7 +1,7 @@
 #include "FC.h"
 #include "debug.h"
 #include <cmath>
-
+#include <algorithm>
 
 void ROBO_FC::Task(void* args)
 {
@@ -109,7 +109,7 @@ void ROBO_FC::Task(void* args)
 			ROBO_math::vector v_uT_calibrated = vectors.m_v_uT + calmag_offset;
 			v_uT_calibrated *= calmag_gain;
 			ROBO_math::vector e_z{0.0, 0.0, -1.0};
-			float a_g = std::acos(e_z.scalar_product(vectors.m_v_K_g)) / 2.0;
+			const float a_g = std::acos(std::clamp(e_z.scalar_product(vectors.m_v_K_g), -1.0f, 1.0f)) / 2.0f;
 			ROBO_math::quaternion q_Rg(std::cos(a_g), e_z.vector_product(vectors.m_v_K_g).normalized() * std::sin(a_g));
 			ROBO_math::vector v_uT_Rg = q_Rg * v_uT_calibrated.normalized() * -q_Rg;
 			ROBO_math::vector v_azimuth_current = ROBO_math::vector(v_uT_Rg.x(), v_uT_Rg.y(), 0).normalized();
@@ -145,16 +145,8 @@ void ROBO_FC::Task(void* args)
 			{
 				if (!calmag_vector_2.is_null())
 				{
-					float scalar_product = vectors.m_v_K_g.scalar_product(calmag_vector_2);
-					if (scalar_product > 1.0)
-					{
-						scalar_product = 1.0;
-					}
-					if (scalar_product < -1.0)
-					{
-						scalar_product = -1.0;
-					}
-					float degrees = std::acos(scalar_product) / ROBO_math::DEGREES_TO_RADIANS;
+					const float scalar_product = std::clamp(vectors.m_v_K_g.scalar_product(calmag_vector_2), -1.0f, 1.0f);
+					const float degrees = std::acos(scalar_product) / ROBO_math::DEGREES_TO_RADIANS;
 					if (degrees < m_settings.m_calmag.m_degrees_2)
 					{
 						break;
@@ -162,16 +154,8 @@ void ROBO_FC::Task(void* args)
 				}
 				if (!calmag_vector_1.is_null())
 				{
-					float scalar_product = vectors.m_v_K_g.scalar_product(calmag_vector_1);
-					if (scalar_product > 1.0)
-					{
-						scalar_product = 1.0;
-					}
-					if (scalar_product < -1.0)
-					{
-						scalar_product = -1.0;
-					}
-					float degrees = std::acos(scalar_product) / ROBO_math::DEGREES_TO_RADIANS;
+					const float scalar_product = std::clamp(vectors.m_v_K_g.scalar_product(calmag_vector_1), -1.0f, 1.0f);
+					const float degrees = std::acos(scalar_product) / ROBO_math::DEGREES_TO_RADIANS;
 					if (degrees >= m_settings.m_calmag.m_degrees_1)
 					{
 						calmag_vector_2 = calmag_vector_1;
