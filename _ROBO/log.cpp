@@ -1,5 +1,5 @@
 #include "log.h"
-#include <utility>
+#include <algorithm>
 
 namespace ROBO_log
 {
@@ -22,15 +22,12 @@ namespace ROBO_log
 		std::lock_guard lock(mutex);
 		if (LINES_QUANTITY == current_line)
 		{
-			for (int j = 1; j < LINES_QUANTITY; ++j)
-			{
-				log_lines[j - 1] = std::move(log_lines[j]);
-			}
-			log_lines[LINES_QUANTITY - 1] = line.substr(0, LINE_MAX_LENGTH);
+			std::rotate(log_lines, log_lines + 1, log_lines + LINES_QUANTITY);
+			log_lines[LINES_QUANTITY - 1].assign(line, 0, LINE_MAX_LENGTH);
 		}
 		else
 		{
-			log_lines[current_line++] = line.substr(0, LINE_MAX_LENGTH);
+			log_lines[current_line++].assign(line, 0, LINE_MAX_LENGTH);
 		}
 	}
 }
