@@ -336,6 +336,7 @@ class ROBO_ICM20948: public ROBO_base
 		ROBO_math::vector m_v_g;
 		ROBO_math::vector m_v_DPS;
 		ROBO_math::vector m_v_uT;
+		bool m_v_uT_valid{false};
 		bool m_FCHOICE{false};
 		uint8_t m_SMPLRT_DIV{};
 		e_GYRO_FS m_GYRO_FS{e_GYRO_FS::VALUE_250DPS};
@@ -373,6 +374,10 @@ class ROBO_ICM20948: public ROBO_base
 		inline const ROBO_math::vector& v_uT() const
 		{
 			return m_v_uT;
+		}
+		inline bool v_uT_valid() const
+		{
+			return m_v_uT_valid;
 		}
 		void set_FCHOICE(const bool FCHOICE)
 		{

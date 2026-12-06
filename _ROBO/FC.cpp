@@ -149,7 +149,7 @@ void ROBO_FC::Task(void* args)
 				xEventGroupSetBits(m_EventGroupHandle, EVENT_CALMAG_REFUSED);
 			}
 		}
-		if (e_states::CALMAG == m_state)
+		if (e_states::CALMAG == m_state && ICM20948.v_uT_valid())
 		{
 			while (true)
 			{

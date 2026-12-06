@@ -356,7 +356,8 @@ void ROBO_ICM20948::process()
 			float(raw_GYRO_z) * m_GYRO_DPS_resolution * GYROSCOPE_MIRROR::Z
 		};
 	}
-	if (!(buffer[22] & AK09916_REGISTERS::ST2::HOFL))
+	m_v_uT_valid = !(buffer[22] & AK09916_REGISTERS::ST2::HOFL);
+	if (m_v_uT_valid)
 	{
 		m_v_uT =
 		{
