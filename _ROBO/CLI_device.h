@@ -143,7 +143,7 @@ class ROBO_CLI_device
 			void parse();
 			int previous_length() const;
 			void to_previous();
-			std::string token(const uint8_t token) const;
+			const std::string& token(const uint8_t token) const;
 			int tokens_quantity() const;
 		} m_command_line;
 		bool authorization() const;

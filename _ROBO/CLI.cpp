@@ -992,7 +992,7 @@ void ROBO_CLI::process_raw()
 
 std::string ROBO_CLI::get_header_value(const std::string& line, const std::string& header) const
 {
-	return line.substr(strlen(header.c_str()));
+	return line.substr(header.size());
 }
 
 void ROBO_CLI::FWOTA()
