@@ -209,24 +209,18 @@ namespace ROBO_math
 			matrix operator*(const double scalar) const
 			{
 				matrix A(*this);
-				for (unsigned int i = 0; i < m_rows; ++i)
+				for (auto& value : A.m_v)
 				{
-					for (unsigned int j = 0; j < m_columns; ++j)
-					{
-						A.set(i, j, at(i, j) * scalar);
-					}
+					value *= scalar;
 				}
 				return A;
 			}
 			matrix operator/(const double scalar) const
 			{
 				matrix A(*this);
-				for (unsigned int i = 0; i < m_rows; ++i)
+				for (auto& value : A.m_v)
 				{
-					for (unsigned int j = 0; j < m_columns; ++j)
-					{
-						A.set(i, j, at(i, j) / scalar);
-					}
+					value /= scalar;
 				}
 				return A;
 			}
