@@ -202,35 +202,31 @@ extern "C" void app_main()
 			const ROBO_IPS_240x240::position_t y_K_g = v_K_g_pixels.y();
 			const ROBO_IPS_240x240::position_t x_azimuth = v_azimuth_pixels.x();
 			const ROBO_IPS_240x240::position_t y_azimuth = v_azimuth_pixels.y();
-			if (G_ENABLED && (x_g != last_x_g || y_g != last_y_g))
+			const auto draw_spot = [&](auto x, auto y, auto& last_x, auto& last_y, auto color)
 			{
-				if (last_x_g != 0)
+				if (x == last_x && y == last_y)
 				{
-					DISPLAY.fill_rectangle(last_x_g - SPOT_R_PIXELS, last_y_g - SPOT_R_PIXELS, SPOT_R_PIXELS * 2 + 1, SPOT_R_PIXELS * 2 + 1, ROBO_IPS_240x240::COLOR_BLACK);
+					return;
 				}
-				DISPLAY.fill_rectangle(x_g - SPOT_R_PIXELS, y_g - SPOT_R_PIXELS, SPOT_R_PIXELS * 2 + 1, SPOT_R_PIXELS * 2 + 1, ROBO_IPS_240x240::COLOR_RED);
-				last_x_g = x_g;
-				last_y_g = y_g;
+				if (last_x != 0)
+				{
+					DISPLAY.fill_rectangle(last_x - SPOT_R_PIXELS, last_y - SPOT_R_PIXELS, SPOT_R_PIXELS * 2 + 1, SPOT_R_PIXELS * 2 + 1, ROBO_IPS_240x240::COLOR_BLACK);
+				}
+				DISPLAY.fill_rectangle(x - SPOT_R_PIXELS, y - SPOT_R_PIXELS, SPOT_R_PIXELS * 2 + 1, SPOT_R_PIXELS * 2 + 1, color);
+				last_x = x;
+				last_y = y;
+			};
+			if (G_ENABLED)
+			{
+				draw_spot(x_g, y_g, last_x_g, last_y_g, ROBO_IPS_240x240::COLOR_RED);
 			}
-			if (K_G_ENABLED && (x_K_g != last_x_K_g || y_K_g != last_y_K_g))
+			if (K_G_ENABLED)
 			{
-				if (last_x_K_g != 0)
-				{
-					DISPLAY.fill_rectangle(last_x_K_g - SPOT_R_PIXELS, last_y_K_g - SPOT_R_PIXELS, SPOT_R_PIXELS * 2 + 1, SPOT_R_PIXELS * 2 + 1, ROBO_IPS_240x240::COLOR_BLACK);
-				}
-				DISPLAY.fill_rectangle(x_K_g - SPOT_R_PIXELS, y_K_g - SPOT_R_PIXELS, SPOT_R_PIXELS * 2 + 1, SPOT_R_PIXELS * 2 + 1, ROBO_IPS_240x240::COLOR_YELLOW);
-				last_x_K_g = x_K_g;
-				last_y_K_g = y_K_g;
+				draw_spot(x_K_g, y_K_g, last_x_K_g, last_y_K_g, ROBO_IPS_240x240::COLOR_YELLOW);
 			}
-			if (AZIMUTH_ENABLED && (x_azimuth != last_x_azimuth || y_azimuth != last_y_azimuth))
+			if (AZIMUTH_ENABLED)
 			{
-				if (last_x_azimuth != 0)
-				{
-					DISPLAY.fill_rectangle(last_x_azimuth - SPOT_R_PIXELS, last_y_azimuth - SPOT_R_PIXELS, SPOT_R_PIXELS * 2 + 1, SPOT_R_PIXELS * 2 + 1, ROBO_IPS_240x240::COLOR_BLACK);
-				}
-				DISPLAY.fill_rectangle(x_azimuth - SPOT_R_PIXELS, y_azimuth - SPOT_R_PIXELS, SPOT_R_PIXELS * 2 + 1, SPOT_R_PIXELS * 2 + 1, ROBO_IPS_240x240::COLOR_BLUE);
-				last_x_azimuth = x_azimuth;
-				last_y_azimuth = y_azimuth;
+				draw_spot(x_azimuth, y_azimuth, last_x_azimuth, last_y_azimuth, ROBO_IPS_240x240::COLOR_BLUE);
 			}
 		}
 		if (ROBO_flags::restart.is_set_reset())
