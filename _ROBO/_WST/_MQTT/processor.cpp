@@ -16,12 +16,13 @@ void WST_MQTT_processor::subscribe()
 {
 	ROBO_MQTT_processor::subscribe();
 	subscribe_topic(m_WST_topics.SITE_REQ());
+	subscribe_topic(m_WST_topics.SITE_UNIT_REQ());
 }
 
 void WST_MQTT_processor::on_DATA(const std::string& topic, const std::string& payload)
 {
 	ROBO_MQTT_processor::on_DATA(topic, payload);
-	if (m_WST_topics.SITE_REQ() == topic)
+	if (m_WST_topics.SITE_REQ() == topic || m_WST_topics.SITE_UNIT_REQ() == topic)
 	{
 		m_publish.set();
 	}

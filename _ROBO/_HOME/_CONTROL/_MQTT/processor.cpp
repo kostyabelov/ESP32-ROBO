@@ -5,6 +5,7 @@ void CONTROL_MQTT_processor::subscribe()
 {
 	HOME_MQTT_processor::subscribe();
 	subscribe_topic(m_CONTROL_topics.SITE_REQ());
+	subscribe_topic(m_CONTROL_topics.SITE_UNIT_REQ());
 }
 
 void CONTROL_MQTT_processor::publish(const bool on_connected)
@@ -29,7 +30,7 @@ void CONTROL_MQTT_processor::publish(const bool on_connected)
 void CONTROL_MQTT_processor::on_DATA(const std::string& topic, const std::string& payload)
 {
 	HOME_MQTT_processor::on_DATA(topic, payload);
-	if (m_CONTROL_topics.SITE_REQ() == topic)
+	if (m_CONTROL_topics.SITE_REQ() == topic || m_CONTROL_topics.SITE_UNIT_REQ() == topic)
 	{
 		s_publish::request.set();
 	}

@@ -16,6 +16,7 @@ class ROBO_MQTT_topics
 		std::string m_SITE;
 		std::string m_SITE_REQ;
 		std::string m_SITE_UNIT;
+		std::string m_SITE_UNIT_REQ;
 		std::string m_SITE_UNIT_ONL;
 	protected:
 		static constexpr auto DIV{'/'};
@@ -31,6 +32,7 @@ class ROBO_MQTT_topics
 		virtual void set()
 		{
 			m_SITE_REQ = concatenate({SITE(), REQ});
+			m_SITE_UNIT_REQ = concatenate({SITE_UNIT(), REQ});
 			m_SITE_UNIT_ONL = concatenate({SITE_UNIT(), ONL});
 		}
 	public:
@@ -42,6 +44,10 @@ class ROBO_MQTT_topics
 		const std::string& SITE_REQ() const
 		{
 			return m_SITE_REQ;
+		}
+		const std::string& SITE_UNIT_REQ() const
+		{
+			return m_SITE_UNIT_REQ;
 		}
 		const std::string& SITE_UNIT_ONL() const
 		{

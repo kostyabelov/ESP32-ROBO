@@ -40,6 +40,7 @@ void ROOM_MQTT_processor::subscribe()
 {
 	HOME_MQTT_processor::subscribe();
 	subscribe_topic(m_ROOM_topics.SITE_REQ());
+	subscribe_topic(m_ROOM_topics.SITE_UNIT_REQ());
 	subscribe_topic(m_ROOM_topics.SITE_PWR_SRC());
 	subscribe_topic(m_ROOM_topics.SITE_HTN_MOD_CTL());
 	subscribe_topic(m_ROOM_topics.SITE_UNIT_PWR_OVR_CTL());
@@ -62,7 +63,7 @@ void ROOM_MQTT_processor::subscribe()
 void ROOM_MQTT_processor::on_DATA(const std::string& topic, const std::string& payload)
 {
 	HOME_MQTT_processor::on_DATA(topic, payload);
-	if (m_ROOM_topics.SITE_REQ() == topic)
+	if (m_ROOM_topics.SITE_REQ() == topic || m_ROOM_topics.SITE_UNIT_REQ() == topic)
 	{
 		s_publish::request.set();
 	}
