@@ -356,7 +356,7 @@ void ROBO_ICM20948::process()
 
 void ROBO_ICM20948::set_Notify_Task_Handle(const TaskHandle_t Notify_Task_Handle)
 {
-	if (m_Notify_Task_Handle != nullptr && m_INT_gpio_num != GPIO_NUM_NC)
+	if (m_Notify_Task_Handle != nullptr || m_INT_gpio_num == GPIO_NUM_NC || Notify_Task_Handle == nullptr)
 	{
 		return;
 	}
