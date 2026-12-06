@@ -298,6 +298,11 @@ class ROBO_ICM20948: public ROBO_base
 				static constexpr uint8_t DRDY{0x00000001};
 				static constexpr uint8_t DOR{0x00000010};
 			};
+			struct ST2
+			{
+				static constexpr uint8_t ID{0x18};
+				static constexpr uint8_t HOFL{0b00001000};
+			};
 			struct CNTL2
 			{
 				static constexpr uint8_t ID{0x31};

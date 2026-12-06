@@ -343,12 +343,15 @@ void ROBO_ICM20948::process()
 			float(raw_GYRO_z) * m_GYRO_DPS_resolution * GYROSCOPE_MIRROR::Z
 		};
 	}
-	m_v_uT =
+	if (!(buffer[22] & AK09916_REGISTERS::ST2::HOFL))
 	{
-		float(raw_MAG_x) * MAG_U_T_RESOLUTION,
-		float(raw_MAG_y) * MAG_U_T_RESOLUTION,
-		float(raw_MAG_z) * MAG_U_T_RESOLUTION,
-	};
+		m_v_uT =
+		{
+			float(raw_MAG_x) * MAG_U_T_RESOLUTION,
+			float(raw_MAG_y) * MAG_U_T_RESOLUTION,
+			float(raw_MAG_z) * MAG_U_T_RESOLUTION,
+		};
+	}
 }
 
 void ROBO_ICM20948::set_Notify_Task_Handle(const TaskHandle_t Notify_Task_Handle)
