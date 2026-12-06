@@ -1,5 +1,6 @@
 #include "settings.h"
 #include <algorithm>
+#include <cmath>
 
 void COPTER_settings::correct_ICM20948_GYRO_FS()
 {
@@ -101,7 +102,7 @@ void COPTER_settings::correct_calmag_vectors()
 
 void COPTER_settings::correct_calmag_gain_x()
 {
-	if (0.0 == m_data_3.m_calmag_gain_x)
+	if (0.0 == m_data_3.m_calmag_gain_x || !std::isfinite(m_data_3.m_calmag_gain_x))
 	{
 		m_data_3.m_calmag_gain_x = CALMAG::DEFAULT_GAIN;
 	}
@@ -109,7 +110,7 @@ void COPTER_settings::correct_calmag_gain_x()
 
 void COPTER_settings::correct_calmag_gain_y()
 {
-	if (0.0 == m_data_3.m_calmag_gain_y)
+	if (0.0 == m_data_3.m_calmag_gain_y || !std::isfinite(m_data_3.m_calmag_gain_y))
 	{
 		m_data_3.m_calmag_gain_y = CALMAG::DEFAULT_GAIN;
 	}
@@ -117,7 +118,7 @@ void COPTER_settings::correct_calmag_gain_y()
 
 void COPTER_settings::correct_calmag_gain_z()
 {
-	if (0.0 == m_data_3.m_calmag_gain_z)
+	if (0.0 == m_data_3.m_calmag_gain_z || !std::isfinite(m_data_3.m_calmag_gain_z))
 	{
 		m_data_3.m_calmag_gain_z = CALMAG::DEFAULT_GAIN;
 	}
