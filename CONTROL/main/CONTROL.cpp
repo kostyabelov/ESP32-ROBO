@@ -91,13 +91,13 @@ static ROBO_BMP280 SYSTEM_BMP280(BASE_settings);
 static ROBO_SIM800L SYSTEM_SIM800L(BASE_settings, SIM800L_UART_NUM, SIM800L_TX_GPIO_NUM, SIM800L_RX_GPIO_NUM, SIM800L_RST_GPIO_NUM);
 static ROBO_beeper SYSTEM_beeper(BASE_settings, BEEPER_GPIO_NUM);
 static ROBO_SNTP_protocol SYSTEM_SNTP_protocol(BASE_settings);
-static ROBO_SNTP SYSTEM_SNTP(BASE_settings, SYSTEM_SNTP_protocol);
-static CONTROL_power_control SYSTEM_power_control(BASE_settings);
+ROBO_SNTP& SYSTEM_SNTP = ROBO_SNTP::instance(BASE_settings, SYSTEM_SNTP_protocol);
+CONTROL_power_control& SYSTEM_power_control = CONTROL_power_control::instance(BASE_settings);
 static CONTROL SYSTEM_control(SYSTEM_AHT21, SYSTEM_BMP280, SYSTEM_SIM800L, BASE_settings, SYSTEM_power_control);
 static auto& SYSTEM_MQTT_topics = CONTROL_MQTT_topics::instance();
 static auto& SYSTEM_MQTT_processor = CONTROL_MQTT_processor::instance(BASE_settings, SYSTEM_MQTT_topics, SYSTEM_control);
 static CONTROL_SMS SYSTEM_SMS(BASE_settings, SYSTEM_control, SYSTEM_MQTT_processor);
-static CONTROL_CLI SYSTEM_CLI(BASE_settings, SYSTEM_control);
+CONTROL_CLI& SYSTEM_CLI = CONTROL_CLI::instance(BASE_settings, SYSTEM_control);
 static ROBO_base_thread SYSTEM_timer_1_second;
 
 // DISPLAY

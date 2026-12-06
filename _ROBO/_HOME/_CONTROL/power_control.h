@@ -44,7 +44,7 @@ namespace CONTROL_voltage_measure
 	void process();
 }
 
-class CONTROL_power_control: public CONTROL_thread
+class CONTROL_power_control final: public CONTROL_thread
 {
 	private:
 		static constexpr auto TAG = "CONTROL_power_control";
@@ -53,6 +53,16 @@ class CONTROL_power_control: public CONTROL_thread
 	public:
 		const CONTROL_voltage_measure::s_measure_result& measure_result(const int channel);
 		void process_raw() override;
+		static CONTROL_power_control& instance(CONTROL_settings& settings)
+		{
+			static CONTROL_power_control value(settings);
+			return value;
+		}
+
+		CONTROL_power_control(const CONTROL_power_control&) = delete;
+		CONTROL_power_control& operator=(const CONTROL_power_control&) = delete;
+
+	private:
 		CONTROL_power_control(CONTROL_settings& settings):
 			CONTROL_thread(settings)
 		{}

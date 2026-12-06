@@ -4,7 +4,7 @@
 #include "_ROBO/_COPTER/settings.h"
 #include "globals.h"
 
-class COPTER_CLI: public ROBO_CLI
+class COPTER_CLI final: public ROBO_CLI
 {
 	public:
 		struct s_commands
@@ -33,6 +33,16 @@ class COPTER_CLI: public ROBO_CLI
 		void set_calmag_degrees_2(const std::string& value);
 		void set_calmag_vectors(const std::string& value);
 	public:
+		static COPTER_CLI& instance(COPTER_settings& settings)
+		{
+			static COPTER_CLI value(settings);
+			return value;
+		}
+
+		COPTER_CLI(const COPTER_CLI&) = delete;
+		COPTER_CLI& operator=(const COPTER_CLI&) = delete;
+
+	private:
 		COPTER_CLI(COPTER_settings& settings):
 			ROBO_CLI(settings),
 			m_settings(settings)

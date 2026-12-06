@@ -3,7 +3,7 @@
 #include "thread.h"
 #include "button.h"
 
-class ROOM_buttons: public ROOM_thread
+class ROOM_buttons final: public ROOM_thread
 {
 	private:
 		static constexpr auto TAG = "ROBO_buttons";
@@ -34,6 +34,16 @@ class ROOM_buttons: public ROOM_thread
 		static void IRAM_ATTR ISR();
 		esp_err_t initialize() override;
 		void process_raw() override;
+		static ROOM_buttons& instance(ROOM_settings& settings)
+		{
+			static ROOM_buttons value(settings);
+			return value;
+		}
+
+		ROOM_buttons(const ROOM_buttons&) = delete;
+		ROOM_buttons& operator=(const ROOM_buttons&) = delete;
+
+	private:
 		ROOM_buttons(ROOM_settings& settings):
 			ROOM_thread(settings)
 		{}

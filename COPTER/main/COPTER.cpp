@@ -49,7 +49,7 @@ extern "C" void app_main()
 {
 	// SYSTEM
 	static COPTER SYSTEM_copter;
-	COPTER_CLI SYSTEM_CLI(BASE_settings);
+	COPTER_CLI& SYSTEM_CLI = COPTER_CLI::instance(BASE_settings);
 	auto& SYSTEM_MQTT_topics = COPTER_MQTT_topics::instance();
 	auto& SYSTEM_MQTT_processor = COPTER_MQTT_processor::instance(BASE_settings, SYSTEM_MQTT_topics, SYSTEM_copter);
 	ROBO_BMP280 SYSTEM_BMP280(BASE_settings);

@@ -84,6 +84,7 @@ class ROBO_CLI: public ROBO_thread
 	public:
 		esp_err_t initialize() override;
 		void process_raw() override;
+	protected:
 		ROBO_CLI(ROBO_settings& settings):
 			ROBO_thread(settings)
 		{}

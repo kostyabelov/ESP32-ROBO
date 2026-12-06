@@ -16,7 +16,6 @@ class HOME_CLI: public ROBO_CLI
 	protected:
 		virtual void sh_NVRAM() override;
 		bool set_parameter(const std::string& parameter, const std::string& value) override;
-	public:
 		HOME_CLI(HOME_settings& settings, HOME& home):
 			ROBO_CLI(settings),
 			m_settings(settings),

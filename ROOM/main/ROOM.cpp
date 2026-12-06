@@ -82,14 +82,14 @@ namespace SYSTEM
 static ROBO_IPS_240x240_I2C IPS_240x240(BASE_settings);
 static ROBO_DS3231 SYSTEM_DS3231(BASE_settings);
 static ROBO_SNTP_protocol SYSTEM_SNTP_protocol(BASE_settings);
-static ROBO_SNTP SYSTEM_SNTP(BASE_settings, SYSTEM_SNTP_protocol);
+ROBO_SNTP& SYSTEM_SNTP = ROBO_SNTP::instance(BASE_settings, SYSTEM_SNTP_protocol);
 static ROBO_AHT21 SYSTEM_AHT21(BASE_settings);
 static ROBO_BMP280 SYSTEM_BMP280(BASE_settings);
 static ROBO_IR_NEC SYSTEM_IR_NEC(BASE_settings, IR_GPIO_NUM);
 static ROBO_gptimer SYSTEM_gptimer(TIMER_FREQUENCY_HZ, TIMER_ALARM_COUNT, SYSTEM::ISR);
-static ROOM_buttons SYSTEM_buttons(BASE_settings);
+ROOM_buttons& SYSTEM_buttons = ROOM_buttons::instance(BASE_settings);
 static ROOM SYSTEM_room(BASE_settings, SYSTEM_AHT21, SYSTEM_BMP280);
-static ROOM_CLI SYSTEM_CLI(BASE_settings, SYSTEM_room);
+ROOM_CLI& SYSTEM_CLI = ROOM_CLI::instance(BASE_settings, SYSTEM_room);
 static auto& SYSTEM_MQTT_topics = ROOM_MQTT_topics::instance();
 static auto& SYSTEM_MQTT_processor = ROOM_MQTT_processor::instance(BASE_settings, SYSTEM_MQTT_topics, SYSTEM_room);
 

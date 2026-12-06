@@ -4,7 +4,7 @@
 #include "flags.h"
 #include "thread.h"
 
-class ROBO_SNTP: public ROBO_thread
+class ROBO_SNTP final: public ROBO_thread
 {
 	public:
 		struct s_flags
@@ -36,6 +36,16 @@ class ROBO_SNTP: public ROBO_thread
 			return m_state;
 		}
 		void process_raw() override;
+		static ROBO_SNTP& instance(ROBO_settings& settings, ROBO_SNTP_protocol& SNTP_protocol)
+		{
+			static ROBO_SNTP value(settings, SNTP_protocol);
+			return value;
+		}
+
+		ROBO_SNTP(const ROBO_SNTP&) = delete;
+		ROBO_SNTP& operator=(const ROBO_SNTP&) = delete;
+
+	private:
 		ROBO_SNTP(ROBO_settings& settings, ROBO_SNTP_protocol& SNTP_protocol):
 			ROBO_thread(settings),
 			m_SNTP_protocol(SNTP_protocol)

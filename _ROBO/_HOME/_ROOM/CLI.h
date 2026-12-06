@@ -7,7 +7,7 @@
 #include "_ROBO/_HOME/_ROOM/room.h"
 #include "_ROBO/_HOME/_ROOM/settings.h"
 
-class ROOM_CLI: public HOME_CLI
+class ROOM_CLI final: public HOME_CLI
 {
 	private:
 		ROOM_settings& m_settings;
@@ -38,6 +38,16 @@ class ROOM_CLI: public HOME_CLI
 		bool set_S_connection_change_delay(const std::string& value);
 		void welcome_2() override;
 	public:
+		static ROOM_CLI& instance(ROOM_settings& settings, ROOM& room)
+		{
+			static ROOM_CLI value(settings, room);
+			return value;
+		}
+
+		ROOM_CLI(const ROOM_CLI&) = delete;
+		ROOM_CLI& operator=(const ROOM_CLI&) = delete;
+
+	private:
 		ROOM_CLI(ROOM_settings& settings, ROOM& room):
 			HOME_CLI(settings, room),
 			m_settings(settings),

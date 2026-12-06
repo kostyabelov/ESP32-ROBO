@@ -34,10 +34,10 @@ static WST_settings BASE_settings(BASE_NVS);
 
 // SYSTEM
 static ROBO_SNTP_protocol SYSTEM_SNTP_protocol(BASE_settings);
-static ROBO_SNTP SYSTEM_SNTP(BASE_settings, SYSTEM_SNTP_protocol);
+ROBO_SNTP& SYSTEM_SNTP = ROBO_SNTP::instance(BASE_settings, SYSTEM_SNTP_protocol);
 static ROBO_SHT30 SYSTEM_SHT30(BASE_settings);
 static WST SYSTEM_WST(SYSTEM_SHT30);
-static WST_CLI SYSTEM_CLI(BASE_settings, SYSTEM_WST);
+WST_CLI& SYSTEM_CLI = WST_CLI::instance(BASE_settings, SYSTEM_WST);
 static auto& SYSTEM_MQTT_topics = WST_MQTT_topics::instance();
 static auto& SYSTEM_MQTT_processor = WST_MQTT_processor::instance(BASE_settings, SYSTEM_MQTT_topics, SYSTEM_WST);
 

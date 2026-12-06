@@ -5,7 +5,7 @@
 #include "_ROBO/_WST/WST.h"
 #include "_ROBO/_WST/settings.h"
 
-class WST_CLI: public ROBO_CLI
+class WST_CLI final: public ROBO_CLI
 {
 	private:
 		WST_settings& m_settings;
@@ -18,6 +18,16 @@ class WST_CLI: public ROBO_CLI
 		bool set_update_interval(const std::string& value);
 		void welcome_2() override;
 	public:
+		static WST_CLI& instance(WST_settings& settings, WST& WST)
+		{
+			static WST_CLI value(settings, WST);
+			return value;
+		}
+
+		WST_CLI(const WST_CLI&) = delete;
+		WST_CLI& operator=(const WST_CLI&) = delete;
+
+	private:
 		WST_CLI(WST_settings& settings, WST& WST):
 			ROBO_CLI(settings),
 			m_settings(settings),

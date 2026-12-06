@@ -6,7 +6,7 @@
 #include "_ROBO/_HOME/_CONTROL/power_control.h"
 #include "_ROBO/_HOME/_CONTROL/settings.h"
 
-class CONTROL_CLI: public HOME_CLI
+class CONTROL_CLI final: public HOME_CLI
 {
 	public:
 		struct s_actions
@@ -34,6 +34,16 @@ class CONTROL_CLI: public HOME_CLI
 		void welcome_2() override;
 		ROBO_SIM800L::command m_command_SMS_test;
 	public:
+		static CONTROL_CLI& instance(CONTROL_settings& settings, CONTROL& control)
+		{
+			static CONTROL_CLI value(settings, control);
+			return value;
+		}
+
+		CONTROL_CLI(const CONTROL_CLI&) = delete;
+		CONTROL_CLI& operator=(const CONTROL_CLI&) = delete;
+
+	private:
 		CONTROL_CLI(CONTROL_settings& settings, CONTROL& control):
 			HOME_CLI(settings, control),
 			m_settings(settings),
