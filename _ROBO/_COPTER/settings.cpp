@@ -396,7 +396,6 @@ void COPTER_settings::correct_data()
 	correct_IMU_SOR_deviation_g();
 	correct_IMU_SOR_counts();
 	correct_IMU_K_gyroscope();
-	correct_IMU_K_gyroscope();
 	correct_calmag_degrees_1();
 	correct_calmag_degrees_2();
 	correct_calmag_vectors();
