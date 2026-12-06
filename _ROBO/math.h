@@ -75,7 +75,7 @@ namespace ROBO_math
 			}
 			vector normalized() const
 			{
-				float l = *this;
+				const float l = norm();
 				return 0 == l ? vector(0.0, 0.0, 0.0) : vector(m_x / l, m_y / l, m_z / l);
 			}
 			vector operator*(const float scalar) const
@@ -98,7 +98,7 @@ namespace ROBO_math
 			{
 				return vector(m_y * v.m_z - m_z * v.m_y, m_z * v.m_x - m_x * v.m_z, m_x * v.m_y - m_y * v.m_x);
 			}
-			operator float() const
+			float norm() const
 			{
 				return std::sqrt(m_x * m_x + m_y * m_y + m_z * m_z);
 			}
