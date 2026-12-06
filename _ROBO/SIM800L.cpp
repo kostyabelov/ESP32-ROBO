@@ -5,6 +5,7 @@
 #include <cctype>
 #include <esp_log.h>
 #include <utility>
+#include <string_view>
 
 void ROBO_SIM800L::execute_command(command& command)
 {
@@ -859,7 +860,7 @@ void ROBO_SIM800L::process_event()
 						{
 							CSQ_len -= space_pos;
 						}
-						const std::string RSSI = m_CSQ.substr(space_pos, CSQ_len);
+						const auto RSSI = string_view(m_CSQ.substr(space_pos, CSQ_len));
 						m_RSSI = ROBO_std::stoi_optional(RSSI, 0, RSSI_MAX);
 						if (m_RSSI)
 						{
@@ -947,7 +948,7 @@ void ROBO_SIM800L::process_raw()
 	{
 		while (!m_receive_queue.empty())
 		{
-			std::string received_line = m_receive_queue.front();
+			std::string received_line = std::move(m_receive_queue.front());
 			m_receive_queue.pop();
 			ESP_LOGW(TAG, "USM: %s", received_line.c_str());
 		}
@@ -956,7 +957,7 @@ void ROBO_SIM800L::process_raw()
 	{
 		while (m_command_executing && !m_receive_queue.empty())
 		{
-			std::string received_line = m_receive_queue.front();
+			std::string received_line = std::move(m_receive_queue.front());
 			m_receive_queue.pop();
 			if (received_line == command::RESPONSE_OK)
 			{
