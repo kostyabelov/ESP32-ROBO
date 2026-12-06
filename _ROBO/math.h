@@ -206,7 +206,7 @@ namespace ROBO_math
 				}
 				return *this;
 			}
-			matrix operator*(const double scalar)
+			matrix operator*(const double scalar) const
 			{
 				matrix A(*this);
 				for (unsigned int i = 0; i < m_rows; ++i)
@@ -218,7 +218,7 @@ namespace ROBO_math
 				}
 				return A;
 			}
-			matrix operator/(const double scalar)
+			matrix operator/(const double scalar) const
 			{
 				matrix A(*this);
 				for (unsigned int i = 0; i < m_rows; ++i)
