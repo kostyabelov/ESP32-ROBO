@@ -171,7 +171,6 @@ void ROBO_FC::Task(void* args)
 						calmag_vector_2 = calmag_vector_1;
 						calmag_vector_1 = vectors.m_v_K_g;
 						vectors.m_v_uT.log(TAG);
-						ESP_LOGI(TAG, "%0.3f", sqrt(vectors.m_v_uT.x() * vectors.m_v_uT.x() + vectors.m_v_uT.y() * vectors.m_v_uT.y() + vectors.m_v_uT.z() * vectors.m_v_uT.z()));
 						calmag_D.set(calmag_vectors_counter, 0, vectors.m_v_uT.x() * vectors.m_v_uT.x());
 						calmag_D.set(calmag_vectors_counter, 1, vectors.m_v_uT.y() * vectors.m_v_uT.y());
 						calmag_D.set(calmag_vectors_counter, 2, vectors.m_v_uT.z() * vectors.m_v_uT.z());
