@@ -67,17 +67,11 @@ void COPTER_settings::correct_calmag_degrees_1()
 	{
 		m_data_3.m_calmag_degrees_1 = CALMAG::MAXIMAL_DEGREES;
 	}
-	if (m_data_3.m_calmag_degrees_2 < m_data_3.m_calmag_degrees_1)
+	if (0 == m_data_3.m_calmag_degrees_2)
 	{
-		if (0 == m_data_3.m_calmag_degrees_2)
-		{
-			m_data_3.m_calmag_degrees_2 = CALMAG::DEFAULT_DEGREES_2;
-		}
-		else
-		{
-			m_data_3.m_calmag_degrees_2 = m_data_3.m_calmag_degrees_1;
-		}
+		m_data_3.m_calmag_degrees_2 = CALMAG::DEFAULT_DEGREES_2;
 	}
+	m_data_3.m_calmag_degrees_2 = std::max(m_data_3.m_calmag_degrees_2, m_data_3.m_calmag_degrees_1);
 }
 
 void COPTER_settings::correct_calmag_degrees_2()
