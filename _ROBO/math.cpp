@@ -55,7 +55,7 @@ namespace ROBO_math
 			return matrix();
 		}
 		const double d = determinant(M);
-		if (0.0 == d)
+		if (0.0 == d || !std::isfinite(d))
 		{
 			return matrix();
 		}
