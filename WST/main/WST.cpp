@@ -21,7 +21,7 @@
 #include "_ROBO/_WST/CLI.h"
 #include "_ROBO/_WST/_MQTT/processor.h"
 
-const char* FIRMWARE_VERSION = "2.0.1";
+const char* FIRMWARE_VERSION = "2.0.2";
 
 static constexpr auto TAG{"WST"};
 static constexpr TickType_t APP_MAIN_DELAY_MILLIS{10};

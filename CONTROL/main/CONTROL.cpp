@@ -37,7 +37,7 @@
 #include "_ROBO/_HOME/_CONTROL/_MQTT/processor.h"
 #include "_ROBO/_HOME/_CONTROL/SMS.h"
 
-const char* FIRMWARE_VERSION = "3.0.2";
+const char* FIRMWARE_VERSION = "3.0.3";
 
 static constexpr auto TAG{"CONTROL"};
 static constexpr auto ESP_LOG_OFF{false};
