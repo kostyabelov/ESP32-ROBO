@@ -120,7 +120,7 @@ void ROBO_FC::Task(void* args)
 			const ROBO_math::quaternion q_Rg(std::cos(a_g), axis * std::sin(a_g));
 			ROBO_math::vector v_uT_Rg = q_Rg * v_uT_calibrated.normalized() * -q_Rg;
 			const ROBO_math::vector v_azimuth_current = ROBO_math::vector(v_uT_Rg.x(), v_uT_Rg.y(), 0).normalized();
-			if (!v_azimuth_current.is_null())
+			if (!v_azimuth_current.is_null() && std::isfinite(v_azimuth_current.x()) && std::isfinite(v_azimuth_current.y()))
 			{
 				if (v_azimuth_first)
 				{
