@@ -60,12 +60,6 @@ void ROBO_CLI_device::s_command_line::clear_tokens()
 	}
 }
 
-const std::string& ROBO_CLI_device::s_command_line::token(const uint8_t token) const
-{
-    static const std::string empty;
-    return token >= MAX_TOKENS ? empty : m_tokens[token];
-}
-
 void ROBO_CLI_device::s_command_line::set_error()
 {
 	m_tokens_quantity = ERROR_QUANTITY;
