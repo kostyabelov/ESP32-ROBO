@@ -66,7 +66,7 @@ class ROBO_IMU: public ROBO_base
 		{
 			m_SOR_deviation_g = SOR_deviation_g;
 		}
-		void set_SOR_counts(const float SOR_counts)
+		void set_SOR_counts(const unsigned int SOR_counts)
 		{
 			m_SOR_counts = SOR_counts;
 		}
