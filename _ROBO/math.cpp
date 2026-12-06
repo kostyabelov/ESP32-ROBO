@@ -54,16 +54,16 @@ namespace ROBO_math
 		{
 			return matrix();
 		}
+		const double d = determinant(M);
+		if (0.0 == d)
+		{
+			return matrix();
+		}
 		if (1 == M.rows() && 1 == M.columns())
 		{
 			matrix A(1, 1);
 			A.set(0, 0, 1.0 / d);
 			return A;
-		}
-		const double d = determinant(M);
-		if (0.0 == d)
-		{
-			return matrix();
 		}
 		matrix A(M.rows(), M.columns());
 		if (2 == M.rows() && 2 == M.columns())
