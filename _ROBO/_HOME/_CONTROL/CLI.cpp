@@ -155,7 +155,7 @@ bool CONTROL_CLI::set_parameter(const std::string& name, const std::string& valu
 		struct s_channel
 		{
 			std::string_view m_name;
-			int m_index;
+			int m_channel;
 		};
 		using channels = CONTROL::ADC_CHANNELS;
 		static constexpr s_channel CHANNELS[]{
@@ -174,7 +174,7 @@ bool CONTROL_CLI::set_parameter(const std::string& name, const std::string& valu
 		{
 			if (suffix == channel.m_name)
 			{
-				return calibrate_voltage(channel.m_index, value);
+				return calibrate_voltage(channel.m_channel, value);
 			}
 		}
 		return false;
@@ -271,8 +271,7 @@ bool CONTROL_CLI::calibrate_voltage(const int channel, const std::string& value)
 		return false;
 	}
 	const int amplitude = m_control.amplitude(channel);
-	const double calibration = std::round(
-		static_cast<double>(amplitude) * CONTROL_voltage_measure::CALIBRATION_VOLTAGE / *voltage);
+	const double calibration = std::round(static_cast<double>(amplitude) * CONTROL_voltage_measure::CALIBRATION_VOLTAGE / *voltage);
 	if (calibration < 1 || calibration > CONTROL_settings::V::MAX_VALUE)
 	{
 		message(CLI::CONTROL::MESSAGES::V_CALIBRATION_FAILED);
