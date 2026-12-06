@@ -58,7 +58,7 @@ class COPTER_settings: public ROBO_settings
 			float m_calmag_gain_x;
 			float m_calmag_gain_y;
 			float m_calmag_gain_z;
-		} m_data_3;
+		} m_data{};
 		void correct_ICM20948_GYRO_FS();
 		void correct_ICM20948_GYRO_DLPFCFG();
 		void correct_ICM20948_ACCEL_FS();
@@ -69,6 +69,9 @@ class COPTER_settings: public ROBO_settings
 		void correct_calmag_degrees_1();
 		void correct_calmag_degrees_2();
 		void correct_calmag_vectors();
+		void correct_calmag_offset_x();
+		void correct_calmag_offset_y();
+		void correct_calmag_offset_z();
 		void correct_calmag_gain_x();
 		void correct_calmag_gain_y();
 		void correct_calmag_gain_z();
@@ -117,6 +120,6 @@ class COPTER_settings: public ROBO_settings
 		COPTER_settings(ROBO_NVS_storage& NVS_storage):
 			ROBO_settings(NVS_storage)
 		{
-			add_data_item({sizeof(m_data_3), reinterpret_cast<uint8_t*>(&m_data_3)});
+			add_data_item({sizeof(m_data), reinterpret_cast<uint8_t*>(&m_data)});
 		}
 };
