@@ -1,4 +1,6 @@
 #include "CLI.h"
+#include <cstdint>
+#include "_ROBO/std.h"
 
 namespace CLI
 {
@@ -95,57 +97,53 @@ bool COPTER_CLI::set_parameter(const std::string& name, const std::string& value
 	}
 	if (CLI::COPTER::VARIABLES::ICM20948_FCHOICE == name)
 	{
-		set_ICM20948_FCHOICE(value);
+		return set_ICM20948_FCHOICE(value);
 	}
 	else if (CLI::COPTER::VARIABLES::ICM20948_SMPLRT_DIV == name)
 	{
-		set_ICM20948_SMPLRT_DIV(value);
+		return set_ICM20948_SMPLRT_DIV(value);
 	}
 	else if (CLI::COPTER::VARIABLES::ICM20948_GYRO_FS == name)
 	{
-		set_ICM20948_GYRO_FS(value);
+		return set_ICM20948_GYRO_FS(value);
 	}
 	else if (CLI::COPTER::VARIABLES::ICM20948_GYRO_DLPFCFG == name)
 	{
-		set_ICM20948_GYRO_DLPFCFG(value);
+		return set_ICM20948_GYRO_DLPFCFG(value);
 	}
 	else if (CLI::COPTER::VARIABLES::ICM20948_ACCEL_FS == name)
 	{
-		set_ICM20948_ACCEL_FS(value);
+		return set_ICM20948_ACCEL_FS(value);
 	}
 	else if (CLI::COPTER::VARIABLES::ICM20948_ACCEL_DLPFCFG == name)
 	{
-		set_ICM20948_ACCEL_DLPFCFG(value);
+		return set_ICM20948_ACCEL_DLPFCFG(value);
 	}
 	else if (CLI::COPTER::VARIABLES::IMU_SOR_DEVIATION_G == name)
 	{
-		set_IMU_SOR_deviation_g(value);
+		return set_IMU_SOR_deviation_g(value);
 	}
 	else if (CLI::COPTER::VARIABLES::IMU_SOR_COUNTS == name)
 	{
-		set_IMU_SOR_counts(value);
+		return set_IMU_SOR_counts(value);
 	}
 	else if (CLI::COPTER::VARIABLES::IMU_K_GYROSCOPE == name)
 	{
-		set_IMU_K_gyroscope(value);
+		return set_IMU_K_gyroscope(value);
 	}
 	else if (CLI::COPTER::VARIABLES::CALMAG_DEGREES_1 == name)
 	{
-		set_calmag_degrees_1(value);
+		return set_calmag_degrees_1(value);
 	}
 	else if (CLI::COPTER::VARIABLES::CALMAG_DEGREES_2 == name)
 	{
-		set_calmag_degrees_2(value);
+		return set_calmag_degrees_2(value);
 	}
 	else if (CLI::COPTER::VARIABLES::CALMAG_VECTORS == name)
 	{
-		set_calmag_vectors(value);
+		return set_calmag_vectors(value);
 	}
-	else
-	{
-		return false;
-	}
-	return true;
+	return false;
 }
 
 bool COPTER_CLI::handler_commands(const std::string& command, const std::string& token_1, const std::string& token_2)
@@ -169,86 +167,158 @@ void COPTER_CLI::welcome_2()
 	m_CLI_device.println(FIRMWARE_VERSION);
 }
 
-void COPTER_CLI::set_ICM20948_FCHOICE(const std::string& value)
+bool COPTER_CLI::set_ICM20948_FCHOICE(const std::string& value)
 {
-	m_settings.set_ICM20948_FCHOICE(std::stol(value));
+	const auto parsed = ROBO_std::stoi_optional(value, 0, 1);
+	if (!parsed)
+	{
+		return false;
+	}
+	m_settings.set_ICM20948_FCHOICE(static_cast<bool>(*parsed));
 	print_parameter(CLI::COPTER::TITLES::NVRAM::ICM20948_FCHOICE, m_settings.ICM20948_FCHOICE());
 	message_need_to_restart();
+	return true;
 }
 
-void COPTER_CLI::set_ICM20948_SMPLRT_DIV(const std::string& value)
+bool COPTER_CLI::set_ICM20948_SMPLRT_DIV(const std::string& value)
 {
-	m_settings.set_ICM20948_SMPLRT_DIV(std::stol(value));
+	const auto parsed = ROBO_std::stoi_optional(value, 0, UINT8_MAX);
+	if (!parsed)
+	{
+		return false;
+	}
+	m_settings.set_ICM20948_SMPLRT_DIV(static_cast<uint8_t>(*parsed));
 	print_parameter(CLI::COPTER::TITLES::NVRAM::ICM20948_SMPLRT_DIV, m_settings.ICM20948_SMPLRT_DIV());
 	message_need_to_restart();
+	return true;
 }
 
-void COPTER_CLI::set_ICM20948_GYRO_FS(const std::string& value)
+bool COPTER_CLI::set_ICM20948_GYRO_FS(const std::string& value)
 {
-	m_settings.set_ICM20948_GYRO_FS(std::stol(value));
+	const auto parsed = ROBO_std::stoi_optional(value, 0, UINT8_MAX);
+	if (!parsed)
+	{
+		return false;
+	}
+	m_settings.set_ICM20948_GYRO_FS(static_cast<uint8_t>(*parsed));
 	print_parameter(CLI::COPTER::TITLES::NVRAM::ICM20948_GYRO_FS, m_settings.ICM20948_GYRO_FS());
 	message_need_to_restart();
+	return true;
 }
 
-void COPTER_CLI::set_ICM20948_GYRO_DLPFCFG(const std::string& value)
+bool COPTER_CLI::set_ICM20948_GYRO_DLPFCFG(const std::string& value)
 {
-	m_settings.set_ICM20948_GYRO_DLPFCFG(std::stol(value));
+	const auto parsed = ROBO_std::stoi_optional(value, 0, UINT8_MAX);
+	if (!parsed)
+	{
+		return false;
+	}
+	m_settings.set_ICM20948_GYRO_DLPFCFG(static_cast<uint8_t>(*parsed));
 	print_parameter(CLI::COPTER::TITLES::NVRAM::ICM20948_GYRO_DLPFCFG, m_settings.ICM20948_GYRO_DLPFCFG());
 	message_need_to_restart();
+	return true;
 }
 
-void COPTER_CLI::set_ICM20948_ACCEL_FS(const std::string& value)
+bool COPTER_CLI::set_ICM20948_ACCEL_FS(const std::string& value)
 {
-	m_settings.set_ICM20948_ACCEL_FS(std::stol(value));
+	const auto parsed = ROBO_std::stoi_optional(value, 0, UINT8_MAX);
+	if (!parsed)
+	{
+		return false;
+	}
+	m_settings.set_ICM20948_ACCEL_FS(static_cast<uint8_t>(*parsed));
 	print_parameter(CLI::COPTER::TITLES::NVRAM::ICM20948_ACCEL_FS, m_settings.ICM20948_ACCEL_FS());
 	message_need_to_restart();
+	return true;
 }
 
-void COPTER_CLI::set_ICM20948_ACCEL_DLPFCFG(const std::string& value)
+bool COPTER_CLI::set_ICM20948_ACCEL_DLPFCFG(const std::string& value)
 {
-	m_settings.set_ICM20948_ACCEL_DLPFCFG(std::stol(value));
+	const auto parsed = ROBO_std::stoi_optional(value, 0, UINT8_MAX);
+	if (!parsed)
+	{
+		return false;
+	}
+	m_settings.set_ICM20948_ACCEL_DLPFCFG(static_cast<uint8_t>(*parsed));
 	print_parameter(CLI::COPTER::TITLES::NVRAM::ICM20948_ACCEL_DLPFCFG, m_settings.ICM20948_ACCEL_DLPFCFG());
 	message_need_to_restart();
+	return true;
 }
 
-void COPTER_CLI::set_IMU_SOR_deviation_g(const std::string& value)
+bool COPTER_CLI::set_IMU_SOR_deviation_g(const std::string& value)
 {
-	m_settings.set_IMU_SOR_deviation_g(std::stol(value));
+	const auto parsed = ROBO_std::stoi_optional(value, 0, UINT16_MAX);
+	if (!parsed)
+	{
+		return false;
+	}
+	m_settings.set_IMU_SOR_deviation_g(static_cast<uint16_t>(*parsed));
 	print_parameter(CLI::COPTER::TITLES::NVRAM::IMU_SOR_DEVIATION_G, m_settings.IMU_SOR_deviation_g());
 	message_need_to_restart();
+	return true;
 }
 
-void COPTER_CLI::set_IMU_SOR_counts(const std::string& value)
+bool COPTER_CLI::set_IMU_SOR_counts(const std::string& value)
 {
-	m_settings.set_IMU_SOR_counts(std::stol(value));
+	const auto parsed = ROBO_std::stoi_optional(value, 0, UINT16_MAX);
+	if (!parsed)
+	{
+		return false;
+	}
+	m_settings.set_IMU_SOR_counts(static_cast<uint16_t>(*parsed));
 	print_parameter(CLI::COPTER::TITLES::NVRAM::IMU_SOR_COUNTS, m_settings.IMU_SOR_counts());
 	message_need_to_restart();
+	return true;
 }
 
-void COPTER_CLI::set_IMU_K_gyroscope(const std::string& value)
+bool COPTER_CLI::set_IMU_K_gyroscope(const std::string& value)
 {
-	m_settings.set_IMU_K_gyroscope(std::stol(value));
+	const auto parsed = ROBO_std::stoi_optional(value, 0, UINT16_MAX);
+	if (!parsed)
+	{
+		return false;
+	}
+	m_settings.set_IMU_K_gyroscope(static_cast<uint16_t>(*parsed));
 	print_parameter(CLI::COPTER::TITLES::NVRAM::IMU_K_GYROSCOPE, m_settings.IMU_K_gyroscope());
 	message_need_to_restart();
+	return true;
 }
 
-void COPTER_CLI::set_calmag_degrees_1(const std::string& value)
+bool COPTER_CLI::set_calmag_degrees_1(const std::string& value)
 {
-	m_settings.set_calmag_degrees_1(std::stol(value));
+	const auto parsed = ROBO_std::stoi_optional(value, 0, UINT8_MAX);
+	if (!parsed)
+	{
+		return false;
+	}
+	m_settings.set_calmag_degrees_1(static_cast<uint8_t>(*parsed));
 	print_parameter(CLI::COPTER::TITLES::NVRAM::CALMAG_DEGREES_1, m_settings.calmag_degrees_1());
 	message_need_to_restart();
+	return true;
 }
 
-void COPTER_CLI::set_calmag_degrees_2(const std::string& value)
+bool COPTER_CLI::set_calmag_degrees_2(const std::string& value)
 {
-	m_settings.set_calmag_degrees_2(std::stol(value));
+	const auto parsed = ROBO_std::stoi_optional(value, 0, UINT8_MAX);
+	if (!parsed)
+	{
+		return false;
+	}
+	m_settings.set_calmag_degrees_2(static_cast<uint8_t>(*parsed));
 	print_parameter(CLI::COPTER::TITLES::NVRAM::CALMAG_DEGREES_2, m_settings.calmag_degrees_2());
 	message_need_to_restart();
+	return true;
 }
 
-void COPTER_CLI::set_calmag_vectors(const std::string& value)
+bool COPTER_CLI::set_calmag_vectors(const std::string& value)
 {
-	m_settings.set_calmag_vectors(std::stol(value));
+	const auto parsed = ROBO_std::stoi_optional(value, 0, UINT16_MAX);
+	if (!parsed)
+	{
+		return false;
+	}
+	m_settings.set_calmag_vectors(static_cast<uint16_t>(*parsed));
 	print_parameter(CLI::COPTER::TITLES::NVRAM::CALMAG_VECTORS, m_settings.calmag_vectors());
 	message_need_to_restart();
+	return true;
 }
