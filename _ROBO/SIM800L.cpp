@@ -860,7 +860,7 @@ void ROBO_SIM800L::process_event()
 						{
 							CSQ_len -= space_pos;
 						}
-						const auto RSSI = string_view(m_CSQ.substr(space_pos, CSQ_len));
+						const auto RSSI = std::string_view(m_CSQ).substr(space_pos, CSQ_len);
 						m_RSSI = ROBO_std::stoi_optional(RSSI, 0, RSSI_MAX);
 						if (m_RSSI)
 						{
