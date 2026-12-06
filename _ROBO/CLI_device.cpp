@@ -93,13 +93,13 @@ void ROBO_CLI_device::s_command_line::parse()
 			}
 			if (space == std::string::npos)
 			{
-				m_tokens[i] = m_line.substr(token_start);
+				m_tokens[i].assign(m_line, token_start, std::string::npos);
 				m_tokens_quantity = i + 1;
 				break;
 			}
 			else
 			{
-				m_tokens[i] = m_line.substr(token_start, space - token_start);
+				m_tokens[i].assign(m_line, token_start, space - token_start);
 				token_start = space + 1;
 			}
 			++i;
