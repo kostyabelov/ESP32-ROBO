@@ -42,7 +42,8 @@ void ROBO_CLI_device::s_command_line::to_previous()
 
 const std::string& ROBO_CLI_device::s_command_line::token(const uint8_t token) const
 {
-	return token >= MAX_TOKENS ? std::string() : m_tokens[token];
+	static const std::string empty;
+	return token >= MAX_TOKENS ? empty : m_tokens[token];
 }
 
 int ROBO_CLI_device::s_command_line::tokens_quantity() const
@@ -63,6 +64,11 @@ const std::string& ROBO_CLI_device::s_command_line::token(const uint8_t token) c
 {
     static const std::string empty;
     return token >= MAX_TOKENS ? empty : m_tokens[token];
+}
+
+void ROBO_CLI_device::s_command_line::set_error()
+{
+	m_tokens_quantity = ERROR_QUANTITY;
 }
 
 void ROBO_CLI_device::s_command_line::parse()
