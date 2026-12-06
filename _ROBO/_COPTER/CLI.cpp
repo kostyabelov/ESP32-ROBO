@@ -76,19 +76,6 @@ void COPTER_CLI::sh_NVRAM()
 	print_parameter_precision_5(CLI::COPTER::TITLES::NVRAM::CALMAG_GAIN_Z, m_settings.calmag_gain_z(), true);
 }
 
-void COPTER_CLI::sh_sections_override()
-{
-}
-
-bool COPTER_CLI::sh_section(const std::string& name)
-{
-	if (ROBO_CLI::sh_section(name))
-	{
-		return true;
-	}
-	return false;
-}
-
 bool COPTER_CLI::set_parameter(const std::string& name, const std::string& value)
 {
 	if (ROBO_CLI::set_parameter(name, value))

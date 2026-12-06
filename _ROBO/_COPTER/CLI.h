@@ -15,8 +15,6 @@ class COPTER_CLI final: public ROBO_CLI
 		static constexpr auto TAG{"COPTER_CLI"};
 		COPTER_settings& m_settings;
 		void sh_NVRAM() override;
-		void sh_sections_override() override;
-		bool sh_section(const std::string& name) override;
 		bool set_parameter(const std::string& name, const std::string& value) override;
 		bool handler_commands(const std::string& command, const std::string& token_1, const std::string& token_2) override;
 		void welcome_2() override;
