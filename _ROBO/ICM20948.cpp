@@ -5,7 +5,12 @@
 
 void IRAM_ATTR ROBO_ICM20948::ISR(void* args)
 {
-	vTaskNotifyGiveFromISR(m_Notify_Task_Handle, nullptr);
+	BaseType_t higher_priority_task_woken = pdFALSE;
+	vTaskNotifyGiveFromISR(m_Notify_Task_Handle, &higher_priority_task_woken);
+	if (higher_priority_task_woken == pdTRUE)
+	{
+		portYIELD_FROM_ISR();
+	}
 }
 
 uint8_t ROBO_ICM20948::SPI_register_read(const uint8_t ID)
