@@ -1,4 +1,5 @@
 #include "processor.h"
+#include "_ROBO/std.h"
 
 
 void ROOM_MQTT_processor::publish(const bool on_connected)
@@ -43,6 +44,7 @@ void ROOM_MQTT_processor::subscribe()
 	subscribe_topic(m_ROOM_topics.SITE_HTN_MOD_CTL());
 	subscribe_topic(m_ROOM_topics.SITE_UNIT_PWR_OVR_CTL());
 	subscribe_topic(m_ROOM_topics.SITE_UNIT_HTN_MOD_CTL());
+	subscribe_topic(m_ROOM_topics.SITE_UNIT_HTN_TMP_CTL());
 	subscribe_topic(m_ROOM_topics.SITE_UNIT_HTN_TMP_INC());
 	subscribe_topic(m_ROOM_topics.SITE_UNIT_HTN_TMP_DEC());
 	subscribe_topic(m_ROOM_topics.SITE_UNIT_RMS_CTL());
@@ -85,6 +87,14 @@ void ROOM_MQTT_processor::on_DATA(const std::string& topic, const std::string& p
 			if (const auto value = ROBO_std::stoi_optional(payload, ROOM_settings::HEATING_MODES::OFF, ROOM_settings::HEATING_MODES::AUTOMATIC))
 			{
 				m_settings.set_heating_mode(static_cast<uint8_t>(*value));
+			}
+		}
+		if (m_ROOM_topics.SITE_UNIT_HTN_TMP_CTL() == topic)
+		{
+			if (const auto temperature = ROBO_std::stof_optional(payload,
+				ROOM_settings::AUTOMATIC_TEMPERATURE::MINIMAL, ROOM_settings::AUTOMATIC_TEMPERATURE::MAXIMAL))
+			{
+				m_settings.set_automatic_temperature(*temperature);
 			}
 		}
 		if (m_ROOM_topics.SITE_UNIT_HTN_TMP_INC() == topic)

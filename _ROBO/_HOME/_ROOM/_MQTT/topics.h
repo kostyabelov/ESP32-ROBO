@@ -24,6 +24,7 @@ class ROOM_MQTT_topics final: public HOME_MQTT_topics
 		std::string m_SITE_UNIT_HTN_MOD;
 		std::string m_SITE_UNIT_HTN_MOD_CTL;
 		std::string m_SITE_UNIT_HTN_TMP;
+		std::string m_SITE_UNIT_HTN_TMP_CTL;
 		std::string m_SITE_UNIT_HTN_TMP_INC;
 		std::string m_SITE_UNIT_HTN_TMP_DEC;
 		std::string m_SITE_UNIT_RMS;
@@ -49,6 +50,7 @@ class ROOM_MQTT_topics final: public HOME_MQTT_topics
 			m_SITE_UNIT_HTN_MOD = concatenate({SITE_UNIT(), HTN, MOD});
 			m_SITE_UNIT_HTN_MOD_CTL = concatenate({SITE_UNIT(), HTN, MOD, CTL});
 			m_SITE_UNIT_HTN_TMP = concatenate({SITE_UNIT(), HTN, TMP});
+			m_SITE_UNIT_HTN_TMP_CTL = concatenate({SITE_UNIT(), HTN, TMP, CTL});
 			m_SITE_UNIT_HTN_TMP_INC = concatenate({SITE_UNIT(), HTN, TMP, INC});
 			m_SITE_UNIT_HTN_TMP_DEC = concatenate({SITE_UNIT(), HTN, TMP, DEC});
 			m_SITE_UNIT_RMS = concatenate({SITE_UNIT(), RMS});
@@ -101,6 +103,10 @@ class ROOM_MQTT_topics final: public HOME_MQTT_topics
 		const std::string& SITE_UNIT_HTN_TMP() const
 		{
 			return m_SITE_UNIT_HTN_TMP;
+		}
+		const std::string& SITE_UNIT_HTN_TMP_CTL() const
+		{
+			return m_SITE_UNIT_HTN_TMP_CTL;
 		}
 		const std::string& SITE_UNIT_HTN_TMP_INC() const
 		{
