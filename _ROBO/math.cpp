@@ -56,7 +56,9 @@ namespace ROBO_math
 		}
 		if (1 == M.rows() && 1 == M.columns())
 		{
-			return M;
+			matrix A(1, 1);
+			A.set(0, 0, 1.0 / d);
+			return A;
 		}
 		const double d = determinant(M);
 		if (0.0 == d)
