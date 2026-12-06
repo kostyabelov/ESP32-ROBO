@@ -58,7 +58,7 @@ void ROBO_IMU::process()
 					k = std::sin(a * 0.5f) / a;
 				}
 				const ROBO_math::quaternion q_R(w, v_R * k);
-				const auto v_Rxyz = ROBO_math::vector(q_R * m_v_K_g * q_R.conjugated()).normalized();
+				const auto v_Rxyz = ROBO_math::vector(q_R * m_v_K_g * q_R.conjugated());
 				const auto v_K_g = (v_Rxyz * m_K_gyroscope + m_v_g.normalized() * m_K_accelerometer).normalized();
 				if (!v_K_g.is_null() && std::isfinite(v_K_g.x()) && std::isfinite(v_K_g.y()) && std::isfinite(v_K_g.z()))
 				{
