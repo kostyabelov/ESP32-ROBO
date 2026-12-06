@@ -16,7 +16,6 @@ idf_component_register(
 		"IPS_240x240.cpp"
 		"IPS_240x240_I2C.cpp"
 		"IPS_240x240_SPI.cpp"
-		"IR.cpp"
 		"IR_NEC.cpp"
 		"NVS.cpp"
 		"NVS_24LC.cpp"

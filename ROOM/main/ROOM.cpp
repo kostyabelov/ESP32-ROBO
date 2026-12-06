@@ -85,7 +85,6 @@ static ROBO_SNTP_protocol SYSTEM_SNTP_protocol(BASE_settings);
 ROBO_SNTP& SYSTEM_SNTP = ROBO_SNTP::instance(BASE_settings, SYSTEM_SNTP_protocol);
 static ROBO_AHT21 SYSTEM_AHT21(BASE_settings);
 static ROBO_BMP280 SYSTEM_BMP280(BASE_settings);
-static ROBO_IR_NEC SYSTEM_IR_NEC(BASE_settings, IR_GPIO_NUM);
 static ROBO_gptimer SYSTEM_gptimer(TIMER_FREQUENCY_HZ, TIMER_ALARM_COUNT, SYSTEM::ISR);
 ROOM_buttons& SYSTEM_buttons = ROOM_buttons::instance(BASE_settings);
 static ROOM SYSTEM_room(BASE_settings, SYSTEM_AHT21, SYSTEM_BMP280);
@@ -118,7 +117,7 @@ namespace SYSTEM
 	};
 	static void process_RC()
 	{
-		if (const auto packet = SYSTEM_IR_NEC.next_packet())
+		if (const auto packet = ROBO_IR_NEC::next_packet())
 		{
 			if (!packet->m_repeat && RC_ADDRESS == packet->m_address)
 			{
@@ -679,7 +678,7 @@ extern "C" void app_main()
 	SYSTEM_AHT21.set_interval_seconds(SENSORS_UPDATE_INTERVAL_SECONDS);
 	SYSTEM_BMP280.initialize();
 	SYSTEM_BMP280.set_interval_seconds(SENSORS_UPDATE_INTERVAL_SECONDS);
-	ESP_ERROR_CHECK(SYSTEM_IR_NEC.initialize());
+	ESP_ERROR_CHECK(ROBO_IR_NEC::initialize(IR_GPIO_NUM));
 	ESP_ERROR_CHECK(SYSTEM_buttons.initialize());
 	SYSTEM_gptimer.start();
 	SYSTEM_room.update_heating_state();
@@ -724,7 +723,7 @@ extern "C" void app_main()
 		SYSTEM_SNTP.process();
 		SYSTEM_AHT21.process();
 		SYSTEM_BMP280.process();
-		SYSTEM_IR_NEC.process();
+		ROBO_IR_NEC::process();
 		SYSTEM_buttons.process();
 		SYSTEM_CLI.process();
 		SYSTEM_MQTT_processor.process();
