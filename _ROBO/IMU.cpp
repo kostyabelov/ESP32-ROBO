@@ -18,7 +18,7 @@ void ROBO_IMU::process()
 	{
 		case e_states::SOR:
 			{
-				if ((m_v_g - SOR_G).norm() <= m_SOR_deviation_g)
+				if (std::abs(m_v_g.norm() - SOR_G) <= m_SOR_deviation_g)
 				{
 					m_v_bias_DPS += m_v_DPS;
 					++m_SOR_counter;
