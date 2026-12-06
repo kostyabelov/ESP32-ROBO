@@ -53,7 +53,11 @@ void ROBO_IMU::process()
 				const float a_xy_half = std::acos(std::clamp(e_z.scalar_product(v_d_R), -1.0f, 1.0f)) / 2.0f;
 				ROBO_math::quaternion q_Rxy(cos(a_xy_half), e_z.vector_product(v_d_R).normalized() * std::sin(a_xy_half));
 				ROBO_math::vector v_Rxyz = ROBO_math::vector(q_Rxy * v_Rz * -q_Rxy).normalized();
-				m_v_K_g = (v_Rxyz * m_K_gyroscope + m_v_g.normalized() * m_K_accelerometer).normalized();
+				const auto v_K_g = (v_Rxyz * m_K_gyroscope + m_v_g.normalized() * m_K_accelerometer).normalized();
+				if (!v_K_g.is_null() && std::isfinite(v_K_g.x()) && std::isfinite(v_K_g.y()) && std::isfinite(v_K_g.z()))
+				{
+					m_v_K_g = v_K_g;
+				}
 				break;
 			}
 	}
