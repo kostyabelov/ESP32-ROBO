@@ -383,6 +383,7 @@ class ROBO_ICM20948: public ROBO_base
 		}
 		void set_GYRO_DLPFCFG(const uint8_t GYRO_DLPFCFG)
 		{
+			m_GYRO_DLPFCFG = GYRO_DLPFCFG;
 		}
 		void set_ACCEL_FS(const e_ACCEL_FS ACCEL_FS)
 		{
