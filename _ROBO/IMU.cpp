@@ -41,7 +41,7 @@ void ROBO_IMU::process()
 		case e_states::RUNNING:
 			{
 				ROBO_math::vector v_dt_RPS = (m_v_DPS - m_v_bias_DPS) * ROBO_math::DEGREES_TO_RADIANS * m_d_t;
-				const ROBO_math::vector v_R{-v_dt_RPS.x(), v_dt_RPS.y(), v_dt_RPS.z()};
+				const ROBO_math::vector v_R{-v_dt_RPS.x(), v_dt_RPS.y(), -v_dt_RPS.z()};
 				const float s = v_R.scalar_product(v_R);
 				float w;
 				float k;
