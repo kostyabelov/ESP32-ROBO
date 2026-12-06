@@ -90,7 +90,6 @@ static ROBO_AHT21 SYSTEM_AHT21(BASE_settings);
 static ROBO_BMP280 SYSTEM_BMP280(BASE_settings);
 static ROBO_SIM800L SYSTEM_SIM800L(BASE_settings, SIM800L_UART_NUM, SIM800L_TX_GPIO_NUM, SIM800L_RX_GPIO_NUM, SIM800L_RST_GPIO_NUM);
 static ROBO_beeper SYSTEM_beeper(BASE_settings, BEEPER_GPIO_NUM);
-static ROBO_WIFI SYSTEM_WIFI(BASE_settings);
 static ROBO_SNTP_protocol SYSTEM_SNTP_protocol(BASE_settings);
 static ROBO_SNTP SYSTEM_SNTP(BASE_settings, SYSTEM_SNTP_protocol);
 static CONTROL_power_control SYSTEM_power_control(BASE_settings);
@@ -422,7 +421,7 @@ extern "C" void app_main()
 	SYSTEM_beeper.initialize();
 	SYSTEM_beeper.set_frequency(BASE_settings.beeper_frequency());
 	SYSTEM_beeper.set_disabled(BASE_settings.beeper_disabled());
-	SYSTEM_WIFI.initialize();
+	ROBO_WIFI::connect(BASE_settings.WIFI_SSID(), BASE_settings.WIFI_password(), BASE_settings.device_name());
 	SYSTEM_SNTP.initialize();
 	SYSTEM_power_control.initialize();
 	SYSTEM_MQTT_topics.set_SITE_UNIT(BASE_settings.MQTT_site(), BASE_settings.MQTT_unit());
@@ -486,7 +485,6 @@ extern "C" void app_main()
 		SYSTEM_AHT21.process();
 		SYSTEM_BMP280.process();
 		SYSTEM_SIM800L.process();
-		SYSTEM_WIFI.process();
 		SYSTEM_SNTP.process();
 		SYSTEM_power_control.process();
 		SYSTEM_MQTT_processor.process();

@@ -234,7 +234,7 @@ esp_err_t ROBO_MQTT_processor::initialize()
 
 void ROBO_MQTT_processor::process_raw()
 {
-	if (ROBO_WIFI_device::connected() && !m_started)
+	if (ROBO_WIFI::connected() && !m_started)
 	{
 		ESP_ERROR_CHECK(esp_mqtt_client_start(m_mqtt_client_handle));
 		m_started = true;

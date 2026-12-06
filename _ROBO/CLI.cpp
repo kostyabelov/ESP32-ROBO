@@ -467,17 +467,17 @@ void ROBO_CLI::sh_memory()
 void ROBO_CLI::sh_WIFI()
 {
 	print_section(CLI::ROBO::SECTIONS::WIFI);
-	const bool connected = ROBO_WIFI_device::connected();
+	const bool connected = ROBO_WIFI::connected();
 	print_parameter(CLI::ROBO::TITLES::WIFI::STATUS, connected ? VALUES::CONNECTED : VALUES::NOT_CONNECTED, true);
 	if (connected)
 	{
-		print_parameter(CLI::ROBO::TITLES::WIFI::SSID, ROBO_WIFI_device::SSID(), true);
-		print_parameter(CLI::ROBO::TITLES::WIFI::RSSI, ROBO_WIFI_device::RSSI(), true);
-		print_parameter(CLI::ROBO::TITLES::WIFI::MAC_ADDRESS, ROBO_WIFI_device::MAC_address(), true);
-		print_parameter(CLI::ROBO::TITLES::WIFI::IP_ADDRESS, ROBO_std::to_string(ROBO_WIFI_device::IP()), true);
-		print_parameter(CLI::ROBO::TITLES::WIFI::NETMASK, ROBO_std::to_string(ROBO_WIFI_device::netmask()), true);
-		print_parameter(CLI::ROBO::TITLES::WIFI::GATEWAY, ROBO_std::to_string(ROBO_WIFI_device::gatewayIP()), true);
-		print_parameter(CLI::ROBO::TITLES::WIFI::DNS, ROBO_std::to_string(ROBO_WIFI_device::DNSIP()), true);
+		print_parameter(CLI::ROBO::TITLES::WIFI::SSID, ROBO_WIFI::SSID(), true);
+		print_parameter(CLI::ROBO::TITLES::WIFI::RSSI, ROBO_WIFI::RSSI(), true);
+		print_parameter(CLI::ROBO::TITLES::WIFI::MAC_ADDRESS, ROBO_WIFI::MAC_address(), true);
+		print_parameter(CLI::ROBO::TITLES::WIFI::IP_ADDRESS, ROBO_std::to_string(ROBO_WIFI::IP()), true);
+		print_parameter(CLI::ROBO::TITLES::WIFI::NETMASK, ROBO_std::to_string(ROBO_WIFI::netmask()), true);
+		print_parameter(CLI::ROBO::TITLES::WIFI::GATEWAY, ROBO_std::to_string(ROBO_WIFI::gatewayIP()), true);
+		print_parameter(CLI::ROBO::TITLES::WIFI::DNS, ROBO_std::to_string(ROBO_WIFI::DNSIP()), true);
 	}
 }
 

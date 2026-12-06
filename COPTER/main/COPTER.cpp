@@ -48,7 +48,6 @@ static COPTER_settings BASE_settings(BASE_NVS);
 extern "C" void app_main()
 {
 	// SYSTEM
-	ROBO_WIFI SYSTEM_WIFI(BASE_settings);
 	static COPTER SYSTEM_copter;
 	COPTER_CLI SYSTEM_CLI(BASE_settings);
 	auto& SYSTEM_MQTT_topics = COPTER_MQTT_topics::instance();
@@ -90,7 +89,7 @@ extern "C" void app_main()
 	ROBO_date_time::set();
 
 	// SYSTEM
-	SYSTEM_WIFI.initialize();
+	ROBO_WIFI::connect(BASE_settings.WIFI_SSID(), BASE_settings.WIFI_password(), BASE_settings.device_name());
 	SYSTEM_CLI.initialize();
 	SYSTEM_MQTT_topics.set_SITE_UNIT(BASE_settings.MQTT_site(), BASE_settings.MQTT_unit());
 	SYSTEM_MQTT_processor.initialize();
@@ -153,7 +152,6 @@ extern "C" void app_main()
 		ROBO_date_time::set();
 
 		// SYSTEM
-		SYSTEM_WIFI.process();
 		SYSTEM_CLI.process();
 		SYSTEM_MQTT_processor.process();
 //		SYSTEM_BMP280.process();

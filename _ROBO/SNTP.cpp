@@ -13,7 +13,7 @@ esp_err_t ROBO_SNTP::initialize()
 
 void ROBO_SNTP::process_raw()
 {
-	if (ROBO_WIFI_device::connected())
+	if (ROBO_WIFI::connected())
 	{
 		const ROBO_timer::tick_t current_millis = ROBO_timer::millis();
 		switch (m_SNTP_protocol.get_state())

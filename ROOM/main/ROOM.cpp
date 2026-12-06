@@ -81,7 +81,6 @@ namespace SYSTEM
 
 static ROBO_IPS_240x240_I2C IPS_240x240(BASE_settings);
 static ROBO_DS3231 SYSTEM_DS3231(BASE_settings);
-static ROBO_WIFI SYSTEM_WIFI(BASE_settings);
 static ROBO_SNTP_protocol SYSTEM_SNTP_protocol(BASE_settings);
 static ROBO_SNTP SYSTEM_SNTP(BASE_settings, SYSTEM_SNTP_protocol);
 static ROBO_AHT21 SYSTEM_AHT21(BASE_settings);
@@ -674,7 +673,7 @@ extern "C" void app_main()
 	{
 		ESP_LOGW(TAG, "DS3231 init failed: %s", esp_err_to_name(err));
 	}
-	SYSTEM_WIFI.initialize();
+	ROBO_WIFI::connect(BASE_settings.WIFI_SSID(), BASE_settings.WIFI_password(), BASE_settings.device_name());
 	SYSTEM_SNTP.initialize();
 	SYSTEM_AHT21.initialize();
 	SYSTEM_AHT21.set_interval_seconds(SENSORS_UPDATE_INTERVAL_SECONDS);
@@ -722,7 +721,6 @@ extern "C" void app_main()
 
 		// SYSTEM
 		SYSTEM_DS3231.process();
-		SYSTEM_WIFI.process();
 		SYSTEM_SNTP.process();
 		SYSTEM_AHT21.process();
 		SYSTEM_BMP280.process();

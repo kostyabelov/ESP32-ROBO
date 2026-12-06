@@ -33,7 +33,6 @@ static ROBO_NVS_SPIFFS BASE_NVS;
 static WST_settings BASE_settings(BASE_NVS);
 
 // SYSTEM
-static ROBO_WIFI SYSTEM_WIFI(BASE_settings);
 static ROBO_SNTP_protocol SYSTEM_SNTP_protocol(BASE_settings);
 static ROBO_SNTP SYSTEM_SNTP(BASE_settings, SYSTEM_SNTP_protocol);
 static ROBO_SHT30 SYSTEM_SHT30(BASE_settings);
@@ -58,7 +57,7 @@ extern "C" void app_main()
 	ROBO_date_time::set();
 
 	// SYSTEM
-	SYSTEM_WIFI.initialize();
+	ROBO_WIFI::connect(BASE_settings.WIFI_SSID(), BASE_settings.WIFI_password(), BASE_settings.device_name());
 	if (const esp_err_t err = SYSTEM_SHT30.initialize(); err != ESP_OK)
 	{
 		ESP_LOGW(TAG, "SHT30 init failed: %s", esp_err_to_name(err));
@@ -87,7 +86,6 @@ extern "C" void app_main()
 		BASE_settings.process();
 
 		// SYSTEM
-		SYSTEM_WIFI.process();
 		SYSTEM_SHT30.process();
 		SYSTEM_SNTP.process();
 		SYSTEM_CLI.process();

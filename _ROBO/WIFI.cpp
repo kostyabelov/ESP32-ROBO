@@ -2,13 +2,17 @@
 #include <algorithm>
 #include <cstring>
 #include <esp_wifi.h>
+#include <freertos/FreeRTOS.h>
+#include <freertos/event_groups.h>
 #include "lwip/dns.h"
 #include <mdns.h>
 #include <esp_log.h>
 #include <cstdio>
 
-namespace ROBO_WIFI_device
+namespace ROBO_WIFI
 {
+	static constexpr auto TAG = "ROBO_WIFI";
+	static constexpr EventBits_t BIT_CONNECTED = BIT0;
 	static esp_event_handler_instance_t instance_any_id{};
 	static esp_event_handler_instance_t instance_any_ip{};
 	static esp_netif_t* esp_netif{};
@@ -153,25 +157,4 @@ namespace ROBO_WIFI_device
 		}
 		return -127;
 	}
-}
-
-void ROBO_WIFI::set_connected(const bool connected)
-{
-	if (m_connected != connected)
-	{
-		set_ready();
-	}
-	m_connected = connected;
-}
-
-esp_err_t ROBO_WIFI::initialize()
-{
-	ROBO_WIFI_device::connect(m_settings.WIFI_SSID(), m_settings.WIFI_password(), m_settings.device_name());
-	set_connected(ROBO_WIFI_device::connected());
-	return ESP_OK;
-}
-
-void ROBO_WIFI::process_raw()
-{
-    set_connected(ROBO_WIFI_device::connected());
 }
