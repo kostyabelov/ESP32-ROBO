@@ -1,6 +1,7 @@
 #pragma once
 
 #include <string>
+#include <string_view>
 #include <optional>
 #include <esp_netif.h>
 #include "timer.h"
@@ -32,8 +33,8 @@ namespace ROBO_std
 	std::string to_string(const esp_ip4_addr_t esp_ip4_addr);
 	void to_upper(std::string& s);
 	void trim(std::string& s);
-	int_optional_t stoi_optional(const std::string& str) noexcept;
-	int_optional_t stoi_optional(const std::string& str, const int min_value, const int max_value) noexcept;
-	float_optional_t stof_optional(const std::string& str) noexcept;
-	float_optional_t stof_optional(const std::string& str, const float min_value, const float max_value) noexcept;
+	int_optional_t stoi_optional(const std::string_view str) noexcept;
+	int_optional_t stoi_optional(const std::string_view str, const int min_value, const int max_value) noexcept;
+	float_optional_t stof_optional(const std::string_view str) noexcept;
+	float_optional_t stof_optional(const std::string_view str, const float min_value, const float max_value) noexcept;
 }

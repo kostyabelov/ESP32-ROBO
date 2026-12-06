@@ -1,10 +1,11 @@
 #pragma once
 
 #include <cmath>
-#include <cstring>
 #include <string>
 #include <format>
 #include <esp_log.h>
+#include <utility>
+#include <vector>
 
 namespace ROBO_math
 {
@@ -136,9 +137,7 @@ namespace ROBO_math
 			}
 			const vector& swap_xy()
 			{
-				float s = m_x;
-				m_x = m_y;
-				m_y = s;
+				std::swap(m_x, m_y);
 				return *this;
 			}
 	};
@@ -193,65 +192,18 @@ namespace ROBO_math
 	{
 		private:
 			static constexpr auto TAG{"ROBO_math::matrix"};
-			unsigned int m_rows;
-			unsigned int m_columns;
-			double* m_v;
+			unsigned int m_rows{0};
+			unsigned int m_columns{0};
+			std::vector<double> m_v;
 		public:
-			matrix()
-			{
-				m_rows = 0;
-				m_columns = 0;
-				m_v = nullptr;
-			}
+			matrix() = default;
 			matrix(const unsigned int rows, const unsigned int columns):
-				m_rows(rows),
-				m_columns(columns)
-			{
-				if (m_rows != 0 && m_columns != 0)
-				{
-					m_v = new double[m_rows * m_columns];
-					memset(m_v, 0, sizeof(double) * m_rows * m_columns);
-				}
-				else
-				{
-					m_rows = 0;
-					m_columns = 0;
-					m_v = nullptr;
-				}
-			}
-			matrix(const matrix& M)
-			{
-				m_rows = M.m_rows;
-				m_columns = M.m_columns;
-				m_v = nullptr;
-				if (m_rows + m_columns != 0)
-				{
-					m_v = new double[m_rows * m_columns];
-					memcpy(m_v, M.m_v, sizeof(double) * m_rows * m_columns);
-				}
-			}
-			const matrix& operator=(const matrix& M)
-			{
-				if (m_v)
-				{
-					delete[] m_v;
-				}
-				m_rows = M.m_rows;
-				m_columns = M.m_columns;
-				if (m_rows + m_columns != 0)
-				{
-					m_v = new double[m_rows * m_columns];
-					for (unsigned int i = 0; i < m_rows * m_columns; ++i)
-					{
-						m_v[i] = M.m_v[i];
-					}
-				}
-				else
-				{
-					m_v = nullptr;
-				}
-				return *this;
-			}
+				m_rows(columns ? rows : 0),
+				m_columns(rows ? columns : 0),
+				m_v(static_cast<size_t>(m_rows) * m_columns, 0.0)
+			{}
+			matrix(const matrix&) = default;
+			matrix& operator=(const matrix&) = default;
 			matrix operator*(const double scalar)
 			{
 				matrix A(*this);
@@ -345,10 +297,6 @@ namespace ROBO_math
 					}
 					ESP_LOGI(TAG, "%s", row.c_str());
 				}
-			}
-			~matrix()
-			{
-				delete[] m_v;
 			}
 	};
 	double determinant(const matrix& M);
