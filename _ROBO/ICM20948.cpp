@@ -85,7 +85,12 @@ byte_optional_t ROBO_ICM20948::SLV4_register_read(const uint8_t address, const u
 	bool I2C_SLV4_DONE = false;
 	while (!I2C_SLV4_DONE && attempts)
 	{
-		I2C_SLV4_DONE = (register_read(REGISTERS::REG_BANK_SEL::USER_BANK_0, REGISTERS::USER_BANK_0::I2C_MST_STATUS::ID) & REGISTERS::USER_BANK_0::I2C_MST_STATUS::I2C_SLV4_DONE) != 0;
+		const uint8_t status = register_read(REGISTERS::REG_BANK_SEL::USER_BANK_0, REGISTERS::USER_BANK_0::I2C_MST_STATUS::ID);
+		if (status & (REGISTERS::USER_BANK_0::I2C_MST_STATUS::I2C_SLV4_NACK | REGISTERS::USER_BANK_0::I2C_MST_STATUS::I2C_LOST_ARB))
+		{
+			return std::nullopt;
+		}
+		I2C_SLV4_DONE = (status & REGISTERS::USER_BANK_0::I2C_MST_STATUS::I2C_SLV4_DONE) != 0;
 		--attempts;
 	}
 //	ESP_LOGW(TAG, "RD:DON:%d:ATT:%d", I2C_SLV4_DONE, attempts);
@@ -103,7 +108,12 @@ bool ROBO_ICM20948::SLV4_register_write(const uint8_t address, const uint8_t ID,
 	bool I2C_SLV4_DONE = false;
 	while (!I2C_SLV4_DONE && attempts)
 	{
-		I2C_SLV4_DONE = (register_read(REGISTERS::REG_BANK_SEL::USER_BANK_0, REGISTERS::USER_BANK_0::I2C_MST_STATUS::ID) & REGISTERS::USER_BANK_0::I2C_MST_STATUS::I2C_SLV4_DONE) != 0;
+		const uint8_t status = register_read(REGISTERS::REG_BANK_SEL::USER_BANK_0, REGISTERS::USER_BANK_0::I2C_MST_STATUS::ID);
+		if (status & (REGISTERS::USER_BANK_0::I2C_MST_STATUS::I2C_SLV4_NACK | REGISTERS::USER_BANK_0::I2C_MST_STATUS::I2C_LOST_ARB))
+		{
+			return false;
+		}
+		I2C_SLV4_DONE = (status & REGISTERS::USER_BANK_0::I2C_MST_STATUS::I2C_SLV4_DONE) != 0;
 		--attempts;
 	}
 //	ESP_LOGW(TAG, "WR:DON:%d:ATT:%d", I2C_SLV4_DONE, attempts);
