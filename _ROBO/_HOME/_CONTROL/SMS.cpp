@@ -2,6 +2,7 @@
 #include <esp_log.h>
 #include <format>
 #include <cmath>
+#include <utility>
 
 void CONTROL_SMS::notify(const CONTROL::e_L_states L_state)
 {
@@ -260,7 +261,7 @@ void CONTROL_SMS::process_SMS_command(const ROBO_SIM800L::s_SMS_message& SMS)
 		return;
 	}
 	notification.phones[0] = SMS.m_phone;
-	m_SMS_queue.push(notification);
+	m_SMS_queue.push(std::move(notification));
 }
 
 void CONTROL_SMS::process_SMS_receive()
