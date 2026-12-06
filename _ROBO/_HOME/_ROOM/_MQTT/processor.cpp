@@ -4,7 +4,8 @@
 
 void ROOM_MQTT_processor::publish(const bool on_connected)
 {
-	const bool on_connected_request = s_publish::request.is_set_reset() || on_connected;
+	const bool requested = s_publish::request.is_set_reset();
+	const bool on_connected_request = requested || on_connected;
 	HOME_MQTT_processor::publish(on_connected_request);
 	const bool power_status = s_publish::power_status.is_set_reset();
 	publish_topic(on_connected_request, power_status, m_ROOM_topics.SITE_UNIT_PWR_SRC(), static_cast<int>(m_room.S_connection()));
@@ -30,6 +31,7 @@ void ROOM_MQTT_processor::publish(const bool on_connected)
 		publish_topic(on_connected_request, ROOM_settings::s_fields::RS_timer_hour_on.is_set_reset(), m_ROOM_topics.SITE_UNIT_RMS_TMR_HON(), m_settings.RS_timer_hour_on());
 		publish_topic(on_connected_request, ROOM_settings::s_fields::RS_timer_hour_off.is_set_reset(), m_ROOM_topics.SITE_UNIT_RMS_TMR_HOF(), m_settings.RS_timer_hour_off());
 	}
+	publish_topic(on_connected, requested, m_ROOM_topics.SITE_UNIT_LGT_MAX(), static_cast<int>(m_settings.max_lights()));
 	for (int i = 0; i < MAX_LIGHTS; ++i)
 	{
 		publish_topic(on_connected_request, ROOM_settings::s_fields::light_state[i].is_set_reset(), m_ROOM_topics.SITE_UNIT_LGT(i), m_settings.light_state(i));

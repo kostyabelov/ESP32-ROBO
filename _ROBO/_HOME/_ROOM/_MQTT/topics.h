@@ -15,6 +15,7 @@ class ROOM_MQTT_topics final: public HOME_MQTT_topics
 		static constexpr auto INC{"INC"};
 		static constexpr auto DEC{"DEC"};
 		static constexpr auto LGT{"LGT"};
+		static constexpr auto MAX{"MAX"};
 	private:
 		static constexpr auto MAX_LIGHTS{4};
 		std::string m_SITE_HTN_MOD_CTL;
@@ -37,6 +38,7 @@ class ROOM_MQTT_topics final: public HOME_MQTT_topics
 		std::string m_SITE_UNIT_RMS_TMR_HOF;
 		std::string m_SITE_UNIT_RMS_TMR_HOF_INC;
 		std::string m_SITE_UNIT_RMS_TMR_HOF_DEC;
+		std::string m_SITE_UNIT_LGT_MAX;
 		std::string m_SITE_UNIT_LGT[MAX_LIGHTS];
 		std::string m_SITE_UNIT_LGT_CTL[MAX_LIGHTS];
 	protected:
@@ -63,6 +65,7 @@ class ROOM_MQTT_topics final: public HOME_MQTT_topics
 			m_SITE_UNIT_RMS_TMR_HOF = concatenate({SITE_UNIT(), RMS, TMR, HOF});
 			m_SITE_UNIT_RMS_TMR_HOF_INC = concatenate({SITE_UNIT(), RMS, TMR, HOF, INC});
 			m_SITE_UNIT_RMS_TMR_HOF_DEC = concatenate({SITE_UNIT(), RMS, TMR, HOF, DEC});
+			m_SITE_UNIT_LGT_MAX = concatenate({SITE_UNIT(), LGT, MAX});
 			for (int light = 0; light < MAX_LIGHTS; ++light)
 			{
 				m_SITE_UNIT_LGT[light] = concatenate({SITE_UNIT(), LGT, std::to_string(light + 1)});
@@ -155,6 +158,10 @@ class ROOM_MQTT_topics final: public HOME_MQTT_topics
 		const std::string& SITE_UNIT_RMS_TMR_HOF_DEC() const
 		{
 			return m_SITE_UNIT_RMS_TMR_HOF_DEC;
+		}
+		const std::string& SITE_UNIT_LGT_MAX() const
+		{
+			return m_SITE_UNIT_LGT_MAX;
 		}
 		const std::string& SITE_UNIT_LGT(const uint8_t light) const
 		{
