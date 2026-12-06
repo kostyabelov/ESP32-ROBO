@@ -49,10 +49,10 @@ void ROBO_IMU::process()
 				ROBO_math::vector e_z{0.0, 0.0, 1.0};
 				float a_z_half = v_dt_RPS.z() / 2.0;
 				ROBO_math::quaternion q_Rz(std::cos(a_z_half), e_z * std::sin(a_z_half));
-				ROBO_math::vector v_Rz = ROBO_math::vector(q_Rz * m_v_K_g * -q_Rz).normalized();
+				ROBO_math::vector v_Rz = ROBO_math::vector(q_Rz * m_v_K_g * q_Rz.conjugated()).normalized();
 				const float a_xy_half = std::acos(std::clamp(e_z.scalar_product(v_d_R), -1.0f, 1.0f)) / 2.0f;
 				ROBO_math::quaternion q_Rxy(cos(a_xy_half), e_z.vector_product(v_d_R).normalized() * std::sin(a_xy_half));
-				ROBO_math::vector v_Rxyz = ROBO_math::vector(q_Rxy * v_Rz * -q_Rxy).normalized();
+				ROBO_math::vector v_Rxyz = ROBO_math::vector(q_Rxy * v_Rz * q_Rxy.conjugated()).normalized();
 				const auto v_K_g = (v_Rxyz * m_K_gyroscope + m_v_g.normalized() * m_K_accelerometer).normalized();
 				if (!v_K_g.is_null() && std::isfinite(v_K_g.x()) && std::isfinite(v_K_g.y()) && std::isfinite(v_K_g.z()))
 				{

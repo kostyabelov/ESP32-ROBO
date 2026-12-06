@@ -162,7 +162,7 @@ namespace ROBO_math
 			{
 				return *this * quaternion(0, v);
 			}
-			quaternion operator-() const
+			quaternion conjugated() const
 			{
 				return quaternion(m_w, -m_v);
 			}
