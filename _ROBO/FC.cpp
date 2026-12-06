@@ -225,6 +225,7 @@ void ROBO_FC::Task(void* args)
 				ESP_LOGW(TAG, "gx: %0.5f gy: %0.5f gz: %0.5f", m_settings.m_calmag.m_gain_x, m_settings.m_calmag.m_gain_y, m_settings.m_calmag.m_gain_z);
 				calmag_offset = {m_settings.m_calmag.m_offset_x, m_settings.m_calmag.m_offset_y, m_settings.m_calmag.m_offset_z};
 				calmag_gain = {m_settings.m_calmag.m_gain_x, m_settings.m_calmag.m_gain_y, m_settings.m_calmag.m_gain_z};
+				v_azimuth_first = true;
 				m_state = e_states::IDLE;
 				xEventGroupSetBits(m_EventGroupHandle, EVENT_CALMAG_DONE);
 			}
