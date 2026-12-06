@@ -300,8 +300,8 @@ esp_err_t ROBO_ICM20948::initialize()
 void ROBO_ICM20948::process()
 {
 	static constexpr const auto BUFFER_SIZE{12 + 2 + 9 + 1};
-	uint8_t tx_buffer[BUFFER_SIZE]{};
-	uint8_t rx_buffer[BUFFER_SIZE]{};
+	alignas(4) uint8_t tx_buffer[BUFFER_SIZE]{};
+	alignas(4) uint8_t rx_buffer[BUFFER_SIZE]{};
 	tx_buffer[0] = REGISTERS::USER_BANK_0::ACCEL_XOUT_H | 0x80;
 	spi_transaction_t spi_transaction{};
 	spi_transaction.length = BUFFER_SIZE * 8;
