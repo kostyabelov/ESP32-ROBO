@@ -108,9 +108,16 @@ void ROBO_FC::Task(void* args)
 			// AZIMUTH
 			ROBO_math::vector v_uT_calibrated = vectors.m_v_uT + calmag_offset;
 			v_uT_calibrated *= calmag_gain;
-			ROBO_math::vector e_z{0.0, 0.0, -1.0};
-			const float a_g = std::acos(std::clamp(e_z.scalar_product(vectors.m_v_K_g), -1.0f, 1.0f)) / 2.0f;
-			ROBO_math::quaternion q_Rg(std::cos(a_g), e_z.vector_product(vectors.m_v_K_g).normalized() * std::sin(a_g));
+
+			const ROBO_math::vector e_z{0.0, 0.0, -1.0};
+			const float scalar_product = std::clamp(e_z.scalar_product(vectors.m_v_K_g), -1.0f, 1.0f);
+			const float a_g = std::acos(scalar_product) / 2.0f;
+			auto axis = e_z.vector_product(vectors.m_v_K_g).normalized();
+			if (axis.is_null() && scalar_product < 0.0f)
+			{
+				axis = {1.0, 0.0, 0.0};
+			}
+			const ROBO_math::quaternion q_Rg(std::cos(a_g), axis * std::sin(a_g));
 			ROBO_math::vector v_uT_Rg = q_Rg * v_uT_calibrated.normalized() * -q_Rg;
 			ROBO_math::vector v_azimuth_current = ROBO_math::vector(v_uT_Rg.x(), v_uT_Rg.y(), 0).normalized();
 			if (v_azimuth_first)
