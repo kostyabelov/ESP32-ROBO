@@ -190,13 +190,13 @@ extern "C" void app_main()
 		ROBO_FC::s_vectors FC_vectors;
 		if (SYSTEM_FC.vectors(FC_vectors))
 		{
-			static constexpr const bool G_ENABLED{false};
-			static constexpr const bool K_G_ENABLED{true};
-			static constexpr const bool AZIMUTH_ENABLED{true};
-			static constexpr const auto OFFSET_PIXELS{120};
-			static constexpr const auto MAX_PIXELS{96};
-			static constexpr const auto MAX_PIXELS_AZIMUTH{100};
-			static constexpr const auto SPOT_R_PIXELS{1};
+			static constexpr bool G_ENABLED{false};
+			static constexpr bool K_G_ENABLED{true};
+			static constexpr bool AZIMUTH_ENABLED{true};
+			static constexpr auto OFFSET_PIXELS{120};
+			static constexpr auto MAX_PIXELS{96};
+			static constexpr auto MAX_PIXELS_AZIMUTH{100};
+			static constexpr auto SPOT_R_PIXELS{1};
 			const auto valid_position = [](const ROBO_math::vector& v)
 			{
 				return v.x() >= SPOT_R_PIXELS && v.x() < 240 - SPOT_R_PIXELS && v.y() >= SPOT_R_PIXELS && v.y() < 240 - SPOT_R_PIXELS;
