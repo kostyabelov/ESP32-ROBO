@@ -21,6 +21,7 @@ class COPTER_settings: public ROBO_settings
 		};
 		struct IMU
 		{
+			static constexpr float SCALE{1000.0f};
 			static constexpr const auto DEFAULT_SOR_DEVIATION_G{30};
 			static constexpr const auto MAXIMAL_SOR_DEVIATION_G{1000};
 			static constexpr const auto DEFAULT_SOR_COUNTS{500};

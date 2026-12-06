@@ -237,7 +237,7 @@ uint16_t COPTER_settings::IMU_SOR_deviation_g() const
 
 float COPTER_settings::IMU_SOR_deviation_g_float() const
 {
-	return float(m_data.m_IMU_SOR_deviation_g) / float(IMU::MAXIMAL_SOR_DEVIATION_G);
+	return float(m_data.m_IMU_SOR_deviation_g) / IMU::SCALE;
 }
 
 void COPTER_settings::set_IMU_SOR_deviation_g(const uint16_t IMU_SOR_deviation_g)
@@ -270,7 +270,7 @@ uint16_t COPTER_settings::IMU_K_gyroscope() const
 
 float COPTER_settings::IMU_K_gyroscope_float() const
 {
-	return float(m_data.m_IMU_K_gyroscope) / float(IMU::MAXIMAL_K_GYROSCOPE);
+	return float(m_data.m_IMU_K_gyroscope) / IMU::SCALE;
 }
 
 void COPTER_settings::set_IMU_K_gyroscope(const uint16_t IMU_K_gyroscope)
