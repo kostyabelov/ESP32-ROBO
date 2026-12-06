@@ -122,7 +122,7 @@ void ROBO_FC::Task(void* args)
 				}
 				else
 				{
-					vectors.m_v_azimuth = (v_azimuth_current * m_settings.m_K_magnetometer + vectors.m_v_azimuth * float(1.0 - m_settings.m_K_magnetometer)).normalized();
+					vectors.m_v_azimuth = (vectors.m_v_azimuth + (v_azimuth_current - vectors.m_v_azimuth) * m_settings.m_K_magnetometer).normalized();
 				}
 			}
 			xQueueOverwrite(m_vectors_QueueHandle, &vectors);
