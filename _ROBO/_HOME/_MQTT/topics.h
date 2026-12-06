@@ -6,11 +6,11 @@ class HOME_MQTT_topics: public ROBO_MQTT_topics
 {
 	protected:
 		HOME_MQTT_topics() = default;
-		static constexpr auto PWR = "PWR";
-		static constexpr auto SRC = "SRC";
-		static constexpr auto DSM = "DSM";
-		static constexpr auto CTL = "CTL";
-		static constexpr auto CLM = "CLM";
+		static constexpr auto PWR{"PWR"};
+		static constexpr auto SRC{"SRC"};
+		static constexpr auto DSM{"DSM"};
+		static constexpr auto CTL{"CTL"};
+		static constexpr auto CLM{"CLM"};
 	private:
 		std::string m_SITE_PWR_SRC;
 		std::string m_SITE_UNIT_DSM;

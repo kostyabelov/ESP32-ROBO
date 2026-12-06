@@ -6,8 +6,8 @@
 class ROBO_DISPLAY_MQTT: public ROBO_DISPLAY_parameter
 {
 	private:
-		static constexpr auto TAG = "ROBO_DISPLAY_MQTT";
-		static constexpr auto INTERVAL_MILLIS = 100;
+		static constexpr auto TAG{"ROBO_DISPLAY_MQTT"};
+		static constexpr auto INTERVAL_MILLIS{100};
 		static constexpr ROBO_DISPLAY_parameter::s_configuration CONFIGURATION{
 			.m_header
 			{
@@ -26,13 +26,13 @@ class ROBO_DISPLAY_MQTT: public ROBO_DISPLAY_parameter
 		{
 			struct COLORS
 			{
-				static constexpr auto CONNECTED = ROBO_IPS_240x240::COLOR_GREEN;
-				static constexpr auto NOT_CONNECTED = ROBO_IPS_240x240::COLOR_RED;
+				static constexpr auto CONNECTED{ROBO_IPS_240x240::COLOR_GREEN};
+				static constexpr auto NOT_CONNECTED{ROBO_IPS_240x240::COLOR_RED};
 			};
 			struct CHARACTERS
 			{
-				static constexpr auto CONNECTED = SPECIAL_CHARACTERS::CONNECTED;
-				static constexpr auto NOT_CONNECTED = SPECIAL_CHARACTERS::NOT_CONNECTED;
+				static constexpr auto CONNECTED{SPECIAL_CHARACTERS::CONNECTED};
+				static constexpr auto NOT_CONNECTED{SPECIAL_CHARACTERS::NOT_CONNECTED};
 			};
 		};
 		ROBO_MQTT_processor& m_MQTT_processor;

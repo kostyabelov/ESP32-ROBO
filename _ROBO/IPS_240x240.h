@@ -11,35 +11,35 @@ class ROBO_IPS_240x240: public ROBO_thread
 	public:
 		struct FONT
 		{
-			static constexpr auto WIDTH = 0;
-			static constexpr auto HEIGHT_BYTES = 1;
-			static constexpr auto START_CHARACTER = 2;
-			static constexpr auto END_CHARACTER = 3;
-			static constexpr auto DATA = 4;
+			static constexpr auto WIDTH{0};
+			static constexpr auto HEIGHT_BYTES{1};
+			static constexpr auto START_CHARACTER{2};
+			static constexpr auto END_CHARACTER{3};
+			static constexpr auto DATA{4};
 		};
 		using font_t = const uint8_t*;
 		using color_t = uint16_t;
 		using position_t = int;
-		static constexpr auto COLOR_MAIN_LIGHT = RGBto565(255, 255, 255);
-		static constexpr auto COLOR_MAIN = RGBto565(208, 208, 208);
-		static constexpr auto COLOR_MAIN_DARK = RGBto565(144, 144, 144);
-		static constexpr auto COLOR_OFF = RGBto565(144, 144, 144);
-		static constexpr auto COLOR_BLACK = 0x0000;
-		static constexpr auto COLOR_BLUE = 0x001F;
-		static constexpr auto COLOR_RED = 0xF800;
-		static constexpr auto COLOR_GREEN = 0x07E0;
-		static constexpr auto COLOR_CYAN = 0x07FF;
-		static constexpr auto COLOR_MAGENTA = 0xF81F;
-		static constexpr auto COLOR_YELLOW = 0xFFE0;
-		static constexpr auto COLOR_WHITE = 0xFFFF;
+		static constexpr auto COLOR_MAIN_LIGHT{RGBto565(255, 255, 255)};
+		static constexpr auto COLOR_MAIN{RGBto565(208, 208, 208)};
+		static constexpr auto COLOR_MAIN_DARK{RGBto565(144, 144, 144)};
+		static constexpr auto COLOR_OFF{RGBto565(144, 144, 144)};
+		static constexpr auto COLOR_BLACK{0x0000};
+		static constexpr auto COLOR_BLUE{0x001F};
+		static constexpr auto COLOR_RED{0xF800};
+		static constexpr auto COLOR_GREEN{0x07E0};
+		static constexpr auto COLOR_CYAN{0x07FF};
+		static constexpr auto COLOR_MAGENTA{0xF81F};
+		static constexpr auto COLOR_YELLOW{0xFFE0};
+		static constexpr auto COLOR_WHITE{0xFFFF};
 		static const uint8_t FONT_6X8[];
 		static const uint8_t FONT_12X16[];
 		static const uint8_t FONT_3X8_RSSI[];
 		static const uint8_t FONT_6X8_SPECIAL[];
 	protected:
-		static constexpr auto SCREEN_WIDTH = 240;
-		static constexpr auto SCREEN_HEIGHT = 240;
-		static constexpr auto MAX_FONT_SCALE = 3;
+		static constexpr auto SCREEN_WIDTH{240};
+		static constexpr auto SCREEN_HEIGHT{240};
+		static constexpr auto MAX_FONT_SCALE{3};
 	private:
 		font_t m_font = FONT_6X8;
 		color_t m_color{COLOR_WHITE};

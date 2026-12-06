@@ -38,15 +38,15 @@
 
 const char* FIRMWARE_VERSION = "5.0.1";
 
-static constexpr auto TAG = "ROOM";
-static constexpr auto APP_MAIN_DELAY_MILLIS = 5;
-static constexpr auto RESET_GPIO_NUM = GPIO_NUM_23;
-static constexpr auto I2C_SDA_GPIO_NUM = GPIO_NUM_21;
-static constexpr auto I2C_SCL_GPIO_NUM = GPIO_NUM_22;
-static constexpr auto IR_GPIO_NUM = GPIO_NUM_19;
-static constexpr auto TIMER_FREQUENCY_HZ = 1000000;
-static constexpr auto TIMER_ALARM_COUNT = 1000;
-static constexpr auto SENSORS_UPDATE_INTERVAL_SECONDS = 1;
+static constexpr auto TAG{"ROOM"};
+static constexpr auto APP_MAIN_DELAY_MILLIS{5};
+static constexpr auto RESET_GPIO_NUM{GPIO_NUM_23};
+static constexpr auto I2C_SDA_GPIO_NUM{GPIO_NUM_21};
+static constexpr auto I2C_SCL_GPIO_NUM{GPIO_NUM_22};
+static constexpr auto IR_GPIO_NUM{GPIO_NUM_19};
+static constexpr auto TIMER_FREQUENCY_HZ{1000000};
+static constexpr auto TIMER_ALARM_COUNT{1000};
+static constexpr auto SENSORS_UPDATE_INTERVAL_SECONDS{1};
 
 // BASE
 static ROBO_NVS_SPIFFS BASE_NVS;
@@ -57,13 +57,13 @@ namespace SYSTEM
 {
 	struct GPIO_NUM
 	{
-		static constexpr gpio_num_t K1 = GPIO_NUM_32;
-		static constexpr gpio_num_t K2 = GPIO_NUM_27;
-		static constexpr gpio_num_t K3 = GPIO_NUM_13;
-		static constexpr gpio_num_t L1 = GPIO_NUM_18;
-		static constexpr gpio_num_t L2 = GPIO_NUM_17;
-		static constexpr gpio_num_t L3 = GPIO_NUM_16;
-		static constexpr gpio_num_t L4 = GPIO_NUM_4;
+		static constexpr gpio_num_t K1{GPIO_NUM_32};
+		static constexpr gpio_num_t K2{GPIO_NUM_27};
+		static constexpr gpio_num_t K3{GPIO_NUM_13};
+		static constexpr gpio_num_t L1{GPIO_NUM_18};
+		static constexpr gpio_num_t L2{GPIO_NUM_17};
+		static constexpr gpio_num_t L3{GPIO_NUM_16};
+		static constexpr gpio_num_t L4{GPIO_NUM_4};
 	};
 	bool K1_output_state{false};
 	bool K2_output_state{false};
@@ -94,26 +94,26 @@ static auto& SYSTEM_MQTT_processor = ROOM_MQTT_processor::instance(BASE_settings
 
 namespace SYSTEM
 {
-	static constexpr auto RC_ADDRESS = 0;
+	static constexpr auto RC_ADDRESS{0};
 	struct RC_COMMANDS
 	{
-		static constexpr auto ARROW_UP = 24;
-		static constexpr auto ARROW_LEFT = 8;
-		static constexpr auto OK = 28;
-		static constexpr auto ARROW_RIGHT = 90;
-		static constexpr auto ARROW_DOWN = 82;
-		static constexpr auto DIGIT_1 = 69;
-		static constexpr auto DIGIT_2 = 70;
-		static constexpr auto DIGIT_3 = 71;
-		static constexpr auto DIGIT_4 = 68;
-		static constexpr auto DIGIT_5 = 64;
-		static constexpr auto DIGIT_6 = 67;
-		static constexpr auto DIGIT_7 = 7;
-		static constexpr auto DIGIT_8 = 21;
-		static constexpr auto DIGIT_9 = 9;
-		static constexpr auto ASTERISK = 22;
-		static constexpr auto DIGIT_0 = 25;
-		static constexpr auto NUMBER = 13;
+		static constexpr auto ARROW_UP{24};
+		static constexpr auto ARROW_LEFT{8};
+		static constexpr auto OK{28};
+		static constexpr auto ARROW_RIGHT{90};
+		static constexpr auto ARROW_DOWN{82};
+		static constexpr auto DIGIT_1{69};
+		static constexpr auto DIGIT_2{70};
+		static constexpr auto DIGIT_3{71};
+		static constexpr auto DIGIT_4{68};
+		static constexpr auto DIGIT_5{64};
+		static constexpr auto DIGIT_6{67};
+		static constexpr auto DIGIT_7{7};
+		static constexpr auto DIGIT_8{21};
+		static constexpr auto DIGIT_9{9};
+		static constexpr auto ASTERISK{22};
+		static constexpr auto DIGIT_0{25};
+		static constexpr auto NUMBER{13};
 	};
 	static void process_RC()
 	{
@@ -303,19 +303,19 @@ namespace DISPLAY
 {
 	struct CHARACTERS
 	{
-		static constexpr auto CROSS = "\x2";
-		static constexpr auto PLAY = "\x3";
-		static constexpr auto STOP = "\x5";
-		static constexpr auto ON = "\x6";
-		static constexpr auto OFF = "\x7";
-		static constexpr auto ON_OFF = "\x8";
+		static constexpr auto CROSS{"\x2"};
+		static constexpr auto PLAY{"\x3"};
+		static constexpr auto STOP{"\x5"};
+		static constexpr auto ON{"\x6"};
+		static constexpr auto OFF{"\x7"};
+		static constexpr auto ON_OFF{"\x8"};
 	};
 	struct L
 	{
-		static constexpr auto ID_1 = 0;
-		static constexpr auto ID_2 = 1;
-		static constexpr auto ID_3 = 2;
-		static constexpr auto ID_4 = 3;
+		static constexpr auto ID_1{0};
+		static constexpr auto ID_2{1};
+		static constexpr auto ID_3{2};
+		static constexpr auto ID_4{3};
 	};
 }
 

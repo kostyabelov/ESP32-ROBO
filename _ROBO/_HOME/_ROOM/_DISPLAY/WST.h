@@ -7,8 +7,8 @@
 class ROOM_DISPLAY_WST: public ROOM_DISPLAY_thread
 {
 	private:
-		static constexpr auto TAG = "ROBO_DISPLAY_WST";
-		static constexpr auto INTERVAL_MILLIS = 1000;
+		static constexpr auto TAG{"ROBO_DISPLAY_WST"};
+		static constexpr auto INTERVAL_MILLIS{1000};
 		static constexpr ROBO_DISPLAY_parameter::s_configuration CONFIGURATION_T_OUT{
 			.m_header
 			{

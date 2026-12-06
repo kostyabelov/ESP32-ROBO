@@ -10,9 +10,9 @@
 
 namespace CONTROL_voltage_measure
 {
-	static constexpr auto BUFFER_SIZE = 2048;
-	static constexpr auto MEASURE_TIMEOUT_MICROS = 500000;
-	static constexpr auto RESULT_TIMEOUT_MICROS = 1000000;
+	static constexpr auto BUFFER_SIZE{2048};
+	static constexpr auto MEASURE_TIMEOUT_MICROS{500000};
+	static constexpr auto RESULT_TIMEOUT_MICROS{1000000};
 	struct s_measure_snapshot
 	{
 		ROBO_timer::tick_t m_timestamp_micros{};

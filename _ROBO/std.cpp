@@ -26,7 +26,7 @@ namespace ROBO_std
 	}
 	std::string to_string(const esp_ip4_addr_t esp_ip4_addr)
 	{
-		static constexpr auto IP_CSTR_SIZE = 16;
+		static constexpr auto IP_CSTR_SIZE{16};
 		char IP_cstr[IP_CSTR_SIZE]{0};
 		const auto* addr = reinterpret_cast<const uint8_t*>(&esp_ip4_addr.addr);
 		snprintf(IP_cstr, IP_CSTR_SIZE, "%d.%d.%d.%d", addr[0], addr[1], addr[2], addr[3]);

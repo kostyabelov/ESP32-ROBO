@@ -66,7 +66,7 @@ namespace ROBO_ADC
 		}
 		adc_continuous_config.adc_pattern = adc_digi_pattern_config;
 		ESP_ERROR_CHECK(::adc_continuous_config(adc_continuous_handle, &adc_continuous_config));
-		static constexpr auto CONTROLLER_CLOCK_DIVIDER = 16;
+		static constexpr auto CONTROLLER_CLOCK_DIVIDER{16};
 		uint32_t clock_freq_hz{};
 		ESP_ERROR_CHECK(esp_clk_tree_src_get_freq_hz(SOC_MOD_CLK_APB, ESP_CLK_TREE_SRC_FREQ_PRECISION_CACHED, &clock_freq_hz));
 		const uint32_t controller_freq_hz = clock_freq_hz / CONTROLLER_CLOCK_DIVIDER;

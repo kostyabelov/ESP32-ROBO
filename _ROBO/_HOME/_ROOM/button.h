@@ -8,8 +8,8 @@
 class ROOM_button
 {
 	private:
-		static constexpr auto TAG = "ROBO_button";
-		static constexpr ROBO_timer::tick_t MINIMAL_PRESSED_MILLIS = 5;
+		static constexpr auto TAG{"ROBO_button"};
+		static constexpr ROBO_timer::tick_t MINIMAL_PRESSED_MILLIS{5};
 		gpio_num_t m_gpio_num{GPIO_NUM_NC};
 		EventGroupHandle_t m_EventGroupHandle{};
 		EventBits_t m_EventBit{};

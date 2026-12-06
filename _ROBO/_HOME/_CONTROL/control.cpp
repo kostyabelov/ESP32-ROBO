@@ -39,8 +39,8 @@ float_optional_t CONTROL::frequency(const int channel) const
 
 void CONTROL::set_power_states()
 {
-	static constexpr auto MAXIMAL_PHASE_DEVIATION = 20.0f;
-	static constexpr auto MAXIMAL_PERIOD_DEVIATION = 0.02f;
+	static constexpr auto MAXIMAL_PHASE_DEVIATION{20.0f};
+	static constexpr auto MAXIMAL_PERIOD_DEVIATION{0.02f};
 	const auto get_phase_shift = [](const auto& A, const auto& B)
 	{
 		if (!A.m_valid || !B.m_valid || A.m_phase < 0 || B.m_phase < 0 || A.m_period <= 0.0f || B.m_period <= 0.0f)

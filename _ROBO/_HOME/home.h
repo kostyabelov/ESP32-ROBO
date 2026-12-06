@@ -20,17 +20,17 @@ class HOME
 			{
 				struct COLORS
 				{
-					static constexpr auto UNKNOWN = ROBO_IPS_240x240::COLOR_MAIN;
-					static constexpr auto LINE = RGBto565(0, 255, 0);
-					static constexpr auto GENERATOR = RGBto565(255, 255, 0);
-					static constexpr auto OVERRIDEN = RGBto565(255, 0, 0);
+					static constexpr auto UNKNOWN{ROBO_IPS_240x240::COLOR_MAIN};
+					static constexpr auto LINE{RGBto565(0, 255, 0)};
+					static constexpr auto GENERATOR{RGBto565(255, 255, 0)};
+					static constexpr auto OVERRIDEN{RGBto565(255, 0, 0)};
 				};
 				struct HEADERS
 				{
-					static constexpr auto UNKNOWN = "[-]";
-					static constexpr auto LINE = "[L]";
-					static constexpr auto GENERATOR = "[G]";
-					static constexpr auto OVERRIDEN = "[!]";
+					static constexpr auto UNKNOWN{"[-]"};
+					static constexpr auto LINE{"[L]"};
+					static constexpr auto GENERATOR{"[G]"};
+					static constexpr auto OVERRIDEN{"[!]"};
 				};
 			};
 		};

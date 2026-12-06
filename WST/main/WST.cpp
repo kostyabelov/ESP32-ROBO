@@ -23,10 +23,10 @@
 
 const char* FIRMWARE_VERSION = "2.0.1";
 
-static constexpr auto TAG = "WST";
-static constexpr TickType_t APP_MAIN_DELAY_MILLIS = 10;
-static constexpr gpio_num_t I2C_SDA_GPIO_NUM = GPIO_NUM_2;
-static constexpr gpio_num_t I2C_SCL_GPIO_NUM = GPIO_NUM_3;
+static constexpr auto TAG{"WST"};
+static constexpr TickType_t APP_MAIN_DELAY_MILLIS{10};
+static constexpr gpio_num_t I2C_SDA_GPIO_NUM{GPIO_NUM_2};
+static constexpr gpio_num_t I2C_SCL_GPIO_NUM{GPIO_NUM_3};
 
 // BASE
 static ROBO_NVS_SPIFFS BASE_NVS;

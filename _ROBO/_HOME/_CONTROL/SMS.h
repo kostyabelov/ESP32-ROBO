@@ -8,7 +8,7 @@
 class CONTROL_SMS: public CONTROL_thread
 {
 	private:
-		static constexpr auto TAG = "CONTROL_SMS";
+		static constexpr auto TAG{"CONTROL_SMS"};
 		enum class e_states
 		{
 			NORMAL,
@@ -20,7 +20,7 @@ class CONTROL_SMS: public CONTROL_thread
 		e_states m_state{e_states::NORMAL};
 		ROBO_timer::tick_t m_failure_millis{};
 		void notify(const CONTROL::e_L_states L_state);
-		static constexpr auto SMS_QUEUE_MAX_SIZE = 8;
+		static constexpr auto SMS_QUEUE_MAX_SIZE{8};
 		struct s_notification
 		{
 			std::string message;
@@ -30,9 +30,9 @@ class CONTROL_SMS: public CONTROL_thread
 		std::queue<s_notification> m_SMS_queue;
 		ROBO_SIM800L::command m_command_SMS;
 		bool m_SMS_active{false};
-		static constexpr auto SMS_MAX_RETRIES = 2;
-		static constexpr auto SMS_RETRY_INTERVAL_MILLIS = 30000;
-		static constexpr auto SMS_PUSH_INTERVAL_MILLIS = 1000;
+		static constexpr auto SMS_MAX_RETRIES{2};
+		static constexpr auto SMS_RETRY_INTERVAL_MILLIS{30000};
+		static constexpr auto SMS_PUSH_INTERVAL_MILLIS{1000};
 		uint8_t m_SMS_retries{0};
 		ROBO_timer::tick_t m_SMS_wait_started_millis{};
 		ROBO_timer::tick_t m_SMS_wait_interval_millis{};

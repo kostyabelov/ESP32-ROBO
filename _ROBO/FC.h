@@ -60,20 +60,20 @@ class ROBO_FC
 			ROBO_math::vector m_v_K_g;
 			ROBO_math::vector m_v_azimuth;
 		};
-		static constexpr EventBits_t EVENT_IDLE = BIT_1;
-		static constexpr EventBits_t COMMAND_CALMAG = BIT_2;
-		static constexpr EventBits_t EVENT_CALMAG_REFUSED = BIT_3;
-		static constexpr EventBits_t EVENT_CALMAG_STARTED = BIT_4;
-		static constexpr EventBits_t EVENT_CALMAG_DONE = BIT_5;
+		static constexpr EventBits_t EVENT_IDLE{BIT_1};
+		static constexpr EventBits_t COMMAND_CALMAG{BIT_2};
+		static constexpr EventBits_t EVENT_CALMAG_REFUSED{BIT_3};
+		static constexpr EventBits_t EVENT_CALMAG_STARTED{BIT_4};
+		static constexpr EventBits_t EVENT_CALMAG_DONE{BIT_5};
 	private:
-		static constexpr auto TAG = "ROBO_FC";
-		static constexpr auto TASK_NAME = "FC";
-		static constexpr auto TASK_STACK_SIZE = 4096;
+		static constexpr auto TAG{"ROBO_FC"};
+		static constexpr auto TASK_NAME{"FC"};
+		static constexpr auto TASK_STACK_SIZE{4096};
 		inline static TaskHandle_t m_TaskHandle{};
 		inline static EventGroupHandle_t m_EventGroupHandle{};
 		static void Task(void* args);
 		inline static QueueHandle_t m_vectors_QueueHandle{};
-		static constexpr EventBits_t EVENT_STARTED = BIT_0;
+		static constexpr EventBits_t EVENT_STARTED{BIT_0};
 		enum class e_states
 		{
 			SOR,

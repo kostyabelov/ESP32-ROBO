@@ -11,8 +11,8 @@
 
 namespace ROBO_WIFI
 {
-	static constexpr auto TAG = "ROBO_WIFI";
-	static constexpr EventBits_t BIT_CONNECTED = BIT0;
+	static constexpr auto TAG{"ROBO_WIFI"};
+	static constexpr EventBits_t BIT_CONNECTED{BIT0};
 	static esp_event_handler_instance_t instance_any_id{};
 	static esp_event_handler_instance_t instance_any_ip{};
 	static esp_netif_t* esp_netif{};
@@ -90,7 +90,7 @@ namespace ROBO_WIFI
 	}
 	esp_ip4_addr_t DNSIP()
 	{
-		static constexpr auto DNS_NO = 0;
+		static constexpr auto DNS_NO{0};
 		const ip_addr_t* ip_addr = dns_getserver(DNS_NO);
 
 		if (ip_addr != nullptr && IP_IS_V4(ip_addr))
@@ -120,7 +120,7 @@ namespace ROBO_WIFI
 	}
 	std::string MAC_address()
 	{
-		static constexpr auto MAC_CSTR_SIZE = 18;
+		static constexpr auto MAC_CSTR_SIZE{18};
 		uint8_t MAC[6]{0};
 		char MAC_cstr[MAC_CSTR_SIZE]{0};
 		if (esp_wifi_get_mac(WIFI_IF_STA, MAC) != ESP_OK)

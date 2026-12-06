@@ -14,14 +14,14 @@ class ROBO_IMU: public ROBO_base
 			RUNNING
 		};
 	private:
-		static constexpr auto TAG = "ROBO_IMU";
-		static constexpr float SOR_G = 1.0;
-		static constexpr float SOR_DEVIATION_G = 0.030;
-		static constexpr unsigned int SOR_COUNTS = 500;
+		static constexpr auto TAG{"ROBO_IMU"};
+		static constexpr float SOR_G{1.0};
+		static constexpr float SOR_DEVIATION_G{0.030};
+		static constexpr unsigned int SOR_COUNTS{500};
 		float m_SOR_deviation_g{SOR_DEVIATION_G};
 		unsigned int m_SOR_counts{SOR_COUNTS};
 		unsigned int m_SOR_counter{0};
-		static constexpr float K_GYROSCOPE = 0.995;
+		static constexpr float K_GYROSCOPE{0.995};
 		float m_K_gyroscope{K_GYROSCOPE};
 		float m_K_accelerometer{1.0 - K_GYROSCOPE};
 		float m_output_rate{1};

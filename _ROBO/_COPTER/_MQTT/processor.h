@@ -8,7 +8,7 @@
 class COPTER_MQTT_processor final: public ROBO_MQTT_processor
 {
 	private:
-		static constexpr auto TAG = "COPTER_MQTT_processor";
+		static constexpr auto TAG{"COPTER_MQTT_processor"};
 		COPTER_settings& m_settings;
 		COPTER& m_copter;
 		COPTER_MQTT_topics& m_MQTT_topics;

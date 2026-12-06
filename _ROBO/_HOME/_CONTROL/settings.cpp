@@ -108,7 +108,7 @@ void CONTROL_settings::correct_beeper_frequency()
 		m_data.m_beeper_frequency = BEEPER_FREQUENCY::FACTORY;
 		return;
 	}
-	m_data.m_beeper_frequency = std::clamp<uint32_t>(m_data.m_beeper_frequency, BEEPER_FREQUENCY::MINIMAL, BEEPER_FREQUENCY::MAXIMAL);
+	m_data.m_beeper_frequency = std::clamp(m_data.m_beeper_frequency, BEEPER_FREQUENCY::MINIMAL, BEEPER_FREQUENCY::MAXIMAL);
 }
 
 bool CONTROL_settings::valid_SMS_phone(const std::string& phone)

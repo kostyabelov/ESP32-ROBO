@@ -21,25 +21,25 @@
 #include "_ROBO/_COPTER/CLI.h"
 #include "_ROBO/_COPTER/_MQTT/processor.h"
 
-static constexpr auto TAG = "COPTER";
+static constexpr auto TAG{"COPTER"};
 const char* FIRMWARE_VERSION = "0.0.2";
 
-static constexpr TickType_t MAIN_DELAY_MILLIS = 1;
-static constexpr bool ESP_LOG_OFF = false;
-static constexpr bool ESP_LOG_GPIO_OFF = true;
-static constexpr gpio_num_t I2C_SDA_GPIO_NUM = GPIO_NUM_18;
-static constexpr gpio_num_t I2C_SCL_GPIO_NUM = GPIO_NUM_1; // ***
-static constexpr gpio_num_t DISPLAY_SCK_GPIO_NUM = GPIO_NUM_17;
-static constexpr gpio_num_t DISPLAY_SDA_GPIO_NUM = GPIO_NUM_16;
-static constexpr gpio_num_t DISPLAY_RES_GPIO_NUM = GPIO_NUM_6;
-static constexpr gpio_num_t DISPLAY_DC_GPIO_NUM = GPIO_NUM_5;
-static constexpr gpio_num_t DISPLAY_BLK_GPIO_NUM = GPIO_NUM_4;
-static constexpr gpio_num_t ICM20948_SCLK_GPIO_NUM = GPIO_NUM_8;
-static constexpr gpio_num_t ICM20948_SDO_GPIO_NUM = GPIO_NUM_14;
-static constexpr gpio_num_t ICM20948_SDI_GPIO_NUM = GPIO_NUM_3;
-static constexpr gpio_num_t ICM20948_NCS_GPIO_NUM = GPIO_NUM_12;
-static constexpr gpio_num_t ICM20948_INT_GPIO_NUM = GPIO_NUM_13;
-static constexpr ROBO_timer::tick_t BMP280_UPDATE_INTERVAL_MILLIS = 10;
+static constexpr TickType_t MAIN_DELAY_MILLIS{1};
+static constexpr bool ESP_LOG_OFF{false};
+static constexpr bool ESP_LOG_GPIO_OFF{true};
+static constexpr gpio_num_t I2C_SDA_GPIO_NUM{GPIO_NUM_18};
+static constexpr gpio_num_t I2C_SCL_GPIO_NUM{GPIO_NUM_1}; // ***
+static constexpr gpio_num_t DISPLAY_SCK_GPIO_NUM{GPIO_NUM_17};
+static constexpr gpio_num_t DISPLAY_SDA_GPIO_NUM{GPIO_NUM_16};
+static constexpr gpio_num_t DISPLAY_RES_GPIO_NUM{GPIO_NUM_6};
+static constexpr gpio_num_t DISPLAY_DC_GPIO_NUM{GPIO_NUM_5};
+static constexpr gpio_num_t DISPLAY_BLK_GPIO_NUM{GPIO_NUM_4};
+static constexpr gpio_num_t ICM20948_SCLK_GPIO_NUM{GPIO_NUM_8};
+static constexpr gpio_num_t ICM20948_SDO_GPIO_NUM{GPIO_NUM_14};
+static constexpr gpio_num_t ICM20948_SDI_GPIO_NUM{GPIO_NUM_3};
+static constexpr gpio_num_t ICM20948_NCS_GPIO_NUM{GPIO_NUM_12};
+static constexpr gpio_num_t ICM20948_INT_GPIO_NUM{GPIO_NUM_13};
+static constexpr ROBO_timer::tick_t BMP280_UPDATE_INTERVAL_MILLIS{10};
 
 // BASE
 static ROBO_NVS_SPIFFS BASE_NVS;
@@ -186,13 +186,13 @@ extern "C" void app_main()
 		ROBO_FC::s_vectors FC_vectors;
 		if (SYSTEM_FC.vectors(FC_vectors))
 		{
-			static constexpr const bool G_ENABLED = false;
-			static constexpr const bool K_G_ENABLED = true;
-			static constexpr const bool AZIMUTH_ENABLED = true;
-			static constexpr const auto OFFSET_PIXELS = 120;
-			static constexpr const auto MAX_PIXELS = 96;
-			static constexpr const auto MAX_PIXELS_AZIMUTH = 100;
-			static constexpr const auto SPOT_R_PIXELS = 1;
+			static constexpr const bool G_ENABLED{false};
+			static constexpr const bool K_G_ENABLED{true};
+			static constexpr const bool AZIMUTH_ENABLED{true};
+			static constexpr const auto OFFSET_PIXELS{120};
+			static constexpr const auto MAX_PIXELS{96};
+			static constexpr const auto MAX_PIXELS_AZIMUTH{100};
+			static constexpr const auto SPOT_R_PIXELS{1};
 			const ROBO_math::vector v_g_pixels = FC_vectors.m_v_g.normalized() * float(MAX_PIXELS) + ROBO_math::vector(OFFSET_PIXELS, OFFSET_PIXELS, 0);
 			const ROBO_math::vector v_K_g_pixels = FC_vectors.m_v_K_g * float(MAX_PIXELS) + ROBO_math::vector(OFFSET_PIXELS, OFFSET_PIXELS, 0);
 			const ROBO_math::vector v_azimuth_pixels = FC_vectors.m_v_azimuth * float(MAX_PIXELS_AZIMUTH) + ROBO_math::vector(OFFSET_PIXELS, OFFSET_PIXELS, 0);

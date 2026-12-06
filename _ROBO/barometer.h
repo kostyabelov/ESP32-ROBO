@@ -5,10 +5,10 @@
 class ROBO_barometer
 {
 	private:
-		static constexpr auto MM_HG_PER_PA = 0.0075;
-		static constexpr auto ALTITUDE_1 = 44330;
-		static constexpr auto ALTITUDE_2 = 5.255;
-		static constexpr auto QNE = 101325;
+		static constexpr auto MM_HG_PER_PA{0.0075};
+		static constexpr auto ALTITUDE_1{44330};
+		static constexpr auto ALTITUDE_2{5.255};
+		static constexpr auto QNE{101325};
 		int32_t m_take_off_point_altitude{0};
 		int32_t m_QFE{0};
 		int32_t m_QNH{0};

@@ -8,28 +8,28 @@ class CONTROL: public HOME
 {
 	public:
 		// TODO (possibly)
-		static constexpr auto MAXIMAL_MEASURE_FAILS = 3;
-		static constexpr auto PHASE_SHIFT_COUNTER = 5;
+		static constexpr auto MAXIMAL_MEASURE_FAILS{3};
+		static constexpr auto PHASE_SHIFT_COUNTER{5};
 		struct ADC_CHANNELS
 		{
 #if CONFIG_IDF_TARGET_ESP32S2
-			static constexpr auto L1 = ADC_CHANNEL_1;
-			static constexpr auto L2 = ADC_CHANNEL_3;
-			static constexpr auto L3 = ADC_CHANNEL_5;
-			static constexpr auto G = ADC_CHANNEL_7;
-			static constexpr auto S1 = ADC_CHANNEL_0;
-			static constexpr auto S2 = ADC_CHANNEL_2;
-			static constexpr auto S3 = ADC_CHANNEL_4;
-			static constexpr auto A = ADC_CHANNEL_6;
+			static constexpr auto L1{ADC_CHANNEL_1};
+			static constexpr auto L2{ADC_CHANNEL_3};
+			static constexpr auto L3{ADC_CHANNEL_5};
+			static constexpr auto G{ADC_CHANNEL_7};
+			static constexpr auto S1{ADC_CHANNEL_0};
+			static constexpr auto S2{ADC_CHANNEL_2};
+			static constexpr auto S3{ADC_CHANNEL_4};
+			static constexpr auto A{ADC_CHANNEL_6};
 #else
-			static constexpr auto L1 = ADC_CHANNEL_2;
-			static constexpr auto L2 = ADC_CHANNEL_4;
-			static constexpr auto L3 = ADC_CHANNEL_5;
-			static constexpr auto G = ADC_CHANNEL_6;
-			static constexpr auto S1 = ADC_CHANNEL_0;
-			static constexpr auto S2 = ADC_CHANNEL_1;
-			static constexpr auto S3 = ADC_CHANNEL_3;
-			static constexpr auto A = ADC_CHANNEL_7;
+			static constexpr auto L1{ADC_CHANNEL_2};
+			static constexpr auto L2{ADC_CHANNEL_4};
+			static constexpr auto L3{ADC_CHANNEL_5};
+			static constexpr auto G{ADC_CHANNEL_6};
+			static constexpr auto S1{ADC_CHANNEL_0};
+			static constexpr auto S2{ADC_CHANNEL_1};
+			static constexpr auto S3{ADC_CHANNEL_3};
+			static constexpr auto A{ADC_CHANNEL_7};
 #endif
 		};
 		enum class e_L_states
@@ -63,7 +63,7 @@ class CONTROL: public HOME
 		struct s_amplitude
 		{
 			private:
-				static constexpr auto BUFFER_SIZE = 20;
+				static constexpr auto BUFFER_SIZE{20};
 				int m_buffer[BUFFER_SIZE]{};
 				int m_current{0};
 				int m_fails{0};

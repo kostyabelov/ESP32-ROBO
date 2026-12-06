@@ -146,12 +146,12 @@ void ROBO_settings::correct_NTP_request_interval()
 		m_data.m_NTP_request_interval = NTP::DEFAULT_REQUEST_INTERVAL;
 		return;
 	}
-	m_data.m_NTP_request_interval = std::min<uint16_t>(m_data.m_NTP_request_interval, NTP::MAXIMAL_REQUEST_INTERVAL);
+	m_data.m_NTP_request_interval = std::min(m_data.m_NTP_request_interval, NTP::MAXIMAL_REQUEST_INTERVAL);
 }
 
 void ROBO_settings::correct_NTP_retry_interval()
 {
-	m_data.m_NTP_retry_interval = std::clamp<uint8_t>(
+	m_data.m_NTP_retry_interval = std::clamp(
 		m_data.m_NTP_retry_interval, NTP::MINIMAL_RETRY_INTERVAL, NTP::MAXIMAL_RETRY_INTERVAL);
 }
 

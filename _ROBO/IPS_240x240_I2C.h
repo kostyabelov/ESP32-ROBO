@@ -7,33 +7,33 @@
 class ROBO_IPS_240x240_I2C: public ROBO_IPS_240x240
 {
 	private:
-		static constexpr auto TAG = "ROBO_IPS_240x240_I2C";
-		static constexpr auto DELAY_BUSY = 1;
+		static constexpr auto TAG{"ROBO_IPS_240x240_I2C"};
+		static constexpr auto DELAY_BUSY{1};
 	public:
-		static constexpr auto COMMAND_NOP = 0x00;
-		static constexpr auto COMMAND_RESET = 0x01;
-		static constexpr auto COMMAND_CLEAR = 0x02;
-		static constexpr auto COMMAND_OFF = 0x10;
-		static constexpr auto COMMAND_ON = 0x11;
-		static constexpr auto COMMAND_AUTOMATIC = 0x12;
-		static constexpr auto MODE_OFF = 0;
-		static constexpr auto MODE_ON = 1;
-		static constexpr auto MODE_AUTOMATIC = 2;
-		static constexpr auto COMMAND_SET_ROTATION = 0x20;
-		static constexpr auto COMMAND_SET_PIXEL = 0x30;
-		static constexpr auto COMMAND_SET_COLOR = 0x40;
-		static constexpr auto COMMAND_SET_STRIKED_OUT_COLOR = 0x41;
-		static constexpr auto COMMAND_SET_SCALE = 0x50;
-		static constexpr auto COMMAND_SET_FONT = 0x60;
-		static constexpr auto COMMAND_DRAW_CHARACTER = 0x70;
-		static constexpr auto COMMAND_SET_DETECT_RANGE = 0x80;
-		static constexpr auto COMMAND_SET_DELAY = 0x90;
-		static constexpr auto FONT_STYLE_STRIKED_OUT = 0x01;
+		static constexpr auto COMMAND_NOP{0x00};
+		static constexpr auto COMMAND_RESET{0x01};
+		static constexpr auto COMMAND_CLEAR{0x02};
+		static constexpr auto COMMAND_OFF{0x10};
+		static constexpr auto COMMAND_ON{0x11};
+		static constexpr auto COMMAND_AUTOMATIC{0x12};
+		static constexpr auto MODE_OFF{0};
+		static constexpr auto MODE_ON{1};
+		static constexpr auto MODE_AUTOMATIC{2};
+		static constexpr auto COMMAND_SET_ROTATION{0x20};
+		static constexpr auto COMMAND_SET_PIXEL{0x30};
+		static constexpr auto COMMAND_SET_COLOR{0x40};
+		static constexpr auto COMMAND_SET_STRIKED_OUT_COLOR{0x41};
+		static constexpr auto COMMAND_SET_SCALE{0x50};
+		static constexpr auto COMMAND_SET_FONT{0x60};
+		static constexpr auto COMMAND_DRAW_CHARACTER{0x70};
+		static constexpr auto COMMAND_SET_DETECT_RANGE{0x80};
+		static constexpr auto COMMAND_SET_DELAY{0x90};
+		static constexpr auto FONT_STYLE_STRIKED_OUT{0x01};
 	private:
-		static constexpr ROBO_timer::tick_t LONGWAIT_TIMEOUT_MILLIS = 500;
-		static constexpr ROBO_timer::tick_t TIMEOUT_MILLIS = 100;
-		static constexpr uint8_t STATUS_OK = 0;
-		static constexpr uint8_t STATUS_BUSY = 1;
+		static constexpr ROBO_timer::tick_t LONGWAIT_TIMEOUT_MILLIS{500};
+		static constexpr ROBO_timer::tick_t TIMEOUT_MILLIS{100};
+		static constexpr uint8_t STATUS_OK{0};
+		static constexpr uint8_t STATUS_BUSY{1};
 		ROBO_I2C::device_t m_device{};
 		uint16_t m_range{0};
 		uint8_t m_last_accepted_command{COMMAND_NOP};

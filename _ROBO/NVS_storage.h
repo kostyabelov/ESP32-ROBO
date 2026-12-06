@@ -8,7 +8,7 @@
 class ROBO_NVS_storage: public ROBO_base_thread
 {
 	private:
-		static constexpr auto TAG = "ROBO_NVS_storage";
+		static constexpr auto TAG{"ROBO_NVS_storage"};
 	protected:
 		bool m_idle{true};
 		inline void set_busy()

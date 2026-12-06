@@ -642,13 +642,14 @@ std::optional<ROBO_SIM800L::s_SMS_message> ROBO_SIM800L::decode_SMS_PDU(const s_
 		return result;
 	}
 	// GSM 7-bit default alphabet
-	static constexpr char32_t ALPHABET[] =
+	static constexpr char32_t ALPHABET[]{
 		U"@£$¥èéùìòÇ\nØø\rÅå"
 		U"Δ_ΦΓΛΩΠΨΣΘΞ\x1bÆæßÉ"
 		U" !\"#¤%&'()*+,-./"
 		U"0123456789:;<=>?"
 		U"¡ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÑÜ§"
-		U"¿abcdefghijklmnopqrstuvwxyzäöñüà";
+		U"¿abcdefghijklmnopqrstuvwxyzäöñüà"
+	};
 	static_assert(std::size(ALPHABET) == 129);
 	bool escaped = false;
 	for (size_t i = 0; i < UDL; ++i)

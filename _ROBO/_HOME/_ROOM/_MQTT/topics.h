@@ -5,18 +5,18 @@
 class ROOM_MQTT_topics final: public HOME_MQTT_topics
 {
 	private:
-		static constexpr auto OVR = "OVR";
-		static constexpr auto MOD = "MOD";
-		static constexpr auto HTN = "HTN";
-		static constexpr auto RMS = "RMS";
-		static constexpr auto TMR = "TMR";
-		static constexpr auto HON = "HON";
-		static constexpr auto HOF = "HOF";
-		static constexpr auto INC = "INC";
-		static constexpr auto DEC = "DEC";
-		static constexpr auto LGT = "LGT";
+		static constexpr auto OVR{"OVR"};
+		static constexpr auto MOD{"MOD"};
+		static constexpr auto HTN{"HTN"};
+		static constexpr auto RMS{"RMS"};
+		static constexpr auto TMR{"TMR"};
+		static constexpr auto HON{"HON"};
+		static constexpr auto HOF{"HOF"};
+		static constexpr auto INC{"INC"};
+		static constexpr auto DEC{"DEC"};
+		static constexpr auto LGT{"LGT"};
 	private:
-		static constexpr auto MAX_LIGHTS = 4;
+		static constexpr auto MAX_LIGHTS{4};
 		std::string m_SITE_HTN_MOD_CTL;
 		std::string m_SITE_UNIT_PWR_SRC;
 		std::string m_SITE_UNIT_PWR_OVR;

@@ -7,22 +7,22 @@ namespace CLI
 	{
 		struct SECTIONS
 		{
-			static constexpr auto SENSORS = "SENSORS";
+			static constexpr auto SENSORS{"SENSORS"};
 		};
 		struct VARIABLES
 		{
-			static constexpr auto UPDATE_INTERVAL = "UPDATEINTERVAL";
+			static constexpr auto UPDATE_INTERVAL{"UPDATEINTERVAL"};
 		};
 		struct TITLES
 		{
 			struct NVRAM
 			{
-				static constexpr auto UPDATE_INTERVAL = "Update interval (s)";
+				static constexpr auto UPDATE_INTERVAL{"Update interval (s)"};
 			};
 			struct SENSORS
 			{
-				static constexpr auto TEMPERATURE = "Temperature (C)";
-				static constexpr auto HUMIDITY = "Humidity (%)";
+				static constexpr auto TEMPERATURE{"Temperature (C)"};
+				static constexpr auto HUMIDITY{"Humidity (%)"};
 			};
 		};
 	};

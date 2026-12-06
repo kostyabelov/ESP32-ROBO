@@ -36,7 +36,7 @@ class ROBO_DISPLAY_parameter: public ROBO_DISPLAY_thread
 			bool m_disabled{false};
 		};
 	private:
-		static constexpr auto TAG = "ROBO_DISPLAY_parameter";
+		static constexpr auto TAG{"ROBO_DISPLAY_parameter"};
 		s_configuration m_configuration;
 		bool m_header_changed{true};
 		bool m_value_changed{true};

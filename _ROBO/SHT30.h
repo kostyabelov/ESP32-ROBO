@@ -8,11 +8,11 @@
 class ROBO_SHT30: public ROBO_thread
 {
 	private:
-		static constexpr auto TAG = "ROBO_SHT30";
-		static constexpr auto TRIGGER_1 = 0x24;
-		static constexpr auto TRIGGER_2 = 0x00;
-		static constexpr auto READ_DELAY_MILLIS = 20;
-		static constexpr ROBO_I2C::address_t ADDRESS = ROBO_I2C::ADDRESS::SHT30;
+		static constexpr auto TAG{"ROBO_SHT30"};
+		static constexpr auto TRIGGER_1{0x24};
+		static constexpr auto TRIGGER_2{0x00};
+		static constexpr auto READ_DELAY_MILLIS{20};
+		static constexpr ROBO_I2C::address_t ADDRESS{ROBO_I2C::ADDRESS::SHT30};
 		enum class e_states
 		{
 			IDLE,

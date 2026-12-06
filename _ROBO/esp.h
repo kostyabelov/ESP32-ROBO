@@ -6,7 +6,7 @@
 namespace ROBO_esp
 {
 #ifndef CONFIG_IDF_TARGET_ESP32C3
-	static constexpr auto BACKTRACE_DEPTH = 32;
+	static constexpr auto BACKTRACE_DEPTH{32};
 	struct s_backtrace
 	{
 		uint32_t m_frames[BACKTRACE_DEPTH];

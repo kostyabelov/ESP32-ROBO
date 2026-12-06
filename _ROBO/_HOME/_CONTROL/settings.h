@@ -12,22 +12,22 @@ class CONTROL_settings: public HOME_settings
 		};
 		struct V
 		{
-			static constexpr auto CHANNELS = 8;
-			static constexpr auto MAX_VALUE = 4095;
+			static constexpr auto CHANNELS{8};
+			static constexpr auto MAX_VALUE{4095};
 		};
 		struct BEEPER_FREQUENCY
 		{
-			static constexpr auto FACTORY = 1953;
-			static constexpr auto MINIMAL = 1024;
-			static constexpr auto MAXIMAL = 4096;
+			static constexpr auto FACTORY{1953};
+			static constexpr uint32_t MINIMAL{1024};
+			static constexpr uint32_t MAXIMAL{4096};
 		};
 		struct SMS
 		{
-			static constexpr auto PHONES = 4;
-			static constexpr auto PHONE_SIZE = 17;
-			static constexpr auto DELAY_FACTORY = 60;
-			static constexpr auto DELAY_MINIMAL = 1;
-			static constexpr auto DELAY_MAXIMAL = 3600;
+			static constexpr auto PHONES{4};
+			static constexpr auto PHONE_SIZE{17};
+			static constexpr auto DELAY_FACTORY{60};
+			static constexpr auto DELAY_MINIMAL{1};
+			static constexpr auto DELAY_MAXIMAL{3600};
 		};
 	private:
 		struct

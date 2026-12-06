@@ -9,15 +9,15 @@
 
 namespace ROBO_IR_NEC
 {
-	static constexpr auto TAG = "ROBO_IR_NEC";
-	static constexpr auto MAX_ERROR = 10;
-	static constexpr auto MAX_INTERVAL = 120000;
-	static constexpr auto PREAMBLE_HIGH = 9000;
-	static constexpr auto PREAMBLE_LOW_PACKET = 4500;
-	static constexpr auto PREAMBLE_LOW_REPEAT = 2250;
-	static constexpr auto BIT_START = 560;
-	static constexpr auto BIT_0 = 1120;
-	static constexpr auto BIT_1 = 2250;
+	static constexpr auto TAG{"ROBO_IR_NEC"};
+	static constexpr auto MAX_ERROR{10};
+	static constexpr auto MAX_INTERVAL{120000};
+	static constexpr auto PREAMBLE_HIGH{9000};
+	static constexpr auto PREAMBLE_LOW_PACKET{4500};
+	static constexpr auto PREAMBLE_LOW_REPEAT{2250};
+	static constexpr auto BIT_START{560};
+	static constexpr auto BIT_0{1120};
+	static constexpr auto BIT_1{2250};
 	static uint32_t data{};
 	static uint8_t address()
 	{
@@ -49,7 +49,7 @@ namespace ROBO_IR_NEC
 		ROBO_timer::tick_t m_pulse_width;
 		bool m_level;
 	};
-	static constexpr auto EDGE_QUEUE_SIZE = 200;
+	static constexpr auto EDGE_QUEUE_SIZE{200};
 	static QueueHandle_t edge_queue{};
 	static e_states state{e_states::WAITING_PREAMBLE};
 	static ROBO_timer::tick_t bit_micros{};
@@ -60,7 +60,7 @@ namespace ROBO_IR_NEC
 	static uint32_t shift{0x1};
 	static gpio_num_t receiver_gpio_num{GPIO_NUM_NC};
 	static bool received{};
-	static constexpr auto PACKET_QUEUE_SIZE = 5;
+	static constexpr auto PACKET_QUEUE_SIZE{5};
 	static QueueHandle_t packet_queue{};
 
 	packet_optional_t next_packet()

@@ -10,7 +10,7 @@
 class ROBO_SIM800L: public ROBO_thread
 {
 	public:
-		static constexpr auto COMMAND_AT_CMGF_1 = "AT+CMGF=1";
+		static constexpr auto COMMAND_AT_CMGF_1{"AT+CMGF=1"};
 		struct s_SMS_PDU
 		{
 			std::string m_memory;
@@ -88,14 +88,14 @@ class ROBO_SIM800L: public ROBO_thread
 					m_text = text;
 				}
 			private:
-				static constexpr auto TIMEOUT_MILLIS = 200;
-				static constexpr auto PROMPT_TIMEOUT_MILLIS = 65000;
-				static constexpr auto RESPONSE_OK = "OK";
-				static constexpr auto RESPONSE_PROMPT = "> ";
-				static constexpr auto RESPONSE_PROMPT_LENGTH = 2;
-				static constexpr auto RESPONSE_ERROR = "ERROR";
-				static constexpr auto RESPONSE_CME_ERROR = "+CME ERROR:";
-				static constexpr auto RESPONSE_CMS_ERROR = "+CMS ERROR:";
+				static constexpr auto TIMEOUT_MILLIS{200};
+				static constexpr auto PROMPT_TIMEOUT_MILLIS{65000};
+				static constexpr auto RESPONSE_OK{"OK"};
+				static constexpr auto RESPONSE_PROMPT{"> "};
+				static constexpr auto RESPONSE_PROMPT_LENGTH{2};
+				static constexpr auto RESPONSE_ERROR{"ERROR"};
+				static constexpr auto RESPONSE_CME_ERROR{"+CME ERROR:"};
+				static constexpr auto RESPONSE_CMS_ERROR{"+CMS ERROR:"};
 				std::string m_command;
 				std::string m_EOL;
 				std::string m_text;
@@ -114,58 +114,58 @@ class ROBO_SIM800L: public ROBO_thread
 				{}
 		};
 	private:
-		static constexpr auto TAG = "ROBO_SIM800L";
-		static constexpr auto UART_BAUD_RATE = 115200;
-		static constexpr auto UART_BUFFER_SIZE = 256;
-		static constexpr auto UART_DRIVER_BUFFER_SIZE = 1024;
-		static constexpr auto RECEIVE_BUFFER_MAX_SIZE = 1024;
-		static constexpr auto SYSTEM_UPDATE_INTERVAL_MILLIS = 1000;
-		static constexpr auto LF = '\x0a';
-		static constexpr auto EOL = "\x0d\x0a";
-		static constexpr auto EOL_LENGTH = 2;
-		static constexpr auto SUB = "\x1a";
-		static constexpr auto ESC = "\x1b";
-		static constexpr auto SPACE = ' ';
-		static constexpr auto DOUBLE_QUOTES = '"';
-		static constexpr auto COMMA = ',';
-		static constexpr auto RSSI_MAX = 31;
-		static constexpr const ROBO_GPIO::e_level RST_SET = ROBO_GPIO::e_level::LOW;
-		static constexpr const ROBO_GPIO::e_level RST_UNSET = ROBO_GPIO::e_level::HIGH;
-		static constexpr auto RST_DELAY = 10;
+		static constexpr auto TAG{"ROBO_SIM800L"};
+		static constexpr auto UART_BAUD_RATE{115200};
+		static constexpr auto UART_BUFFER_SIZE{256};
+		static constexpr auto UART_DRIVER_BUFFER_SIZE{1024};
+		static constexpr auto RECEIVE_BUFFER_MAX_SIZE{1024};
+		static constexpr auto SYSTEM_UPDATE_INTERVAL_MILLIS{1000};
+		static constexpr auto LF{'\x0a'};
+		static constexpr auto EOL{"\x0d\x0a"};
+		static constexpr auto EOL_LENGTH{2};
+		static constexpr auto SUB{"\x1a"};
+		static constexpr auto ESC{"\x1b"};
+		static constexpr auto SPACE{' '};
+		static constexpr auto DOUBLE_QUOTES{'"'};
+		static constexpr auto COMMA{','};
+		static constexpr auto RSSI_MAX{31};
+		static constexpr const ROBO_GPIO::e_level RST_SET{ROBO_GPIO::e_level::LOW};
+		static constexpr const ROBO_GPIO::e_level RST_UNSET{ROBO_GPIO::e_level::HIGH};
+		static constexpr auto RST_DELAY{10};
 		uart_port_t m_uart_port{UART_NUM_0};
 		gpio_num_t m_TX_gpio_num{GPIO_NUM_NC};
 		gpio_num_t m_RX_gpio_num{GPIO_NUM_NC};
 		gpio_num_t m_RST_gpio_num{GPIO_NUM_NC};
 		std::string m_receive_buffer;
 		std::queue<std::string> m_receive_queue;
-		static constexpr auto RESET_DELAY_MILLIS = 5000;
-		static constexpr auto SMS_READY_TIMEOUT_MILLIS = 60000;
-		static constexpr auto SMS_PROMPT_TIMEOUT_MILLIS = 5000;
-		static constexpr auto SMS_RECOVERY_TIMEOUT_MILLIS = 10000;
-		static constexpr auto SMS_RECOVERY_PROBE_TIMEOUT_MILLIS = 2000;
-		static constexpr auto SMS_CNMI_TIMEOUT_MILLIS = 2000;
+		static constexpr auto RESET_DELAY_MILLIS{5000};
+		static constexpr auto SMS_READY_TIMEOUT_MILLIS{60000};
+		static constexpr auto SMS_PROMPT_TIMEOUT_MILLIS{5000};
+		static constexpr auto SMS_RECOVERY_TIMEOUT_MILLIS{10000};
+		static constexpr auto SMS_RECOVERY_PROBE_TIMEOUT_MILLIS{2000};
+		static constexpr auto SMS_CNMI_TIMEOUT_MILLIS{2000};
 		ROBO_timer::tick_t m_delay_millis{};
-		static constexpr auto COMMAND_AT = "AT";
-		static constexpr auto COMMAND_ATE0 = "ATE0";
-		static constexpr auto COMMAND_AT_GSN = "AT+GSN";
-		static constexpr auto COMMAND_AT_COPS_QUERY = "AT+COPS?";
-		static constexpr auto COMMAND_AT_CSQ = "AT+CSQ";
-		static constexpr auto COMMAND_AT_CNMI = "AT+CNMI=2,1,0,0,0";
-		static constexpr std::string COMMAND_AT_CMGS_PREFIX = "AT+CMGS=";
-		static constexpr std::string COMMAND_AT_CPMS_PREFIX = "AT+CPMS=";
-		static constexpr std::string COMMAND_AT_CMGR_PREFIX = "AT+CMGR=";
-		static constexpr std::string COMMAND_AT_CMGD_PREFIX = "AT+CMGD=";
-		static constexpr auto COMMAND_AT_CMGF_0 = "AT+CMGF=0";
-		static constexpr auto COMMAND_AT_CMGF_QUERY = "AT+CMGF?";
-		static constexpr auto USM_SMS_READY = "SMS Ready";
-		static constexpr auto USM_CMTI = "+CMTI:";
+		static constexpr auto COMMAND_AT{"AT"};
+		static constexpr auto COMMAND_ATE0{"ATE0"};
+		static constexpr auto COMMAND_AT_GSN{"AT+GSN"};
+		static constexpr auto COMMAND_AT_COPS_QUERY{"AT+COPS?"};
+		static constexpr auto COMMAND_AT_CSQ{"AT+CSQ"};
+		static constexpr auto COMMAND_AT_CNMI{"AT+CNMI=2,1,0,0,0"};
+		static constexpr std::string COMMAND_AT_CMGS_PREFIX{"AT+CMGS="};
+		static constexpr std::string COMMAND_AT_CPMS_PREFIX{"AT+CPMS="};
+		static constexpr std::string COMMAND_AT_CMGR_PREFIX{"AT+CMGR="};
+		static constexpr std::string COMMAND_AT_CMGD_PREFIX{"AT+CMGD="};
+		static constexpr auto COMMAND_AT_CMGF_0{"AT+CMGF=0"};
+		static constexpr auto COMMAND_AT_CMGF_QUERY{"AT+CMGF?"};
+		static constexpr auto USM_SMS_READY{"SMS Ready"};
+		static constexpr auto USM_CMTI{"+CMTI:"};
 		command* m_command_executing{};
 		command m_command_AT_GSN;
 		command m_command_AT_COPS;
 		command m_command_AT_CSQ;
 		command m_command;
 		std::queue<command*> m_commands_queue;
-		static constexpr auto SMS_LOCATIONS_MAX_SIZE = 16;
+		static constexpr auto SMS_LOCATIONS_MAX_SIZE{16};
 		struct s_SMS_location
 		{
 			std::string m_memory;
@@ -174,16 +174,16 @@ class ROBO_SIM800L: public ROBO_thread
 		};
 		std::deque<s_SMS_location> m_SMS_locations;
 		void process_CMTI(const std::string& response);
-		static constexpr auto SMS_SCAN_MEMORIES_COUNT = 2;
-		static constexpr const char* SMS_SCAN_MEMORIES[] = { "SM", "ME" };
-		static constexpr auto SMS_SCAN_MAX_SLOTS = 1024;
+		static constexpr auto SMS_SCAN_MEMORIES_COUNT{2};
+		static constexpr const char* SMS_SCAN_MEMORIES[]{ "SM", "ME" };
+		static constexpr auto SMS_SCAN_MAX_SLOTS{1024};
 		bool m_SMS_scan_requested{true};
 		int m_SMS_scan_memory{SMS_SCAN_MEMORIES_COUNT};
 		int m_SMS_scan_index{0};
 		int m_SMS_scan_total{0};
 		void process_SMS_scan();
 		int_optional_t read_SMS_scan_capacity();
-		static constexpr auto SMS_READ_TIMEOUT_MILLIS = 10000;
+		static constexpr auto SMS_READ_TIMEOUT_MILLIS{10000};
 		enum class e_SMS_read_states
 		{
 			AT_CPMS,

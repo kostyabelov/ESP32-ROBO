@@ -6,8 +6,8 @@
 class ROBO_DISPLAY_SNTP: public ROBO_DISPLAY_parameter
 {
 	private:
-		static constexpr auto TAG = "ROBO_DISPLAY_SNTP";
-		static constexpr auto INTERVAL_MILLIS = 100;
+		static constexpr auto TAG{"ROBO_DISPLAY_SNTP"};
+		static constexpr auto INTERVAL_MILLIS{100};
 		static constexpr ROBO_DISPLAY_parameter::s_configuration CONFIGURATION{
 			.m_header
 			{
@@ -24,15 +24,15 @@ class ROBO_DISPLAY_SNTP: public ROBO_DISPLAY_parameter
 		{
 			struct COLORS
 			{
-				static constexpr auto PROCESSING = ROBO_IPS_240x240::COLOR_GREEN;
-				static constexpr auto FAILED = ROBO_IPS_240x240::COLOR_RED;
-				static constexpr auto NONE = ROBO_IPS_240x240::COLOR_MAIN;
+				static constexpr auto PROCESSING{ROBO_IPS_240x240::COLOR_GREEN};
+				static constexpr auto FAILED{ROBO_IPS_240x240::COLOR_RED};
+				static constexpr auto NONE{ROBO_IPS_240x240::COLOR_MAIN};
 			};
 			struct CHARACTERS
 			{
-				static constexpr auto PROCESSING = SPECIAL_CHARACTERS::CONNECTED;
-				static constexpr auto FAILED = SPECIAL_CHARACTERS::NOT_CONNECTED;
-				static constexpr auto NONE = SPECIAL_CHARACTERS::SPACE;
+				static constexpr auto PROCESSING{SPECIAL_CHARACTERS::CONNECTED};
+				static constexpr auto FAILED{SPECIAL_CHARACTERS::NOT_CONNECTED};
+				static constexpr auto NONE{SPECIAL_CHARACTERS::SPACE};
 			};
 		};
 		ROBO_SNTP& m_SNTP;

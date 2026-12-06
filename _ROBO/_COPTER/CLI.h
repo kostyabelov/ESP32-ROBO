@@ -12,7 +12,7 @@ class COPTER_CLI final: public ROBO_CLI
 			inline static ROBO_flag calmag{};
 		};
 	private:
-		static constexpr auto TAG = "COPTER_CLI";
+		static constexpr auto TAG{"COPTER_CLI"};
 		COPTER_settings& m_settings;
 		void sh_NVRAM() override;
 		void sh_sections_override() override;

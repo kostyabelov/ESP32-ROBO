@@ -8,35 +8,35 @@ class COPTER_settings: public ROBO_settings
 	private:
 		struct ICM20948
 		{
-			static constexpr const auto MINIMAL_GYRO_FS = 0;
-			static constexpr const auto MAXIMAL_GYRO_FS = 3;
-			static constexpr const auto MINIMAL_GYRO_DLPFCFG = 0;
-			static constexpr const auto MAXIMAL_GYRO_DLPFCFG = 7;
-			static constexpr const auto MINIMAL_SMPLRT_DIV = 0;
-			static constexpr const auto MAXIMAL_SMPLRT_DIV = 255;
-			static constexpr const auto MINIMAL_ACCEL_FS = 0;
-			static constexpr const auto MAXIMAL_ACCEL_FS = 3;
-			static constexpr const auto MINIMAL_ACCEL_DLPFCFG = 0;
-			static constexpr const auto MAXIMAL_ACCEL_DLPFCFG = 7;
+			static constexpr const uint8_t MINIMAL_GYRO_FS{0};
+			static constexpr const uint8_t MAXIMAL_GYRO_FS{3};
+			static constexpr const uint8_t MINIMAL_GYRO_DLPFCFG{0};
+			static constexpr const uint8_t MAXIMAL_GYRO_DLPFCFG{7};
+			static constexpr const auto MINIMAL_SMPLRT_DIV{0};
+			static constexpr const auto MAXIMAL_SMPLRT_DIV{255};
+			static constexpr const uint8_t MINIMAL_ACCEL_FS{0};
+			static constexpr const uint8_t MAXIMAL_ACCEL_FS{3};
+			static constexpr const uint8_t MINIMAL_ACCEL_DLPFCFG{0};
+			static constexpr const uint8_t MAXIMAL_ACCEL_DLPFCFG{7};
 		};
 		struct IMU
 		{
-			static constexpr const auto DEFAULT_SOR_DEVIATION_G = 30;
-			static constexpr const auto MAXIMAL_SOR_DEVIATION_G = 1000;
-			static constexpr const auto DEFAULT_SOR_COUNTS = 500;
-			static constexpr const auto MAXIMAL_SOR_COUNTS = 1000;
-			static constexpr const auto DEFAULT_K_GYROSCOPE = 995;
-			static constexpr const auto MAXIMAL_K_GYROSCOPE = 1000;
+			static constexpr const auto DEFAULT_SOR_DEVIATION_G{30};
+			static constexpr const auto MAXIMAL_SOR_DEVIATION_G{1000};
+			static constexpr const auto DEFAULT_SOR_COUNTS{500};
+			static constexpr const auto MAXIMAL_SOR_COUNTS{1000};
+			static constexpr const auto DEFAULT_K_GYROSCOPE{995};
+			static constexpr const auto MAXIMAL_K_GYROSCOPE{1000};
 		};
 		struct CALMAG
 		{
-			static constexpr const auto DEFAULT_DEGREES_1 = 5;
-			static constexpr const auto DEFAULT_DEGREES_2 = 10;
-			static constexpr const auto MAXIMAL_DEGREES = 45;
-			static constexpr const auto DEFAULT_VECTORS = 1000;
-			static constexpr const auto MINIMAL_VECTORS = 100;
-			static constexpr const auto MAXIMAL_VECTORS = 10000;
-			static constexpr const auto DEFAULT_GAIN = 1.0;
+			static constexpr const auto DEFAULT_DEGREES_1{5};
+			static constexpr const auto DEFAULT_DEGREES_2{10};
+			static constexpr const auto MAXIMAL_DEGREES{45};
+			static constexpr const auto DEFAULT_VECTORS{1000};
+			static constexpr const uint16_t MINIMAL_VECTORS{100};
+			static constexpr const uint16_t MAXIMAL_VECTORS{10000};
+			static constexpr const auto DEFAULT_GAIN{1.0};
 		};
 		struct
 		{

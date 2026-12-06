@@ -18,8 +18,8 @@ class ROBO_beeper: public ROBO_thread
 			const s_signal* m_signals;
 		};
 	private:
-		static constexpr auto TAG = "ROBO_beeper";
-		static constexpr auto FREQUENCY = 1953;
+		static constexpr auto TAG{"ROBO_beeper"};
+		static constexpr auto FREQUENCY{1953};
 		std::mutex m_mutex;
 		ledc_channel_t m_ledc_channel;
 		ledc_timer_t m_ledc_timer;

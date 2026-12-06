@@ -6,19 +6,19 @@ namespace CLI
 	{
 		struct VARIABLES
 		{
-			static constexpr auto MQTT_WST_UNIT = "MQTTWSTUNIT";
-			static constexpr auto DISPLAY_MODE = "DISPLAYMODE";
-			static constexpr auto DISPLAY_DETECT_RANGE = "DISPLAYDETECTRANGE";
-			static constexpr auto DISPLAY_DELAY = "DISPLAYDELAY";
+			static constexpr auto MQTT_WST_UNIT{"MQTTWSTUNIT"};
+			static constexpr auto DISPLAY_MODE{"DISPLAYMODE"};
+			static constexpr auto DISPLAY_DETECT_RANGE{"DISPLAYDETECTRANGE"};
+			static constexpr auto DISPLAY_DELAY{"DISPLAYDELAY"};
 		};
 		struct TITLES
 		{
 			struct NVRAM
 			{
-				static constexpr auto MQTT_WST_UNIT = "MQTT WST unit";
-				static constexpr auto DISPLAY_MODE = "Display mode";
-				static constexpr auto DISPLAY_DETECT_RANGE = "Display detect range (cm)";
-				static constexpr auto DISPLAY_DELAY = "Display delay (sec)";
+				static constexpr auto MQTT_WST_UNIT{"MQTT WST unit"};
+				static constexpr auto DISPLAY_MODE{"Display mode"};
+				static constexpr auto DISPLAY_DETECT_RANGE{"Display detect range (cm)"};
+				static constexpr auto DISPLAY_DELAY{"Display delay (sec)"};
 			};
 		};
 	};

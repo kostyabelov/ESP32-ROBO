@@ -6,8 +6,8 @@
 
 namespace ROBO_FWOTA
 {
-	static constexpr auto TAG = "FWOTA";
-	static constexpr auto BUFFER_SIZE = 8192;
+	static constexpr auto TAG{"FWOTA"};
+	static constexpr auto BUFFER_SIZE{8192};
 	int HTTP_open(const std::string& host, const uint16_t port, const std::string& binary);
 	int HTTP_read();
 	void HTTP_close();

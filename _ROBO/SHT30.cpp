@@ -31,7 +31,7 @@ void ROBO_SHT30::process_event()
 	}
 	if (e_states::IDLE == m_state)
 	{
-		static constexpr auto BUFFER_SIZE = 2;
+		static constexpr auto BUFFER_SIZE{2};
 		static constexpr uint8_t BUFFER[BUFFER_SIZE]{TRIGGER_1, TRIGGER_2};
 		if (ROBO_I2C::write_data(m_device, BUFFER, sizeof(BUFFER)) == ESP_OK)
 		{

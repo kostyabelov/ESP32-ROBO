@@ -20,56 +20,56 @@ class ROOM_settings: public HOME_settings
 		};
 		struct AUTOMATIC_TEMPERATURE
 		{
-			static constexpr auto HYSTERESIS = 0.2;
-			static constexpr auto MINIMAL = 7;
-			static constexpr auto MAXIMAL = 27;
-			static constexpr auto STEP = 0.5;
+			static constexpr auto HYSTERESIS{0.2};
+			static constexpr auto MINIMAL{7};
+			static constexpr auto MAXIMAL{27};
+			static constexpr auto STEP{0.5};
 		};
 		struct POWER_RELAY
 		{
-			static constexpr auto MAX_MODE = 1;
+			static constexpr auto MAX_MODE{1};
 			struct MODES
 			{
-				static constexpr auto HEATING = 0;
-				static constexpr auto RS = 1;
+				static constexpr auto HEATING{0};
+				static constexpr auto RS{1};
 			};
 		};
 		struct HEATING_MODES
 		{
-			static constexpr auto OFF = 0;
-			static constexpr auto MANUAL = 1;
-			static constexpr auto AUTOMATIC = 2;
+			static constexpr auto OFF{0};
+			static constexpr auto MANUAL{1};
+			static constexpr auto AUTOMATIC{2};
 		};
 		struct BUTTON_MODES
 		{
-			static constexpr auto LOW = 0;
-			static constexpr auto HIGH = 1;
-			static constexpr auto CHANGE = 2;
+			static constexpr auto LOW{0};
+			static constexpr auto HIGH{1};
+			static constexpr auto CHANGE{2};
 		};
 		struct LIGHTS
 		{
-			static constexpr auto VALUE_1 = 0;
-			static constexpr auto VALUE_2 = 1;
-			static constexpr auto VALUE_3 = 2;
-			static constexpr auto VALUE_4 = 3;
+			static constexpr auto VALUE_1{0};
+			static constexpr auto VALUE_2{1};
+			static constexpr auto VALUE_3{2};
+			static constexpr auto VALUE_4{3};
 		};
-		static constexpr auto RS_TIMER_MAX_HOUR = 23;
-		static constexpr auto MINIMAL_S_CONNECTION_CHANGE_DELAY = 1;
-		static constexpr auto MAXIMAL_S_CONNECTION_CHANGE_DELAY = 60;
-		static constexpr auto MIN_LIGHTS_TIMEOUT = 500;
-		static constexpr auto MAX_LIGHTS_TIMEOUT = 5000;
+		static constexpr uint8_t RS_TIMER_MAX_HOUR{23};
+		static constexpr uint8_t MINIMAL_S_CONNECTION_CHANGE_DELAY{1};
+		static constexpr uint8_t MAXIMAL_S_CONNECTION_CHANGE_DELAY{60};
+		static constexpr ROBO_timer::tick_t MIN_LIGHTS_TIMEOUT{500};
+		static constexpr ROBO_timer::tick_t MAX_LIGHTS_TIMEOUT{5000};
 	private:
-		static constexpr auto TAG = "ROOM_settings";
-		static constexpr auto MAX_BUTTON_MODE = 2;
+		static constexpr auto TAG{"ROOM_settings"};
+		static constexpr auto MAX_BUTTON_MODE{2};
 		struct s_data
 		{
 			struct DEFAULTS
 			{
-				static constexpr auto RS_NAME = "RS";
+				static constexpr auto RS_NAME{"RS"};
 			};
 			struct SIZES
 			{
-				static constexpr auto RS_NAME = 3;
+				static constexpr auto RS_NAME{3};
 			};
 			float m_automatic_temperature;
 			uint8_t m_power_relay_mode;

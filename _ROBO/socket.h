@@ -5,8 +5,8 @@
 class ROBO_socket
 {
 	private:
-		static constexpr auto TAG = "ROBO_socket";
-		static constexpr auto BUFFER_SIZE = 1560;
+		static constexpr auto TAG{"ROBO_socket"};
+		static constexpr auto BUFFER_SIZE{1560};
 		char m_buffer[BUFFER_SIZE]{};
 		std::string m_buffer_read{};
 		std::string m_buffer_write{};

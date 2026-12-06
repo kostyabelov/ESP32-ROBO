@@ -23,10 +23,10 @@ class HOME_MQTT_processor: public ROBO_MQTT_processor
 			inline static ROBO_flag WST_humidity{};
 		};
 	private:
-		static constexpr auto TAG = "HOME_MQTT_processor";
-		static constexpr auto WST_EXPIRATION_SECONDS = 60;
-		static constexpr auto WST_TEMPERATURE_MIN = -50.0f;
-		static constexpr auto WST_TEMPERATURE_MAX = 80.0f;
+		static constexpr auto TAG{"HOME_MQTT_processor"};
+		static constexpr auto WST_EXPIRATION_SECONDS{60};
+		static constexpr auto WST_TEMPERATURE_MIN{-50.0f};
+		static constexpr auto WST_TEMPERATURE_MAX{80.0f};
 		HOME_settings& m_settings;
 		HOME_MQTT_topics& m_HOME_topics;
 		HOME& m_home;

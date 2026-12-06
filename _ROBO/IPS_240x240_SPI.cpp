@@ -168,10 +168,10 @@ void ROBO_IPS_240x240_SPI::fill_rectangle(const position_t x, const position_t y
 
 void ROBO_IPS_240x240_SPI::fill_screen(const color_t color)
 {
-	static constexpr auto SEGMENTS_X = 6;
-	static constexpr auto SEGMENTS_Y = 6;
-	static constexpr auto SEGMENT_WIDTH = SCREEN_WIDTH / SEGMENTS_X;
-	static constexpr auto SEGMENT_HEIGHT = SCREEN_HEIGHT / SEGMENTS_Y;
+	static constexpr auto SEGMENTS_X{6};
+	static constexpr auto SEGMENTS_Y{6};
+	static constexpr auto SEGMENT_WIDTH{SCREEN_WIDTH / SEGMENTS_X};
+	static constexpr auto SEGMENT_HEIGHT{SCREEN_HEIGHT / SEGMENTS_Y};
 	for (int x = 0; x < SEGMENTS_X; ++x)
 	{
 		for (int y = 0; y < SEGMENTS_Y; ++y)

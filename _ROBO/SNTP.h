@@ -19,7 +19,7 @@ class ROBO_SNTP final: public ROBO_thread
 			FAILED
 		};
 	private:
-		static constexpr auto TAG = "ROBO_SNTP";
+		static constexpr auto TAG{"ROBO_SNTP"};
 		ROBO_SNTP_protocol& m_SNTP_protocol;
 		ROBO_timer::tick_t m_last_request_millis{};
 		ROBO_timer::tick_t m_next_request_interval_millis{};

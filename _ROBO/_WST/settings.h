@@ -8,8 +8,8 @@ class WST_settings: public ROBO_settings
 	public:
 		struct UPDATE_INTERVAL
 		{
-			static constexpr auto MINIMAL = 1;
-			static constexpr auto MAXIMAL = 30;
+			static constexpr uint16_t MINIMAL{1};
+			static constexpr uint16_t MAXIMAL{30};
 		};
 	private:
 		struct

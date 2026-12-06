@@ -3,9 +3,9 @@
 
 namespace ROBO_date_time
 {
-	static constexpr auto WDAYS_CSTR = "Sun\0Mon\0Tue\0Wed\0Thu\0Fri\0Sat\0";
-	static constexpr auto WDAY_LENGTH = 4;
-	static constexpr auto MAX_WDAY = 6;
+	static constexpr auto WDAYS_CSTR{"Sun\0Mon\0Tue\0Wed\0Thu\0Fri\0Sat\0"};
+	static constexpr auto WDAY_LENGTH{4};
+	static constexpr auto MAX_WDAY{6};
 	static struct tm local_time{};
 
 	time_t set()

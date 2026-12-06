@@ -61,7 +61,7 @@ void ROBO_AHT21::process_event()
 			reset_event();
 			return;
 		}
-		static constexpr auto BUFFER_SIZE = 2;
+		static constexpr auto BUFFER_SIZE{2};
 		uint8_t buffer[BUFFER_SIZE]{TRIGGER::BYTE_1, TRIGGER::BYTE_2};
 		if (ROBO_I2C::register_write_data(m_device, REGISTERS::TRIGGER, buffer, BUFFER_SIZE) != ESP_OK)
 		{

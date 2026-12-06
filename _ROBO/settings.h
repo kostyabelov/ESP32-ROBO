@@ -9,15 +9,15 @@
 class ROBO_settings: public ROBO_base_thread
 {
 	public:
-		static constexpr auto TOGGLE = 2;
-		static constexpr auto MIN_PORT = 0;
-		static constexpr auto MAX_PORT = 65535;
+		static constexpr auto TOGGLE{2};
+		static constexpr auto MIN_PORT{0};
+		static constexpr auto MAX_PORT{65535};
 		struct NTP
 		{
-			static constexpr auto DEFAULT_REQUEST_INTERVAL = 720;
-			static constexpr auto MAXIMAL_REQUEST_INTERVAL = 1440;
-			static constexpr auto MINIMAL_RETRY_INTERVAL = 10;
-			static constexpr auto MAXIMAL_RETRY_INTERVAL = 60;
+			static constexpr auto DEFAULT_REQUEST_INTERVAL{720};
+			static constexpr uint16_t MAXIMAL_REQUEST_INTERVAL{1440};
+			static constexpr uint8_t MINIMAL_RETRY_INTERVAL{10};
+			static constexpr uint8_t MAXIMAL_RETRY_INTERVAL{60};
 		};
 	protected:
 		using checksum_t = uint16_t;
@@ -36,9 +36,9 @@ class ROBO_settings: public ROBO_base_thread
 		}
 		virtual void correct_data();
 	private:
-		static constexpr auto TAG = "ROBO_settings";
-		static constexpr auto NVRAM_OFFSET = 0;
-		static constexpr auto RETRY_TIMEOUT = 1000;
+		static constexpr auto TAG{"ROBO_settings"};
+		static constexpr auto NVRAM_OFFSET{0};
+		static constexpr auto RETRY_TIMEOUT{1000};
 		ROBO_NVS_storage& m_NVS_storage;
 		std::vector<s_data_item> m_data_items;
 		size_t m_bank_size{0};
@@ -59,34 +59,34 @@ class ROBO_settings: public ROBO_base_thread
 		{
 			struct DEFAULTS
 			{
-				static constexpr auto DEVICE_NAME = "ROBOINIT";
-				static constexpr auto WIFI_SSID = "ROBOINIT";
-				static constexpr auto WIFI_PASSWORD = "12345678";
-				static constexpr auto UPDATE_HOST = "";
-				static constexpr auto UPDATE_PORT = 80;
-				static constexpr auto UPDATE_BINARY = "";
-				static constexpr auto MQTT_HOST = "";
-				static constexpr auto MQTT_PORT = 1883;
-				static constexpr auto NTP_HOST = "ru.pool.ntp.org";
-				static constexpr auto NTP_SECONDARY_HOST = "time.google.com";
-				static constexpr auto TZ = "MSK-3";
+				static constexpr auto DEVICE_NAME{"ROBOINIT"};
+				static constexpr auto WIFI_SSID{"ROBOINIT"};
+				static constexpr auto WIFI_PASSWORD{"12345678"};
+				static constexpr auto UPDATE_HOST{""};
+				static constexpr auto UPDATE_PORT{80};
+				static constexpr auto UPDATE_BINARY{""};
+				static constexpr auto MQTT_HOST{""};
+				static constexpr auto MQTT_PORT{1883};
+				static constexpr auto NTP_HOST{"ru.pool.ntp.org"};
+				static constexpr auto NTP_SECONDARY_HOST{"time.google.com"};
+				static constexpr auto TZ{"MSK-3"};
 			};
 			struct SIZES
 			{
-				static constexpr auto DEVICE_NAME = 32;
-				static constexpr auto DEVICE_PASSWORD = 16;
-				static constexpr auto WIFI_SSID = 32;
-				static constexpr auto WIFI_PASSWORD = 16;
-				static constexpr auto UPDATE_HOST = 64;
-				static constexpr auto UPDATE_BINARY = 32;
-				static constexpr auto MQTT_HOST = 64;
-				static constexpr auto MQTT_LOGIN = 16;
-				static constexpr auto MQTT_PASSWORD = 16;
-				static constexpr auto MQTT_ID = 16;
-				static constexpr auto MQTT_SITE = 16;
-				static constexpr auto MQTT_UNIT = 16;
-				static constexpr auto NTP_HOST = 64;
-				static constexpr auto TZ = 32;
+				static constexpr auto DEVICE_NAME{32};
+				static constexpr auto DEVICE_PASSWORD{16};
+				static constexpr auto WIFI_SSID{32};
+				static constexpr auto WIFI_PASSWORD{16};
+				static constexpr auto UPDATE_HOST{64};
+				static constexpr auto UPDATE_BINARY{32};
+				static constexpr auto MQTT_HOST{64};
+				static constexpr auto MQTT_LOGIN{16};
+				static constexpr auto MQTT_PASSWORD{16};
+				static constexpr auto MQTT_ID{16};
+				static constexpr auto MQTT_SITE{16};
+				static constexpr auto MQTT_UNIT{16};
+				static constexpr auto NTP_HOST{64};
+				static constexpr auto TZ{32};
 			};
 			char m_device_name[SIZES::DEVICE_NAME];
 			char m_device_password[SIZES::DEVICE_PASSWORD];
@@ -126,12 +126,12 @@ class ROBO_settings: public ROBO_base_thread
 	public:
 		std::string device_name();
 		void set_device_name(const std::string& device_name);
-		static constexpr auto DEVICE_PASSWORD_MAX_LENGTH = s_data::SIZES::DEVICE_PASSWORD - 1;
+		static constexpr auto DEVICE_PASSWORD_MAX_LENGTH{s_data::SIZES::DEVICE_PASSWORD - 1};
 		std::string device_password();
 		void set_device_password(const std::string& device_password);
-		static constexpr auto WIFI_SSID_MAX_LENGTH = s_data::SIZES::WIFI_SSID - 1;
-		static constexpr auto WIFI_PASSWORD_MIN_LENGTH = 8;
-		static constexpr auto WIFI_PASSWORD_MAX_LENGTH = s_data::SIZES::WIFI_PASSWORD - 1;
+		static constexpr auto WIFI_SSID_MAX_LENGTH{s_data::SIZES::WIFI_SSID - 1};
+		static constexpr auto WIFI_PASSWORD_MIN_LENGTH{8};
+		static constexpr auto WIFI_PASSWORD_MAX_LENGTH{s_data::SIZES::WIFI_PASSWORD - 1};
 		std::string WIFI_SSID();
 		void set_WIFI_SSID(const std::string& WIFI_SSID);
 		std::string WIFI_password();
@@ -142,11 +142,11 @@ class ROBO_settings: public ROBO_base_thread
 		void set_update_port(const uint16_t update_port);
 		std::string update_binary();
 		void set_update_binary(const std::string& update_binary);
-		static constexpr auto MQTT_ID_MAX_LENGTH = s_data::SIZES::MQTT_ID - 1;
-		static constexpr auto MQTT_SITE_MAX_LENGTH = s_data::SIZES::MQTT_SITE - 1;
-		static constexpr auto MQTT_UNIT_MAX_LENGTH = s_data::SIZES::MQTT_UNIT - 1;
-		static constexpr auto MQTT_PASSWORD_MAX_LENGTH = s_data::SIZES::MQTT_PASSWORD - 1;
-		static constexpr auto MQTT_LOGIN_MAX_LENGTH = s_data::SIZES::MQTT_LOGIN - 1;
+		static constexpr auto MQTT_ID_MAX_LENGTH{s_data::SIZES::MQTT_ID - 1};
+		static constexpr auto MQTT_SITE_MAX_LENGTH{s_data::SIZES::MQTT_SITE - 1};
+		static constexpr auto MQTT_UNIT_MAX_LENGTH{s_data::SIZES::MQTT_UNIT - 1};
+		static constexpr auto MQTT_PASSWORD_MAX_LENGTH{s_data::SIZES::MQTT_PASSWORD - 1};
+		static constexpr auto MQTT_LOGIN_MAX_LENGTH{s_data::SIZES::MQTT_LOGIN - 1};
 		const char* MQTT_host();
 		void set_MQTT_host(const std::string& MQTT_host);
 		uint16_t MQTT_port();

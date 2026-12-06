@@ -7,8 +7,8 @@
 class ROBO_DISPLAY_date_time: public ROBO_DISPLAY_thread
 {
 	private:
-		static constexpr auto TAG = "ROBO_DISPLAY_date_time";
-		static constexpr auto INTERVAL_MILLIS = 50;
+		static constexpr auto TAG{"ROBO_DISPLAY_date_time"};
+		static constexpr auto INTERVAL_MILLIS{50};
 		static constexpr ROBO_DISPLAY_parameter::s_configuration CONFIGURATION_HOUR{
 			.m_header
 			{
@@ -74,8 +74,8 @@ class ROBO_DISPLAY_date_time: public ROBO_DISPLAY_thread
 		};
 		struct CHARACTERS
 		{
-			static constexpr auto SPACE = ' ';
-			static constexpr auto COLON = ':';
+			static constexpr auto SPACE{' '};
+			static constexpr auto COLON{':'};
 		};
 		ROBO_DISPLAY_parameter m_hour;
 		ROBO_DISPLAY_parameter m_colon;

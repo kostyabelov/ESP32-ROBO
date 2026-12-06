@@ -2,8 +2,8 @@
 
 namespace
 {
-	constexpr i2c_port_t MASTER_PORT = I2C_NUM_0;
-	constexpr auto MASTER_TIMEOUT_MS = 50;
+	constexpr i2c_port_t MASTER_PORT{I2C_NUM_0};
+	constexpr auto MASTER_TIMEOUT_MS{50};
 	i2c_master_bus_handle_t i2c_master_bus_handle{};
 }
 

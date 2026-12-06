@@ -9,20 +9,20 @@
 class ROBO_CLI: public ROBO_thread
 {
 	public:
-		static constexpr auto TELNET_PORT = 23;
+		static constexpr auto TELNET_PORT{23};
 	private:
-		static constexpr auto TAG = "ROBO_CLI";
-		static constexpr auto TELNET_TIMEOUT = 0;
-		static constexpr auto PARAMETER_TITLE_LENGTH = 30;
+		static constexpr auto TAG{"ROBO_CLI"};
+		static constexpr auto TELNET_TIMEOUT{0};
+		static constexpr auto PARAMETER_TITLE_LENGTH{30};
 		bool m_restart_required = false;
 	protected:
 		struct VALUES
 		{
-			static constexpr std::string CONNECTED = "connected";
-			static constexpr std::string NOT_CONNECTED = "not connected";
-			static constexpr std::string NO_DATA = "no data";
-			static constexpr std::string BOOL_TRUE = "1 (true)";
-			static constexpr std::string BOOL_FALSE = "0 (false)";
+			static constexpr std::string CONNECTED{"connected"};
+			static constexpr std::string NOT_CONNECTED{"not connected"};
+			static constexpr std::string NO_DATA{"no data"};
+			static constexpr std::string BOOL_TRUE{"1 (true)"};
+			static constexpr std::string BOOL_FALSE{"0 (false)"};
 		};
 		ROBO_CLI_device m_CLI_device;
 		inline static ROBO_server m_telnet_server{};

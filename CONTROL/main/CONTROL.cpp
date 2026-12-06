@@ -39,33 +39,33 @@
 
 const char* FIRMWARE_VERSION = "3.0.2";
 
-static constexpr auto TAG = "CONTROL";
-static constexpr auto ESP_LOG_OFF = false;
-static constexpr auto ESP_LOG_GPIO_OFF = true;
-static constexpr auto DEBUG_DISPLAY_RANGE = false;
-static constexpr auto APP_MAIN_DELAY_MILLIS = 0;
+static constexpr auto TAG{"CONTROL"};
+static constexpr auto ESP_LOG_OFF{false};
+static constexpr auto ESP_LOG_GPIO_OFF{true};
+static constexpr auto DEBUG_DISPLAY_RANGE{false};
+static constexpr auto APP_MAIN_DELAY_MILLIS{0};
 #if CONFIG_IDF_TARGET_ESP32S2
-static constexpr auto RESET_GPIO_NUM = GPIO_NUM_21;
-static constexpr auto BEEPER_GPIO_NUM = GPIO_NUM_35;
-static constexpr auto SIM800L_RST_GPIO_NUM = GPIO_NUM_18;
-static constexpr auto SIM800L_UART_NUM = UART_NUM_0;
-static constexpr auto SIM800L_TX_GPIO_NUM = GPIO_NUM_16;
-static constexpr auto SIM800L_RX_GPIO_NUM = GPIO_NUM_33;
-static constexpr auto I2C_SDA_GPIO_NUM = GPIO_NUM_37;
-static constexpr auto I2C_SCL_GPIO_NUM = GPIO_NUM_39;
+static constexpr auto RESET_GPIO_NUM{GPIO_NUM_21};
+static constexpr auto BEEPER_GPIO_NUM{GPIO_NUM_35};
+static constexpr auto SIM800L_RST_GPIO_NUM{GPIO_NUM_18};
+static constexpr auto SIM800L_UART_NUM{UART_NUM_0};
+static constexpr auto SIM800L_TX_GPIO_NUM{GPIO_NUM_16};
+static constexpr auto SIM800L_RX_GPIO_NUM{GPIO_NUM_33};
+static constexpr auto I2C_SDA_GPIO_NUM{GPIO_NUM_37};
+static constexpr auto I2C_SCL_GPIO_NUM{GPIO_NUM_39};
 #else
-static constexpr auto RESET_GPIO_NUM = GPIO_NUM_21;
-static constexpr auto BEEPER_GPIO_NUM = GPIO_NUM_36;
-static constexpr auto SIM800L_RST_GPIO_NUM = GPIO_NUM_18;
-static constexpr auto SIM800L_UART_NUM = UART_NUM_0;
-static constexpr auto SIM800L_TX_GPIO_NUM = GPIO_NUM_16;
-static constexpr auto SIM800L_RX_GPIO_NUM = GPIO_NUM_35;
-static constexpr auto I2C_SDA_GPIO_NUM = GPIO_NUM_44;
-static constexpr auto I2C_SCL_GPIO_NUM = GPIO_NUM_43;
+static constexpr auto RESET_GPIO_NUM{GPIO_NUM_21};
+static constexpr auto BEEPER_GPIO_NUM{GPIO_NUM_36};
+static constexpr auto SIM800L_RST_GPIO_NUM{GPIO_NUM_18};
+static constexpr auto SIM800L_UART_NUM{UART_NUM_0};
+static constexpr auto SIM800L_TX_GPIO_NUM{GPIO_NUM_16};
+static constexpr auto SIM800L_RX_GPIO_NUM{GPIO_NUM_35};
+static constexpr auto I2C_SDA_GPIO_NUM{GPIO_NUM_44};
+static constexpr auto I2C_SCL_GPIO_NUM{GPIO_NUM_43};
 #endif
-static constexpr auto SENSORS_UPDATE_INTERVAL_MILLIS = 10000;
-static constexpr auto TIMER_1_SECOND_INTERVAL_SECONDS = 1;
-static constexpr auto VOLTAGE_MEASURES_MINIMAL = 10;
+static constexpr auto SENSORS_UPDATE_INTERVAL_MILLIS{10000};
+static constexpr auto TIMER_1_SECOND_INTERVAL_SECONDS{1};
+static constexpr auto VOLTAGE_MEASURES_MINIMAL{10};
 static constexpr ROBO_beeper::s_sequence::s_signal TEST_SIGNALS[]{{100, 100}, {200, 100}, {300, 1000}};
 static constexpr ROBO_beeper::s_sequence TEST_SEQUENCE{3, TEST_SIGNALS};
 static constexpr ROBO_beeper::s_sequence::s_signal L_UP_SIGNALS[]{{100, 100}, {100, 100}, {100, 500}};
@@ -75,9 +75,9 @@ static constexpr ROBO_beeper::s_sequence L_UP_PARTIAL_SEQUENCE{2, L_UP_PARTIAL_S
 static constexpr ROBO_beeper::s_sequence::s_signal L_DOWN_SIGNALS[]{{700, 300}};
 static constexpr ROBO_beeper::s_sequence L_DOWN_SEQUENCE{1, L_DOWN_SIGNALS};
 // TODO
-static constexpr auto BEEPER_CHANGE_CONNECTION_INTERVAL_SECONDS = 60;
-static constexpr auto BEEPER_REPEATS_SHORT = 3;
-static constexpr auto BEEPER_REPEATS_LONG = 10;
+static constexpr auto BEEPER_CHANGE_CONNECTION_INTERVAL_SECONDS{60};
+static constexpr auto BEEPER_REPEATS_SHORT{3};
+static constexpr auto BEEPER_REPEATS_LONG{10};
 
 // BASE
 static ROBO_NVS_SPIFFS BASE_NVS;
@@ -105,16 +105,16 @@ namespace DISPLAY
 {
 	struct V
 	{
-		static constexpr auto VERY_LOW = 180;
-		static constexpr auto LOW = 200;
-		static constexpr auto HIGH = 240;
-		static constexpr auto VERY_HIGH = 260;
-		static constexpr auto RGB = 200;
-		static constexpr auto COLOR_VERY_LOW_VOLTAGE = RGBto565(RGB, 0, 0);
-		static constexpr auto COLOR_LOW_VOLTAGE = RGBto565(RGB, RGB, 0);
-		static constexpr auto COLOR_NORMAL_VOLTAGE = RGBto565(0, RGB, 0);
-		static constexpr auto COLOR_HIGH_VOLTAGE = RGBto565(RGB, RGB, 0);
-		static constexpr auto COLOR_VERY_HIGH_VOLTAGE = RGBto565(RGB, 0, 0);
+		static constexpr auto VERY_LOW{180};
+		static constexpr auto LOW{200};
+		static constexpr auto HIGH{240};
+		static constexpr auto VERY_HIGH{260};
+		static constexpr auto RGB{200};
+		static constexpr auto COLOR_VERY_LOW_VOLTAGE{RGBto565(RGB, 0, 0)};
+		static constexpr auto COLOR_LOW_VOLTAGE{RGBto565(RGB, RGB, 0)};
+		static constexpr auto COLOR_NORMAL_VOLTAGE{RGBto565(0, RGB, 0)};
+		static constexpr auto COLOR_HIGH_VOLTAGE{RGBto565(RGB, RGB, 0)};
+		static constexpr auto COLOR_VERY_HIGH_VOLTAGE{RGBto565(RGB, 0, 0)};
 	};
 }
 
@@ -375,8 +375,8 @@ static ROBO_DISPLAY_parameter DISPLAY_S3(BASE_settings, IPS_240x240,
 	}
 );
 
-static constexpr auto AUXILARY_TASK_NAME = "auxilary";
-static constexpr auto AUXILARY_STACK_SIZE = 2048;
+static constexpr auto AUXILARY_TASK_NAME{"auxilary"};
+static constexpr auto AUXILARY_STACK_SIZE{2048};
 static TaskHandle_t auxilary_task_handle{};
 static StackType_t* auxilary_stack{};
 static StaticTask_t auxilary_static_task{};

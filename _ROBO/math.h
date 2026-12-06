@@ -8,12 +8,12 @@
 
 namespace ROBO_math
 {
-	static constexpr auto TAG = "ROBO_math";
-	static constexpr float DEGREES_TO_RADIANS = M_PI / 180.0;
+	static constexpr auto TAG{"ROBO_math"};
+	static constexpr float DEGREES_TO_RADIANS{M_PI / 180.0};
 	class vector
 	{
 		private:
-			static constexpr auto TAG = "ROBO_math";
+			static constexpr auto TAG{"ROBO_math"};
 			float m_x{0.0};
 			float m_y{0.0};
 			float m_z{0.0};
@@ -192,7 +192,7 @@ namespace ROBO_math
 	class matrix
 	{
 		private:
-			static constexpr auto TAG = "ROBO_math::matrix";
+			static constexpr auto TAG{"ROBO_math::matrix"};
 			unsigned int m_rows;
 			unsigned int m_columns;
 			double* m_v;

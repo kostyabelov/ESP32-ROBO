@@ -5,14 +5,14 @@
 class CONTROL_MQTT_topics final: public HOME_MQTT_topics
 {
 	private:
-		static constexpr auto VL1 = "VL1";
-		static constexpr auto VL2 = "VL2";
-		static constexpr auto VL3 = "VL3";
-		static constexpr auto VGE = "VGE";
-		static constexpr auto VS1 = "VS1";
-		static constexpr auto VS2 = "VS2";
-		static constexpr auto VS3 = "VS3";
-		static constexpr auto VAU = "VAU";
+		static constexpr auto VL1{"VL1"};
+		static constexpr auto VL2{"VL2"};
+		static constexpr auto VL3{"VL3"};
+		static constexpr auto VGE{"VGE"};
+		static constexpr auto VS1{"VS1"};
+		static constexpr auto VS2{"VS2"};
+		static constexpr auto VS3{"VS3"};
+		static constexpr auto VAU{"VAU"};
 		std::string m_SITE_UNIT_VL1;
 		std::string m_SITE_UNIT_VL2;
 		std::string m_SITE_UNIT_VL3;

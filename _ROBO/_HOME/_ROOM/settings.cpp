@@ -27,7 +27,7 @@ void ROOM_settings::correct_power_relay_mode()
 
 void ROOM_settings::correct_max_heaters()
 {
-	m_data.m_max_heaters = std::min<uint8_t>(m_data.m_max_heaters, MAX_HEATERS);
+	m_data.m_max_heaters = std::min(m_data.m_max_heaters, MAX_HEATERS);
 	if (POWER_RELAY::MODES::HEATING == m_data.m_power_relay_mode && 0 == m_data.m_max_heaters)
 	{
 		m_data.m_max_heaters = MAX_HEATERS;
@@ -69,12 +69,12 @@ void ROOM_settings::correct_RS_state()
 
 void ROOM_settings::correct_RS_timer_hour_on()
 {
-	m_data.m_RS_timer_hour_on = std::min<uint8_t>(m_data.m_RS_timer_hour_on, RS_TIMER_MAX_HOUR);
+	m_data.m_RS_timer_hour_on = std::min(m_data.m_RS_timer_hour_on, RS_TIMER_MAX_HOUR);
 }
 
 void ROOM_settings::correct_RS_timer_hour_off()
 {
-	m_data.m_RS_timer_hour_off = std::min<uint8_t>(m_data.m_RS_timer_hour_off, RS_TIMER_MAX_HOUR);
+	m_data.m_RS_timer_hour_off = std::min(m_data.m_RS_timer_hour_off, RS_TIMER_MAX_HOUR);
 }
 
 void ROOM_settings::correct_lights_mode(uint8_t& mode)
@@ -107,7 +107,7 @@ void ROOM_settings::correct_lights_34_mode()
 
 void ROOM_settings::correct_lights_timeout()
 {
-	m_data.m_lights_timeout = std::clamp<ROBO_timer::tick_t>(m_data.m_lights_timeout, MIN_LIGHTS_TIMEOUT, MAX_LIGHTS_TIMEOUT);
+	m_data.m_lights_timeout = std::clamp(m_data.m_lights_timeout, MIN_LIGHTS_TIMEOUT, MAX_LIGHTS_TIMEOUT);
 }
 
 void ROOM_settings::correct_button_mode(const uint8_t button)
@@ -123,7 +123,7 @@ void ROOM_settings::correct_button_mode(const uint8_t button)
 
 void ROOM_settings::correct_max_lights()
 {
-	m_data.m_max_lights = std::min<uint8_t>(m_data.m_max_lights, MAX_LIGHTS);
+	m_data.m_max_lights = std::min(m_data.m_max_lights, MAX_LIGHTS);
 }
 
 void ROOM_settings::correct_light_state(const uint8_t light)
@@ -136,7 +136,7 @@ void ROOM_settings::correct_light_state(const uint8_t light)
 
 void ROOM_settings::correct_S_connection_change_delay()
 {
-	m_data.m_S_connection_change_delay = std::clamp<uint8_t>(m_data.m_S_connection_change_delay, MINIMAL_S_CONNECTION_CHANGE_DELAY, MAXIMAL_S_CONNECTION_CHANGE_DELAY);
+	m_data.m_S_connection_change_delay = std::clamp(m_data.m_S_connection_change_delay, MINIMAL_S_CONNECTION_CHANGE_DELAY, MAXIMAL_S_CONNECTION_CHANGE_DELAY);
 }
 
 float ROOM_settings::automatic_temperature()

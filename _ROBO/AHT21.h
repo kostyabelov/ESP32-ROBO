@@ -8,21 +8,21 @@
 class ROBO_AHT21: public ROBO_thread
 {
 	private:
-		static constexpr auto TAG = "ROBO_AHT21";
-		static constexpr ROBO_I2C::address_t ADDRESS = ROBO_I2C::ADDRESS::AHT21;
+		static constexpr auto TAG{"ROBO_AHT21"};
+		static constexpr ROBO_I2C::address_t ADDRESS{ROBO_I2C::ADDRESS::AHT21};
 		struct REGISTERS
 		{
-			static constexpr auto STATUS = 0x71;
-			static constexpr auto TRIGGER = 0xac;
+			static constexpr auto STATUS{0x71};
+			static constexpr auto TRIGGER{0xac};
 		};
 		struct TRIGGER
 		{
-			static constexpr auto BYTE_1 = 0x33;
-			static constexpr auto BYTE_2 = 0x00;
+			static constexpr auto BYTE_1{0x33};
+			static constexpr auto BYTE_2{0x00};
 		};
-		static constexpr auto STATUS_READY = 0x18;
-		static constexpr auto DELAY_80_MILLIS = 80;
-		static constexpr uint8_t BUSY_MASK = 0x80;
+		static constexpr auto STATUS_READY{0x18};
+		static constexpr auto DELAY_80_MILLIS{80};
+		static constexpr uint8_t BUSY_MASK{0x80};
 		enum class e_tasks
 		{
 			IDLE,

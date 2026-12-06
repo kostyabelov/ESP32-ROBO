@@ -6,7 +6,7 @@
 namespace ROBO_timer
 {
 	using tick_t = int64_t;
-	static constexpr auto MAX = std::numeric_limits<tick_t>::max();
+	static constexpr auto MAX{std::numeric_limits<tick_t>::max()};
 	inline tick_t interval(const tick_t current, const tick_t last)
 	{
 		return current < last ? MAX - last + current + 1: current - last;

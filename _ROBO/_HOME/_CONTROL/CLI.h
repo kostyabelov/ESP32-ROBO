@@ -14,7 +14,7 @@ class CONTROL_CLI final: public HOME_CLI
 			inline static ROBO_flag beeper_test{};
 		};
 	private:
-		static constexpr auto TAG = "CONTROL_CLI";
+		static constexpr auto TAG{"CONTROL_CLI"};
 		CONTROL_settings& m_settings;
 		CONTROL& m_control;
 		void sh_NVRAM() override;
