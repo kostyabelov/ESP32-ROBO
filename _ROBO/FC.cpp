@@ -1,5 +1,6 @@
 #include "FC.h"
 #include "debug.h"
+#include <cmath>
 
 
 void ROBO_FC::Task(void* args)
@@ -195,7 +196,14 @@ void ROBO_FC::Task(void* args)
 			if (calmag_vectors_counter >= m_settings.m_calmag.m_vectors)
 			{
 				ROBO_math::matrix calmag_DT = calmag_D.transposed();
-				ROBO_math::matrix calmag_M = inverse(calmag_DT * calmag_D) * calmag_DT;
+				const auto calmag_inverse = inverse(calmag_DT * calmag_D);
+				if (calmag_inverse.rows() != 6 || calmag_inverse.columns() != 6)
+				{
+					m_state = e_states::IDLE;
+					xEventGroupSetBits(m_EventGroupHandle, EVENT_CALMAG_FAILED);
+					continue;
+				}
+				ROBO_math::matrix calmag_M = calmag_inverse * calmag_DT;
 				ROBO_math::matrix calmag_ones(m_settings.m_calmag.m_vectors, 1);
 				for (int i = 0; i < m_settings.m_calmag.m_vectors; ++i)
 				{
@@ -203,16 +211,24 @@ void ROBO_FC::Task(void* args)
 				}
 				ROBO_math::matrix calmag_V(m_settings.m_calmag.m_vectors, 1);
 				calmag_V = calmag_M * calmag_ones;
-				m_settings.m_calmag.m_offset_x = calmag_V.at(3, 0) / calmag_V.at(0, 0);
-				m_settings.m_calmag.m_offset_y = calmag_V.at(4, 0) / calmag_V.at(1, 0);
-				m_settings.m_calmag.m_offset_z = calmag_V.at(5, 0) / calmag_V.at(2, 0);
+				auto calibration = m_settings.m_calmag;
+				calibration.m_offset_x = calmag_V.at(3, 0) / calmag_V.at(0, 0);
+				calibration.m_offset_y = calmag_V.at(4, 0) / calmag_V.at(1, 0);
+				calibration.m_offset_z = calmag_V.at(5, 0) / calmag_V.at(2, 0);
 				double G = 1.0;
 				G += calmag_V.at(3, 0) * calmag_V.at(3, 0) / calmag_V.at(0, 0);
 				G += calmag_V.at(4, 0) * calmag_V.at(4, 0) / calmag_V.at(1, 0);
 				G += calmag_V.at(5, 0) * calmag_V.at(5, 0) / calmag_V.at(2, 0);
-				m_settings.m_calmag.m_gain_x = sqrt(calmag_V.at(0, 0) / G);
-				m_settings.m_calmag.m_gain_y = sqrt(calmag_V.at(1, 0) / G);
-				m_settings.m_calmag.m_gain_z = sqrt(calmag_V.at(2, 0) / G);
+				calibration.m_gain_x = std::sqrt(calmag_V.at(0, 0) / G);
+				calibration.m_gain_y = std::sqrt(calmag_V.at(1, 0) / G);
+				calibration.m_gain_z = std::sqrt(calmag_V.at(2, 0) / G);
+				if (!std::isfinite(calibration.m_offset_x) || !std::isfinite(calibration.m_offset_y) || !std::isfinite(calibration.m_offset_z) || !std::isfinite(calibration.m_gain_x) || !std::isfinite(calibration.m_gain_y) || !std::isfinite(calibration.m_gain_z) || calibration.m_gain_x <= 0.0f || calibration.m_gain_y <= 0.0f || calibration.m_gain_z <= 0.0f)
+				{
+					m_state = e_states::IDLE;
+					xEventGroupSetBits(m_EventGroupHandle, EVENT_CALMAG_FAILED);
+					continue;
+				}
+				m_settings.m_calmag = calibration;
 				ESP_LOGW(TAG, "ox: %0.5f oy: %0.5f oz: %0.5f", m_settings.m_calmag.m_offset_x, m_settings.m_calmag.m_offset_y, m_settings.m_calmag.m_offset_z);
 				ESP_LOGW(TAG, "gx: %0.5f gy: %0.5f gz: %0.5f", m_settings.m_calmag.m_gain_x, m_settings.m_calmag.m_gain_y, m_settings.m_calmag.m_gain_z);
 				calmag_offset = {m_settings.m_calmag.m_offset_x, m_settings.m_calmag.m_offset_y, m_settings.m_calmag.m_offset_z};

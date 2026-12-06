@@ -173,6 +173,10 @@ extern "C" void app_main()
 		{
 			ESP_LOGI(TAG, "Magnetometer calibration refused");
 		}
+		if (SYSTEM_FC.calmag_failed())
+		{
+			ESP_LOGW(TAG, "Magnetometer calibration failed");
+		}
 		if (SYSTEM_FC.calmag_done())
 		{
 			BASE_settings.set_calmag_offset_x(SYSTEM_FC.m_settings.m_calmag.m_offset_x);

@@ -65,6 +65,7 @@ class ROBO_FC
 		static constexpr EventBits_t EVENT_CALMAG_REFUSED{BIT_3};
 		static constexpr EventBits_t EVENT_CALMAG_STARTED{BIT_4};
 		static constexpr EventBits_t EVENT_CALMAG_DONE{BIT_5};
+		static constexpr EventBits_t EVENT_CALMAG_FAILED{BIT_6};
 	private:
 		static constexpr auto TAG{"ROBO_FC"};
 		static constexpr auto TASK_NAME{"FC"};
@@ -99,6 +100,10 @@ class ROBO_FC
 		bool calmag_refused()
 		{
 			return (xEventGroupClearBits(m_EventGroupHandle, EVENT_CALMAG_REFUSED) & EVENT_CALMAG_REFUSED) != 0;
+		}
+		bool calmag_failed()
+		{
+			return (xEventGroupClearBits(m_EventGroupHandle, EVENT_CALMAG_FAILED) & EVENT_CALMAG_FAILED) != 0;
 		}
 		bool calmag_done()
 		{
