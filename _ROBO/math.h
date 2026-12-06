@@ -191,6 +191,21 @@ namespace ROBO_math
 			{}
 			matrix(const matrix&) = default;
 			matrix& operator=(const matrix&) = default;
+			matrix(matrix&& M) noexcept: m_rows(std::exchange(M.m_rows, 0)), m_columns(std::exchange(M.m_columns, 0)), m_v(std::move(M.m_v))
+			{
+				M.m_v.clear();
+			}
+			matrix& operator=(matrix&& M) noexcept
+			{
+				if (this != &M)
+				{
+					m_rows = std::exchange(M.m_rows, 0);
+					m_columns = std::exchange(M.m_columns, 0);
+					m_v = std::move(M.m_v);
+					M.m_v.clear();
+				}
+				return *this;
+			}
 			matrix operator*(const double scalar)
 			{
 				matrix A(*this);
