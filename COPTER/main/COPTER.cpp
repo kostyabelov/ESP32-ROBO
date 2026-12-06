@@ -202,44 +202,35 @@ extern "C" void app_main()
 			const ROBO_IPS_240x240::position_t y_K_g = v_K_g_pixels.y();
 			const ROBO_IPS_240x240::position_t x_azimuth = v_azimuth_pixels.x();
 			const ROBO_IPS_240x240::position_t y_azimuth = v_azimuth_pixels.y();
-			if (x_g != last_x_g || y_g != last_y_g)
+			if (G_ENABLED && (x_g != last_x_g || y_g != last_y_g))
 			{
-				if (G_ENABLED && (x_g != last_x_g || y_g != last_y_g))
+				if (last_x_g != 0)
 				{
-					if (last_x_g != 0)
-					{
-						DISPLAY.fill_rectangle(last_x_g - SPOT_R_PIXELS, last_y_g - SPOT_R_PIXELS, SPOT_R_PIXELS * 2 + 1, SPOT_R_PIXELS * 2 + 1, ROBO_IPS_240x240::COLOR_BLACK);
-					}
-					DISPLAY.fill_rectangle(x_g - SPOT_R_PIXELS, y_g - SPOT_R_PIXELS, SPOT_R_PIXELS * 2 + 1, SPOT_R_PIXELS * 2 + 1, ROBO_IPS_240x240::COLOR_RED);
-					last_x_g = x_g;
-					last_y_g = y_g;
+					DISPLAY.fill_rectangle(last_x_g - SPOT_R_PIXELS, last_y_g - SPOT_R_PIXELS, SPOT_R_PIXELS * 2 + 1, SPOT_R_PIXELS * 2 + 1, ROBO_IPS_240x240::COLOR_BLACK);
 				}
+				DISPLAY.fill_rectangle(x_g - SPOT_R_PIXELS, y_g - SPOT_R_PIXELS, SPOT_R_PIXELS * 2 + 1, SPOT_R_PIXELS * 2 + 1, ROBO_IPS_240x240::COLOR_RED);
+				last_x_g = x_g;
+				last_y_g = y_g;
 			}
-			if (x_K_g != last_x_K_g || y_K_g != last_y_K_g)
+			if (K_G_ENABLED && (x_K_g != last_x_K_g || y_K_g != last_y_K_g))
 			{
-				if (K_G_ENABLED && (x_K_g != last_x_K_g || y_K_g != last_y_K_g))
+				if (last_x_K_g != 0)
 				{
-					if (last_x_K_g != 0)
-					{
-						DISPLAY.fill_rectangle(last_x_K_g - SPOT_R_PIXELS, last_y_K_g - SPOT_R_PIXELS, SPOT_R_PIXELS * 2 + 1, SPOT_R_PIXELS * 2 + 1, ROBO_IPS_240x240::COLOR_BLACK);
-					}
-					DISPLAY.fill_rectangle(x_K_g - SPOT_R_PIXELS, y_K_g - SPOT_R_PIXELS, SPOT_R_PIXELS * 2 + 1, SPOT_R_PIXELS * 2 + 1, ROBO_IPS_240x240::COLOR_YELLOW);
-					last_x_K_g = x_K_g;
-					last_y_K_g = y_K_g;
+					DISPLAY.fill_rectangle(last_x_K_g - SPOT_R_PIXELS, last_y_K_g - SPOT_R_PIXELS, SPOT_R_PIXELS * 2 + 1, SPOT_R_PIXELS * 2 + 1, ROBO_IPS_240x240::COLOR_BLACK);
 				}
+				DISPLAY.fill_rectangle(x_K_g - SPOT_R_PIXELS, y_K_g - SPOT_R_PIXELS, SPOT_R_PIXELS * 2 + 1, SPOT_R_PIXELS * 2 + 1, ROBO_IPS_240x240::COLOR_YELLOW);
+				last_x_K_g = x_K_g;
+				last_y_K_g = y_K_g;
 			}
-			if (x_azimuth != last_x_azimuth || y_azimuth != last_y_azimuth)
+			if (AZIMUTH_ENABLED && (x_azimuth != last_x_azimuth || y_azimuth != last_y_azimuth))
 			{
-				if (AZIMUTH_ENABLED && (x_azimuth != last_x_azimuth || y_azimuth != last_y_azimuth))
+				if (last_x_azimuth != 0)
 				{
-					if (last_x_azimuth != 0)
-					{
-						DISPLAY.fill_rectangle(last_x_azimuth - SPOT_R_PIXELS, last_y_azimuth - SPOT_R_PIXELS, SPOT_R_PIXELS * 2 + 1, SPOT_R_PIXELS * 2 + 1, ROBO_IPS_240x240::COLOR_BLACK);
-					}
-					DISPLAY.fill_rectangle(x_azimuth - SPOT_R_PIXELS, y_azimuth - SPOT_R_PIXELS, SPOT_R_PIXELS * 2 + 1, SPOT_R_PIXELS * 2 + 1, ROBO_IPS_240x240::COLOR_BLUE);
-					last_x_azimuth = x_azimuth;
-					last_y_azimuth = y_azimuth;
+					DISPLAY.fill_rectangle(last_x_azimuth - SPOT_R_PIXELS, last_y_azimuth - SPOT_R_PIXELS, SPOT_R_PIXELS * 2 + 1, SPOT_R_PIXELS * 2 + 1, ROBO_IPS_240x240::COLOR_BLACK);
 				}
+				DISPLAY.fill_rectangle(x_azimuth - SPOT_R_PIXELS, y_azimuth - SPOT_R_PIXELS, SPOT_R_PIXELS * 2 + 1, SPOT_R_PIXELS * 2 + 1, ROBO_IPS_240x240::COLOR_BLUE);
+				last_x_azimuth = x_azimuth;
+				last_y_azimuth = y_azimuth;
 			}
 		}
 		if (ROBO_flags::restart.is_set_reset())
