@@ -271,7 +271,15 @@ esp_err_t ROBO_ICM20948::initialize()
 	ESP_LOGI(TAG, "ACCEL_DLPFCFG: %d", m_ACCEL_DLPFCFG);
 	if (m_FCHOICE)
 	{
-		m_output_rate = DLPF_OUTPUT_RATE / (1.0 + m_SMPLRT_DIV);
+		m_output_rate = DLPF_OUTPUT_RATE;
+		if (m_GYRO_DLPFCFG > 0 && m_GYRO_DLPFCFG < 7)
+		{
+			m_output_rate /= 1.0f + m_SMPLRT_DIV;
+		}
+	}
+	else
+	{
+		m_output_rate = DEFAULT_OUTPUT_RATE;
 	}
 	ESP_LOGI(TAG, "Output rate: %0.3f", m_output_rate);
 	// MAG startup
