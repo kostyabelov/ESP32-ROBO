@@ -5,7 +5,7 @@ std::string ROBO_MQTT_topics::concatenate(std::initializer_list<std::string_view
 	std::string result;
 	for (const auto& item: list)
 	{
-		if (result.length())
+		if (!result.empty())
 		{
 			result += DIV;
 		}

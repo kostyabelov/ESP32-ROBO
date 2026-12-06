@@ -1,7 +1,6 @@
 #include "NVS_SPIFFS.h"
 #include <unistd.h>
 #include <fcntl.h>
-#include <cstring>
 #include <cerrno>
 #include <esp_attr.h>
 #include <sys/stat.h>
@@ -40,8 +39,7 @@ esp_err_t ROBO_NVS_SPIFFS::initialize()
 		const int fd = open(FILE, O_CREAT | O_TRUNC | O_WRONLY, 0666);
 		if (fd != -1)
 		{
-			DMA_ATTR static uint8_t buffer[SIZE];
-			memset(buffer, 0, SIZE);
+			DMA_ATTR static uint8_t buffer[SIZE]{};
 			const bool write_fsync = ::write(fd, buffer, SIZE) == static_cast<ssize_t>(SIZE) && fsync(fd) == 0;
 			const int ret = close(fd);
 			if (write_fsync && ret == 0)

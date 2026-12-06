@@ -8,6 +8,7 @@
 #include "_ROBO/I2C.h"
 #include <esp_log.h>
 #include <format>
+#include <iterator>
 #include "_ROBO/esp.h"
 #include "_ROBO/debug.h"
 #include "_ROBO/SPIFFS.h"
@@ -67,13 +68,13 @@ static constexpr auto SENSORS_UPDATE_INTERVAL_MILLIS{10000};
 static constexpr auto TIMER_1_SECOND_INTERVAL_SECONDS{1};
 static constexpr auto VOLTAGE_MEASURES_MINIMAL{10};
 static constexpr ROBO_beeper::s_sequence::s_signal TEST_SIGNALS[]{{100, 100}, {200, 100}, {300, 1000}};
-static constexpr ROBO_beeper::s_sequence TEST_SEQUENCE{3, TEST_SIGNALS};
+static constexpr ROBO_beeper::s_sequence TEST_SEQUENCE{std::size(TEST_SIGNALS), TEST_SIGNALS};
 static constexpr ROBO_beeper::s_sequence::s_signal L_UP_SIGNALS[]{{100, 100}, {100, 100}, {100, 500}};
-static constexpr ROBO_beeper::s_sequence L_UP_SEQUENCE{3, L_UP_SIGNALS};
+static constexpr ROBO_beeper::s_sequence L_UP_SEQUENCE{std::size(L_UP_SIGNALS), L_UP_SIGNALS};
 static constexpr ROBO_beeper::s_sequence::s_signal L_UP_PARTIAL_SIGNALS[]{{700, 100}, {100, 100}};
-static constexpr ROBO_beeper::s_sequence L_UP_PARTIAL_SEQUENCE{2, L_UP_PARTIAL_SIGNALS};
+static constexpr ROBO_beeper::s_sequence L_UP_PARTIAL_SEQUENCE{std::size(L_UP_PARTIAL_SIGNALS), L_UP_PARTIAL_SIGNALS};
 static constexpr ROBO_beeper::s_sequence::s_signal L_DOWN_SIGNALS[]{{700, 300}};
-static constexpr ROBO_beeper::s_sequence L_DOWN_SEQUENCE{1, L_DOWN_SIGNALS};
+static constexpr ROBO_beeper::s_sequence L_DOWN_SEQUENCE{std::size(L_DOWN_SIGNALS), L_DOWN_SIGNALS};
 // TODO
 static constexpr auto BEEPER_CHANGE_CONNECTION_INTERVAL_SECONDS{60};
 static constexpr auto BEEPER_REPEATS_SHORT{3};
