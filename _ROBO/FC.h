@@ -5,6 +5,7 @@
 #include "math.h"
 #include "ICM20948.h"
 #include "IMU.h"
+#include <type_traits>
 
 class ROBO_FC
 {
@@ -60,6 +61,7 @@ class ROBO_FC
 			ROBO_math::vector m_v_K_g;
 			ROBO_math::vector m_v_azimuth;
 		};
+		static_assert(std::is_trivially_copyable_v<s_vectors>);
 		static constexpr EventBits_t EVENT_IDLE{BIT_1};
 		static constexpr EventBits_t COMMAND_CALMAG{BIT_2};
 		static constexpr EventBits_t EVENT_CALMAG_REFUSED{BIT_3};

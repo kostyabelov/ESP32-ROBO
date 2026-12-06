@@ -26,19 +26,6 @@ namespace ROBO_math
 				m_y = y;
 				m_z = z;
 			}
-			vector(const vector& v)
-			{
-				m_x = v.m_x;
-				m_y = v.m_y;
-				m_z = v.m_z;
-			}
-			const vector& operator=(const vector& v)
-			{
-				m_x = v.m_x;
-				m_y = v.m_y;
-				m_z = v.m_z;
-				return *this;
-			}
 			const vector& operator+=(const vector& v)
 			{
 				m_x += v.m_x;
