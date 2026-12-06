@@ -1,6 +1,8 @@
 #include "CLI.h"
 
+#include <cmath>
 #include <format>
+#include <string_view>
 #include "globals.h"
 
 namespace CLI
@@ -148,6 +150,35 @@ bool CONTROL_CLI::set_parameter(const std::string& name, const std::string& valu
 			return set_V_calibration(channel, value);
 		}
 	}
+	if (name.starts_with(CLI::CONTROL::COMMANDS::V_CALIBRATE))
+	{
+		struct s_channel
+		{
+			std::string_view m_name;
+			int m_index;
+		};
+		using channels = CONTROL::ADC_CHANNELS;
+		static constexpr s_channel CHANNELS[]{
+			{"L1", channels::L1},
+			{"L2", channels::L2},
+			{"L3", channels::L3},
+			{"G", channels::G},
+			{"S1", channels::S1},
+			{"S2", channels::S2},
+			{"S3", channels::S3},
+			{"A", channels::A}
+		};
+		std::string_view suffix{name};
+		suffix.remove_prefix(std::string_view{CLI::CONTROL::COMMANDS::V_CALIBRATE}.size());
+		for (const auto& channel : CHANNELS)
+		{
+			if (suffix == channel.m_name)
+			{
+				return calibrate_voltage(channel.m_index, value);
+			}
+		}
+		return false;
+	}
 	if (CLI::CONTROL::VARIABLES::BEEPER_FREQUENCY == name)
 	{
 		return set_beeper_frequency(value);
@@ -230,6 +261,26 @@ bool CONTROL_CLI::handler_commands(const std::string& command, const std::string
 		}
 	}
 	return false;
+}
+
+bool CONTROL_CLI::calibrate_voltage(const int channel, const std::string& value)
+{
+	const auto voltage = ROBO_std::stof_optional(value);
+	if (!voltage || *voltage <= 0.0f)
+	{
+		return false;
+	}
+	const int amplitude = m_control.amplitude(channel);
+	const double calibration = std::round(
+		static_cast<double>(amplitude) * CONTROL_voltage_measure::CALIBRATION_VOLTAGE / *voltage);
+	if (calibration < 1 || calibration > CONTROL_settings::V::MAX_VALUE)
+	{
+		message(CLI::CONTROL::MESSAGES::V_CALIBRATION_FAILED);
+		return true;
+	}
+	m_settings.set_V_calibration(channel, static_cast<uint16_t>(calibration));
+	message(CLI::CONTROL::MESSAGES::V_CALIBRATION_SAVED);
+	return true;
 }
 
 bool CONTROL_CLI::set_V_calibration(const int channel, const std::string& value)
