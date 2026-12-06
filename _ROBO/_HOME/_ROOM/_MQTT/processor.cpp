@@ -91,8 +91,7 @@ void ROOM_MQTT_processor::on_DATA(const std::string& topic, const std::string& p
 		}
 		if (m_ROOM_topics.SITE_UNIT_HTN_TMP_CTL() == topic)
 		{
-			if (const auto temperature = ROBO_std::stof_optional(payload,
-				ROOM_settings::AUTOMATIC_TEMPERATURE::MINIMAL, ROOM_settings::AUTOMATIC_TEMPERATURE::MAXIMAL))
+			if (const auto temperature = ROBO_std::stof_optional(payload, ROOM_settings::AUTOMATIC_TEMPERATURE::MINIMAL, ROOM_settings::AUTOMATIC_TEMPERATURE::MAXIMAL))
 			{
 				m_settings.set_automatic_temperature(*temperature);
 			}
