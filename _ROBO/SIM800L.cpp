@@ -4,6 +4,7 @@
 #include <charconv>
 #include <cctype>
 #include <esp_log.h>
+#include <utility>
 
 void ROBO_SIM800L::execute_command(command& command)
 {
@@ -928,14 +929,14 @@ void ROBO_SIM800L::process_raw()
 		}
 		else if (!received_line.empty())
 		{
-			m_receive_queue.push(received_line);
+			m_receive_queue.push(std::move(received_line));
 		}
-		m_receive_buffer = m_receive_buffer.substr(EOL + 1);
+		m_receive_buffer.erase(0, EOL + 1);
 	}
-	if (m_receive_buffer.substr(0, command::RESPONSE_PROMPT_LENGTH) == command::RESPONSE_PROMPT)
+	if (m_receive_buffer.starts_with(command::RESPONSE_PROMPT))
 	{
 		m_receive_queue.push(command::RESPONSE_PROMPT);
-		m_receive_buffer = m_receive_buffer.substr(command::RESPONSE_PROMPT_LENGTH);
+		m_receive_buffer.erase(0, command::RESPONSE_PROMPT_LENGTH);
 	}
 	if (m_state == e_states::SMS_RECOVERY || m_state == e_states::SMS_RECOVERY_PROBE)
 	{
@@ -989,7 +990,7 @@ void ROBO_SIM800L::process_raw()
 			}
 			else if (received_line == command::RESPONSE_ERROR || received_line.starts_with(command::RESPONSE_CME_ERROR) || received_line.starts_with(command::RESPONSE_CMS_ERROR))
 			{
-				m_command_executing->m_response_queue.push(received_line);
+				m_command_executing->m_response_queue.push(std::move(received_line));
 				m_command_executing->m_state = command::e_states::ERROR;
 				m_command_executing = nullptr;
 			}
@@ -1001,7 +1002,7 @@ void ROBO_SIM800L::process_raw()
 					ROBO_std::trim(reference);
 					m_command_executing->m_SMS_reference = ROBO_std::stoi_optional(reference, 0, 255);
 				}
-				m_command_executing->m_response_queue.push(received_line);
+				m_command_executing->m_response_queue.push(std::move(received_line));
 			}
 		}
 	}
