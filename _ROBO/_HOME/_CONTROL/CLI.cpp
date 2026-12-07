@@ -150,35 +150,6 @@ bool CONTROL_CLI::set_parameter(const std::string& name, const std::string& valu
 			return set_V_calibration(channel, value);
 		}
 	}
-	if (name.starts_with(CLI::CONTROL::COMMANDS::V_CALIBRATE))
-	{
-		struct s_channel
-		{
-			std::string_view m_name;
-			int m_channel;
-		};
-		using channels = CONTROL::ADC_CHANNELS;
-		static constexpr s_channel CHANNELS[]{
-			{"L1", channels::L1},
-			{"L2", channels::L2},
-			{"L3", channels::L3},
-			{"G", channels::G},
-			{"S1", channels::S1},
-			{"S2", channels::S2},
-			{"S3", channels::S3},
-			{"A", channels::A}
-		};
-		std::string_view suffix{name};
-		suffix.remove_prefix(std::string_view{CLI::CONTROL::COMMANDS::V_CALIBRATE}.size());
-		for (const auto& channel : CHANNELS)
-		{
-			if (suffix == channel.m_name)
-			{
-				return calibrate_voltage(channel.m_channel, value);
-			}
-		}
-		return false;
-	}
 	if (CLI::CONTROL::VARIABLES::BEEPER_FREQUENCY == name)
 	{
 		return set_beeper_frequency(value);
@@ -213,7 +184,8 @@ bool CONTROL_CLI::handler_commands(const std::string& command, const std::string
 	}
 	else if (CLI::CONTROL::COMMANDS::V_CALIBRATE == command)
 	{
-		if (token_1.empty() && token_2.empty())
+		const auto quantity = m_CLI_device.m_command_line.tokens_quantity();
+		if (quantity == 1)
 		{
 			bool all_valid = true;
 			for (int channel = 0; channel < CONTROL_voltage_measure::CHANNELS; ++channel)
@@ -238,6 +210,36 @@ bool CONTROL_CLI::handler_commands(const std::string& command, const std::string
 			}
 			return true;
 		}
+		if (quantity == 3)
+		{
+			struct s_channel
+			{
+				std::string_view m_name;
+				int m_channel;
+			};
+			using channels = CONTROL::ADC_CHANNELS;
+			static constexpr s_channel CHANNELS[]{
+				{"L1", channels::L1},
+				{"L2", channels::L2},
+				{"L3", channels::L3},
+				{"G", channels::G},
+				{"S1", channels::S1},
+				{"S2", channels::S2},
+				{"S3", channels::S3},
+				{"A", channels::A}
+			};
+			std::string channel_name{token_1};
+			ROBO_std::to_upper(channel_name);
+			for (const auto& channel : CHANNELS)
+			{
+				if (channel_name == channel.m_name)
+				{
+					return calibrate_voltage(channel.m_channel, token_2);
+				}
+			}
+			return false;
+		}
+		return false;
 	}
 	else if (CLI::CONTROL::COMMANDS::BEEPER_TEST == command)
 	{
