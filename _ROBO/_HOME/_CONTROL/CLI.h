@@ -24,7 +24,7 @@ class CONTROL_CLI final: public HOME_CLI
 		bool sh_section(const std::string& section) override;
 		bool set_parameter(const std::string& name, const std::string& value) override;
 		bool handler_commands(const std::string& command, const std::string& token_1, const std::string& token_2) override;
-		bool calibrate_voltage(const int channel, const std::string& value);
+		bool calibrate_voltage(const int first_channel, const int end_channel, const std::string& value);
 		bool set_V_calibration(const int channel, const std::string& value);
 		bool set_beeper_frequency(const std::string& value);
 		bool set_beeper_disabled(const std::string& value);

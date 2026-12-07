@@ -184,33 +184,7 @@ bool CONTROL_CLI::handler_commands(const std::string& command, const std::string
 	}
 	else if (CLI::CONTROL::COMMANDS::V_CALIBRATE == command)
 	{
-		const auto quantity = m_CLI_device.m_command_line.tokens_quantity();
-		if (quantity == 1)
-		{
-			bool all_valid = true;
-			for (int channel = 0; channel < CONTROL_voltage_measure::CHANNELS; ++channel)
-			{
-				if (0 == m_control.amplitude(channel))
-				{
-					all_valid = false;
-					break;
-				}
-			}
-			if (all_valid)
-			{
-				for (int channel = 0; channel < CONTROL_voltage_measure::CHANNELS; ++channel)
-				{
-					m_settings.set_V_calibration(channel, m_control.amplitude(channel));
-				}
-				message(CLI::CONTROL::MESSAGES::V_CALIBRATION_SAVED);
-			}
-			else
-			{
-				message(CLI::CONTROL::MESSAGES::V_CALIBRATION_FAILED);
-			}
-			return true;
-		}
-		if (quantity == 3)
+		if (m_CLI_device.m_command_line.tokens_quantity() == 3)
 		{
 			struct s_channel
 			{
@@ -230,11 +204,15 @@ bool CONTROL_CLI::handler_commands(const std::string& command, const std::string
 			};
 			std::string channel_name{token_1};
 			ROBO_std::to_upper(channel_name);
+			if (channel_name == "X")
+			{
+				return calibrate_voltage(0, CONTROL_voltage_measure::CHANNELS, token_2);
+			}
 			for (const auto& channel : CHANNELS)
 			{
 				if (channel_name == channel.m_name)
 				{
-					return calibrate_voltage(channel.m_channel, token_2);
+					return calibrate_voltage(channel.m_channel, channel.m_channel + 1, token_2);
 				}
 			}
 			return false;
@@ -265,21 +243,29 @@ bool CONTROL_CLI::handler_commands(const std::string& command, const std::string
 	return false;
 }
 
-bool CONTROL_CLI::calibrate_voltage(const int channel, const std::string& value)
+bool CONTROL_CLI::calibrate_voltage(const int first_channel, const int end_channel, const std::string& value)
 {
 	const auto voltage = ROBO_std::stof_optional(value);
 	if (!voltage || *voltage <= 0.0f)
 	{
 		return false;
 	}
-	const int amplitude = m_control.amplitude(channel);
-	const double calibration = std::round(static_cast<double>(amplitude) * CONTROL_voltage_measure::CALIBRATION_VOLTAGE / *voltage);
-	if (calibration < 1 || calibration > CONTROL_settings::V::MAX_VALUE)
+	uint16_t calibrations[CONTROL_voltage_measure::CHANNELS]{};
+	for (int channel = first_channel; channel < end_channel; ++channel)
 	{
-		message(CLI::CONTROL::MESSAGES::V_CALIBRATION_FAILED);
-		return true;
+		const int amplitude = m_control.amplitude(channel);
+		const double calibration = std::round(static_cast<double>(amplitude) * CONTROL_voltage_measure::CALIBRATION_VOLTAGE / *voltage);
+		if (calibration < 1 || calibration > CONTROL_settings::V::MAX_VALUE)
+		{
+			message(CLI::CONTROL::MESSAGES::V_CALIBRATION_FAILED);
+			return true;
+		}
+		calibrations[channel] = static_cast<uint16_t>(calibration);
 	}
-	m_settings.set_V_calibration(channel, static_cast<uint16_t>(calibration));
+	for (int channel = first_channel; channel < end_channel; ++channel)
+	{
+		m_settings.set_V_calibration(channel, calibrations[channel]);
+	}
 	message(CLI::CONTROL::MESSAGES::V_CALIBRATION_SAVED);
 	return true;
 }
