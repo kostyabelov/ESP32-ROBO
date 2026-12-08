@@ -33,7 +33,6 @@ idf_component_register(
 		"barometer.cpp"
 		"base_thread.cpp"
 		"beeper.cpp"
-		"bitset.cpp"
 		"date_time.cpp"
 		"debug.cpp"
 		"esp.cpp"

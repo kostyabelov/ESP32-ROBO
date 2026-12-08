@@ -11,9 +11,7 @@ class ROBO_flag
 		}
 		inline bool is_set_reset()
 		{
-			const bool result = m_flag;
-			m_flag = false;
-			return result;
+			return std::exchange(m_flag, false);
 		}
 		inline void set()
 		{
