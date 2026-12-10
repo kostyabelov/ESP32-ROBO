@@ -9,6 +9,7 @@
 #include "WIFI.h"
 #include "SNTP.h"
 #include "FWOTA.h"
+#include "log.h"
 
 namespace CLI
 {
@@ -21,6 +22,7 @@ namespace CLI
 		};
 		struct COMMANDS
 		{
+			static constexpr auto LOG{"LOG"};
 			static constexpr auto NTP{"NTP"};
 			static constexpr auto RESTART{"RESTART"};
 			static constexpr auto SH{"SH"};
@@ -944,6 +946,7 @@ void ROBO_CLI::process_raw()
 					std::string command = m_CLI_device.m_command_line.token(ROBO_CLI_device::s_command_line::TOKEN_0);
 					ROBO_std::to_upper(command);
 					const bool no_arguments_allowed =
+						command == CLI::ROBO::COMMANDS::LOG ||
 						command == CLI::ROBO::COMMANDS::NTP ||
 						command == CLI::ROBO::COMMANDS::RESTART ||
 						command == CLI::ROBO::COMMANDS::UPDATE ||
@@ -952,6 +955,18 @@ void ROBO_CLI::process_raw()
 					if (no_arguments_allowed && m_CLI_device.m_command_line.tokens_quantity() != 1)
 					{
 						m_CLI_device.error();
+					}
+					else if (command == CLI::ROBO::COMMANDS::LOG)
+					{
+						const auto log = ROBO_log::get();
+						if (log.empty())
+						{
+							m_CLI_device.println("Log is empty");
+						}
+						else
+						{
+							m_CLI_device.print(log);
+						}
 					}
 					else if (command == CLI::ROBO::COMMANDS::NTP)
 					{
