@@ -6,6 +6,8 @@
 #include <esp_debug_helpers.h>
 #include <esp_psram.h>
 #include <esp_heap_caps.h>
+#include <cstdio>
+#include "log.h"
 
 #ifndef CONFIG_IDF_TARGET_ESP32C3
 #include <esp_cpu_utils.h>
@@ -74,5 +76,14 @@ namespace ROBO_esp
 	size_t PSRAM_heap_size()
 	{
 		return heap_caps_get_free_size(MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
+	}
+	void log_error(const esp_err_t error, const char* file, const int line, const char* expression)
+	{
+		const char* filename = std::strrchr(file, '/');
+		filename = filename ? filename + 1 : file;
+
+		char message[ROBO_log::LINE_MAX_LENGTH + 1];
+		std::snprintf(message, sizeof(message), "%s:%d: %s: %s", filename, line, esp_err_to_name(error), expression);
+		ROBO_log::write(message, ROBO_log::e_level::ERROR);
 	}
 }

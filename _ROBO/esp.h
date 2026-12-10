@@ -2,6 +2,7 @@
 
 #include <cstdint>
 #include <optional>
+#include <esp_err.h>
 
 namespace ROBO_esp
 {
@@ -20,4 +21,16 @@ namespace ROBO_esp
 	size_t heap_size();
 	size_t DRAM_heap_size();
 	size_t PSRAM_heap_size();
+	void log_error(const esp_err_t error, const char* file, const int line, const char* expression);
 }
+
+#define ROBO_ERROR_CHECK(expression) \
+	do \
+	{ \
+		const esp_err_t robo_error_check_result = (expression); \
+		if (robo_error_check_result != ESP_OK) \
+		{ \
+			ROBO_esp::log_error(robo_error_check_result, __FILE__, __LINE__, #expression); \
+			ESP_ERROR_CHECK(robo_error_check_result); \
+		} \
+	} while (false)
