@@ -1,5 +1,6 @@
 #include "NVS.h"
 #include <nvs_flash.h>
+#include "esp.h"
 
 namespace ROBO_NVS
 {

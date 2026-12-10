@@ -6,6 +6,7 @@
 #include <freertos/event_groups.h>
 #include "lwip/dns.h"
 #include <mdns.h>
+#include "esp.h"
 #include <esp_log.h>
 #include <cstdio>
 #include "log.h"

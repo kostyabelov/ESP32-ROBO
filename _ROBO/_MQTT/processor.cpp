@@ -4,6 +4,7 @@
 #include <esp_log.h>
 #include "_ROBO/WIFI.h"
 #include "_ROBO/log.h"
+#include "_ROBO/esp.h"
 
 void ROBO_MQTT_processor::log_error_if_nonzero(const char* message, int error_code)
 {

@@ -3,6 +3,7 @@
 #include <esp_system.h>
 #include <freertos/FreeRTOS.h>
 #include <freertos/task.h>
+#include "_ROBO/esp.h"
 #include "_ROBO/GPIO.h"
 #include "_ROBO/flags.h"
 #include "_ROBO/math.h"
