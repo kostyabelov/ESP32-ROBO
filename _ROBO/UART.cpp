@@ -18,9 +18,9 @@ namespace ROBO_UART
 				.backup_before_sleep = 0
 			}
 		};
-		ESP_ERROR_CHECK(uart_driver_install(UART_port, buffer_size, buffer_size, 0, nullptr, 0));
-		ESP_ERROR_CHECK(uart_param_config(UART_port, &uart_config));
-		ESP_ERROR_CHECK(uart_set_pin(UART_port, TX_pin, RX_pin, UART_PIN_NO_CHANGE, UART_PIN_NO_CHANGE));
+		ROBO_ERROR_CHECK(uart_driver_install(UART_port, buffer_size, buffer_size, 0, nullptr, 0));
+		ROBO_ERROR_CHECK(uart_param_config(UART_port, &uart_config));
+		ROBO_ERROR_CHECK(uart_set_pin(UART_port, TX_pin, RX_pin, UART_PIN_NO_CHANGE, UART_PIN_NO_CHANGE));
 	}
 	int read(const uart_port_t UART_port, uint8_t* buffer, const uint32_t size)
 	{

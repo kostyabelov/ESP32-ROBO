@@ -247,7 +247,7 @@ void ROBO_MQTT_processor::process_raw()
 {
 	if (ROBO_WIFI::connected() && !m_started)
 	{
-		ESP_ERROR_CHECK(esp_mqtt_client_start(m_mqtt_client_handle));
+		ROBO_ERROR_CHECK(esp_mqtt_client_start(m_mqtt_client_handle));
 		m_started = true;
 	}
 	bool state{};

@@ -16,8 +16,8 @@ namespace ROBO_SPIFFS
 		esp_vfs_spiffs_conf.partition_label = nullptr;
 		esp_vfs_spiffs_conf.max_files = MAX_FILES;
 		esp_vfs_spiffs_conf.format_if_mount_failed = FORMAT_IF_MOUNT_FAILED;
-		ESP_ERROR_CHECK(esp_vfs_spiffs_register(&esp_vfs_spiffs_conf));
-		ESP_ERROR_CHECK(esp_spiffs_check(esp_vfs_spiffs_conf.partition_label));
+		ROBO_ERROR_CHECK(esp_vfs_spiffs_register(&esp_vfs_spiffs_conf));
+		ROBO_ERROR_CHECK(esp_spiffs_check(esp_vfs_spiffs_conf.partition_label));
 		is_mounted = true;
 	}
 	bool mounted()

@@ -399,10 +399,10 @@ extern "C" void app_main()
 	ROBO_GPIO::set_input_pullup(RESET_GPIO_NUM);
 	ROBO_NVS::initialize();
 	ROBO_SPIFFS::mount();
-	ESP_ERROR_CHECK(ROBO_I2C::initialize(I2C_SDA_GPIO_NUM, I2C_SCL_GPIO_NUM));
-	ESP_ERROR_CHECK(BASE_NVS.initialize());
+	ROBO_ERROR_CHECK(ROBO_I2C::initialize(I2C_SDA_GPIO_NUM, I2C_SCL_GPIO_NUM));
+	ROBO_ERROR_CHECK(BASE_NVS.initialize());
 	BASE_settings.set_RESET(ROBO_GPIO::get_level(RESET_GPIO_NUM) == ROBO_GPIO::e_level::LOW);
-	ESP_ERROR_CHECK(BASE_settings.initialize());
+	ROBO_ERROR_CHECK(BASE_settings.initialize());
 	ROBO_flags::settings_changed.set();
 	ROBO_date_time::TZ_set(BASE_settings.TZ());
 	ROBO_date_time::set();
@@ -427,21 +427,21 @@ extern "C" void app_main()
 	SYSTEM_SNTP.initialize();
 	SYSTEM_power_control.initialize();
 	SYSTEM_MQTT_topics.set_SITE_UNIT(BASE_settings.MQTT_site(), BASE_settings.MQTT_unit());
-	ESP_ERROR_CHECK(SYSTEM_MQTT_processor.initialize());
+	ROBO_ERROR_CHECK(SYSTEM_MQTT_processor.initialize());
 	SYSTEM_CLI.initialize();
 	SYSTEM_timer_1_second.set_interval_seconds(TIMER_1_SECOND_INTERVAL_SECONDS);
 	SYSTEM_timer_1_second.set_as_timer();
 
 	// AUXILARY
-	ESP_ERROR_CHECK(CONTROL_voltage_measure::initialize());
+	ROBO_ERROR_CHECK(CONTROL_voltage_measure::initialize());
 	auxilary_stack = static_cast<StackType_t*>(heap_caps_malloc_prefer(AUXILARY_STACK_SIZE * sizeof(StackType_t), 2, MALLOC_CAP_DEFAULT | MALLOC_CAP_SPIRAM, MALLOC_CAP_DEFAULT | MALLOC_CAP_INTERNAL));
-	ESP_ERROR_CHECK(auxilary_stack != nullptr ? ESP_OK : ESP_ERR_NO_MEM);
+	ROBO_ERROR_CHECK(auxilary_stack != nullptr ? ESP_OK : ESP_ERR_NO_MEM);
 #if CONFIG_IDF_TARGET_ESP32S2
 	auxilary_task_handle = xTaskCreateStatic(auxilary, AUXILARY_TASK_NAME, AUXILARY_STACK_SIZE, NULL, uxTaskPriorityGet(NULL), auxilary_stack, &auxilary_static_task);
 #else
 	auxilary_task_handle = xTaskCreateStaticPinnedToCore(auxilary, AUXILARY_TASK_NAME, AUXILARY_STACK_SIZE, NULL, uxTaskPriorityGet(NULL), auxilary_stack, &auxilary_static_task, 1);
 #endif
-	ESP_ERROR_CHECK(auxilary_task_handle != nullptr ? ESP_OK : ESP_FAIL);
+	ROBO_ERROR_CHECK(auxilary_task_handle != nullptr ? ESP_OK : ESP_FAIL);
 
 	// DISPLAY
 	if (const esp_err_t err = IPS_240x240.initialize(); err != ESP_OK)

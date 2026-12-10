@@ -8,9 +8,9 @@ namespace ROBO_NVS
 		esp_err_t err = nvs_flash_init();
 		if (ESP_ERR_NVS_NO_FREE_PAGES == err || ESP_ERR_NVS_NEW_VERSION_FOUND == err)
 		{
-			ESP_ERROR_CHECK(nvs_flash_erase());
+			ROBO_ERROR_CHECK(nvs_flash_erase());
 			err = nvs_flash_init();
 		}
-		ESP_ERROR_CHECK(err);
+		ROBO_ERROR_CHECK(err);
 	}
 }

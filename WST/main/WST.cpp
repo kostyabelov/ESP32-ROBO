@@ -49,9 +49,9 @@ extern "C" void app_main()
 	ROBO_GPIO::initialize();
 	ROBO_NVS::initialize();
 	ROBO_SPIFFS::mount();
-	ESP_ERROR_CHECK(ROBO_I2C::initialize(I2C_SDA_GPIO_NUM, I2C_SCL_GPIO_NUM));
-	ESP_ERROR_CHECK(BASE_NVS.initialize());
-	ESP_ERROR_CHECK(BASE_settings.initialize());
+	ROBO_ERROR_CHECK(ROBO_I2C::initialize(I2C_SDA_GPIO_NUM, I2C_SCL_GPIO_NUM));
+	ROBO_ERROR_CHECK(BASE_NVS.initialize());
+	ROBO_ERROR_CHECK(BASE_settings.initialize());
 	ROBO_flags::settings_changed.set();
 	ROBO_date_time::TZ_set(BASE_settings.TZ());
 	ROBO_date_time::set();
@@ -65,9 +65,9 @@ extern "C" void app_main()
 	SYSTEM_SHT30.set_interval_seconds(BASE_settings.update_interval());
 	SYSTEM_SNTP_protocol.initialize();
 	SYSTEM_SNTP.initialize();
-	ESP_ERROR_CHECK(SYSTEM_CLI.initialize());
+	ROBO_ERROR_CHECK(SYSTEM_CLI.initialize());
 	SYSTEM_MQTT_topics.set_SITE_UNIT(BASE_settings.MQTT_site(), BASE_settings.MQTT_unit());
-	ESP_ERROR_CHECK(SYSTEM_MQTT_processor.initialize());
+	ROBO_ERROR_CHECK(SYSTEM_MQTT_processor.initialize());
 
 	// MAIN LOOP
 	for (;;)

@@ -660,10 +660,10 @@ extern "C" void app_main()
 	ROBO_GPIO::set_output(SYSTEM::GPIO_NUM::L4);
 	ROBO_NVS::initialize();
 	ROBO_SPIFFS::mount();
-	ESP_ERROR_CHECK(ROBO_I2C::initialize(I2C_SDA_GPIO_NUM, I2C_SCL_GPIO_NUM));
-	ESP_ERROR_CHECK(BASE_NVS.initialize());
+	ROBO_ERROR_CHECK(ROBO_I2C::initialize(I2C_SDA_GPIO_NUM, I2C_SCL_GPIO_NUM));
+	ROBO_ERROR_CHECK(BASE_NVS.initialize());
 	BASE_settings.set_RESET(ROBO_GPIO::get_level(RESET_GPIO_NUM) == ROBO_GPIO::e_level::LOW);
-	ESP_ERROR_CHECK(BASE_settings.initialize());
+	ROBO_ERROR_CHECK(BASE_settings.initialize());
 	ROBO_flags::settings_changed.set();
 	ROBO_date_time::TZ_set(BASE_settings.TZ());
 	ROBO_date_time::set();
@@ -679,14 +679,14 @@ extern "C" void app_main()
 	SYSTEM_AHT21.set_interval_seconds(SENSORS_UPDATE_INTERVAL_SECONDS);
 	SYSTEM_BMP280.initialize();
 	SYSTEM_BMP280.set_interval_seconds(SENSORS_UPDATE_INTERVAL_SECONDS);
-	ESP_ERROR_CHECK(ROBO_IR_NEC::initialize(IR_GPIO_NUM));
-	ESP_ERROR_CHECK(SYSTEM_buttons.initialize());
+	ROBO_ERROR_CHECK(ROBO_IR_NEC::initialize(IR_GPIO_NUM));
+	ROBO_ERROR_CHECK(SYSTEM_buttons.initialize());
 	SYSTEM_gptimer.start();
 	SYSTEM_room.update_heating_state();
 	SYSTEM::set_pins();
-	ESP_ERROR_CHECK(SYSTEM_CLI.initialize());
+	ROBO_ERROR_CHECK(SYSTEM_CLI.initialize());
 	SYSTEM_MQTT_topics.set_SITE_UNIT(BASE_settings.MQTT_site(), BASE_settings.MQTT_unit());
-	ESP_ERROR_CHECK(SYSTEM_MQTT_processor.initialize());
+	ROBO_ERROR_CHECK(SYSTEM_MQTT_processor.initialize());
 
 	// DISPLAY
 	if (const esp_err_t err = IPS_240x240.initialize(); err != ESP_OK)

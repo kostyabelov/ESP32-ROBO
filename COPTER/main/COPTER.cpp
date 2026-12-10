@@ -82,8 +82,8 @@ extern "C" void app_main()
 	ROBO_NVS::initialize();
 	ROBO_SPIFFS::mount();
 //	ROBO_I2C::initialize(I2C_SDA_gpio_num, I2C_SCL_gpio_num);
-	ESP_ERROR_CHECK(BASE_NVS.initialize());
-	ESP_ERROR_CHECK(BASE_settings.initialize());
+	ROBO_ERROR_CHECK(BASE_NVS.initialize());
+	ROBO_ERROR_CHECK(BASE_settings.initialize());
 	ROBO_flags::settings_changed.set();
 	ROBO_date_time::TZ_set(BASE_settings.TZ());
 	ROBO_date_time::set();
