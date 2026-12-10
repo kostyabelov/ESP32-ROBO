@@ -1,4 +1,5 @@
 #include "SPI.h"
+#include "esp.h"
 
 namespace ROBO_SPI
 {
@@ -11,7 +12,7 @@ namespace ROBO_SPI
 		spi_bus_config.quadwp_io_num = GPIO_NUM_NC;
 		spi_bus_config.quadhd_io_num = GPIO_NUM_NC;
 		spi_bus_config.max_transfer_sz = 32;
-		ESP_ERROR_CHECK(spi_bus_initialize(spi_host_device, &spi_bus_config, SPI_DMA_CH_AUTO));
+		ROBO_ERROR_CHECK(spi_bus_initialize(spi_host_device, &spi_bus_config, SPI_DMA_CH_AUTO));
 	}
 	void device(const spi_host_device_t spi_host_device, spi_device_handle_t& spi_device_handle, const int clock_speed_hz, const uint8_t mode, const int queue_size, const gpio_num_t CS_gpio_num)
 	{
@@ -28,7 +29,7 @@ namespace ROBO_SPI
 			spi_device_interface_config.cs_ena_posttrans = 3;
 		}
 		spi_device_interface_config.queue_size = queue_size;
-		ESP_ERROR_CHECK(spi_bus_add_device(spi_host_device, &spi_device_interface_config, &spi_device_handle));
+		ROBO_ERROR_CHECK(spi_bus_add_device(spi_host_device, &spi_device_interface_config, &spi_device_handle));
 	}
 	void send(const spi_device_handle_t spi_device_handle, const uint8_t* data, const int size)
 	{
@@ -36,11 +37,11 @@ namespace ROBO_SPI
 		{
 			return;
 		}
-		ESP_ERROR_CHECK(data != nullptr ? ESP_OK : ESP_ERR_INVALID_ARG);
+		ROBO_ERROR_CHECK(data != nullptr ? ESP_OK : ESP_ERR_INVALID_ARG);
 		spi_transaction_t spi_transaction{};
 		spi_transaction.length = size * 8;
 		spi_transaction.tx_buffer = data;
-		ESP_ERROR_CHECK(spi_device_polling_transmit(spi_device_handle, &spi_transaction));
+		ROBO_ERROR_CHECK(spi_device_polling_transmit(spi_device_handle, &spi_transaction));
 	}
 	void send(const spi_device_handle_t spi_device_handle, const uint8_t byte)
 	{

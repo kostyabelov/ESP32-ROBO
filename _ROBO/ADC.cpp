@@ -1,4 +1,5 @@
 #include "ADC.h"
+#include "esp.h"
 #include <iterator>
 #include <esp_clk_tree.h>
 
@@ -18,7 +19,7 @@ namespace ROBO_ADC
 		if (adc_continuous_handle != nullptr)
 		{
 			stop();
-			ESP_ERROR_CHECK(adc_continuous_deinit(adc_continuous_handle));
+			ROBO_ERROR_CHECK(adc_continuous_deinit(adc_continuous_handle));
 			actual_sample_freq_hz = 0.0f;
 			adc_continuous_handle = nullptr;
 		}
@@ -42,11 +43,11 @@ namespace ROBO_ADC
 			ADC_CHANNEL_8,
 			ADC_CHANNEL_9
 		};
-		ESP_ERROR_CHECK(configured_channels == 0 || configured_channels > std::size(ADC_CHANNEL) || configured_channels > SOC_ADC_PATT_LEN_MAX ? ESP_ERR_INVALID_ARG : ESP_OK);
+		ROBO_ERROR_CHECK(configured_channels == 0 || configured_channels > std::size(ADC_CHANNEL) || configured_channels > SOC_ADC_PATT_LEN_MAX ? ESP_ERR_INVALID_ARG : ESP_OK);
 		adc_continuous_handle_cfg_t adc_continuous_handle_cfg{};
 		adc_continuous_handle_cfg.max_store_buf_size = configured_max_store_buf_size;
 		adc_continuous_handle_cfg.conv_frame_size = configured_conv_frame_size;
-		ESP_ERROR_CHECK(adc_continuous_new_handle(&adc_continuous_handle_cfg, &adc_continuous_handle));
+		ROBO_ERROR_CHECK(adc_continuous_new_handle(&adc_continuous_handle_cfg, &adc_continuous_handle));
 		adc_continuous_config_t adc_continuous_config{};
 		adc_continuous_config.sample_freq_hz = configured_sample_freq_hz;
 		adc_continuous_config.conv_mode = ADC_CONV_SINGLE_UNIT_1;
@@ -65,17 +66,17 @@ namespace ROBO_ADC
 			adc_digi_pattern_config[i].bit_width = SOC_ADC_DIGI_MAX_BITWIDTH;
 		}
 		adc_continuous_config.adc_pattern = adc_digi_pattern_config;
-		ESP_ERROR_CHECK(::adc_continuous_config(adc_continuous_handle, &adc_continuous_config));
+		ROBO_ERROR_CHECK(::adc_continuous_config(adc_continuous_handle, &adc_continuous_config));
 		static constexpr auto CONTROLLER_CLOCK_DIVIDER{16};
 		uint32_t clock_freq_hz{};
-		ESP_ERROR_CHECK(esp_clk_tree_src_get_freq_hz(SOC_MOD_CLK_APB, ESP_CLK_TREE_SRC_FREQ_PRECISION_CACHED, &clock_freq_hz));
+		ROBO_ERROR_CHECK(esp_clk_tree_src_get_freq_hz(SOC_MOD_CLK_APB, ESP_CLK_TREE_SRC_FREQ_PRECISION_CACHED, &clock_freq_hz));
 		const uint32_t controller_freq_hz = clock_freq_hz / CONTROLLER_CLOCK_DIVIDER;
 		const uint32_t interval = controller_freq_hz / 2 / configured_sample_freq_hz;
-		ESP_ERROR_CHECK(interval == 0 ? ESP_ERR_INVALID_ARG : ESP_OK);
+		ROBO_ERROR_CHECK(interval == 0 ? ESP_ERR_INVALID_ARG : ESP_OK);
 		actual_sample_freq_hz = static_cast<float>(controller_freq_hz) / (2 * interval);
 		adc_continuous_evt_cbs_t adc_continuous_evt_cbs{};
 		adc_continuous_evt_cbs.on_conv_done = configured_adc_continuous_callback;
-		ESP_ERROR_CHECK(adc_continuous_register_event_callbacks(adc_continuous_handle, &adc_continuous_evt_cbs, nullptr));
+		ROBO_ERROR_CHECK(adc_continuous_register_event_callbacks(adc_continuous_handle, &adc_continuous_evt_cbs, nullptr));
 	}
 	esp_err_t read(uint8_t* buffer, const size_t buffer_length, uint32_t& results)
 	{
@@ -103,7 +104,7 @@ namespace ROBO_ADC
 	{
 		if (!active)
 		{
-			ESP_ERROR_CHECK(adc_continuous_start(adc_continuous_handle));
+			ROBO_ERROR_CHECK(adc_continuous_start(adc_continuous_handle));
 			active = true;
 		}
 	}
@@ -111,12 +112,12 @@ namespace ROBO_ADC
 	{
 		if (active)
 		{
-			ESP_ERROR_CHECK(adc_continuous_stop(adc_continuous_handle));
+			ROBO_ERROR_CHECK(adc_continuous_stop(adc_continuous_handle));
 			active = false;
 		}
 	}
 	void flush()
 	{
-		ESP_ERROR_CHECK(adc_continuous_flush_pool(adc_continuous_handle));
+		ROBO_ERROR_CHECK(adc_continuous_flush_pool(adc_continuous_handle));
 	}
 }

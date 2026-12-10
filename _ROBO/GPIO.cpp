@@ -5,13 +5,13 @@ namespace ROBO_GPIO
 {
 	void initialize()
 	{
-		ESP_ERROR_CHECK(gpio_install_isr_service(ESP_INTR_FLAG_IRAM));
+		ROBO_ERROR_CHECK(gpio_install_isr_service(ESP_INTR_FLAG_IRAM));
 	}
 	void attach_ISR(const gpio_num_t GPIO_num, const gpio_int_type_t GPIO_int_type, const gpio_isr_t GPIO_ISR, void* args)
 	{
-		ESP_ERROR_CHECK(gpio_isr_handler_add(GPIO_num, GPIO_ISR, args));
-		ESP_ERROR_CHECK(gpio_set_intr_type(GPIO_num, GPIO_int_type));
-		ESP_ERROR_CHECK(gpio_intr_enable(GPIO_num));
+		ROBO_ERROR_CHECK(gpio_isr_handler_add(GPIO_num, GPIO_ISR, args));
+		ROBO_ERROR_CHECK(gpio_set_intr_type(GPIO_num, GPIO_int_type));
+		ROBO_ERROR_CHECK(gpio_intr_enable(GPIO_num));
 	}
 	void attach_ISR_POSEDGE(const gpio_num_t GPIO_num, const gpio_isr_t GPIO_ISR)
 	{
@@ -27,22 +27,22 @@ namespace ROBO_GPIO
 	}
 	void detach_ISR(const gpio_num_t GPIO_num)
 	{
-		ESP_ERROR_CHECK(gpio_isr_handler_remove(GPIO_num));
+		ROBO_ERROR_CHECK(gpio_isr_handler_remove(GPIO_num));
 	}
 	void reset(const gpio_num_t GPIO_num)
 	{
-		ESP_ERROR_CHECK(gpio_reset_pin(GPIO_num));
+		ROBO_ERROR_CHECK(gpio_reset_pin(GPIO_num));
 	}
 	void set(const gpio_num_t GPIO_num, const gpio_mode_t GPIO_mode, const gpio_pullup_t GPIO_pullup, const gpio_pulldown_t GPIO_pulldown)
 	{
-		ESP_ERROR_CHECK(GPIO_IS_VALID_GPIO(GPIO_num) ? ESP_OK : ESP_ERR_INVALID_ARG);
+		ROBO_ERROR_CHECK(GPIO_IS_VALID_GPIO(GPIO_num) ? ESP_OK : ESP_ERR_INVALID_ARG);
 		gpio_config_t s_gpio_config{};
 		s_gpio_config.intr_type = GPIO_INTR_DISABLE;
 		s_gpio_config.mode = GPIO_mode;
 		s_gpio_config.pin_bit_mask = 1ULL << GPIO_num;
 		s_gpio_config.pull_down_en = GPIO_pulldown;
 		s_gpio_config.pull_up_en = GPIO_pullup;
-		ESP_ERROR_CHECK(gpio_config(&s_gpio_config));
+		ROBO_ERROR_CHECK(gpio_config(&s_gpio_config));
 	}
 	void set_input(const gpio_num_t GPIO_num)
 	{

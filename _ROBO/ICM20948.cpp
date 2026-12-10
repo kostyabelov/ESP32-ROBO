@@ -1,4 +1,5 @@
 #include "ICM20948.h"
+#include "esp.h"
 #include <esp_log.h>
 #include "SPI.h"
 
@@ -19,7 +20,7 @@ uint8_t ROBO_ICM20948::SPI_register_read(const uint8_t ID)
 	spi_transaction.flags = SPI_TRANS_USE_TXDATA | SPI_TRANS_USE_RXDATA;
 	spi_transaction.length = 16;
 	spi_transaction.tx_data[0] = (ID & 0x7f) | 0x80;
-	ESP_ERROR_CHECK(spi_device_polling_transmit(m_spi_device_handle, &spi_transaction));
+	ROBO_ERROR_CHECK(spi_device_polling_transmit(m_spi_device_handle, &spi_transaction));
 	return spi_transaction.rx_data[1];
 }
 
@@ -30,7 +31,7 @@ void ROBO_ICM20948::SPI_register_write(const uint8_t ID, const uint8_t value)
 	spi_transaction.length = 16;
 	spi_transaction.tx_data[0] = ID;
 	spi_transaction.tx_data[1] = value;
-	ESP_ERROR_CHECK(spi_device_polling_transmit(m_spi_device_handle, &spi_transaction));
+	ROBO_ERROR_CHECK(spi_device_polling_transmit(m_spi_device_handle, &spi_transaction));
 	vTaskDelay(pdMS_TO_TICKS(DEVICE_WRITE_DELAY));
 }
 
@@ -307,7 +308,7 @@ void ROBO_ICM20948::process()
 	spi_transaction.length = BUFFER_SIZE * 8;
 	spi_transaction.tx_buffer = tx_buffer;
 	spi_transaction.rx_buffer = rx_buffer;
-	ESP_ERROR_CHECK(spi_device_polling_transmit(m_spi_device_handle, &spi_transaction));
+	ROBO_ERROR_CHECK(spi_device_polling_transmit(m_spi_device_handle, &spi_transaction));
 	const uint8_t* buffer = rx_buffer + 1;
 	const int16_t raw_ACCEL_x = (buffer[0] << 8) | (buffer[1] & 0xff);
 	const int16_t raw_ACCEL_y = (buffer[2] << 8) | (buffer[3] & 0xff);

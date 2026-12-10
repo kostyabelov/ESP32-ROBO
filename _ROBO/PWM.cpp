@@ -1,4 +1,5 @@
 #include "PWM.h"
+#include "esp.h"
 
 namespace ROBO_ESP_PWM
 {
@@ -12,16 +13,16 @@ namespace ROBO_ESP_PWM
 		ledc_channel_config.timer_sel = ledc_timer;
 		ledc_channel_config.duty = ZERO_DUTY;
 		ledc_channel_config.hpoint = 0;
-		ESP_ERROR_CHECK(::ledc_channel_config(&ledc_channel_config));
+		ROBO_ERROR_CHECK(::ledc_channel_config(&ledc_channel_config));
 	}
 	void set_duty(const ledc_channel_t ledc_channel, const uint32_t duty)
 	{
-		ESP_ERROR_CHECK(ledc_set_duty(LEDC_LOW_SPEED_MODE, ledc_channel, duty));
-		ESP_ERROR_CHECK(ledc_update_duty(LEDC_LOW_SPEED_MODE, ledc_channel));
+		ROBO_ERROR_CHECK(ledc_set_duty(LEDC_LOW_SPEED_MODE, ledc_channel, duty));
+		ROBO_ERROR_CHECK(ledc_update_duty(LEDC_LOW_SPEED_MODE, ledc_channel));
 	}
 	void set_frequency(const ledc_timer_t ledc_timer, const uint32_t frequency)
 	{
-		ESP_ERROR_CHECK(ledc_set_freq(LEDC_LOW_SPEED_MODE, ledc_timer, frequency));
+		ROBO_ERROR_CHECK(ledc_set_freq(LEDC_LOW_SPEED_MODE, ledc_timer, frequency));
 	}
 	void set_timer(const ledc_timer_t ledc_timer, const uint32_t frequency)
 	{
@@ -31,6 +32,6 @@ namespace ROBO_ESP_PWM
 		ledc_timer_config.timer_num = ledc_timer;
 		ledc_timer_config.freq_hz = frequency;
 		ledc_timer_config.clk_cfg = LEDC_AUTO_CLK;
-		ESP_ERROR_CHECK(::ledc_timer_config(&ledc_timer_config));
+		ROBO_ERROR_CHECK(::ledc_timer_config(&ledc_timer_config));
 	}
 }

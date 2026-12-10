@@ -1,4 +1,5 @@
 #include "FC.h"
+#include "esp.h"
 #include "debug.h"
 #include <cmath>
 #include <algorithm>
@@ -59,7 +60,7 @@ void ROBO_FC::Task(void* args)
 			}
 	}
 	ICM20948.set_ACCEL_DLPFCFG(m_settings.m_ICM20948.m_ACCEL_DLPFCFG);
-	ESP_ERROR_CHECK(ICM20948.initialize());
+	ROBO_ERROR_CHECK(ICM20948.initialize());
 	IMU.set_output_rate(ICM20948.output_rate());
 	IMU.set_SOR_deviation_g(m_settings.m_IMU.m_SOR_deviation_g_float);
 	IMU.set_SOR_counts(m_settings.m_IMU.m_SOR_counts);
@@ -231,9 +232,9 @@ void ROBO_FC::Task(void* args)
 void ROBO_FC::start()
 {
 	m_EventGroupHandle = xEventGroupCreate();
-	ESP_ERROR_CHECK(m_EventGroupHandle ? ESP_OK : ESP_ERR_NO_MEM);
+	ROBO_ERROR_CHECK(m_EventGroupHandle ? ESP_OK : ESP_ERR_NO_MEM);
 	m_vectors_QueueHandle = xQueueCreate(1, sizeof(s_vectors));
-	ESP_ERROR_CHECK(m_vectors_QueueHandle ? ESP_OK : ESP_ERR_NO_MEM);
-	ESP_ERROR_CHECK(xTaskCreatePinnedToCore(Task, TASK_NAME, TASK_STACK_SIZE, nullptr, 1, &m_TaskHandle, 1) == pdPASS ? ESP_OK : ESP_FAIL);
+	ROBO_ERROR_CHECK(m_vectors_QueueHandle ? ESP_OK : ESP_ERR_NO_MEM);
+	ROBO_ERROR_CHECK(xTaskCreatePinnedToCore(Task, TASK_NAME, TASK_STACK_SIZE, nullptr, 1, &m_TaskHandle, 1) == pdPASS ? ESP_OK : ESP_FAIL);
 	xEventGroupWaitBits(m_EventGroupHandle, EVENT_STARTED, pdTRUE, pdTRUE, portMAX_DELAY);
 }
