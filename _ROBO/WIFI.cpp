@@ -8,6 +8,7 @@
 #include <mdns.h>
 #include <esp_log.h>
 #include <cstdio>
+#include "log.h"
 
 namespace ROBO_WIFI
 {
@@ -31,7 +32,10 @@ namespace ROBO_WIFI
 			}
 			if (WIFI_EVENT_STA_DISCONNECTED == event_id)
 			{
-				xEventGroupClearBits(event_group, BIT_CONNECTED);
+				if (xEventGroupClearBits(event_group, BIT_CONNECTED) & BIT_CONNECTED)
+				{
+					ROBO_log::write("WIFI disconnected", ROBO_log::e_level::WARNING);
+				}
 				if (const esp_err_t err = esp_wifi_connect(); err != ESP_OK)
 				{
 					ESP_LOGW(TAG, "Connect failed: %s", esp_err_to_name(err));
@@ -44,12 +48,19 @@ namespace ROBO_WIFI
 		{
 			if (IP_EVENT_STA_GOT_IP == event_id)
 			{
+				if (!(xEventGroupGetBits(event_group) & BIT_CONNECTED))
+				{
+					ROBO_log::write("WIFI connected");
+				}
 				xEventGroupSetBits(event_group, BIT_CONNECTED);
 				return;
 			}
 			if (IP_EVENT_STA_LOST_IP == event_id)
 			{
-				xEventGroupClearBits(event_group, BIT_CONNECTED);
+				if (xEventGroupClearBits(event_group, BIT_CONNECTED) & BIT_CONNECTED)
+				{
+					ROBO_log::write("WIFI lost IP", ROBO_log::e_level::WARNING);
+				}
 				return;
 			}
 			return;

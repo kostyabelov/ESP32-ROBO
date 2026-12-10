@@ -46,6 +46,7 @@ class ROBO_MQTT_processor: public ROBO_thread
 		QueueHandle_t m_state_queue_handle{};
 		QueueHandle_t m_message_queue_handle{};
 		s_message_assembly m_message_assembly{};
+		bool m_event_connected{false};
 		bool m_connected{false};
 		bool m_started{false};
 		static void log_error_if_nonzero(const char* message, int error_code);

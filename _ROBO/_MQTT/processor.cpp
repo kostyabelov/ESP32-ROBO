@@ -3,6 +3,7 @@
 #include <format>
 #include <esp_log.h>
 #include "_ROBO/WIFI.h"
+#include "_ROBO/log.h"
 
 void ROBO_MQTT_processor::log_error_if_nonzero(const char* message, int error_code)
 {
@@ -25,6 +26,11 @@ void ROBO_MQTT_processor::handle_mqtt_event(int32_t event_id, esp_mqtt_event_han
 		case MQTT_EVENT_CONNECTED:
 			{
 				ESP_LOGI(TAG, "MQTT_EVENT_CONNECTED");
+				if (!m_event_connected)
+				{
+					m_event_connected = true;
+					ROBO_log::write("MQTT connected");
+				}
 				bool state = true;
 				xQueueOverwrite(m_state_queue_handle, &state);
 				break;
@@ -32,6 +38,11 @@ void ROBO_MQTT_processor::handle_mqtt_event(int32_t event_id, esp_mqtt_event_han
 		case MQTT_EVENT_DISCONNECTED:
 			{
 				ESP_LOGI(TAG, "MQTT_EVENT_DISCONNECTED");
+				if (m_event_connected)
+				{
+					m_event_connected = false;
+					ROBO_log::write("MQTT disconnected", ROBO_log::e_level::WARNING);
+				}
 				m_message_assembly.reset();
 				xQueueReset(m_message_queue_handle);
 				bool state = false;
