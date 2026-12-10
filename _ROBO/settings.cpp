@@ -2,6 +2,7 @@
 #include <algorithm>
 #include "flags.h"
 #include <cstring>
+#include "log.h"
 
 void ROBO_settings::set_changed(const bool changed)
 {
@@ -484,8 +485,16 @@ void ROBO_settings::process_raw()
 	if (err != ESP_OK)
 	{
 		ESP_LOGW(TAG, "Settings bank %u write failed: %s", first ? 0u : 1u, esp_err_to_name(err));
+		if (!m_write_retry_at)
+		{
+			ROBO_log::write(first ? "Settings bank 0 write failed" : "Settings bank 1 write failed", ROBO_log::e_level::WARNING);
+		}
 		m_write_retry_at = ROBO_timer::millis() + RETRY_TIMEOUT;
 		return;
+	}
+	if (m_write_retry_at)
+	{
+		ROBO_log::write(first ? "Settings bank 0 write recovered" : "Settings bank 1 write recovered");
 	}
 	m_write_retry_at = 0;
 	m_task = first ? e_tasks::BANK_2 : e_tasks::IDLE;
@@ -518,11 +527,14 @@ esp_err_t ROBO_settings::read()
 		{
 			if (first == ESP_ERR_INVALID_CRC && second == ESP_ERR_INVALID_CRC)
 			{
+				ROBO_log::write("Settings checksum invalid in both banks", ROBO_log::e_level::WARNING);
 				clear();
 				return ESP_OK;
 			}
+			ROBO_log::write("Settings read failed", ROBO_log::e_level::ERROR);
 			return first != ESP_ERR_INVALID_CRC ? first : second;
 		}
+		ROBO_log::write("Settings restored from backup bank", ROBO_log::e_level::WARNING);
 	}
 	const uint8_t* src = data.data();
 	for (const auto& item : m_data_items)
