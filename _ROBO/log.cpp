@@ -63,7 +63,9 @@ namespace ROBO_log
 			{
 				entry.text[LINE_MAX_LENGTH] = '\0';
 			}
-			append("--- SYSTEM RESTART ---", e_level::INFO);
+			char message[LINE_MAX_LENGTH + 1];
+			std::snprintf(message, sizeof(message), "--- SYSTEM RESTART: %d ---", static_cast<int>(reason));
+			append(message, e_level::INFO);
 		}
 		initialized = true;
 	}

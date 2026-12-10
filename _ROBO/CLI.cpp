@@ -976,6 +976,7 @@ void ROBO_CLI::process_raw()
 					else if (command == CLI::ROBO::COMMANDS::RESTART)
 					{
 						m_CLI_device.quit();
+						ROBO_log::write("CLI: RESTART requested", ROBO_log::e_level::INFO);
 						ROBO_flags::restart.set();
 					}
 					else if (command == CLI::ROBO::COMMANDS::SH)

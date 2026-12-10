@@ -7,6 +7,7 @@
 #include "_ROBO/I2C.h"
 #include <esp_task_wdt.h>
 #include <esp_log.h>
+#include "_ROBO/log.h"
 #include "_ROBO/GPIO.h"
 #include "_ROBO/debug.h"
 #include "_ROBO/flags.h"
@@ -789,6 +790,7 @@ extern "C" void app_main()
 		}
 		if (ROBO_flags::restart.is_set_reset())
 		{
+			ROBO_log::write("Restart flag triggered", ROBO_log::e_level::WARNING);
 			esp_restart();
 		}
 
