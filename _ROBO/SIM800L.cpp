@@ -4,6 +4,7 @@
 #include <charconv>
 #include <cctype>
 #include <esp_log.h>
+#include "log.h"
 #include <utility>
 #include <string_view>
 
@@ -86,7 +87,7 @@ void ROBO_SIM800L::reset()
 
 void ROBO_SIM800L::begin_SMS_recovery()
 {
-	ESP_LOGW(TAG, "SMS recovery");
+	ROBO_log::write("SIM800L SMS recovery started", ROBO_log::e_level::WARNING);
 	m_SMS_recovery_CMGF = false;
 	m_delay_millis = ROBO_timer::millis();
 	m_state = e_states::SMS_RECOVERY;
@@ -94,7 +95,7 @@ void ROBO_SIM800L::begin_SMS_recovery()
 
 void ROBO_SIM800L::fail_SMS_recovery()
 {
-	ESP_LOGE(TAG, "SMS recovery failed");
+	ROBO_log::write("SIM800L SMS recovery failed", ROBO_log::e_level::ERROR);
 	m_state = e_states::SMS_RECOVERY_FAILED;
 	while (!m_commands_queue.empty())
 	{
@@ -162,7 +163,7 @@ void ROBO_SIM800L::process_SMS_recovery()
 	}
 	else if (completed)
 	{
-		ESP_LOGI(TAG, "SMS recovery completed");
+		ROBO_log::write("SIM800L SMS recovery completed");
 		m_state = e_states::IDLE;
 	}
 	else if (ROBO_timer::exceeded(now, m_delay_millis, SMS_RECOVERY_PROBE_TIMEOUT_MILLIS))
@@ -343,7 +344,7 @@ void ROBO_SIM800L::finish_SMS_delete(const bool success)
 	}
 	else
 	{
-		ESP_LOGE(TAG, "SMS delete failed: %s,%d", location.m_memory.c_str(), location.m_index);
+		ROBO_log::write("SIM800L SMS delete failed", ROBO_log::e_level::ERROR);
 		m_SMS_PDU_state = e_SMS_PDU_states::DELETE_FAILED;
 	}
 	m_command_SMS_read.reset();
@@ -1143,7 +1144,7 @@ void ROBO_SIM800L::process_raw()
 									}
 								case command::e_states::ERROR:
 									{
-										ESP_LOGE(TAG, "CNMI configuration failed");
+										ROBO_log::write("SIM800L CNMI configuration failed", ROBO_log::e_level::WARNING);
 										m_initialization_state = e_initialization_states::SUCCESS;
 										break;
 									}
@@ -1162,13 +1163,13 @@ void ROBO_SIM800L::process_raw()
 						}
 					case e_initialization_states::SUCCESS:
 						{
-							ESP_LOGI(TAG, "successfully initialized");
+							ROBO_log::write("SIM800L initialized");
 							m_state = e_states::IDLE;
 							break;
 						}
 					case e_initialization_states::FAILED:
 						{
-							ESP_LOGE(TAG, "initialization failed");
+							ROBO_log::write("SIM800L initialization failed", ROBO_log::e_level::ERROR);
 							m_state = e_states::INITIALIZATION_FAILED;
 							break;
 						}
