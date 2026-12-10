@@ -1,33 +1,40 @@
 #include "log.h"
 #include <algorithm>
+#include <cstring>
 
 namespace ROBO_log
 {
-	static std::mutex mutex;
-	static std::string log_lines[LINES_QUANTITY]{};
-	static int current_line = 0;
+	static std::mutex mutex{};
+	static char log_lines[LINES_QUANTITY][LINE_MAX_LENGTH + 1]{};
+	static std::size_t write_index{};
+	static std::size_t lines_count{};
 	std::string get()
 	{
 		std::lock_guard lock(mutex);
 		std::string lines;
-		for (int i = 0; i < current_line; ++i)
+		lines.reserve(lines_count * (LINE_MAX_LENGTH + 2));
+		const auto first = (write_index + LINES_QUANTITY -
+				lines_count) % LINES_QUANTITY;
+		for (std::size_t i = 0; i < lines_count; ++i)
 		{
-			lines += log_lines[i];
+			lines += log_lines[(first + i) % LINES_QUANTITY];
 			lines += CRLF;
 		}
 		return lines;
 	}
-	void write(const std::string& line)
+	void write(const std::string_view line)
 	{
 		std::lock_guard lock(mutex);
-		if (LINES_QUANTITY == current_line)
+		const auto length = std::min(line.size(), static_cast<std::size_t>(LINE_MAX_LENGTH));
+		if (length)
 		{
-			std::rotate(log_lines, log_lines + 1, log_lines + LINES_QUANTITY);
-			log_lines[LINES_QUANTITY - 1].assign(line, 0, LINE_MAX_LENGTH);
+			std::memcpy(log_lines[write_index], line.data(), length);
 		}
-		else
+		log_lines[write_index][length] = '\0';
+		write_index = (write_index + 1) % LINES_QUANTITY;
+		if (lines_count < LINES_QUANTITY)
 		{
-			log_lines[current_line++].assign(line, 0, LINE_MAX_LENGTH);
+			++lines_count;
 		}
 	}
 }
