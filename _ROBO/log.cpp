@@ -51,7 +51,7 @@ namespace ROBO_log
 			return;
 		}
 		const auto reason = esp_reset_reason();
-		if (reason == ESP_RST_POWERON || reason == ESP_RST_BROWNOUT || storage.magic != MAGIC || storage.version != VERSION || storage.write_index >= LINES_QUANTITY || storage.lines_count > LINES_QUANTITY)
+		if (reason == ESP_RST_POWERON || storage.magic != MAGIC || storage.version != VERSION || storage.write_index >= LINES_QUANTITY || storage.lines_count > LINES_QUANTITY)
 		{
 			std::memset(&storage, 0, sizeof(storage));
 			storage.version = VERSION;
