@@ -10,6 +10,7 @@
 #include <format>
 #include <iterator>
 #include "_ROBO/esp.h"
+#include "_ROBO/log.h"
 #include "_ROBO/debug.h"
 #include "_ROBO/SPIFFS.h"
 #include "_ROBO/NVS.h"
@@ -633,6 +634,7 @@ extern "C" void app_main()
 					}
 				case CONTROL::e_L_states::UP_1_2_3:
 					{
+						ROBO_log::write("LINE all phases up");
 						SYSTEM_beeper.set_sequence(&L_UP_SEQUENCE, repeats);
 						break;
 					}
@@ -643,11 +645,13 @@ extern "C" void app_main()
 				case CONTROL::e_L_states::UP_1_3:
 				case CONTROL::e_L_states::UP_2_3:
 					{
+						ROBO_log::write("LINE partial", ROBO_log::e_level::WARNING);
 						SYSTEM_beeper.set_sequence(&L_UP_PARTIAL_SEQUENCE, repeats);
 						break;
 					}
 				case CONTROL::e_L_states::DOWN:
 					{
+						ROBO_log::write("LINE down", ROBO_log::e_level::WARNING);
 						SYSTEM_beeper.set_sequence(&L_DOWN_SEQUENCE, repeats);
 						break;
 					}
@@ -700,6 +704,7 @@ extern "C" void app_main()
 			{
 				case CONTROL::e_S_connection_states::UNKNOWN:
 					{
+						ROBO_log::write("Power source: UNKNOWN", ROBO_log::e_level::WARNING);
 						DISPLAY_header_S.set_header_color(HOME::DISPLAY::S_CONNECTION::COLORS::UNKNOWN);
 						DISPLAY_header_S.set_header(HOME::DISPLAY::S_CONNECTION::HEADERS::UNKNOWN);
 						DISPLAY_header_S_L.set_visible(false);
@@ -708,6 +713,7 @@ extern "C" void app_main()
 					}
 				case CONTROL::e_S_connection_states::LINE:
 					{
+						ROBO_log::write("Power source: LINE");
 						DISPLAY_header_S.set_header_color(HOME::DISPLAY::S_CONNECTION::COLORS::LINE);
 						DISPLAY_header_S.set_header(HOME::DISPLAY::S_CONNECTION::HEADERS::LINE);
 						DISPLAY_header_S_L.set_visible();
@@ -716,6 +722,7 @@ extern "C" void app_main()
 					}
 				case CONTROL::e_S_connection_states::GENERATOR:
 					{
+						ROBO_log::write("Power source: GENERATOR");
 						DISPLAY_header_S.set_header_color(HOME::DISPLAY::S_CONNECTION::COLORS::GENERATOR);
 						DISPLAY_header_S.set_header(HOME::DISPLAY::S_CONNECTION::HEADERS::GENERATOR);
 						DISPLAY_header_S_L.set_visible(false);
