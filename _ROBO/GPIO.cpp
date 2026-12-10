@@ -1,4 +1,5 @@
 #include "GPIO.h"
+#include "esp.h"
 #include "esp_attr.h"
 
 namespace ROBO_GPIO
