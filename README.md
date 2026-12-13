@@ -103,11 +103,9 @@ flowchart TD
 
 #### Фотографии устройства
 
-<p align="center">
-  <img src="photos/IMG_20261211_161554.jpg" width="30%" alt="ROOM — фото 1">
-  <img src="photos/IMG_20261211_161543.jpg" width="30%" alt="ROOM — фото 2">
-  <img src="photos/IMG_20261211_161517.jpg" width="30%" alt="ROOM — фото 3">
-</p>
+| Собранная плата ROOM | Обратная сторона платы | Штатная эксплуатация |
+|---|---|---|
+| ![Собранная плата ROOM](photos/room_pcb_top.jpg) | ![Обратная сторона платы ROOM](photos/room_pcb_bottom.jpg) | ![Установленный контроллер ROOM](photos/room_installed.jpg) |
 
 ### CONTROL — контроль электропитания
 
