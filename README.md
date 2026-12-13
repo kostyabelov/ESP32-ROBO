@@ -59,7 +59,11 @@ flowchart TD
     IDF --> ESP[ESP32]
 ```
 
-Подробнее: [Техническая архитектура ESP32-ROBO](docs/architecture.md).
+Подробнее:
+
+- [Техническая архитектура ESP32-ROBO](docs/architecture.md).
+- [MQTT: протокол и асинхронная обработка сообщений](docs/mqtt.md).
+- [FreeRTOS: модель выполнения и синхронизация](docs/freertos.md).
 
 ## Структура репозитория
 
