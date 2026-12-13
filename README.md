@@ -101,6 +101,14 @@ flowchart TD
 
 Прикладные компоненты расположены в `_ROBO/_HOME/_ROOM`.
 
+#### Фотографии устройства
+
+<p align="center">
+  <img src="photos/IMG_20261211_161554.jpg" width="30%" alt="ROOM — фото 1">
+  <img src="photos/IMG_20261211_161543.jpg" width="30%" alt="ROOM — фото 2">
+  <img src="photos/IMG_20261211_161517.jpg" width="30%" alt="ROOM — фото 3">
+</p>
+
 ### CONTROL — контроль электропитания
 
 Модуль контроля и управления электропитанием дома.
