@@ -1,4 +1,4 @@
-#include <esp_task_wdt.h>
+#include <algorithm>
 #include <esp_log.h>
 #include <esp_system.h>
 #include <freertos/FreeRTOS.h>
@@ -106,13 +106,6 @@ extern "C" void app_main()
 		ROBO_debug::set_loop_micros();
 
 		// DELAY
-		if (APP_MAIN_DELAY_MILLIS)
-		{
-			vTaskDelay(pdMS_TO_TICKS(APP_MAIN_DELAY_MILLIS));
-		}
-		else
-		{
-			esp_task_wdt_reset();
-		}
+		vTaskDelay(std::max<TickType_t>(1, pdMS_TO_TICKS(APP_MAIN_DELAY_MILLIS)));
 	}
 }
