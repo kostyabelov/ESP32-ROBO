@@ -489,6 +489,7 @@ extern "C" void app_main()
 		SYSTEM_SIM800L.process();
 		SYSTEM_SNTP.process();
 		SYSTEM_power_control.process();
+		SYSTEM_MQTT_processor.set_range(IPS_240x240.online() ? uint16_optional_t{IPS_240x240.range()} : std::nullopt);
 		SYSTEM_MQTT_processor.process();
 		SYSTEM_CLI.process();
 		SYSTEM_timer_1_second.process();
@@ -525,6 +526,7 @@ extern "C" void app_main()
 		// EVENTS
 		if (SYSTEM_timer_1_second.ready())
 		{
+			HOME_MQTT_processor::s_publish::range.set();
 			CONTROL_MQTT_processor::s_publish::S_connection.set();
 			if (VOLTAGE_MEASURES_MINIMAL == voltage_measures)
 			{

@@ -732,6 +732,7 @@ extern "C" void app_main()
 		ROBO_IR_NEC::process();
 		SYSTEM_buttons.process();
 		SYSTEM_CLI.process();
+		SYSTEM_MQTT_processor.set_range(IPS_240x240.online() ? uint16_optional_t{IPS_240x240.range()} : std::nullopt);
 		SYSTEM_MQTT_processor.process();
 		SYSTEM_timer_1_second.process();
 
@@ -771,6 +772,10 @@ extern "C" void app_main()
 		}
 
 		// EVENTS
+		if (SYSTEM_timer_1_second.ready())
+		{
+			HOME_MQTT_processor::s_publish::range.set();
+		}
 		if (ROBO_SNTP::s_flags::time_updated.is_set_reset())
 		{
 			const esp_err_t err = SYSTEM_DS3231.update();
