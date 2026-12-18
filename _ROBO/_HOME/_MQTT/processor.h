@@ -17,6 +17,7 @@ class HOME_MQTT_processor: public ROBO_MQTT_processor
 			inline static ROBO_flag temperature{};
 			inline static ROBO_flag humidity{};
 			inline static ROBO_flag pressure{};
+			inline static ROBO_flag range{};
 		};
 		struct s_received
 		{

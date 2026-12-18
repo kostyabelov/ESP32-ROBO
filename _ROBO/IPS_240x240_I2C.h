@@ -46,6 +46,10 @@ class ROBO_IPS_240x240_I2C: public ROBO_IPS_240x240
 		void NOP();
 		bool range_changed();
 		uint16_t range() const;
+		bool online() const
+		{
+			return m_online;
+		}
 		esp_err_t initialize() override;
 		void process_raw() override;
 		void automatic();

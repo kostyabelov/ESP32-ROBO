@@ -19,6 +19,11 @@ void HOME_MQTT_processor::publish(const bool on_connected)
 	publish_topic(on_connected, s_publish::temperature.is_set_reset(), m_HOME_topics.SITE_UNIT_CLM_TMP(), m_home.AHT21().temperature(), false);
 	publish_topic(on_connected, s_publish::humidity.is_set_reset(), m_HOME_topics.SITE_UNIT_CLM_HMD(), m_home.AHT21().humidity(), false);
 	publish_topic(on_connected, s_publish::pressure.is_set_reset(), m_HOME_topics.SITE_UNIT_CLM_PRS(), m_home.BMP280().pressure_mmHg(), false);
+	const bool range_requested = s_publish::range.is_set_reset();
+	if (m_range)
+	{
+		publish_topic(on_connected, range_requested, m_HOME_topics.SITE_UNIT_DST(), static_cast<int>(*m_range), false);
+	}
 }
 
 void HOME_MQTT_processor::on_DATA(const std::string& topic, const std::string& payload)
