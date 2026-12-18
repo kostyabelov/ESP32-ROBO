@@ -11,6 +11,7 @@ class HOME_MQTT_topics: public ROBO_MQTT_topics
 		static constexpr auto DSM{"DSM"};
 		static constexpr auto CTL{"CTL"};
 		static constexpr auto CLM{"CLM"};
+		static constexpr auto DST{"DST"};
 	private:
 		std::string m_SITE_PWR_SRC;
 		std::string m_SITE_UNIT_DSM;
@@ -18,6 +19,7 @@ class HOME_MQTT_topics: public ROBO_MQTT_topics
 		std::string m_SITE_UNIT_CLM_TMP;
 		std::string m_SITE_UNIT_CLM_HMD;
 		std::string m_SITE_UNIT_CLM_PRS;
+		std::string m_SITE_UNIT_DST;
 	protected:
 		void set() override
 		{
@@ -28,6 +30,7 @@ class HOME_MQTT_topics: public ROBO_MQTT_topics
 			m_SITE_UNIT_CLM_TMP = concatenate({SITE_UNIT(), CLM, TMP});
 			m_SITE_UNIT_CLM_HMD = concatenate({SITE_UNIT(), CLM, HMD});
 			m_SITE_UNIT_CLM_PRS = concatenate({SITE_UNIT(), CLM, PRS});
+			m_SITE_UNIT_DST = concatenate({SITE_UNIT(), DST});
 		}
 	public:
 		const std::string& SITE_PWR_SRC() const
@@ -53,5 +56,9 @@ class HOME_MQTT_topics: public ROBO_MQTT_topics
 		const std::string& SITE_UNIT_CLM_PRS() const
 		{
 			return m_SITE_UNIT_CLM_PRS;
+		}
+		const std::string& SITE_UNIT_DST() const
+		{
+			return m_SITE_UNIT_DST;
 		}
 };
