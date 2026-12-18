@@ -37,7 +37,6 @@ class HOME_MQTT_processor: public ROBO_MQTT_processor
 		ROBO_timer_optional_t m_WST_temperature_timestamp{std::nullopt};
 		ROBO_timer_optional_t m_WST_humidity_timestamp{std::nullopt};
 		uint16_optional_t m_range{std::nullopt};
-		ROBO_timer_optional_t m_range_published_at{std::nullopt};
 		inline bool WST_temperature_expired() const
 		{
 			return !m_WST_temperature_timestamp || ROBO_timer::exceeded(ROBO_timer::seconds(), *m_WST_temperature_timestamp, WST_EXPIRATION_SECONDS);
