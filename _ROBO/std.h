@@ -20,6 +20,7 @@ static constexpr auto CHAR_0{'0'};
 static constexpr auto CHAR_1{'1'};
 
 using byte_optional_t = std::optional<uint8_t>;
+using uint16_optional_t = std::optional<uint16_t>;
 using int_optional_t = std::optional<int>;
 using float_optional_t = std::optional<float>;
 using string_optional_t = std::optional<std::string>;

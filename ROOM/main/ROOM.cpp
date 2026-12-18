@@ -24,6 +24,7 @@
 #include "_ROBO/BMP280.h"
 #include "_ROBO/IR_NEC.h"
 #include "_ROBO/gptimer.h"
+#include "_ROBO/base_thread.h"
 #include "_ROBO/_DISPLAY/WIFI.h"
 #include "_ROBO/_DISPLAY/MQTT.h"
 #include "_ROBO/_DISPLAY/SNTP.h"
@@ -48,6 +49,7 @@ static constexpr auto IR_GPIO_NUM{GPIO_NUM_19};
 static constexpr auto TIMER_FREQUENCY_HZ{1000000};
 static constexpr auto TIMER_ALARM_COUNT{1000};
 static constexpr auto SENSORS_UPDATE_INTERVAL_SECONDS{1};
+static constexpr auto TIMER_1_SECOND_INTERVAL_SECONDS{1};
 
 // BASE
 static ROBO_NVS_SPIFFS BASE_NVS;
@@ -92,6 +94,7 @@ static ROOM SYSTEM_room(BASE_settings, SYSTEM_AHT21, SYSTEM_BMP280);
 ROOM_CLI& SYSTEM_CLI = ROOM_CLI::instance(BASE_settings, SYSTEM_room);
 static auto& SYSTEM_MQTT_topics = ROOM_MQTT_topics::instance();
 static auto& SYSTEM_MQTT_processor = ROOM_MQTT_processor::instance(BASE_settings, SYSTEM_MQTT_topics, SYSTEM_room);
+static ROBO_base_thread SYSTEM_timer_1_second;
 
 namespace SYSTEM
 {
@@ -687,6 +690,8 @@ extern "C" void app_main()
 	ROBO_ERROR_CHECK(SYSTEM_CLI.initialize());
 	SYSTEM_MQTT_topics.set_SITE_UNIT(BASE_settings.MQTT_site(), BASE_settings.MQTT_unit());
 	ROBO_ERROR_CHECK(SYSTEM_MQTT_processor.initialize());
+	SYSTEM_timer_1_second.set_interval_seconds(TIMER_1_SECOND_INTERVAL_SECONDS);
+	SYSTEM_timer_1_second.set_as_timer();
 
 	// DISPLAY
 	if (const esp_err_t err = IPS_240x240.initialize(); err != ESP_OK)
@@ -728,6 +733,7 @@ extern "C" void app_main()
 		SYSTEM_buttons.process();
 		SYSTEM_CLI.process();
 		SYSTEM_MQTT_processor.process();
+		SYSTEM_timer_1_second.process();
 
 		// ACTIONS
 		SYSTEM_room.process_S_connection();

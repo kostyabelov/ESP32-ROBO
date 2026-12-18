@@ -1,5 +1,6 @@
 #pragma once
 
+#include "_ROBO/std.h"
 #include "_ROBO/flag.h"
 #include "_ROBO/_MQTT/processor.h"
 #include "_ROBO/_WST/_MQTT/topics.h"
@@ -35,6 +36,8 @@ class HOME_MQTT_processor: public ROBO_MQTT_processor
 		float_optional_t m_WST_humidity{std::nullopt};
 		ROBO_timer_optional_t m_WST_temperature_timestamp{std::nullopt};
 		ROBO_timer_optional_t m_WST_humidity_timestamp{std::nullopt};
+		uint16_optional_t m_range{std::nullopt};
+		ROBO_timer_optional_t m_range_published_at{std::nullopt};
 		inline bool WST_temperature_expired() const
 		{
 			return !m_WST_temperature_timestamp || ROBO_timer::exceeded(ROBO_timer::seconds(), *m_WST_temperature_timestamp, WST_EXPIRATION_SECONDS);
@@ -65,6 +68,10 @@ class HOME_MQTT_processor: public ROBO_MQTT_processor
 		inline float_optional_t WST_humidity() const
 		{
 			return WST_humidity_expired() ? std::nullopt : m_WST_humidity;
+		}
+		void set_range(const uint16_optional_t range)
+		{
+			m_range = range;
 		}
 	protected:
 		HOME_MQTT_processor(HOME_settings& settings, HOME_MQTT_topics& MQTT_topics, HOME& home):
