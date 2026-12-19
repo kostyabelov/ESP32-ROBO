@@ -1,5 +1,8 @@
 #include "processor.h"
 #include "_ROBO/std.h"
+#include <charconv>
+#include <optional>
+#include <string_view>
 
 
 void ROOM_MQTT_processor::publish(const bool on_connected)
@@ -41,6 +44,7 @@ void ROOM_MQTT_processor::publish(const bool on_connected)
 void ROOM_MQTT_processor::subscribe()
 {
 	HOME_MQTT_processor::subscribe();
+	subscribe_topic(m_ROOM_topics.SITE_LGT_CTL());
 	subscribe_topic(m_ROOM_topics.SITE_REQ());
 	subscribe_topic(m_ROOM_topics.SITE_UNIT_REQ());
 	subscribe_topic(m_ROOM_topics.SITE_PWR_SRC());
@@ -65,6 +69,61 @@ void ROOM_MQTT_processor::subscribe()
 void ROOM_MQTT_processor::on_DATA(const std::string& topic, const std::string& payload)
 {
 	HOME_MQTT_processor::on_DATA(topic, payload);
+	if (m_ROOM_topics.SITE_LGT_CTL() == topic)
+	{
+		std::optional<unsigned> mask;
+		if (payload == "ALL:0" || payload == "ALL:1")
+		{
+			mask = payload.back() == '1' ? 15u : 0u;
+		}
+		else
+		{
+			std::string_view remaining(payload);
+			while (true)
+			{
+				const auto comma = remaining.find(',');
+				const auto item = remaining.substr(0, comma);
+				const auto colon = item.find(':');
+				if (colon == 0 || colon == std::string_view::npos)
+				{
+					return;
+				}
+				const auto unit = item.substr(0, colon);
+				const auto value = item.substr(colon + 1);
+				if (unit == "ALL" || unit.find_first_of(" /\t\r\n") != std::string_view::npos || value.empty())
+				{
+					return;
+				}
+				unsigned parsed{};
+				const auto end = value.data() + value.size();
+				const auto result = std::from_chars(value.data(), end, parsed);
+				if (result.ec != std::errc{} || result.ptr != end || parsed > 15)
+				{
+					return;
+				}
+				if (unit == m_ROOM_topics.UNIT())
+				{
+					mask = parsed;
+				}
+				if (comma == std::string_view::npos)
+				{
+					break;
+				}
+				remaining.remove_prefix(comma + 1);
+			}
+		}
+		if (mask)
+		{
+			for (uint8_t i = 0; i < MAX_LIGHTS; ++i)
+			{
+				if (m_settings.light_exists(i))
+				{
+					m_settings.set_light_state(i, (*mask >> i) & 1u);
+				}
+			}
+		}
+		return;
+	}
 	if (m_ROOM_topics.SITE_REQ() == topic || m_ROOM_topics.SITE_UNIT_REQ() == topic)
 	{
 		s_publish::request.set();

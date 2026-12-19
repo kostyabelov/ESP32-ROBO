@@ -38,6 +38,7 @@ class ROOM_MQTT_topics final: public HOME_MQTT_topics
 		std::string m_SITE_UNIT_RMS_TMR_HOF;
 		std::string m_SITE_UNIT_RMS_TMR_HOF_INC;
 		std::string m_SITE_UNIT_RMS_TMR_HOF_DEC;
+		std::string m_SITE_LGT_CTL;
 		std::string m_SITE_UNIT_LGT_MAX;
 		std::string m_SITE_UNIT_LGT[MAX_LIGHTS];
 		std::string m_SITE_UNIT_LGT_CTL[MAX_LIGHTS];
@@ -65,6 +66,7 @@ class ROOM_MQTT_topics final: public HOME_MQTT_topics
 			m_SITE_UNIT_RMS_TMR_HOF = concatenate({SITE_UNIT(), RMS, TMR, HOF});
 			m_SITE_UNIT_RMS_TMR_HOF_INC = concatenate({SITE_UNIT(), RMS, TMR, HOF, INC});
 			m_SITE_UNIT_RMS_TMR_HOF_DEC = concatenate({SITE_UNIT(), RMS, TMR, HOF, DEC});
+			m_SITE_LGT_CTL = concatenate({SITE(), LGT, CTL});
 			m_SITE_UNIT_LGT_MAX = concatenate({SITE_UNIT(), LGT, MAX});
 			for (int light = 0; light < MAX_LIGHTS; ++light)
 			{
@@ -158,6 +160,14 @@ class ROOM_MQTT_topics final: public HOME_MQTT_topics
 		const std::string& SITE_UNIT_RMS_TMR_HOF_DEC() const
 		{
 			return m_SITE_UNIT_RMS_TMR_HOF_DEC;
+		}
+		const std::string& SITE_LGT_CTL() const
+		{
+			return m_SITE_LGT_CTL;
+		}
+		std::string_view UNIT() const
+		{
+			return std::string_view(SITE_UNIT()).substr(SITE().size() + 1);
 		}
 		const std::string& SITE_UNIT_LGT_MAX() const
 		{
