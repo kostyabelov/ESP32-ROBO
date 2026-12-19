@@ -528,6 +528,7 @@ extern "C" void app_main()
 		{
 			HOME_MQTT_processor::s_publish::range.set();
 			CONTROL_MQTT_processor::s_publish::S_connection.set();
+			CONTROL_MQTT_processor::s_publish::gsm.set();
 			if (VOLTAGE_MEASURES_MINIMAL == voltage_measures)
 			{
 				CONTROL_MQTT_processor::s_publish::voltage.set();

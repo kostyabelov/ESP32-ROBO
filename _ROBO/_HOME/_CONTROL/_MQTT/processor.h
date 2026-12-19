@@ -12,6 +12,7 @@ class CONTROL_MQTT_processor final: public HOME_MQTT_processor
 			inline static ROBO_flag request{};
 			inline static ROBO_flag voltage{};
 			inline static ROBO_flag S_connection{};
+			inline static ROBO_flag gsm{};
 		};
 	private:
 		static constexpr auto TAG{"CONTROL_MQTT_processor"};

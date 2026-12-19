@@ -25,6 +25,14 @@ void CONTROL_MQTT_processor::publish(const bool on_connected)
 		publish_topic(on_connected_request, voltage, m_CONTROL_topics.SITE_UNIT_VS3(), m_control.voltage(CONTROL::ADC_CHANNELS::S3));
 		publish_topic(on_connected_request, voltage, m_CONTROL_topics.SITE_UNIT_VAU(), m_control.voltage(CONTROL::ADC_CHANNELS::A));
 	}
+	const bool gsm = s_publish::gsm.is_set_reset();
+	if (on_connected_request || gsm)
+	{
+		const auto& modem = m_control.SIM800L();
+		publish_topic(on_connected_request, gsm, m_CONTROL_topics.SITE_UNIT_GSM_ONL(), modem.connected());
+		publish_topic(on_connected_request, gsm, m_CONTROL_topics.SITE_UNIT_GSM_OPR(), modem.get_operator());
+		publish_topic(on_connected_request, gsm, m_CONTROL_topics.SITE_UNIT_GSM_RSS(), modem.get_RSSI_dBm().value_or(0));
+	}
 }
 
 void CONTROL_MQTT_processor::on_DATA(const std::string& topic, const std::string& payload)
